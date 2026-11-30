@@ -2277,6 +2277,354 @@
       ],
       "prompt": "Use case: product-mockup. Reference product: Sand ribbed handle mug. Use attached photo as exact product identity. Generate ONE realistic premium studio ecommerce close-up detail view of the visible texture and clasp, or lid/handle for drinkware, or notebook and pen/bottle and mugs for boxed sets. Preserve original colour, material appearance, shape, proportions, hardware, closure and EXACT item count.  No invented features or unseen interiors. Warm ivory seamless studio backdrop, pale cream stone surface, soft daylight, grounded shadow. Remove shop clutter and acrylic stand. Square image, clean margins, no added props, logos, watermark or text.",
       "label": "Detail view"
+    },
+    {
+      "id": "actual-royal-blue-elastic-notebook",
+      "src": "assets/products/originals/royal-blue-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "royal-blue-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-graphite-elastic-notebook",
+      "src": "assets/products/originals/graphite-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "graphite-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-silver-woodgrain-elastic-notebook",
+      "src": "assets/products/originals/silver-woodgrain-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "silver-woodgrain-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-autumn-botanical-2027-diary",
+      "src": "assets/products/originals/autumn-botanical-2027-diary.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "autumn-botanical-2027-diary"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-pink-collage-2027-diary",
+      "src": "assets/products/originals/pink-collage-2027-diary.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "pink-collage-2027-diary"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-vintage-monogram-2027-diary",
+      "src": "assets/products/originals/vintage-monogram-2027-diary.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "vintage-monogram-2027-diary"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-ganesha-illustrated-2027-diary",
+      "src": "assets/products/originals/ganesha-illustrated-2027-diary.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "ganesha-illustrated-2027-diary"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-venkateswara-illustrated-2027-diary",
+      "src": "assets/products/originals/venkateswara-illustrated-2027-diary.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "venkateswara-illustrated-2027-diary"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-charcoal-woven-look-elastic-notebook",
+      "src": "assets/products/originals/charcoal-woven-look-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "charcoal-woven-look-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-burgundy-textured-elastic-notebook",
+      "src": "assets/products/originals/burgundy-textured-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "burgundy-textured-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-scarlet-elastic-notebook",
+      "src": "assets/products/originals/scarlet-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "scarlet-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-midnight-black-elastic-notebook",
+      "src": "assets/products/originals/midnight-black-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "midnight-black-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-chestnut-rectangular-clasp-organiser",
+      "src": "assets/products/originals/chestnut-rectangular-clasp-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "chestnut-rectangular-clasp-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-cognac-round-clasp-organiser",
+      "src": "assets/products/originals/cognac-round-clasp-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "cognac-round-clasp-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-tan-wrap-flap-organiser",
+      "src": "assets/products/originals/tan-wrap-flap-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "tan-wrap-flap-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-black-rectangular-frame-organiser",
+      "src": "assets/products/originals/black-rectangular-frame-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "black-rectangular-frame-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-slate-geometric-flap-organiser",
+      "src": "assets/products/originals/slate-geometric-flap-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "slate-geometric-flap-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-chestnut-ribbed-gold-bar-organiser",
+      "src": "assets/products/originals/chestnut-ribbed-gold-bar-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "chestnut-ribbed-gold-bar-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-grey-round-clasp-organiser",
+      "src": "assets/products/originals/grey-round-clasp-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "grey-round-clasp-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-grey-gold-bar-clasp-organiser",
+      "src": "assets/products/originals/grey-gold-bar-clasp-organiser.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "grey-gold-bar-clasp-organiser"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-tan-geometric-circle-elastic-notebook",
+      "src": "assets/products/originals/tan-geometric-circle-elastic-notebook.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "tan-geometric-circle-elastic-notebook"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-chestnut-ribbed-notebook-pen-gift-set",
+      "src": "assets/products/originals/chestnut-ribbed-notebook-pen-gift-set.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "chestnut-ribbed-notebook-pen-gift-set"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-slate-flap-notebook-pen-gift-set",
+      "src": "assets/products/originals/slate-flap-notebook-pen-gift-set.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "slate-flap-notebook-pen-gift-set"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-tan-wrap-flap-notebook-pen-gift-set",
+      "src": "assets/products/originals/tan-wrap-flap-notebook-pen-gift-set.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "tan-wrap-flap-notebook-pen-gift-set"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-sand-ribbed-bottle-two-mug-gift-set",
+      "src": "assets/products/originals/sand-ribbed-bottle-two-mug-gift-set.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "sand-ribbed-bottle-two-mug-gift-set"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-sand-sculpted-lid-ribbed-cup",
+      "src": "assets/products/originals/sand-sculpted-lid-ribbed-cup.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "sand-sculpted-lid-ribbed-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-espresso-ribbed-travel-cup",
+      "src": "assets/products/originals/espresso-ribbed-travel-cup.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "espresso-ribbed-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-sand-ribbed-handle-mug",
+      "src": "assets/products/originals/sand-ribbed-handle-mug.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "sand-ribbed-handle-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "actual-black-ribbed-notebook-and-pen-gift-set",
+      "src": "assets/products/originals/black-ribbed-notebook-and-pen-gift-set.webp",
+      "width": 619,
+      "height": 1100,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "black-ribbed-notebook-and-pen-gift-set"
+      ],
+      "label": "Actual product"
     }
   ]
 }
