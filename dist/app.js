@@ -52,7 +52,7 @@ function productImage(item, { eager = false, photo = item.photo } = {}) {
  const column = index % columns;
  const row = Math.floor(index / columns);
  const aspect = (width * rows) / (height * columns);
- return `<span class="product-photo" role="img" aria-label="${esc(item.name)}${photo.label?' — '+esc(photo.label):''} ${photo.label==='Actual product'?'actual photograph':'AI concept photo'}"><span class="product-photo-frame" style="--photo-column:${column};--photo-row:${row};--photo-columns:${columns};--photo-rows:${rows};--photo-aspect:${aspect}"><img src="${esc(src)}" alt="" width="${width}" height="${height}" loading="${eager?'eager':'lazy'}" decoding="async"></span></span>`;
+ return `<span class="product-photo" role="img" aria-label="${esc(item.name)}${photo.label?' — '+esc(photo.label):''} ${photo.label==='Actual product'?'actual photograph':'AI concept photo'}"><span class="product-photo-frame" style="--photo-column:${column};--photo-row:${row};--photo-columns:${columns};--photo-rows:${rows};--photo-aspect:${aspect};--photo-native-width:${width/columns}px"><img src="${esc(src)}" alt="" width="${width}" height="${height}" loading="${eager?'eager':'lazy'}" decoding="async"></span></span>`;
 }
 function productViews(p) {
  return p.gallery?.length ? p.gallery : [{ ...p.photo, label: 'Overview' }];
