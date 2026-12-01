@@ -1,0 +1,284 @@
+{
+  "checkedAt": "2026-12-01",
+  "discountPercent": 10,
+  "gstPercent": 18,
+  "sources": [
+    "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards",
+    "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
+  ],
+  "prices": [
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 100,
+      "total": 720
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 100,
+      "total": 720
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 100,
+      "total": 814
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 100,
+      "total": 956
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 100,
+      "total": 956
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 100,
+      "total": 1050
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 100,
+      "total": 720
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 100,
+      "total": 956
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 100,
+      "total": 1003
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 100,
+      "total": 1003
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 100,
+      "total": 1003
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 100,
+      "total": 1074
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 100,
+      "total": 1121
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 100,
+      "total": 1121
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 100,
+      "total": 1121
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 100,
+      "total": 1133
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 200,
+      "total": 1440
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 300,
+      "total": 2372
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 400,
+      "total": 3162
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 500,
+      "total": 3422
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 750,
+      "total": 4691
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6254
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 1500,
+      "total": 8142
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 2000,
+      "total": 10856
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 3000,
+      "total": 17346
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 4000,
+      "total": 23128
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 5000,
+      "total": 28910
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 100,
+      "total": 661
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 100,
+      "total": 661
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 100,
+      "total": 802
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 100,
+      "total": 791
+    }
+  ]
+}

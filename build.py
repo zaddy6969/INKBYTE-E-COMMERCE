@@ -113,12 +113,13 @@ for sheet in gallery_manifest['sheets']:
             raise ValueError(f'Too many gallery images for {product_id}; use up to four')
         gallery.append({'sheet': key, 'index': index, 'label': label})
 data['photoSheets'] = photo_sheets
+data['cardPricing'] = json.loads((ROOT / 'card-pricing.json').read_text())
 
 template=(DIST/'template.html').read_text()
 html=template.replace('__CATALOGUE__',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
 (DIST/'index.html').write_text(html)
 standalone=html.replace('<link rel="stylesheet" href="styles.css">','<style>\n'+(DIST/'styles.css').read_text()+'\n</style>')
-for script in ('artwork.js','app.js'):
+for script in ('artwork.js','cards.js','app.js'):
     standalone=standalone.replace(f'<script src="{script}"></script>','<script>\n'+(DIST/script).read_text()+'\n</script>')
 for filename,mime in [('hero.webp','image/webp'),('inkbyte-logo.png','image/png')]:
     asset=DIST/'assets'/filename

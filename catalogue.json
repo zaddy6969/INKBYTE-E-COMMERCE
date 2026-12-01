@@ -1253,7 +1253,7 @@
     },
     {
       "id": "p35",
-      "name": "Premium Thick-GSM Cards",
+      "name": "Premium Laminated Visiting Cards",
       "category": "visiting-cards",
       "division": "printing",
       "art": "cards",
@@ -1266,7 +1266,10 @@
         "description": "Premium Thick-GSM Cards",
         "market_price": "500-2000",
         "our_price": null
-      }
+      },
+      "cardType": "laminated",
+      "price": 549.15,
+      "description": "Choose a paper stock, a tactile finish and your print sides. Design a 3.5 × 2 inch card around your brand, starting at 100 cards."
     },
     {
       "id": "p36",
@@ -1355,7 +1358,7 @@
     },
     {
       "id": "p41",
-      "name": "PVC / Plastic Cards",
+      "name": "Non-Tearable Visiting Cards",
       "category": "visiting-cards",
       "division": "printing",
       "art": "cards",
@@ -1368,7 +1371,10 @@
         "description": "PVC / Plastic Cards",
         "market_price": "500-2500",
         "our_price": null
-      }
+      },
+      "cardType": "plastic",
+      "price": 504.15,
+      "description": "200-micron plastic visiting cards with water-resistant, tear-resistant construction. Choose straight edges or 6 mm rounded corners, with printing on one or both sides."
     },
     {
       "id": "p42",
