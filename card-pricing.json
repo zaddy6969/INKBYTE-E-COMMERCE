@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-02",
   "discountPercent": 10,
   "gstPercent": 18,
   "sources": [
@@ -13,167 +13,6 @@
       "side": "front",
       "quantity": 100,
       "total": 720
-    },
-    {
-      "material": "lykam",
-      "finish": "linen",
-      "side": "front",
-      "quantity": 100,
-      "total": 779
-    },
-    {
-      "material": "lykam",
-      "finish": "velvet",
-      "side": "front",
-      "quantity": 100,
-      "total": 720
-    },
-    {
-      "material": "lykam",
-      "finish": "matte",
-      "side": "front",
-      "quantity": 100,
-      "total": 814
-    },
-    {
-      "material": "lykam",
-      "finish": "silky",
-      "side": "both",
-      "quantity": 100,
-      "total": 956
-    },
-    {
-      "material": "lykam",
-      "finish": "linen",
-      "side": "both",
-      "quantity": 100,
-      "total": 1015
-    },
-    {
-      "material": "lykam",
-      "finish": "velvet",
-      "side": "both",
-      "quantity": 100,
-      "total": 956
-    },
-    {
-      "material": "lykam",
-      "finish": "matte",
-      "side": "both",
-      "quantity": 100,
-      "total": 1050
-    },
-    {
-      "material": "art",
-      "finish": "silky",
-      "side": "front",
-      "quantity": 100,
-      "total": 779
-    },
-    {
-      "material": "art",
-      "finish": "linen",
-      "side": "front",
-      "quantity": 100,
-      "total": 779
-    },
-    {
-      "material": "art",
-      "finish": "velvet",
-      "side": "front",
-      "quantity": 100,
-      "total": 779
-    },
-    {
-      "material": "art",
-      "finish": "matte",
-      "side": "front",
-      "quantity": 100,
-      "total": 720
-    },
-    {
-      "material": "art",
-      "finish": "silky",
-      "side": "both",
-      "quantity": 100,
-      "total": 1015
-    },
-    {
-      "material": "art",
-      "finish": "linen",
-      "side": "both",
-      "quantity": 100,
-      "total": 1015
-    },
-    {
-      "material": "art",
-      "finish": "velvet",
-      "side": "both",
-      "quantity": 100,
-      "total": 1015
-    },
-    {
-      "material": "art",
-      "finish": "matte",
-      "side": "both",
-      "quantity": 100,
-      "total": 956
-    },
-    {
-      "material": "app",
-      "finish": "silky",
-      "side": "front",
-      "quantity": 100,
-      "total": 1003
-    },
-    {
-      "material": "app",
-      "finish": "linen",
-      "side": "front",
-      "quantity": 100,
-      "total": 1003
-    },
-    {
-      "material": "app",
-      "finish": "velvet",
-      "side": "front",
-      "quantity": 100,
-      "total": 1003
-    },
-    {
-      "material": "app",
-      "finish": "matte",
-      "side": "front",
-      "quantity": 100,
-      "total": 1074
-    },
-    {
-      "material": "app",
-      "finish": "silky",
-      "side": "both",
-      "quantity": 100,
-      "total": 1121
-    },
-    {
-      "material": "app",
-      "finish": "linen",
-      "side": "both",
-      "quantity": 100,
-      "total": 1121
-    },
-    {
-      "material": "app",
-      "finish": "velvet",
-      "side": "both",
-      "quantity": 100,
-      "total": 1121
-    },
-    {
-      "material": "app",
-      "finish": "matte",
-      "side": "both",
-      "quantity": 100,
-      "total": 1133
     },
     {
       "material": "lykam",
@@ -253,6 +92,1938 @@
       "total": 28910
     },
     {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 100,
+      "total": 956
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 200,
+      "total": 1912
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 300,
+      "total": 2620
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 400,
+      "total": 3493
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 500,
+      "total": 3894
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 750,
+      "total": 5133
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 1000,
+      "total": 6844
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 1500,
+      "total": 9027
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 2000,
+      "total": 12036
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 3000,
+      "total": 17346
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 4000,
+      "total": 23128
+    },
+    {
+      "material": "lykam",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 5000,
+      "total": 28910
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 200,
+      "total": 1558
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 300,
+      "total": 2195
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 400,
+      "total": 2926
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 500,
+      "total": 3127
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 750,
+      "total": 5133
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6844
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 1500,
+      "total": 9027
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 2000,
+      "total": 12036
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 3000,
+      "total": 15576
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 4000,
+      "total": 20768
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 5000,
+      "total": 25960
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 200,
+      "total": 2030
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 300,
+      "total": 2443
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 400,
+      "total": 3257
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 500,
+      "total": 3599
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 750,
+      "total": 5753
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 1000,
+      "total": 7670
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 1500,
+      "total": 9912
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 2000,
+      "total": 13216
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 3000,
+      "total": 15576
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 4000,
+      "total": 20768
+    },
+    {
+      "material": "lykam",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 5000,
+      "total": 25960
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 100,
+      "total": 720
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 200,
+      "total": 1440
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 300,
+      "total": 2372
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 400,
+      "total": 3162
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 500,
+      "total": 3481
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 750,
+      "total": 5222
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6254
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 1500,
+      "total": 8142
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 2000,
+      "total": 10856
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 3000,
+      "total": 17346
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 4000,
+      "total": 23128
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 5000,
+      "total": 28910
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 100,
+      "total": 956
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 200,
+      "total": 1912
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 300,
+      "total": 2620
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 400,
+      "total": 3493
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 500,
+      "total": 4012
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 750,
+      "total": 6018
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 1000,
+      "total": 7080
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 1500,
+      "total": 9381
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 2000,
+      "total": 12508
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 3000,
+      "total": 17346
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 4000,
+      "total": 23128
+    },
+    {
+      "material": "lykam",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 5000,
+      "total": 28910
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 100,
+      "total": 814
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 200,
+      "total": 1628
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 300,
+      "total": 2301
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 400,
+      "total": 3068
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 500,
+      "total": 3363
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 750,
+      "total": 4514
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6018
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 1500,
+      "total": 10089
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 2000,
+      "total": 13452
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 3000,
+      "total": 16638
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 4000,
+      "total": 22184
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 5000,
+      "total": 27730
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 100,
+      "total": 1050
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 200,
+      "total": 2100
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 300,
+      "total": 2549
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 400,
+      "total": 3398
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 500,
+      "total": 3776
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 750,
+      "total": 4956
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 1000,
+      "total": 6608
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 1500,
+      "total": 10443
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 2000,
+      "total": 13924
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 3000,
+      "total": 16638
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 4000,
+      "total": 22184
+    },
+    {
+      "material": "lykam",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 5000,
+      "total": 27730
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 200,
+      "total": 1558
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 300,
+      "total": 2195
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 400,
+      "total": 2926
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 500,
+      "total": 3127
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 750,
+      "total": 5222
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6962
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 1500,
+      "total": 9735
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 2000,
+      "total": 12980
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 200,
+      "total": 2030
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 300,
+      "total": 2549
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 400,
+      "total": 3398
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 500,
+      "total": 3717
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 750,
+      "total": 6018
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 1000,
+      "total": 8024
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 1500,
+      "total": 10443
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 2000,
+      "total": 13924
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "art",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 200,
+      "total": 1558
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 300,
+      "total": 2195
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 400,
+      "total": 2926
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 500,
+      "total": 3127
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 750,
+      "total": 5222
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6962
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 1500,
+      "total": 9735
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 2000,
+      "total": 12980
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 200,
+      "total": 2030
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 300,
+      "total": 2549
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 400,
+      "total": 3398
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 500,
+      "total": 3717
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 750,
+      "total": 6018
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 1000,
+      "total": 8024
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 1500,
+      "total": 10443
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 2000,
+      "total": 13924
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "art",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 100,
+      "total": 779
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 200,
+      "total": 1558
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 300,
+      "total": 2195
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 400,
+      "total": 2926
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 500,
+      "total": 3127
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 750,
+      "total": 5222
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6962
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 1500,
+      "total": 9735
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 2000,
+      "total": 12980
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 100,
+      "total": 1015
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 200,
+      "total": 2030
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 300,
+      "total": 2549
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 400,
+      "total": 3398
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 500,
+      "total": 3717
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 750,
+      "total": 6018
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 1000,
+      "total": 8024
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 1500,
+      "total": 10443
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 2000,
+      "total": 13924
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "art",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 100,
+      "total": 720
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 200,
+      "total": 1440
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 300,
+      "total": 2336
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 400,
+      "total": 3115
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 500,
+      "total": 3599
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 750,
+      "total": 4956
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 1000,
+      "total": 6608
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 1500,
+      "total": 8850
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 2000,
+      "total": 11800
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 3000,
+      "total": 17346
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 4000,
+      "total": 23128
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 5000,
+      "total": 28910
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 100,
+      "total": 956
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 200,
+      "total": 1912
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 300,
+      "total": 2726
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 400,
+      "total": 3634
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 500,
+      "total": 4189
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 750,
+      "total": 5133
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 1000,
+      "total": 6844
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 1500,
+      "total": 9204
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 2000,
+      "total": 12272
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 3000,
+      "total": 17346
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 4000,
+      "total": 23128
+    },
+    {
+      "material": "art",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 5000,
+      "total": 28910
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 100,
+      "total": 1003
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 200,
+      "total": 2006
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 300,
+      "total": 3115
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 400,
+      "total": 4154
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 500,
+      "total": 4720
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 750,
+      "total": 6372
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 1000,
+      "total": 8496
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 1500,
+      "total": 11505
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 2000,
+      "total": 15340
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 3000,
+      "total": 20532
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 4000,
+      "total": 27376
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "front",
+      "quantity": 5000,
+      "total": 34220
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 100,
+      "total": 1121
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 200,
+      "total": 2242
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 300,
+      "total": 3469
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 400,
+      "total": 4626
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 500,
+      "total": 5310
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 750,
+      "total": 7257
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 1000,
+      "total": 9676
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 1500,
+      "total": 13275
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 2000,
+      "total": 17700
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 3000,
+      "total": 31152
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 4000,
+      "total": 41536
+    },
+    {
+      "material": "app",
+      "finish": "silky",
+      "side": "both",
+      "quantity": 5000,
+      "total": 51920
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 100,
+      "total": 1003
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 200,
+      "total": 2006
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 300,
+      "total": 3115
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 400,
+      "total": 4154
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 500,
+      "total": 4720
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 750,
+      "total": 6372
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 1000,
+      "total": 8496
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 1500,
+      "total": 11505
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 2000,
+      "total": 15340
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 3000,
+      "total": 20532
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 4000,
+      "total": 27376
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "front",
+      "quantity": 5000,
+      "total": 34220
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 100,
+      "total": 1121
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 200,
+      "total": 2242
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 300,
+      "total": 3469
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 400,
+      "total": 4626
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 500,
+      "total": 5310
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 750,
+      "total": 7257
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 1000,
+      "total": 9676
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 1500,
+      "total": 13275
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 2000,
+      "total": 17700
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 3000,
+      "total": 31152
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 4000,
+      "total": 41536
+    },
+    {
+      "material": "app",
+      "finish": "linen",
+      "side": "both",
+      "quantity": 5000,
+      "total": 51920
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 100,
+      "total": 1003
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 200,
+      "total": 2006
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 300,
+      "total": 3115
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 400,
+      "total": 4154
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 500,
+      "total": 4720
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 750,
+      "total": 6372
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 1000,
+      "total": 8496
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 1500,
+      "total": 11505
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 2000,
+      "total": 15340
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 3000,
+      "total": 20532
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 4000,
+      "total": 27376
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "front",
+      "quantity": 5000,
+      "total": 34220
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 100,
+      "total": 1121
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 200,
+      "total": 2242
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 300,
+      "total": 3469
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 400,
+      "total": 4626
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 500,
+      "total": 5310
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 750,
+      "total": 7257
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 1000,
+      "total": 9676
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 1500,
+      "total": 13275
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 2000,
+      "total": 17700
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 3000,
+      "total": 31152
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 4000,
+      "total": 41536
+    },
+    {
+      "material": "app",
+      "finish": "velvet",
+      "side": "both",
+      "quantity": 5000,
+      "total": 51920
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 100,
+      "total": 1074
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 200,
+      "total": 2148
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 300,
+      "total": 2974
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 400,
+      "total": 3965
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 500,
+      "total": 4484
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 750,
+      "total": 6461
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 1000,
+      "total": 8614
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 1500,
+      "total": 11682
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 2000,
+      "total": 15576
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 3000,
+      "total": 19116
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 4000,
+      "total": 25488
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "front",
+      "quantity": 5000,
+      "total": 31860
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 100,
+      "total": 1133
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 200,
+      "total": 2266
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 300,
+      "total": 3151
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 400,
+      "total": 4201
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 500,
+      "total": 4897
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 750,
+      "total": 7700
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 1000,
+      "total": 10266
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 1500,
+      "total": 12567
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 2000,
+      "total": 16756
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 3000,
+      "total": 22656
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 4000,
+      "total": 30208
+    },
+    {
+      "material": "app",
+      "finish": "matte",
+      "side": "both",
+      "quantity": 5000,
+      "total": 37760
+    },
+    {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
@@ -261,10 +2032,80 @@
     },
     {
       "material": "plastic",
-      "finish": "round",
+      "finish": "straight",
       "side": "front",
-      "quantity": 100,
-      "total": 661
+      "quantity": 200,
+      "total": 1298
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 300,
+      "total": 1947
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 400,
+      "total": 2596
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 500,
+      "total": 3009
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 750,
+      "total": 4514
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 1000,
+      "total": 5900
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 1500,
+      "total": 8850
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 2000,
+      "total": 11800
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 3000,
+      "total": 15930
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 4000,
+      "total": 21240
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "front",
+      "quantity": 5000,
+      "total": 26550
     },
     {
       "material": "plastic",
@@ -275,10 +2116,248 @@
     },
     {
       "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 200,
+      "total": 1581
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 300,
+      "total": 2372
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 400,
+      "total": 3162
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 500,
+      "total": 3776
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 750,
+      "total": 5664
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 1000,
+      "total": 7198
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 1500,
+      "total": 10797
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 2000,
+      "total": 14396
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 3000,
+      "total": 20178
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 4000,
+      "total": 26904
+    },
+    {
+      "material": "plastic",
+      "finish": "straight",
+      "side": "both",
+      "quantity": 5000,
+      "total": 33630
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 100,
+      "total": 661
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 200,
+      "total": 1274
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 300,
+      "total": 1912
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 400,
+      "total": 2549
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 500,
+      "total": 3068
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 750,
+      "total": 4602
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 1000,
+      "total": 5782
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 1500,
+      "total": 8673
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 2000,
+      "total": 11564
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 3000,
+      "total": 16284
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 4000,
+      "total": 21712
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "front",
+      "quantity": 5000,
+      "total": 27140
+    },
+    {
+      "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 100,
       "total": 791
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 200,
+      "total": 1510
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 300,
+      "total": 2266
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 400,
+      "total": 3021
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 500,
+      "total": 3658
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 750,
+      "total": 5487
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 1000,
+      "total": 6962
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 1500,
+      "total": 10443
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 2000,
+      "total": 13924
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 3000,
+      "total": 19824
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 4000,
+      "total": 26432
+    },
+    {
+      "material": "plastic",
+      "finish": "round",
+      "side": "both",
+      "quantity": 5000,
+      "total": 33040
     }
   ]
 }
