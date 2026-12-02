@@ -507,7 +507,8 @@
       "silver",
       "metallic"
     ],
-    "colour": "#2c5d87"
+    "colour": "#2c5d87",
+    "cardType": "foil"
   },
   {
     "id": "rounded-corner-visiting-cards",
@@ -519,7 +520,8 @@
       "round",
       "rounded edge"
     ],
-    "colour": "#ffc83d"
+    "colour": "#ffc83d",
+    "cardType": "roundedpaper"
   },
   {
     "id": "textured-letterheads",

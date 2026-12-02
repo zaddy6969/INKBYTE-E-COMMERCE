@@ -1215,7 +1215,8 @@
         "description": "Standard Matte Visiting Cards",
         "market_price": "150–500",
         "our_price": null
-      }
+      },
+      "cardType": "standard"
     },
     {
       "id": "p33",
@@ -1232,7 +1233,8 @@
         "description": "Glossy Visiting Cards",
         "market_price": "200-600",
         "our_price": null
-      }
+      },
+      "cardType": "glossy"
     },
     {
       "id": "p34",
@@ -1249,7 +1251,8 @@
         "description": "Double-Sided Visiting Cards",
         "market_price": "200-700",
         "our_price": null
-      }
+      },
+      "cardType": "double"
     },
     {
       "id": "p35",
@@ -1286,7 +1289,8 @@
         "description": "Spot UV Visiting Cards",
         "market_price": "400-1500",
         "our_price": null
-      }
+      },
+      "cardType": "spotuv"
     },
     {
       "id": "p37",
@@ -1303,7 +1307,8 @@
         "description": "Embossed / Debossed Cards",
         "market_price": "700-2500",
         "our_price": null
-      }
+      },
+      "cardType": "relief"
     },
     {
       "id": "p38",
@@ -1320,7 +1325,8 @@
         "description": "Kraft Paper Cards",
         "market_price": "300-1200",
         "our_price": null
-      }
+      },
+      "cardType": "kraft"
     },
     {
       "id": "p39",
@@ -1337,7 +1343,8 @@
         "description": "Textured / Cotton Paper Cards",
         "market_price": "500-2500",
         "our_price": null
-      }
+      },
+      "cardType": "textured"
     },
     {
       "id": "p40",
@@ -1354,7 +1361,8 @@
         "description": "Acrylic Visiting Cards",
         "market_price": "1500-6000",
         "our_price": null
-      }
+      },
+      "cardType": "acrylic"
     },
     {
       "id": "p41",
@@ -1391,7 +1399,8 @@
         "description": "Die-Cut / Custom-Shape Cards",
         "market_price": "500-2500",
         "our_price": null
-      }
+      },
+      "cardType": "customshape"
     },
     {
       "id": "p43",
@@ -1408,7 +1417,8 @@
         "description": "Square Visiting Cards",
         "market_price": "300-1200",
         "our_price": null
-      }
+      },
+      "cardType": "square"
     },
     {
       "id": "p44",
@@ -1425,7 +1435,8 @@
         "description": "QR Code Visiting Cards",
         "market_price": "200-800",
         "our_price": null
-      }
+      },
+      "cardType": "qr"
     },
     {
       "id": "p46",
