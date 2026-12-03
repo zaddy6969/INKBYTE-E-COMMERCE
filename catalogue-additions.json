@@ -1657,5 +1657,1167 @@
       "drinkware"
     ],
     "colour": "#846b56"
+  },
+  {
+    "id": "dw-black-carry-handle-jug",
+    "name": "Black carry-handle jug",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. 1.5 litre capacity, with stainless steel construction.",
+    "highlights": [
+      "1.5 litre capacity",
+      "Stainless steel construction",
+      "Large carry handle and screw-top lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 1958,
+    "gstExtra": true,
+    "capacity": "1.5 L",
+    "material": "Stainless steel"
+  },
+  {
+    "id": "dw-black-flip-spout-travel-tumbler",
+    "name": "Black flip-spout travel tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black finish, with flip-up drinking spout.",
+    "highlights": [
+      "Black finish",
+      "Flip-up drinking spout",
+      "Tall tapered body"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 338,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-cork-base-infuser-bottle",
+    "name": "Black cork-look base infuser bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body with cork-look base, with removable infuser insert.",
+    "highlights": [
+      "Black body with cork-look base",
+      "Removable infuser insert",
+      "Screw-on lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 608,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-teal-loop-lid-bottle",
+    "name": "Teal loop-lid bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Teal body, with loop-style carrying lid.",
+    "highlights": [
+      "Teal body",
+      "Loop-style carrying lid",
+      "Removable lid and drinking opening"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 297,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-wood-accent-bottle",
+    "name": "Black wood-look accent bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with wood-look accents.",
+    "highlights": [
+      "Black body",
+      "Wood-look accents",
+      "Rounded bottle profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 608,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-carry-loop-wood-cap-bottle",
+    "name": "Black carry-loop wood-look cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with wood-look cap.",
+    "highlights": [
+      "Black body",
+      "Wood-look cap",
+      "Carry loop attached to lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 473,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-slate-wood-cap-bottle",
+    "name": "Slate wood-look cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Slate-coloured body, with wood-look cap.",
+    "highlights": [
+      "Slate-coloured body",
+      "Wood-look cap",
+      "Slim cylindrical profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 432,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-wood-accent-carry-loop-bottle",
+    "name": "White wood-look accent carry-loop bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with wood-look lid accent.",
+    "highlights": [
+      "White body",
+      "Wood-look lid accent",
+      "Carry-loop top"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 743,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-midnight-minimalist-bottle",
+    "name": "Midnight minimalist bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Dark finish, with matching screw cap.",
+    "highlights": [
+      "Dark finish",
+      "Matching screw cap",
+      "Minimal cylindrical shape"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 304,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-woodgrain-infuser-flask",
+    "name": "Woodgrain infuser flask",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Woodgrain finish, with removable infuser insert.",
+    "highlights": [
+      "Woodgrain finish",
+      "Removable infuser insert",
+      "Screw-top closure"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 540,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-silver-curved-water-bottle",
+    "name": "Silver curved water bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Silver-coloured finish, with curved bottle profile.",
+    "highlights": [
+      "Silver-coloured finish",
+      "Curved bottle profile",
+      "Matching cap"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 196,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-pink-bunny-cap-bottle",
+    "name": "Pink bunny-cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Pink body, with bunny-ear cap design.",
+    "highlights": [
+      "Pink body",
+      "Bunny-ear cap design",
+      "Decorative cap detail"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 567,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-wrist-loop-bottle",
+    "name": "Black wrist-loop bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with wrist carrying loop.",
+    "highlights": [
+      "Black body",
+      "Wrist carrying loop",
+      "Slim upright profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 243,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-sculpted-cap-bottle",
+    "name": "Black sculpted-cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with sculpted cap.",
+    "highlights": [
+      "Black body",
+      "Sculpted cap",
+      "Contoured bottle shape"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 540,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-minimalist-bottle",
+    "name": "White minimalist bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with matching cap.",
+    "highlights": [
+      "White body",
+      "Matching cap",
+      "Minimal cylindrical shape"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 304,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-woven-sleeve-loop-cap-bottle",
+    "name": "Woven-sleeve loop-cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Woven-look outer sleeve, with loop-style cap.",
+    "highlights": [
+      "Woven-look outer sleeve",
+      "Loop-style cap",
+      "Contrasting neck trim"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 236,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-silver-cap-contour-bottle",
+    "name": "Black silver-cap contour bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with silver-coloured cap.",
+    "highlights": [
+      "Black body",
+      "Silver-coloured cap",
+      "Contoured silhouette"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 473,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-sculpted-silver-cap-bottle",
+    "name": "White sculpted silver-cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with sculpted silver-coloured cap.",
+    "highlights": [
+      "White body",
+      "Sculpted silver-coloured cap",
+      "Rounded shoulder profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 540,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-loop-top-wood-base-bottle",
+    "name": "White loop-top wood-look base bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with loop-top lid.",
+    "highlights": [
+      "White body",
+      "Loop-top lid",
+      "Wood-look base accent"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 540,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-graphite-rectangular-handle-bottle",
+    "name": "Graphite rectangular-handle bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Graphite finish, with rectangular carrying handle.",
+    "highlights": [
+      "Graphite finish",
+      "Rectangular carrying handle",
+      "Tall cylindrical body"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 297,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-blue-grip-sports-bottle",
+    "name": "Black blue-grip sports bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with blue grip accents.",
+    "highlights": [
+      "Black body",
+      "Blue grip accents",
+      "Sports-style lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 297,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-arch-handle-bottle",
+    "name": "White arch-handle bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with arch-shaped lid handle.",
+    "highlights": [
+      "White body",
+      "Arch-shaped lid handle",
+      "Rounded shoulder profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 520,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-red-carabiner-bottle",
+    "name": "Red carabiner bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Red finish, with carabiner on cap.",
+    "highlights": [
+      "Red finish",
+      "Carabiner on cap",
+      "Silver-coloured neck trim"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 196,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-navy-carabiner-bottle",
+    "name": "Navy carabiner bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Navy finish, with carabiner on cap.",
+    "highlights": [
+      "Navy finish",
+      "Carabiner on cap",
+      "Silver-coloured neck trim"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 196,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-cup-lid-flask",
+    "name": "Black cup-lid flask",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black finish, with cup-style outer lid.",
+    "highlights": [
+      "Black finish",
+      "Cup-style outer lid",
+      "Compact flask shape"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 338,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-contrast-cap-bottle",
+    "name": "White contrast-cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with contrasting dark cap.",
+    "highlights": [
+      "White body",
+      "Contrasting dark cap",
+      "Straight-sided shape"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 250,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-flat-top-bottle",
+    "name": "Black flat-top bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black finish, with flat-top cap.",
+    "highlights": [
+      "Black finish",
+      "Flat-top cap",
+      "Minimal straight-sided profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 317,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-brushed-cap-bottle",
+    "name": "Black brushed-cap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with brushed silver-coloured cap.",
+    "highlights": [
+      "Black body",
+      "Brushed silver-coloured cap",
+      "Straight cylindrical profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 297,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-red-accent-strap-bottle",
+    "name": "Black red-accent strap bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with red lid accent.",
+    "highlights": [
+      "Black body",
+      "Red lid accent",
+      "Attached carrying strap"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 608,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-cream-display-lid-travel-cup",
+    "name": "Cream display-lid travel cup",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Cream finish, with display-style lid top.",
+    "highlights": [
+      "Cream finish",
+      "Display-style lid top",
+      "Tapered cup profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 338,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-sky-blue-handled-straw-tumbler",
+    "name": "Sky blue handled straw tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Sky blue body, with side carrying handle.",
+    "highlights": [
+      "Sky blue body",
+      "Side carrying handle",
+      "Straw and fitted lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 439,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-handled-straw-tumbler",
+    "name": "Black handled straw tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with side carrying handle.",
+    "highlights": [
+      "Black body",
+      "Side carrying handle",
+      "Straw and fitted lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 439,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-ivory-blush-handled-straw-tumbler",
+    "name": "Ivory blush handled straw tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Ivory body with blush accents, with side handle.",
+    "highlights": [
+      "Ivory body with blush accents",
+      "Side handle",
+      "Straw-style drinking top"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 608,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-sleeve-grip-infuser-tumbler",
+    "name": "Black sleeve-grip infuser tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with stitched grip sleeve with wrist loop.",
+    "highlights": [
+      "Black body",
+      "Stitched grip sleeve with wrist loop",
+      "Removable infuser insert"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 655,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-wood-base-tall-tumbler",
+    "name": "Black wood-look base tall tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with wood-look base accent.",
+    "highlights": [
+      "Black body",
+      "Wood-look base accent",
+      "Tall tapered profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 520,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-cream-ribbed-grip-strap-tumbler",
+    "name": "Cream ribbed-grip strap tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Cream body, with ribbed grip band.",
+    "highlights": [
+      "Cream body",
+      "Ribbed grip band",
+      "Attached wrist strap"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 608,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-charcoal-clear-lid-wood-base-tumbler",
+    "name": "Charcoal clear-lid wood-look base tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Charcoal body, with clear lid.",
+    "highlights": [
+      "Charcoal body",
+      "Clear lid",
+      "Wood-look base accent"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 540,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-ribbed-grip-flip-lid-tumbler",
+    "name": "Black ribbed-grip flip-lid tumbler",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with ribbed grip section.",
+    "highlights": [
+      "Black body",
+      "Ribbed grip section",
+      "Flip-style drinking lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 432,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-graphite-locking-lid-travel-cup",
+    "name": "Graphite locking-lid travel cup",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Graphite body, with locking-style lid closure.",
+    "highlights": [
+      "Graphite body",
+      "Locking-style lid closure",
+      "Tapered cup profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 243,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-mint-slim-screw-cap-flask",
+    "name": "Mint slim screw-cap flask",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Mint-coloured finish, with screw-on lid.",
+    "highlights": [
+      "Mint-coloured finish",
+      "Screw-on lid",
+      "Slim flask profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 338,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-reflective-lid-slim-flask",
+    "name": "White reflective-lid slim flask",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with reflective lid top.",
+    "highlights": [
+      "White body",
+      "Reflective lid top",
+      "Slim cylindrical profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 182,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-hinged-handle-sports-bottle",
+    "name": "Black hinged-handle sports bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with hinged carrying handle.",
+    "highlights": [
+      "Black body",
+      "Hinged carrying handle",
+      "Sports-style lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 608,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-ivory-locking-lid-travel-cup",
+    "name": "Ivory locking-lid travel cup",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Ivory body, with locking-style lid closure.",
+    "highlights": [
+      "Ivory body",
+      "Locking-style lid closure",
+      "Tapered cup profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 236,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-handled-desk-mug-with-lid",
+    "name": "Black handled desk mug with lid",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black finish, with side handle.",
+    "highlights": [
+      "Black finish",
+      "Side handle",
+      "Fitted drinking lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 385,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-rounded-clear-lid-cup",
+    "name": "Black rounded clear-lid cup",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black finish, with clear lid.",
+    "highlights": [
+      "Black finish",
+      "Clear lid",
+      "Rounded handle-free body"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 230,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-brown-windowed-travel-mug",
+    "name": "Brown windowed travel mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Brown body, with window-style outer design.",
+    "highlights": [
+      "Brown body",
+      "Window-style outer design",
+      "Side handle and drinking lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 115,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-woodgrain-handled-travel-mug",
+    "name": "Woodgrain handled travel mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Woodgrain finish, with side handle.",
+    "highlights": [
+      "Woodgrain finish",
+      "Side handle",
+      "Fitted travel lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 405,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-sand-wood-lid-grip-band-cup",
+    "name": "Sand wood-look lid grip-band cup",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Sand-coloured body, with wood-look lid.",
+    "highlights": [
+      "Sand-coloured body",
+      "Wood-look lid",
+      "Contrasting grip band"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 236,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-cream-green-lid-travel-cup",
+    "name": "Cream green-lid travel cup",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Cream body, with green drinking lid.",
+    "highlights": [
+      "Cream body",
+      "Green drinking lid",
+      "Tapered cup profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 243,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-ceramic-base-accent-mug",
+    "name": "Black ceramic base-accent mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Ceramic body, with black finish with contrasting base.",
+    "highlights": [
+      "Ceramic body",
+      "Black finish with contrasting base",
+      "Side handle"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 378,
+    "gstExtra": true,
+    "material": "Ceramic"
+  },
+  {
+    "id": "dw-black-clear-lid-travel-cup",
+    "name": "Black clear-lid travel cup",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black finish, with clear lid.",
+    "highlights": [
+      "Black finish",
+      "Clear lid",
+      "Tapered travel-cup profile"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 405,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-amber-grip-band-takeaway-cup",
+    "name": "Amber grip-band takeaway cup",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Amber-coloured body, with contrasting grip band.",
+    "highlights": [
+      "Amber-coloured body",
+      "Contrasting grip band",
+      "Takeaway-style lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 81,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-sky-blue-silver-rim-mug",
+    "name": "Sky blue silver-rim mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Sky blue body, with silver-coloured rim.",
+    "highlights": [
+      "Sky blue body",
+      "Silver-coloured rim",
+      "Side handle"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 223,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-silver-ring-cap-compact-bottle",
+    "name": "Silver ring-cap compact bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Silver-coloured finish, with ring-style lid handle.",
+    "highlights": [
+      "Silver-coloured finish",
+      "Ring-style lid handle",
+      "Compact cylindrical body"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 250,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-yellow-grip-travel-cup",
+    "name": "White yellow-grip travel cup",
+    "category": "tumblers",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with yellow grip accent.",
+    "highlights": [
+      "White body",
+      "Yellow grip accent",
+      "Drinking lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "tumblers",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 540,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-ornamental-ring-cap-compact-bottle",
+    "name": "Ornamental ring-cap compact bottle",
+    "category": "bottles",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Ornamental patterned finish, with ring-style lid handle.",
+    "highlights": [
+      "Ornamental patterned finish",
+      "Ring-style lid handle",
+      "Compact cylindrical body"
+    ],
+    "keywords": [
+      "drinkware",
+      "bottles",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 311,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-pink-silver-rim-mug",
+    "name": "Pink silver-rim mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Pink body, with silver-coloured rim.",
+    "highlights": [
+      "Pink body",
+      "Silver-coloured rim",
+      "Side handle"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 223,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-black-handle-lidded-mug",
+    "name": "White black-handle lidded mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with black side handle.",
+    "highlights": [
+      "White body",
+      "Black side handle",
+      "Fitted lid"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 203,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-black-silver-rim-mug",
+    "name": "Black silver-rim mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Black body, with silver-coloured rim.",
+    "highlights": [
+      "Black body",
+      "Silver-coloured rim",
+      "Side handle"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 223,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-white-silver-rim-mug",
+    "name": "White silver-rim mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. White body, with silver-coloured rim.",
+    "highlights": [
+      "White body",
+      "Silver-coloured rim",
+      "Side handle"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 162,
+    "gstExtra": true
+  },
+  {
+    "id": "dw-pink-blue-gradient-silver-rim-mug",
+    "name": "Pink blue gradient silver-rim mug",
+    "category": "mugs",
+    "description": "A distinctive choice for workday essentials and corporate gifting. Pink-to-blue gradient finish, with silver-coloured rim.",
+    "highlights": [
+      "Pink-to-blue gradient finish",
+      "Silver-coloured rim",
+      "Side handle"
+    ],
+    "keywords": [
+      "drinkware",
+      "mugs",
+      "corporate gifts"
+    ],
+    "colour": "#263647",
+    "price": 243,
+    "gstExtra": true
   }
 ]

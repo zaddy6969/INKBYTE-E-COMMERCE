@@ -2625,6 +2625,1518 @@
         "black-ribbed-notebook-and-pen-gift-set"
       ],
       "label": "Actual product"
+    },
+    {
+      "id": "dw-black-carry-handle-jug-angle",
+      "src": "assets/products/drinkware/dw-black-carry-handle-jug-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-handle-jug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-carry-handle-jug-original-1",
+      "src": "assets/products/drinkware/dw-black-carry-handle-jug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-handle-jug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-flip-spout-travel-tumbler-angle",
+      "src": "assets/products/drinkware/dw-black-flip-spout-travel-tumbler-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-flip-spout-travel-tumbler"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-flip-spout-travel-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-black-flip-spout-travel-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-flip-spout-travel-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-cork-base-infuser-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-cork-base-infuser-bottle-original-1.webp",
+      "width": 960,
+      "height": 1280,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-cork-base-infuser-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-cork-base-infuser-bottle-original-2",
+      "src": "assets/products/drinkware/dw-black-cork-base-infuser-bottle-original-2.webp",
+      "width": 960,
+      "height": 1280,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-cork-base-infuser-bottle"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-cork-base-infuser-bottle-original-3",
+      "src": "assets/products/drinkware/dw-black-cork-base-infuser-bottle-original-3.webp",
+      "width": 1280,
+      "height": 960,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-cork-base-infuser-bottle"
+      ],
+      "label": "Actual detail 3"
+    },
+    {
+      "id": "dw-teal-loop-lid-bottle-original-1",
+      "src": "assets/products/drinkware/dw-teal-loop-lid-bottle-original-1.webp",
+      "width": 960,
+      "height": 1280,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-teal-loop-lid-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-teal-loop-lid-bottle-original-2",
+      "src": "assets/products/drinkware/dw-teal-loop-lid-bottle-original-2.webp",
+      "width": 960,
+      "height": 1280,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-teal-loop-lid-bottle"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-teal-loop-lid-bottle-original-3",
+      "src": "assets/products/drinkware/dw-teal-loop-lid-bottle-original-3.webp",
+      "width": 960,
+      "height": 1280,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-teal-loop-lid-bottle"
+      ],
+      "label": "Actual detail 3"
+    },
+    {
+      "id": "dw-black-wood-accent-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-wood-accent-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wood-accent-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-wood-accent-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-wood-accent-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wood-accent-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-carry-loop-wood-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-carry-loop-wood-cap-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-loop-wood-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-carry-loop-wood-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-carry-loop-wood-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-loop-wood-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-slate-wood-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-slate-wood-cap-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-slate-wood-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-slate-wood-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-slate-wood-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-slate-wood-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-wood-accent-carry-loop-bottle-angle",
+      "src": "assets/products/drinkware/dw-white-wood-accent-carry-loop-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-wood-accent-carry-loop-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-wood-accent-carry-loop-bottle-original-1",
+      "src": "assets/products/drinkware/dw-white-wood-accent-carry-loop-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-wood-accent-carry-loop-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-midnight-minimalist-bottle-angle",
+      "src": "assets/products/drinkware/dw-midnight-minimalist-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-midnight-minimalist-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-midnight-minimalist-bottle-original-1",
+      "src": "assets/products/drinkware/dw-midnight-minimalist-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-midnight-minimalist-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-woodgrain-infuser-flask-original-1",
+      "src": "assets/products/drinkware/dw-woodgrain-infuser-flask-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woodgrain-infuser-flask"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-woodgrain-infuser-flask-original-2",
+      "src": "assets/products/drinkware/dw-woodgrain-infuser-flask-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woodgrain-infuser-flask"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-silver-curved-water-bottle-angle",
+      "src": "assets/products/drinkware/dw-silver-curved-water-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-silver-curved-water-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-silver-curved-water-bottle-original-1",
+      "src": "assets/products/drinkware/dw-silver-curved-water-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-silver-curved-water-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-pink-bunny-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-pink-bunny-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-pink-bunny-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-pink-bunny-cap-bottle-original-2",
+      "src": "assets/products/drinkware/dw-pink-bunny-cap-bottle-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-pink-bunny-cap-bottle"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-wrist-loop-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-wrist-loop-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wrist-loop-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-wrist-loop-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-wrist-loop-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wrist-loop-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-sculpted-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-sculpted-cap-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-sculpted-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-sculpted-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-sculpted-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-sculpted-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-minimalist-bottle-angle",
+      "src": "assets/products/drinkware/dw-white-minimalist-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-minimalist-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-minimalist-bottle-original-1",
+      "src": "assets/products/drinkware/dw-white-minimalist-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-minimalist-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-woven-sleeve-loop-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-woven-sleeve-loop-cap-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woven-sleeve-loop-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-woven-sleeve-loop-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-woven-sleeve-loop-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woven-sleeve-loop-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-silver-cap-contour-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-silver-cap-contour-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-silver-cap-contour-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-silver-cap-contour-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-silver-cap-contour-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-silver-cap-contour-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-sculpted-silver-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-white-sculpted-silver-cap-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-sculpted-silver-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-sculpted-silver-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-white-sculpted-silver-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-sculpted-silver-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-loop-top-wood-base-bottle-angle",
+      "src": "assets/products/drinkware/dw-white-loop-top-wood-base-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-loop-top-wood-base-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-loop-top-wood-base-bottle-original-1",
+      "src": "assets/products/drinkware/dw-white-loop-top-wood-base-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-loop-top-wood-base-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-graphite-rectangular-handle-bottle-angle",
+      "src": "assets/products/drinkware/dw-graphite-rectangular-handle-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-graphite-rectangular-handle-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-graphite-rectangular-handle-bottle-original-1",
+      "src": "assets/products/drinkware/dw-graphite-rectangular-handle-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-graphite-rectangular-handle-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-blue-grip-sports-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-blue-grip-sports-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-blue-grip-sports-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-blue-grip-sports-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-blue-grip-sports-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-blue-grip-sports-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-arch-handle-bottle-angle",
+      "src": "assets/products/drinkware/dw-white-arch-handle-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-arch-handle-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-arch-handle-bottle-original-1",
+      "src": "assets/products/drinkware/dw-white-arch-handle-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-arch-handle-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-red-carabiner-bottle-angle",
+      "src": "assets/products/drinkware/dw-red-carabiner-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-red-carabiner-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-red-carabiner-bottle-original-1",
+      "src": "assets/products/drinkware/dw-red-carabiner-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-red-carabiner-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-navy-carabiner-bottle-angle",
+      "src": "assets/products/drinkware/dw-navy-carabiner-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-navy-carabiner-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-navy-carabiner-bottle-original-1",
+      "src": "assets/products/drinkware/dw-navy-carabiner-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-navy-carabiner-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-cup-lid-flask-original-1",
+      "src": "assets/products/drinkware/dw-black-cup-lid-flask-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-cup-lid-flask"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-cup-lid-flask-original-2",
+      "src": "assets/products/drinkware/dw-black-cup-lid-flask-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-cup-lid-flask"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-white-contrast-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-white-contrast-cap-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-contrast-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-contrast-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-white-contrast-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-contrast-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-flat-top-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-flat-top-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-flat-top-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-flat-top-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-flat-top-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-flat-top-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-brushed-cap-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-brushed-cap-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-brushed-cap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-brushed-cap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-brushed-cap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-brushed-cap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-red-accent-strap-bottle-angle",
+      "src": "assets/products/drinkware/dw-black-red-accent-strap-bottle-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-red-accent-strap-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-red-accent-strap-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-red-accent-strap-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-red-accent-strap-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-cream-display-lid-travel-cup-original-1",
+      "src": "assets/products/drinkware/dw-cream-display-lid-travel-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-display-lid-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-cream-display-lid-travel-cup-original-2",
+      "src": "assets/products/drinkware/dw-cream-display-lid-travel-cup-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-display-lid-travel-cup"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-sky-blue-handled-straw-tumbler-angle",
+      "src": "assets/products/drinkware/dw-sky-blue-handled-straw-tumbler-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sky-blue-handled-straw-tumbler"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-sky-blue-handled-straw-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-sky-blue-handled-straw-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sky-blue-handled-straw-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-handled-straw-tumbler-angle",
+      "src": "assets/products/drinkware/dw-black-handled-straw-tumbler-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-straw-tumbler"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-handled-straw-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-black-handled-straw-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-straw-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-ivory-blush-handled-straw-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-ivory-blush-handled-straw-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ivory-blush-handled-straw-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-ivory-blush-handled-straw-tumbler-original-2",
+      "src": "assets/products/drinkware/dw-ivory-blush-handled-straw-tumbler-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ivory-blush-handled-straw-tumbler"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-sleeve-grip-infuser-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-black-sleeve-grip-infuser-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-sleeve-grip-infuser-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-sleeve-grip-infuser-tumbler-original-2",
+      "src": "assets/products/drinkware/dw-black-sleeve-grip-infuser-tumbler-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-sleeve-grip-infuser-tumbler"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-wood-base-tall-tumbler-angle",
+      "src": "assets/products/drinkware/dw-black-wood-base-tall-tumbler-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wood-base-tall-tumbler"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-wood-base-tall-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-black-wood-base-tall-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wood-base-tall-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-cream-ribbed-grip-strap-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-cream-ribbed-grip-strap-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-ribbed-grip-strap-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-cream-ribbed-grip-strap-tumbler-original-2",
+      "src": "assets/products/drinkware/dw-cream-ribbed-grip-strap-tumbler-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-ribbed-grip-strap-tumbler"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-cream-ribbed-grip-strap-tumbler-original-3",
+      "src": "assets/products/drinkware/dw-cream-ribbed-grip-strap-tumbler-original-3.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-ribbed-grip-strap-tumbler"
+      ],
+      "label": "Actual detail 3"
+    },
+    {
+      "id": "dw-charcoal-clear-lid-wood-base-tumbler-angle",
+      "src": "assets/products/drinkware/dw-charcoal-clear-lid-wood-base-tumbler-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-charcoal-clear-lid-wood-base-tumbler"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-charcoal-clear-lid-wood-base-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-charcoal-clear-lid-wood-base-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-charcoal-clear-lid-wood-base-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-ribbed-grip-flip-lid-tumbler-original-1",
+      "src": "assets/products/drinkware/dw-black-ribbed-grip-flip-lid-tumbler-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-ribbed-grip-flip-lid-tumbler"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-ribbed-grip-flip-lid-tumbler-original-2",
+      "src": "assets/products/drinkware/dw-black-ribbed-grip-flip-lid-tumbler-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-ribbed-grip-flip-lid-tumbler"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-graphite-locking-lid-travel-cup-original-1",
+      "src": "assets/products/drinkware/dw-graphite-locking-lid-travel-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-graphite-locking-lid-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-graphite-locking-lid-travel-cup-original-2",
+      "src": "assets/products/drinkware/dw-graphite-locking-lid-travel-cup-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-graphite-locking-lid-travel-cup"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-mint-slim-screw-cap-flask-angle",
+      "src": "assets/products/drinkware/dw-mint-slim-screw-cap-flask-angle.webp",
+      "width": 941,
+      "height": 1672,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-mint-slim-screw-cap-flask"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-mint-slim-screw-cap-flask-original-1",
+      "src": "assets/products/drinkware/dw-mint-slim-screw-cap-flask-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-mint-slim-screw-cap-flask"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-reflective-lid-slim-flask-original-1",
+      "src": "assets/products/drinkware/dw-white-reflective-lid-slim-flask-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-reflective-lid-slim-flask"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-reflective-lid-slim-flask-original-2",
+      "src": "assets/products/drinkware/dw-white-reflective-lid-slim-flask-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-reflective-lid-slim-flask"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-hinged-handle-sports-bottle-original-1",
+      "src": "assets/products/drinkware/dw-black-hinged-handle-sports-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-hinged-handle-sports-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-hinged-handle-sports-bottle-original-2",
+      "src": "assets/products/drinkware/dw-black-hinged-handle-sports-bottle-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-hinged-handle-sports-bottle"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-hinged-handle-sports-bottle-original-3",
+      "src": "assets/products/drinkware/dw-black-hinged-handle-sports-bottle-original-3.webp",
+      "width": 1600,
+      "height": 900,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-hinged-handle-sports-bottle"
+      ],
+      "label": "Actual detail 3"
+    },
+    {
+      "id": "dw-ivory-locking-lid-travel-cup-original-1",
+      "src": "assets/products/drinkware/dw-ivory-locking-lid-travel-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ivory-locking-lid-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-ivory-locking-lid-travel-cup-original-2",
+      "src": "assets/products/drinkware/dw-ivory-locking-lid-travel-cup-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ivory-locking-lid-travel-cup"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-handled-desk-mug-with-lid-angle",
+      "src": "assets/products/drinkware/dw-black-handled-desk-mug-with-lid-angle.webp",
+      "width": 1312,
+      "height": 1199,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-desk-mug-with-lid"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-handled-desk-mug-with-lid-original-1",
+      "src": "assets/products/drinkware/dw-black-handled-desk-mug-with-lid-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-desk-mug-with-lid"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-rounded-clear-lid-cup-angle",
+      "src": "assets/products/drinkware/dw-black-rounded-clear-lid-cup-angle.webp",
+      "width": 1194,
+      "height": 1317,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-rounded-clear-lid-cup"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-rounded-clear-lid-cup-original-1",
+      "src": "assets/products/drinkware/dw-black-rounded-clear-lid-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-rounded-clear-lid-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-brown-windowed-travel-mug-angle",
+      "src": "assets/products/drinkware/dw-brown-windowed-travel-mug-angle.webp",
+      "width": 1199,
+      "height": 1312,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-brown-windowed-travel-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-brown-windowed-travel-mug-original-1",
+      "src": "assets/products/drinkware/dw-brown-windowed-travel-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-brown-windowed-travel-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-woodgrain-handled-travel-mug-angle",
+      "src": "assets/products/drinkware/dw-woodgrain-handled-travel-mug-angle.webp",
+      "width": 1198,
+      "height": 1313,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woodgrain-handled-travel-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-woodgrain-handled-travel-mug-original-1",
+      "src": "assets/products/drinkware/dw-woodgrain-handled-travel-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woodgrain-handled-travel-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-sand-wood-lid-grip-band-cup-angle",
+      "src": "assets/products/drinkware/dw-sand-wood-lid-grip-band-cup-angle.webp",
+      "width": 1086,
+      "height": 1448,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sand-wood-lid-grip-band-cup"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-sand-wood-lid-grip-band-cup-original-1",
+      "src": "assets/products/drinkware/dw-sand-wood-lid-grip-band-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sand-wood-lid-grip-band-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-cream-green-lid-travel-cup-original-1",
+      "src": "assets/products/drinkware/dw-cream-green-lid-travel-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-green-lid-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-cream-green-lid-travel-cup-original-2",
+      "src": "assets/products/drinkware/dw-cream-green-lid-travel-cup-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-green-lid-travel-cup"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-black-ceramic-base-accent-mug-angle",
+      "src": "assets/products/drinkware/dw-black-ceramic-base-accent-mug-angle.webp",
+      "width": 1199,
+      "height": 1312,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-ceramic-base-accent-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-ceramic-base-accent-mug-original-1",
+      "src": "assets/products/drinkware/dw-black-ceramic-base-accent-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-ceramic-base-accent-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-clear-lid-travel-cup-original-1",
+      "src": "assets/products/drinkware/dw-black-clear-lid-travel-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-clear-lid-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-clear-lid-travel-cup-original-2",
+      "src": "assets/products/drinkware/dw-black-clear-lid-travel-cup-original-2.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-clear-lid-travel-cup"
+      ],
+      "label": "Actual detail 2"
+    },
+    {
+      "id": "dw-amber-grip-band-takeaway-cup-angle",
+      "src": "assets/products/drinkware/dw-amber-grip-band-takeaway-cup-angle.webp",
+      "width": 1086,
+      "height": 1448,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-amber-grip-band-takeaway-cup"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-amber-grip-band-takeaway-cup-original-1",
+      "src": "assets/products/drinkware/dw-amber-grip-band-takeaway-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-amber-grip-band-takeaway-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-sky-blue-silver-rim-mug-angle",
+      "src": "assets/products/drinkware/dw-sky-blue-silver-rim-mug-angle.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sky-blue-silver-rim-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-sky-blue-silver-rim-mug-original-1",
+      "src": "assets/products/drinkware/dw-sky-blue-silver-rim-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sky-blue-silver-rim-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-silver-ring-cap-compact-bottle-angle",
+      "src": "assets/products/drinkware/dw-silver-ring-cap-compact-bottle-angle.webp",
+      "width": 1086,
+      "height": 1448,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-silver-ring-cap-compact-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-silver-ring-cap-compact-bottle-original-1",
+      "src": "assets/products/drinkware/dw-silver-ring-cap-compact-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-silver-ring-cap-compact-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-yellow-grip-travel-cup-angle",
+      "src": "assets/products/drinkware/dw-white-yellow-grip-travel-cup-angle.webp",
+      "width": 1086,
+      "height": 1448,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-yellow-grip-travel-cup"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-yellow-grip-travel-cup-original-1",
+      "src": "assets/products/drinkware/dw-white-yellow-grip-travel-cup-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-yellow-grip-travel-cup"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-ornamental-ring-cap-compact-bottle-angle",
+      "src": "assets/products/drinkware/dw-ornamental-ring-cap-compact-bottle-angle.webp",
+      "width": 1024,
+      "height": 1536,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ornamental-ring-cap-compact-bottle"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-ornamental-ring-cap-compact-bottle-original-1",
+      "src": "assets/products/drinkware/dw-ornamental-ring-cap-compact-bottle-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ornamental-ring-cap-compact-bottle"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-pink-silver-rim-mug-angle",
+      "src": "assets/products/drinkware/dw-pink-silver-rim-mug-angle.webp",
+      "width": 1312,
+      "height": 1199,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-pink-silver-rim-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-pink-silver-rim-mug-original-1",
+      "src": "assets/products/drinkware/dw-pink-silver-rim-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-pink-silver-rim-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-black-handle-lidded-mug-angle",
+      "src": "assets/products/drinkware/dw-white-black-handle-lidded-mug-angle.webp",
+      "width": 1312,
+      "height": 1199,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-black-handle-lidded-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-black-handle-lidded-mug-original-1",
+      "src": "assets/products/drinkware/dw-white-black-handle-lidded-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-black-handle-lidded-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-black-silver-rim-mug-angle",
+      "src": "assets/products/drinkware/dw-black-silver-rim-mug-angle.webp",
+      "width": 1312,
+      "height": 1199,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-silver-rim-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-black-silver-rim-mug-original-1",
+      "src": "assets/products/drinkware/dw-black-silver-rim-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-silver-rim-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-white-silver-rim-mug-angle",
+      "src": "assets/products/drinkware/dw-white-silver-rim-mug-angle.webp",
+      "width": 1536,
+      "height": 1024,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-silver-rim-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-white-silver-rim-mug-original-1",
+      "src": "assets/products/drinkware/dw-white-silver-rim-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-silver-rim-mug"
+      ],
+      "label": "Actual product"
+    },
+    {
+      "id": "dw-pink-blue-gradient-silver-rim-mug-angle",
+      "src": "assets/products/drinkware/dw-pink-blue-gradient-silver-rim-mug-angle.webp",
+      "width": 1312,
+      "height": 1199,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-pink-blue-gradient-silver-rim-mug"
+      ],
+      "label": "Studio angle"
+    },
+    {
+      "id": "dw-pink-blue-gradient-silver-rim-mug-original-1",
+      "src": "assets/products/drinkware/dw-pink-blue-gradient-silver-rim-mug-original-1.webp",
+      "width": 900,
+      "height": 1600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-pink-blue-gradient-silver-rim-mug"
+      ],
+      "label": "Actual product"
     }
   ]
 }
