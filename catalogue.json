@@ -44,7 +44,7 @@
     },
     {
       "id": "mugs",
-      "name": "Coffee mugs",
+      "name": "Mugs",
       "division": "corporate",
       "art": "mug"
     },
@@ -56,7 +56,7 @@
     },
     {
       "id": "bottles",
-      "name": "Water bottles",
+      "name": "Bottles",
       "division": "corporate",
       "art": "bottle"
     },
@@ -182,7 +182,7 @@
     },
     {
       "id": "g04",
-      "name": "Insulated coffee tumbler",
+      "name": "Metro Insulated Coffee Tumbler",
       "category": "tumblers",
       "division": "corporate",
       "art": "tumbler",
@@ -267,7 +267,7 @@
     },
     {
       "id": "g09",
-      "name": "Branded coffee mug",
+      "name": "Signature Coffee Mug",
       "category": "mugs",
       "division": "corporate",
       "art": "mug",
@@ -301,7 +301,7 @@
     },
     {
       "id": "g11",
-      "name": "Personalised water bottle",
+      "name": "Signature Water Bottle",
       "category": "bottles",
       "division": "corporate",
       "art": "bottle",

@@ -47,13 +47,17 @@ function renderShell(){
 function updateCounters(){const count=cart.reduce((s,c)=>s+c.qty,0);for(const [selector,val] of [['.saved-counter',saved.length],['.cart-counter',count]]){$$(selector).forEach(el=>{el.textContent=val>99?'99+':val;el.classList.toggle('hidden',!val)})}}
 function crumb(items){return `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#/">Home</a>${items.map(([name,url])=>`${icon('chevron')}${url?`<a href="#${esc(url)}">${esc(name)}</a>`:`<span aria-current="page">${esc(name)}</span>`}`).join('')}</nav>`}
 function priceNote(){return `<div class="inline-note">${icon('info')}<span>Products without a listed price are quoted to your quantity and customisation.</span></div>`}
+function photoAspect(photo) {
+ const s = PHOTO_SHEETS[photo.sheet];
+ return (s.width * s.rows) / (s.height * s.columns);
+}
 function productImage(item, { eager = false, photo = item.photo } = {}) {
  const { sheet, index } = photo;
  const { src, columns, rows, width, height } = PHOTO_SHEETS[sheet];
  const column = index % columns;
  const row = Math.floor(index / columns);
  const aspect = (width * rows) / (height * columns);
- return `<span class="product-photo" role="img" aria-label="${esc(item.name)}${photo.label?' — '+esc(photo.label):''} ${photo.label?.startsWith('Actual')?'actual photograph':'AI concept photo'}"><span class="product-photo-frame" style="--photo-column:${column};--photo-row:${row};--photo-columns:${columns};--photo-rows:${rows};--photo-aspect:${aspect};--photo-native-width:${width/columns}px"><img src="${esc(src)}" alt="" width="${width}" height="${height}" loading="${eager?'eager':'lazy'}" decoding="async"></span></span>`;
+ return `<span class="product-photo" role="img" aria-label="${esc(item.name)}${photo.label?' — '+esc(photo.label):''} AI studio illustration"><span class="product-photo-frame" style="--photo-column:${column};--photo-row:${row};--photo-columns:${columns};--photo-rows:${rows};--photo-aspect:${aspect};--photo-native-width:${width/columns}px"><img src="${esc(src)}" alt="" width="${width}" height="${height}" loading="${eager?'eager':'lazy'}" decoding="async"></span></span>`;
 }
 function productViews(p) {
  return p.gallery?.length ? p.gallery : [{ ...p.photo, label: 'Overview' }];
@@ -61,13 +65,13 @@ function productViews(p) {
 function productGallery(p) {
  const views = productViews(p), multiple = views.length > 1;
  return `<section class="product-gallery" data-gallery="${esc(p.id)}" data-gallery-index="0" aria-label="${esc(p.name)} images">
-  <div class="detail-art" id="detail-art" ${multiple?'tabindex="0" aria-label="Product images. Use left and right arrow keys to change view."':''}>
+  <div class="detail-art" style="--gallery-aspect:${photoAspect(views[0])}" id="detail-art" ${multiple?'tabindex="0" aria-label="Product images. Use left and right arrow keys to change view."':''}>
    <div class="detail-artwork" id="detail-artwork">${productImage(p,{eager:true,photo:views[0]})}</div>
    <button class="save-btn ${saved.includes(p.id)?'selected':''}" data-action="save" data-id="${p.id}" aria-label="${saved.includes(p.id)?'Unsave':'Save'} ${esc(p.name)}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button>
    ${multiple?`<button class="gallery-arrow gallery-previous" type="button" data-action="gallery-previous" aria-label="Previous product image">${icon('chevron')}</button><button class="gallery-arrow gallery-next" type="button" data-action="gallery-next" aria-label="Next product image">${icon('chevron')}</button>`:''}
   </div>
   ${multiple?`<div class="gallery-summary" aria-live="polite" aria-atomic="true"><span class="gallery-label">${esc(views[0].label)}</span><span class="gallery-count">1 / ${views.length}</span></div><div class="gallery-thumbnails" role="group" aria-label="Choose product image">${views.map((photo,i)=>`<button class="gallery-thumbnail ${i===0?'active':''}" type="button" data-action="gallery-select" data-index="${i}" aria-label="Show ${esc(photo.label)}, image ${i+1} of ${views.length}" aria-pressed="${i===0}"><span class="gallery-thumbnail-image" aria-hidden="true">${productImage(p,{photo})}</span><span>${esc(photo.label)}</span></button>`).join('')}</div>`:''}
-  <p class="detail-caption">${views.some(v=>v.label==='Actual product')?'Includes your supplier’s actual product photo alongside AI-generated studio views.':'AI-generated product views.'} Confirm colours and specifications with your quote.</p>
+  <p class="detail-caption">AI-enhanced studio views. Confirm colours and specifications with your quote.</p>
  </section>`;
 }
 function selectGalleryImage(gallery, requestedIndex) {
@@ -78,6 +82,7 @@ function selectGalleryImage(gallery, requestedIndex) {
  const index = ((requestedIndex % views.length) + views.length) % views.length;
  if (index === Number(gallery.dataset.galleryIndex)) return;
  gallery.dataset.galleryIndex = String(index);
+ gallery.querySelector('.detail-art').style.setProperty('--gallery-aspect', photoAspect(views[index]));
  gallery.querySelector('.detail-artwork').innerHTML = productImage(p,{eager:true,photo:views[index]});
  gallery.querySelector('.gallery-label').textContent = views[index].label;
  gallery.querySelector('.gallery-count').textContent = `${index+1} / ${views.length}`;
@@ -86,7 +91,7 @@ function selectGalleryImage(gallery, requestedIndex) {
   button.setAttribute('aria-pressed', String(i === index));
  });
 }
-function productCard(p,index=0){return `<article class="product-card"><div class="product-media"><a href="#/product/${p.id}" aria-label="View ${esc(p.name)}">${productImage(p)}</a>${index===0?'<span class="product-tag">Make it yours</span>':''}<button class="save-btn ${saved.includes(p.id)?'selected':''}" data-action="save" data-id="${p.id}" aria-label="${saved.includes(p.id)?'Unsave':'Save'} ${esc(p.name)}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></div><div class="product-info">${productNumber(p)}<div class="category-name">${esc(category(p.category).name)}</div><h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><div class="product-bottom"><div class="price-guide">${p.sizePrices?'From ':''}${displayPrice(p)}<small>${p.cardType?(cardPrice(cardDefault(p))?'100 cards · incl. GST':'Configured quotation'):p.price!=null?`Per ${p.unit}`:'Personalised quote'}</small></div><a class="product-arrow" href="#/product/${p.id}" aria-label="Customise ${esc(p.name)}">${icon('arrow')}</a></div></div></article>`}
+function productCard(p,index=0){return `<article class="product-card"><div class="product-media" style="--gallery-aspect:${photoAspect(p.photo)}"><a href="#/product/${p.id}" aria-label="View ${esc(p.name)}">${productImage(p)}</a>${index===0?'<span class="product-tag">Make it yours</span>':''}<button class="save-btn ${saved.includes(p.id)?'selected':''}" data-action="save" data-id="${p.id}" aria-label="${saved.includes(p.id)?'Unsave':'Save'} ${esc(p.name)}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></div><div class="product-info">${productNumber(p)}<div class="category-name">${esc(category(p.category).name)}</div><h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><div class="product-bottom"><div class="price-guide">${p.sizePrices?'From ':''}${displayPrice(p)}<small>${p.cardType?(cardPrice(cardDefault(p))?'100 cards · incl. GST':'Configured quotation'):p.price!=null?`Per ${p.unit}`:'Personalised quote'}</small></div><a class="product-arrow" href="#/product/${p.id}" aria-label="Customise ${esc(p.name)}">${icon('arrow')}</a></div></div></article>`}
 function productsGrid(items){return `<div class="products-grid">${items.map((p,i)=>productCard(p,i)).join('')}</div>`}
 function empty(title,text,cta='Explore the collection',url=shopUrl(),symbol='bag'){return `<div class="empty">${icon(symbol)}<h2>${title}</h2><p>${text}</p><a class="btn" href="#${url}">${cta}${icon('arrow')}</a></div>`}
 function homePage(){
@@ -204,7 +209,7 @@ function shopPage(params,view){
  </div>
  <div class="filter-group"><a class="link" href="#/quote">Need a little help? ${icon('arrow')}</a></div>
  </aside>
- <section aria-label="Products"><div class="shop-toolbar">
+ <section aria-label="Products">${['all','corporate'].includes(collection)?`<nav class="drinkware-links" aria-label="Drinkware categories">${['tumblers','mugs','bottles'].map(id=>`<a href="#${shopUrl('corporate',id)}" ${selected?.id===id?'aria-current="page"':''}>${category(id).name}</a>`).join('')}</nav>`:''}<div class="shop-toolbar">
  <span>${items.length} ${countLabel}${query?' found':''}${query||budget?` · <a class="filter-clear" href="#${clearPath}">Clear filters</a>`:''}</span>
  <div class="toolbar-right"><button class="mobile-filters" data-action="filters" aria-controls="filter-sidebar" aria-expanded="false">${icon('filter')} Filters</button>
  <label><span class="hidden">Sort products</span><select class="sort-select" name="sort" aria-label="Sort products">${[['featured','Featured'],['price-low',priceLabel+' low to high'],['price-high',priceLabel+' high to low'],['name','Name: A–Z']].map(([value,label])=>`<option value="${value}" ${value===params.get('sort')?'selected':''}>${label}</option>`).join('')}</select></label>
@@ -263,7 +268,7 @@ const FAQ=[['Ordering & enquiries',[
 ['How do I request a quote?','Add products and quantities to your cart, enter your contact details and review your quotation. Select Send on WhatsApp, then press Send in WhatsApp to deliver it to INKBYTE at +91 96067 96764.'],
 ['Is my order confirmed at checkout?','No payment is collected on this site. INKBYTE will confirm availability, personalisation, final charges and delivery with you before you place an order.']]],['Artwork & personalisation',[
 ['How do I supply my artwork?','Add your requirements on the product page. The artwork preview stays on your device; attach the original artwork separately in WhatsApp. Approve the final artwork before production.'],
-['Are the images actual product photos?','Galleries label supplier photographs as Actual product. Other views are AI-generated illustrations. Confirm the final colour, finish, dimensions and contents with INKBYTE.']]],['Pricing & delivery',[
+['Are the images actual product photos?','Product galleries use AI-enhanced studio illustrations. Confirm the final colour, finish, dimensions and contents with INKBYTE.']]],['Pricing & delivery',[
 ['How are prices and GST calculated?','Confirmed product prices are shown in INR. Products without a confirmed price show Request price. Your bill adds quantities first, then 18% GST to the priced subtotal. Unpriced items are excluded until quoted. Personalisation and delivery charges require confirmation.'],
 ['How does visiting card quantity work?','For products labelled pack of 100, one quantity means one pack of 100 cards.'],
 ['When will my order arrive?','Share your destination and required date. INKBYTE must confirm the production time, delivery estimate and shipping charge before your order is final.'],
