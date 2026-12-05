@@ -250,7 +250,7 @@
     },
     {
       "id": "g08",
-      "name": "Eco-friendly jute / canvas bag",
+      "name": "Eco friendly jute / canvas bag",
       "category": "eco-bags",
       "division": "corporate",
       "art": "bag",
@@ -488,7 +488,7 @@
     },
     {
       "id": "g26",
-      "name": "Round neck T-shirt",
+      "name": "Round neck T shirt",
       "category": "t-shirts",
       "division": "corporate",
       "art": "shirt",
@@ -505,7 +505,7 @@
     },
     {
       "id": "g27",
-      "name": "Polo T-shirt",
+      "name": "Polo T shirt",
       "category": "t-shirts",
       "division": "corporate",
       "art": "shirt",
@@ -522,7 +522,7 @@
     },
     {
       "id": "g28",
-      "name": "Oversized T-shirt",
+      "name": "Oversized T shirt",
       "category": "t-shirts",
       "division": "corporate",
       "art": "shirt",
@@ -539,7 +539,7 @@
     },
     {
       "id": "g29",
-      "name": "V-neck T-shirt",
+      "name": "V neck T shirt",
       "category": "t-shirts",
       "division": "corporate",
       "art": "shirt",
@@ -556,7 +556,7 @@
     },
     {
       "id": "g30",
-      "name": "Sleeveless T-shirt / tank top",
+      "name": "Sleeveless T shirt / tank top",
       "category": "t-shirts",
       "division": "corporate",
       "art": "shirt",
@@ -573,7 +573,7 @@
     },
     {
       "id": "g31",
-      "name": "Sports T-shirt",
+      "name": "Sports T shirt",
       "category": "t-shirts",
       "division": "corporate",
       "art": "shirt",
@@ -590,7 +590,7 @@
     },
     {
       "id": "g34",
-      "name": "Single-Sheet Wall Calendar",
+      "name": "Single Sheet Wall Calendar",
       "category": "calendars",
       "division": "corporate",
       "art": "calendar",
@@ -624,7 +624,7 @@
     },
     {
       "id": "g36",
-      "name": "A3 / Large-Format Wall Calendar",
+      "name": "A3 / Large Format Wall Calendar",
       "category": "calendars",
       "division": "corporate",
       "art": "calendar",
@@ -641,7 +641,7 @@
     },
     {
       "id": "g37",
-      "name": "Spiral-Bound Desk Calendar",
+      "name": "Spiral Bound Desk Calendar",
       "category": "calendars",
       "division": "corporate",
       "art": "calendar",
@@ -658,7 +658,7 @@
     },
     {
       "id": "g38",
-      "name": "Wooden-Base Desk Calendar",
+      "name": "Wooden Base Desk Calendar",
       "category": "calendars",
       "division": "corporate",
       "art": "calendar",
@@ -692,7 +692,7 @@
     },
     {
       "id": "g40",
-      "name": "Eco-Friendly Calendar",
+      "name": "Eco Friendly Calendar",
       "category": "calendars",
       "division": "corporate",
       "art": "calendar",
@@ -879,7 +879,7 @@
     },
     {
       "id": "p09",
-      "name": "Laser-Cut Invitations",
+      "name": "Laser Cut Invitations",
       "category": "wedding-cards",
       "division": "printing",
       "art": "wedding",
@@ -913,7 +913,7 @@
     },
     {
       "id": "p11",
-      "name": "Eco-Friendly Wedding Cards",
+      "name": "Eco Friendly Wedding Cards",
       "category": "wedding-cards",
       "division": "printing",
       "art": "wedding",
@@ -964,7 +964,7 @@
     },
     {
       "id": "p14",
-      "name": "Digital / E-Invitations",
+      "name": "Digital / E Invitations",
       "category": "wedding-cards",
       "division": "printing",
       "art": "wedding",
@@ -981,7 +981,7 @@
     },
     {
       "id": "p16",
-      "name": "Single-sided flyer",
+      "name": "Single sided flyer",
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
@@ -998,7 +998,7 @@
     },
     {
       "id": "p17",
-      "name": "Double-sided flyer",
+      "name": "Double sided flyer",
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "p21",
-      "name": "Tri-fold flyer",
+      "name": "Tri fold flyer",
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
@@ -1083,7 +1083,7 @@
     },
     {
       "id": "p22",
-      "name": "Bi-fold flyer",
+      "name": "Bi fold flyer",
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
@@ -1100,7 +1100,7 @@
     },
     {
       "id": "p23",
-      "name": "Die-cut flyer",
+      "name": "Die cut flyer",
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
@@ -1238,7 +1238,7 @@
     },
     {
       "id": "p34",
-      "name": "Double-Sided Visiting Cards",
+      "name": "Double Sided Visiting Cards",
       "category": "visiting-cards",
       "division": "printing",
       "art": "cards",
@@ -1366,7 +1366,7 @@
     },
     {
       "id": "p41",
-      "name": "Non-Tearable Visiting Cards",
+      "name": "Non Tearable Visiting Cards",
       "category": "visiting-cards",
       "division": "printing",
       "art": "cards",
@@ -1386,7 +1386,7 @@
     },
     {
       "id": "p42",
-      "name": "Die-Cut / Custom-Shape Cards",
+      "name": "Die Cut / Custom Shape Cards",
       "category": "visiting-cards",
       "division": "printing",
       "art": "cards",

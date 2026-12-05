@@ -1,7 +1,8 @@
 """Produce a buildless development preview and a fully self-contained HTML."""
 from pathlib import Path
 from decimal import Decimal
-import json, base64
+import json, base64, hashlib, sys
+from PIL import Image
 ROOT=Path(__file__).parent
 DIST=ROOT/'dist'
 data=json.loads((ROOT/'catalogue.json').read_text())
@@ -112,12 +113,53 @@ for sheet in gallery_manifest['sheets']:
         if len(gallery) >= 4:
             raise ValueError(f'Too many gallery images for {product_id}; use up to four')
         gallery.append({'sheet': key, 'index': index, 'label': label})
+# Retire listings without reusing their product numbers or moving atlas tiles.
+retired = set(json.loads((ROOT / 'retired-products.json').read_text()))
+if retired - products.keys():
+    raise ValueError('Unknown retired product ID')
+data['products'] = [item for item in data['products'] if item['id'] not in retired]
+active_sheets = {view['sheet'] for item in data['products'] for view in item['gallery']}
+photo_sheets = {key: sheet for key, sheet in photo_sheets.items() if key in active_sheets}
+
+# Catalogue cards download a small individual image, not the full studio atlas.
+thumb_dir = DIST / 'assets/products/thumbnails'
+thumb_dir.mkdir(parents=True, exist_ok=True)
+images = {}
+for item in data['products']:
+    photo = item['photo']
+    sheet = photo_sheets[photo['sheet']]
+    source = DIST / sheet['src']
+    if source not in images:
+        image = Image.open(source)
+        image.load()
+        if image.size != (sheet['width'], sheet['height']):
+            raise ValueError(f'Incorrect image dimensions: {source}')
+        images[source] = (image, hashlib.sha256(source.read_bytes()).hexdigest()[:12])
+    image, digest = images[source]
+    col, row = photo['index'] % sheet['columns'], photo['index'] // sheet['columns']
+    width, height = image.width / sheet['columns'], image.height / sheet['rows']
+    tile = image.crop((round(col*width), round(row*height), round((col+1)*width), round((row+1)*height)))
+    tile.thumbnail((480, 480), Image.Resampling.LANCZOS)
+    target = thumb_dir / f'{item["id"]}-{digest}-480.webp'
+    if not target.exists():
+        tile.save(target, 'WEBP', quality=82, method=6)
+    photo['thumbnail'] = target.relative_to(DIST).as_posix()
+    photo['thumbnailWidth'], photo['thumbnailHeight'] = tile.size
+    item['gallery'][0].update(photo)
 data['photoSheets'] = photo_sheets
 data['cardPricing'] = json.loads((ROOT / 'card-pricing.json').read_text())
 
 template=(DIST/'template.html').read_text()
-html=template.replace('__CATALOGUE__',json.dumps(data,ensure_ascii=False).replace('<','\\u003c'))
-(DIST/'index.html').write_text(html)
+html=template.replace('__CATALOGUE__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
+# Version CSS and scripts together so returning visitors cannot mix releases.
+production = html
+for filename in ('styles.css', 'artwork.js', 'cards.js', 'app.js'):
+    digest = hashlib.sha256((DIST / filename).read_bytes()).hexdigest()[:12]
+    production = production.replace(f'"{filename}"', f'"{filename}?v={digest}"')
+(DIST/'index.html').write_text(production)
+if '--standalone' not in sys.argv:
+    print(f'Built {len(data["products"])} products with optimised catalogue thumbnails.')
+    sys.exit(0)
 standalone=html.replace('<link rel="stylesheet" href="styles.css">','<style>\n'+(DIST/'styles.css').read_text()+'\n</style>')
 for script in ('artwork.js','cards.js','app.js'):
     standalone=standalone.replace(f'<script src="{script}"></script>','<script>\n'+(DIST/script).read_text()+'\n</script>')
@@ -129,5 +171,9 @@ for sheet in photo_sheets.values():
     src = sheet['src']
     encoded = base64.b64encode((DIST / src).read_bytes()).decode()
     standalone = standalone.replace(json.dumps(src), json.dumps(f'data:image/webp;base64,{encoded}'), 1)
+for item in data['products']:
+    src = item['photo']['thumbnail']
+    encoded = base64.b64encode((DIST / src).read_bytes()).decode()
+    standalone = standalone.replace(json.dumps(src), json.dumps(f'data:image/webp;base64,{encoded}'))
 (ROOT/'INKBYTE-preview.html').write_text(standalone)
 print(f'Built {len(data["products"])} products; standalone HTML: {(ROOT/"INKBYTE-preview.html").stat().st_size:,} bytes')

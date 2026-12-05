@@ -42,7 +42,7 @@ The design and code are original; no reference site's assets, templates or testi
 
 `dist/index.html` is a buildless version with separate CSS, JavaScript and assets. Use any static server with `dist` as its document root. There are no npm dependencies.
 
-Run `python build.py` after editing the catalogue, product photo manifest, page template, styles or scripts. It checks that each product has exactly one primary photo, validates additional gallery references, labels and local image files, then recreates `dist/index.html` and the self-contained `INKBYTE-preview.html`.
+Install build dependencies with `python -m pip install -r requirements-build.txt`. Run `python build.py` after editing the catalogue, product photo manifest, page template, styles or scripts. It checks that each product has exactly one primary photo, validates additional gallery references, labels and local image files, then recreates `dist/index.html` and individual 480px catalogue thumbnails. Use `python build.py --standalone` only when a self-contained `INKBYTE-preview.html` is needed.
 
 The original workbook is not published in the repository. The generated catalogue records the source sheet and row for audit. To regenerate from your own copy, run `python catalogue.py /absolute/path/to/workbook.xlsx`, then run `python build.py`.
 
@@ -68,3 +68,11 @@ The approved storefront can be deployed independently of real payment and order 
 The repository root contains `vercel.json`, with framework set to Other, no install/build step, and `dist` as the output directory. The committed static output is deployed directly. No runtime secrets, paid integrations or external services are required for this version. Future pushes to the linked production branch can redeploy automatically.
 
 The hero is an optimised WebP image. The supplied logo is preserved as the original PNG and is sized in CSS. Artwork remains illustrative and order/enquiry flows remain explicitly local demos.
+
+## Catalogue update (December 2026)
+
+The published catalogue has 246 active products. `retired-products.json` excludes six requested listings from all storefront routes while preserving historical product numbers and atlas positions. Product display names use spaces instead of dashes; IDs and URLs stay stable.
+
+Catalogue pages show 24 products at a time, with previous/next navigation. Searches and filters cover the entire active catalogue and reset pagination. Cards use small individual thumbnails (about 2.8 MB for all 246, versus 19.5 MB of original cover files); detail galleries keep their original images. Failed thumbnail requests fall back to the original image. CSS and JavaScript URLs carry content hashes to keep releases consistent.
+
+Run `node tests/catalogue.cjs`, `node tests/drinkware.cjs`, and `node tests/card-pricing.cjs` after a build.
