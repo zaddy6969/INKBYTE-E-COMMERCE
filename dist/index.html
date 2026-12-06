@@ -51,22 +51,13 @@
 <script src="cards.js?v=0c9992f4fd18"></script>
 <script src="app.js?v=d81bad0eac86"></script>
 <script>document.getElementById('skip-link').addEventListener('click',function(e){e.preventDefault();document.getElementById('main').focus();document.getElementById('main').scrollIntoView();});</script>
-<!-- Vercel Web Analytics and Speed Insights -->
+<!-- Vercel Analytics package bundle and Speed Insights -->
+<script defer src="/analytics.js"></script>
 <script>
-  window.va = window.va || function () {
-    (window.vaq = window.vaq || []).push(arguments);
-  };
   window.si = window.si || function () {
     (window.siq = window.siq || []).push(arguments);
   };
-  // The storefront uses hash-based routes; report each in-app navigation as a page view.
-  window.addEventListener('hashchange', function () {
-    window.va('pageview', {
-      url: window.location.pathname + window.location.search + window.location.hash
-    });
-  });
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,14 @@
+{
+  "name": "inkbyte-e-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/analytics.js --bundle --minify --format=iife --platform=browser --target=es2017 --outfile=dist/analytics.js"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
