@@ -1,0 +1,27 @@
+# INKBYTE
+
+> INKBYTE is an India-focused catalogue for personalised corporate gifts, custom printing, stationery, wedding invitations, apparel, bags and gift hampers.
+
+## Main website
+- https://inkbyte.co/ — storefront and product catalogue.
+
+## What the catalogue covers
+- Corporate gifts and branded merchandise: pens, notebooks, bottles, tumblers, keychains, mugs, desk accessories and welcome gifts.
+- Gift hampers for corporate, festive and personal occasions.
+- Custom print and stationery: visiting cards, letterheads, flyers, catalogues, envelopes, stamps, stickers and labels.
+- Wedding invitations, apparel and bags.
+
+## Enquiries
+- WhatsApp: https://wa.me/919606796764
+- Phone: +91 96067 96764
+- For a useful quote, provide product names, quantity, artwork/personalisation requirements and delivery details.
+
+## Important purchasing information
+- Some catalogue entries display guide prices or require a quote.
+- Final prices, minimum quantities, taxes, product specifications, availability and delivery must be confirmed directly with INKBYTE.
+- Product imagery may be illustrative; confirm the final product and artwork before placing an order.
+
+## Crawl guidance
+- Canonical public homepage: https://inkbyte.co/
+- XML sitemap: https://inkbyte.co/sitemap.xml
+- Robots policy: https://inkbyte.co/robots.txt
