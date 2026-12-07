@@ -68,8 +68,9 @@ function productViews(p) {
 function productGallery(p) {
  const views = productViews(p), multiple = views.length > 1;
  return `<section class="product-gallery" data-gallery="${esc(p.id)}" data-gallery-index="0" aria-label="${esc(p.name)} images">
-  <div class="detail-art" style="--gallery-aspect:${photoAspect(views[0])}" id="detail-art" ${multiple?'tabindex="0" aria-label="Product images. Use left and right arrow keys to change view."':''}>
-   <div class="detail-artwork" id="detail-artwork">${productImage(p,{eager:true,photo:views[0],full:true})}</div>
+  <div class="detail-art" id="detail-art" aria-label="Product images">
+   <button type="button" class="detail-artwork" id="detail-artwork" data-action="image-enlarge" aria-label="Enlarge ${esc(p.name)} image" aria-haspopup="dialog">${productImage(p,{eager:true,photo:views[0],full:true})}</button>
+   <span class="gallery-enlarge-hint" aria-hidden="true">＋ View full size</span>
    <button class="save-btn ${saved.includes(p.id)?'selected':''}" data-action="save" data-id="${p.id}" aria-label="${saved.includes(p.id)?'Unsave':'Save'} ${esc(p.name)}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button>
    ${multiple?`<button class="gallery-arrow gallery-previous" type="button" data-action="gallery-previous" aria-label="Previous product image">${icon('chevron')}</button><button class="gallery-arrow gallery-next" type="button" data-action="gallery-next" aria-label="Next product image">${icon('chevron')}</button>`:''}
   </div>
@@ -85,7 +86,6 @@ function selectGalleryImage(gallery, requestedIndex) {
  const index = ((requestedIndex % views.length) + views.length) % views.length;
  if (index === Number(gallery.dataset.galleryIndex)) return;
  gallery.dataset.galleryIndex = String(index);
- gallery.querySelector('.detail-art').style.setProperty('--gallery-aspect', photoAspect(views[index]));
  gallery.querySelector('.detail-artwork').innerHTML = productImage(p,{eager:true,photo:views[index],full:true});
  gallery.querySelector('.gallery-label').textContent = views[index].label;
  gallery.querySelector('.gallery-count').textContent = `${index+1} / ${views.length}`;
@@ -93,6 +93,36 @@ function selectGalleryImage(gallery, requestedIndex) {
   button.classList.toggle('active', i === index);
   button.setAttribute('aria-pressed', String(i === index));
  });
+}
+let imageViewerOpener = null;
+let galleryClickBlockedUntil = 0;
+function closeImageViewer() {
+ document.querySelector('.image-viewer')?.close();
+}
+function openImageViewer(gallery, opener) {
+ if (!gallery || Date.now() < galleryClickBlockedUntil) return;
+ const p = product(gallery.dataset.gallery);
+ if (!p || document.querySelector('.image-viewer')) return;
+ const views = productViews(p), index = Number(gallery.dataset.galleryIndex || 0);
+ const dialog = document.createElement('dialog');
+ dialog.className = 'image-viewer';
+ dialog.dataset.gallery = p.id;
+ dialog.dataset.galleryIndex = String(index);
+ dialog.setAttribute('aria-labelledby', 'image-viewer-title');
+ dialog.innerHTML = `<header class="image-viewer-header"><div><p id="image-viewer-title">${esc(p.name)}</p><div class="gallery-summary" aria-live="polite" aria-atomic="true"><span class="gallery-label">${esc(views[index].label)}</span><span class="gallery-count">${index+1} / ${views.length}</span></div></div><button class="viewer-close" type="button" data-action="image-close" aria-label="Close enlarged image">${icon('close')}</button></header><div class="detail-art"><div class="detail-artwork">${productImage(p,{eager:true,photo:views[index],full:true})}</div>${views.length>1?`<button class="gallery-arrow gallery-previous" type="button" data-action="gallery-previous" aria-label="Previous product image">${icon('chevron')}</button><button class="gallery-arrow gallery-next" type="button" data-action="gallery-next" aria-label="Next product image">${icon('chevron')}</button>`:''}</div><p class="viewer-help">${views.length>1?'Swipe or use the arrow keys to browse. ':''}Press Esc to close.</p>`;
+ imageViewerOpener = opener;
+ dialog.addEventListener('close', () => {
+  selectGalleryImage(gallery, Number(dialog.dataset.galleryIndex));
+  document.body.classList.remove('image-viewer-open');
+  dialog.remove();
+  if (imageViewerOpener?.isConnected) imageViewerOpener.focus({preventScroll:true});
+  imageViewerOpener = null;
+ });
+ dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+ document.body.append(dialog);
+ document.body.classList.add('image-viewer-open');
+ dialog.showModal();
+ dialog.querySelector('.viewer-close').focus();
 }
 function productCard(p,index=0){return `<article class="product-card"><div class="product-media" style="--gallery-aspect:${photoAspect(p.photo)}"><a href="#/product/${p.id}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:index<3})}</a>${index===0?'<span class="product-tag">Make it yours</span>':''}<button class="save-btn ${saved.includes(p.id)?'selected':''}" data-action="save" data-id="${p.id}" aria-label="${saved.includes(p.id)?'Unsave':'Save'} ${esc(p.name)}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button></div><div class="product-info">${productNumber(p)}<div class="category-name">${esc(category(p.category).name)}</div><h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><div class="product-bottom"><div class="price-guide">${p.sizePrices?'From ':''}${displayPrice(p)}<small>${p.cardType?(cardPrice(cardDefault(p))?'100 cards · incl. GST':'Configured quotation'):p.price!=null?`Per ${p.unit}`:'Personalised quote'}</small></div><a class="product-arrow" href="#/product/${p.id}" aria-label="Customise ${esc(p.name)}">${icon('arrow')}</a></div></div></article>`}
 function productsGrid(items){return `<div class="products-grid">${items.map((p,i)=>productCard(p,i)).join('')}</div>`}
@@ -289,7 +319,7 @@ const FAQ=[['Ordering & enquiries',[
 ['How do I remove saved information?','Use Clear my saved data below to remove your cart, favourites and latest request from this browser.']]]];
 function helpPage(params){const topic=params.get('topic');return `<div class="wrap help-layout">${crumb([['A little help',null]])}<div class="page-heading"><div class="eyebrow">The details, explained</div><h1>A little help goes a long way.</h1><p>Answers about products, customisation, pricing and delivery.</p></div>${FAQ.map(([title,qs],gi)=>`<section class="faq-group"><h2>${title}</h2>${qs.map(([q,a],i)=>`<details ${(topic==='artwork'&&gi===1&&i===0)||(topic==='delivery'&&gi===2&&i===0)?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`).join('')}<button class="btn light" data-action="clear-local">Clear my saved data ${icon('close')}</button><section style="margin-top:35px"><div class="cta-band"><div><h2>Still a little curious?</h2><p>Talk to our team on WhatsApp.</p></div><a class="btn" href="#/contact">Let’s talk ${icon('arrow')}</a></div></section></div>`}
 function notFound(){return `<div class="wrap section">${empty('That page has moved on.','There are plenty more good things to discover.','Back to the collection',shopUrl(),'search')}</div>`}
-function render(){closeDrawer();currentProduct=null;const r=route();let html,title='INKBYTE — Print. Personalise. Gift.';if(r.path==='/')html=homePage();else if(r.path==='/shop'){
+function render(){closeImageViewer();closeDrawer();currentProduct=null;const r=route();let html,title='INKBYTE — Print. Personalise. Gift.';if(r.path==='/')html=homePage();else if(r.path==='/shop'){
  const before=r.params.toString();
  const view=shopView(r.params);
  if(before!==r.params.toString())history.replaceState(history.state,'','#'+shopPath(r.params));
@@ -312,7 +342,7 @@ function makeReference(){return 'IB-QUOTE-'+Date.now().toString(36).toUpperCase(
 function saveRequest(value){value.persisted=true;request=value;const ok=writeStore('request',request);if(!ok){request.persisted=false;toast('Browser storage is unavailable. Download your request to keep a copy.')}go('/request')}
 function openDrawer(search=false){drawerOpener=document.activeElement;$('#drawer-backdrop').classList.add('open');document.body.classList.add('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','true'));setTimeout(()=>{const target=search?$('#mobile-drawer input'):$('#mobile-drawer [data-action="close-menu"]');target?.focus()},20)}
 function closeDrawer(){const el=$('#drawer-backdrop');if(!el?.classList.contains('open'))return;el.classList.remove('open');document.body.classList.remove('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','false'));drawerOpener?.focus({preventScroll:true})}
-document.addEventListener('click',e=>{const anchor=e.target.closest('#mobile-drawer a');if(anchor)closeDrawer();if(e.target.id==='drawer-backdrop')closeDrawer();const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id,index=Number(b.dataset.index);if(action.startsWith('gallery-')){const gallery=b.closest('[data-gallery]');const current=Number(gallery?.dataset.galleryIndex||0);selectGalleryImage(gallery,action==='gallery-select'?index:current+(action==='gallery-next'?1:-1))}else if(action==='menu')openDrawer();else if(action==='search-menu')openDrawer(true);else if(action==='close-menu')closeDrawer();else if(action==='save'){const selected=saved.includes(id);saved=selected?saved.filter(x=>x!==id):[...saved,id];writeStore('saved',saved);updateCounters();$$(`.save-btn[data-id="${id}"]`).forEach(x=>{x.classList.toggle('selected',!selected);x.setAttribute('aria-pressed',String(!selected));x.setAttribute('aria-label',`${selected?'Save':'Unsave'} ${product(id).name}`)});if(route().path==='/saved')render();toast(selected?'Removed from your favourites.':'Saved a little inspiration.','/saved','View saved')}else if(action==='filters'){const el=$('#filter-sidebar');el.classList.toggle('open');b.setAttribute('aria-expanded',String(el.classList.contains('open')));if(el.classList.contains('open'))el.scrollIntoView({block:'start',behavior:'smooth'})}else if(action==='colour'){selectedColor=b.dataset.color;$$('.swatch').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});refreshArt()}else if(action==='product-plus'||action==='product-minus'){const q=$('#product-quantity');q.value=cleanQuantity(Number(q.value)+(action.endsWith('plus')?1:-1))}else if(['cart-plus','cart-minus','remove'].includes(action)){if(!cart[index])return;if(action==='remove')cart.splice(index,1);else cart[index].qty=cleanQuantity(cart[index].qty+(action==='cart-plus'?1:-1));persistCart();render()}else if(action==='save-checkout'){if(checkoutDraft&&cart.length)saveCheckoutRequest()}else if(action==='download-request')downloadQuotationPdf();else if(action==='clear-local'){saved=[];cart=[];request=null;checkoutDraft=null;try{['saved','cart','request'].forEach(k=>localStorage.removeItem('inkbyte-v1-'+k))}catch{}updateCounters();toast('Your saved INKBYTE data has been cleared.')}});
+document.addEventListener('click',e=>{const anchor=e.target.closest('#mobile-drawer a');if(anchor)closeDrawer();if(e.target.id==='drawer-backdrop')closeDrawer();const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id,index=Number(b.dataset.index);if(action==='image-enlarge'){openImageViewer(b.closest('[data-gallery]'),b)}else if(action==='image-close'){closeImageViewer()}else if(action.startsWith('gallery-')){const gallery=b.closest('[data-gallery]');const current=Number(gallery?.dataset.galleryIndex||0);selectGalleryImage(gallery,action==='gallery-select'?index:current+(action==='gallery-next'?1:-1))}else if(action==='menu')openDrawer();else if(action==='search-menu')openDrawer(true);else if(action==='close-menu')closeDrawer();else if(action==='save'){const selected=saved.includes(id);saved=selected?saved.filter(x=>x!==id):[...saved,id];writeStore('saved',saved);updateCounters();$$(`.save-btn[data-id="${id}"]`).forEach(x=>{x.classList.toggle('selected',!selected);x.setAttribute('aria-pressed',String(!selected));x.setAttribute('aria-label',`${selected?'Save':'Unsave'} ${product(id).name}`)});if(route().path==='/saved')render();toast(selected?'Removed from your favourites.':'Saved a little inspiration.','/saved','View saved')}else if(action==='filters'){const el=$('#filter-sidebar');el.classList.toggle('open');b.setAttribute('aria-expanded',String(el.classList.contains('open')));if(el.classList.contains('open'))el.scrollIntoView({block:'start',behavior:'smooth'})}else if(action==='colour'){selectedColor=b.dataset.color;$$('.swatch').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});refreshArt()}else if(action==='product-plus'||action==='product-minus'){const q=$('#product-quantity');q.value=cleanQuantity(Number(q.value)+(action.endsWith('plus')?1:-1))}else if(['cart-plus','cart-minus','remove'].includes(action)){if(!cart[index])return;if(action==='remove')cart.splice(index,1);else cart[index].qty=cleanQuantity(cart[index].qty+(action==='cart-plus'?1:-1));persistCart();render()}else if(action==='save-checkout'){if(checkoutDraft&&cart.length)saveCheckoutRequest()}else if(action==='download-request')downloadQuotationPdf();else if(action==='clear-local'){saved=[];cart=[];request=null;checkoutDraft=null;try{['saved','cart','request'].forEach(k=>localStorage.removeItem('inkbyte-v1-'+k))}catch{}updateCounters();toast('Your saved INKBYTE data has been cleared.')}});
 document.addEventListener('keydown', e => {
  const gallery = e.target.closest('[data-gallery]');
  if (!gallery || !['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
@@ -326,7 +356,7 @@ document.addEventListener('keydown', e => {
 let gallerySwipe = null;
 document.addEventListener('pointerdown', e => {
  const stage = e.target.closest('[data-gallery] .detail-art');
- if (!stage || e.target.closest('button') || !e.isPrimary || !['touch','pen'].includes(e.pointerType)) return;
+ if (!stage || e.target.closest('button:not(.detail-artwork)') || !e.isPrimary || !['touch','pen'].includes(e.pointerType)) return;
  gallerySwipe = {gallery:stage.closest('[data-gallery]'),id:e.pointerId,x:e.clientX,y:e.clientY};
 }, {passive:true});
 document.addEventListener('pointerup', e => {
@@ -336,6 +366,7 @@ document.addEventListener('pointerup', e => {
  if (!gallery.isConnected) return;
  const dx=e.clientX-x,dy=e.clientY-y;
  if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)*1.4) {
+  galleryClickBlockedUntil = Date.now() + 450;
   selectGalleryImage(gallery, Number(gallery.dataset.galleryIndex)+(dx<0?1:-1));
  }
 }, {passive:true});
