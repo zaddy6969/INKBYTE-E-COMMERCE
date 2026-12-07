@@ -101,7 +101,7 @@ function homePage(){
  const sample=(id,categoryId)=>product(id)||PRODUCTS.find(p=>p.category===categoryId)||PRODUCTS[0];
  const tiles=[
   ['Gift hampers','new-starter-welcome-kit','hampers','Thoughtfully put together','corporate-hampers'],
-  ['Drinkware','g11','corporate','Mugs, bottles & tumblers','bottles'],
+  ['Drinkware','dw-black-carry-handle-jug','corporate','Mugs, bottles & tumblers','bottles'],
   ['Visiting cards','p32','printing','A great first impression','visiting-cards'],
   ['Desk essentials','a5-hardcover-notebook','corporate','For a little everyday joy','notebooks'],
   ['Bags & totes','g44','apparel','Carry your identity','bags'],
