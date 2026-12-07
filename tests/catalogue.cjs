@@ -3,7 +3,7 @@ process.chdir(require('path').resolve(__dirname,'..'));
 const html=fs.readFileSync('dist/index.html','utf8');
 const data=JSON.parse(html.match(/window.INKBYTE=(.*);<\/script>/)[1]);
 const retired=JSON.parse(fs.readFileSync('retired-products.json'));
-assert.equal(data.products.length,243);
+assert.equal(data.products.length,239);
 assert(data.products.every(p=>!retired.includes(p.id)&&!/[\u2010-\u2015-]/.test(p.name)));
 for(const p of data.products){
  assert(fs.existsSync('dist/'+p.photo.thumbnail),p.id);
@@ -21,13 +21,13 @@ for(const p of data.products){
 for(const id of retired)assert(vm.runInContext(`productPage(${JSON.stringify(id)})`,ctx).includes('That page has moved on'));
 assert.equal(vm.runInContext('saved.length',ctx),0);
 const seen=[];
-for(let page=1;page<=11;page++){
+for(let page=1;page<=10;page++){
  const params=new URLSearchParams({collection:'all',page:String(page)});ctx.params=params;
  const result=vm.runInContext('shopPage(params,shopView(params))',ctx);
- assert.equal((result.match(/class="product-card"/g)||[]).length,page===11?3:24);
+ assert.equal((result.match(/class="product-card"/g)||[]).length,page===10?23:24);
  seen.push(...Array.from(result.matchAll(/aria-label="View [^"]*"/g)));
 }
-assert.equal(seen.length,243);
+assert.equal(seen.length,239);
 assert(!vm.runInContext('shopPath(new URLSearchParams("page=8&collection=all"),{category:"mugs"})',ctx).includes('page='));
 assert(vm.runInContext('searchProducts(PRODUCTS,"tshirt").length',ctx)>0);
 assert(vm.runInContext('searchProducts(PRODUCTS,"t-shirt").length',ctx)>0);
