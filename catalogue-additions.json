@@ -829,7 +829,7 @@
     ],
     "colour": "#242424",
     "price": 120,
-    "regularPrice": 144.0,
+    "regularPrice": 144,
     "gstExtra": true
   },
   {
@@ -845,7 +845,7 @@
     ],
     "colour": "#272625",
     "price": 120,
-    "regularPrice": 144.0,
+    "regularPrice": 144,
     "gstExtra": true
   },
   {
@@ -1039,7 +1039,7 @@
     ],
     "colour": "#282828",
     "price": 165,
-    "regularPrice": 198.0,
+    "regularPrice": 198,
     "gstExtra": true
   },
   {
@@ -1055,7 +1055,7 @@
     ],
     "colour": "#1c1d1f",
     "price": 160,
-    "regularPrice": 192.0,
+    "regularPrice": 192,
     "gstExtra": true
   },
   {
@@ -1126,7 +1126,7 @@
     "colour": "#8a8882",
     "category": "corporate-hampers",
     "price": 840,
-    "regularPrice": 1008.0
+    "regularPrice": 1008
   },
   {
     "id": "blue-notebook-keychain-and-pen-gift-set",
@@ -1210,7 +1210,7 @@
     "colour": "#262727",
     "category": "corporate-hampers",
     "price": 495,
-    "regularPrice": 594.0
+    "regularPrice": 594
   },
   {
     "id": "blue-notebook-card-holder-four-piece-gift-set",
@@ -1234,7 +1234,7 @@
     "colour": "#294e98",
     "category": "corporate-hampers",
     "price": 670,
-    "regularPrice": 804.0
+    "regularPrice": 804
   },
   {
     "id": "royal-blue-elastic-notebook",
@@ -1290,7 +1290,7 @@
     ],
     "colour": "#846b56",
     "price": 115,
-    "regularPrice": 138.0
+    "regularPrice": 138
   },
   {
     "id": "pink-collage-2027-diary",
@@ -1320,7 +1320,7 @@
     ],
     "colour": "#846b56",
     "price": 115,
-    "regularPrice": 138.0
+    "regularPrice": 138
   },
   {
     "id": "ganesha-illustrated-2027-diary",
@@ -1365,7 +1365,7 @@
     ],
     "colour": "#846b56",
     "price": 110,
-    "regularPrice": 132.0
+    "regularPrice": 132
   },
   {
     "id": "burgundy-textured-elastic-notebook",
@@ -1380,7 +1380,7 @@
     ],
     "colour": "#846b56",
     "price": 110,
-    "regularPrice": 132.0
+    "regularPrice": 132
   },
   {
     "id": "scarlet-elastic-notebook",
@@ -1395,7 +1395,7 @@
     ],
     "colour": "#846b56",
     "price": 110,
-    "regularPrice": 132.0
+    "regularPrice": 132
   },
   {
     "id": "midnight-black-elastic-notebook",
@@ -1410,7 +1410,7 @@
     ],
     "colour": "#846b56",
     "price": 110,
-    "regularPrice": 132.0
+    "regularPrice": 132
   },
   {
     "id": "chestnut-rectangular-clasp-organiser",
@@ -1455,7 +1455,7 @@
     ],
     "colour": "#846b56",
     "price": 235,
-    "regularPrice": 282.0
+    "regularPrice": 282
   },
   {
     "id": "black-rectangular-frame-organiser",
@@ -1605,7 +1605,7 @@
     ],
     "colour": "#846b56",
     "price": 850,
-    "regularPrice": 1020.0
+    "regularPrice": 1020
   },
   {
     "id": "sand-sculpted-lid-ribbed-cup",
@@ -1695,7 +1695,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 338,
+    "price": 519,
     "gstExtra": true
   },
   {
@@ -2227,7 +2227,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 338,
+    "price": 389,
     "gstExtra": true
   },
   {
@@ -2246,7 +2246,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 439,
+    "price": 609,
     "gstExtra": true
   },
   {
@@ -2265,7 +2265,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 439,
+    "price": 609,
     "gstExtra": true
   },
   {
@@ -2284,7 +2284,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 608,
+    "price": 699,
     "gstExtra": true
   },
   {
@@ -2379,7 +2379,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 432,
+    "price": 476,
     "gstExtra": true
   },
   {
@@ -2398,7 +2398,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 243,
+    "price": 349,
     "gstExtra": true
   },
   {
@@ -2474,7 +2474,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 236,
+    "price": 379,
     "gstExtra": true
   },
   {
