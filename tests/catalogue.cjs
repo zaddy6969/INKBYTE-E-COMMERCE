@@ -24,17 +24,24 @@ for(const p of data.products){
 }
 for(const id of retired)assert(vm.runInContext(`productPage(${JSON.stringify(id)})`,ctx).includes('That page has moved on'));
 assert.equal(vm.runInContext('saved.length',ctx),0);
-const seen=[];
-for(let page=1;page<=10;page++){
- const params=new URLSearchParams({collection:'all',page:String(page)});ctx.params=params;
- const result=vm.runInContext('shopPage(params,shopView(params))',ctx);
- assert.equal((result.match(/class="product-card"/g)||[]).length,page===10?2:24);
- seen.push(...Array.from(result.matchAll(/aria-label="View [^"]*"/g)));
+// All matching products remain in one scrollable list, including old paged URLs.
+for(const query of ['collection=all','collection=all&page=8','collection=corporate&category=mugs','collection=all&q=keychain','collection=all&budget=100&sort=price-low']){
+ ctx.params=new URLSearchParams(query);
+ const view=vm.runInContext('shopView(params)',ctx);ctx.view=view;
+ const result=vm.runInContext('shopPage(params,view)',ctx);
+ assert.equal((result.match(/class="product-card"/g)||[]).length,view.items.length);
+ assert(!result.includes('Product pages'));
+ assert(!ctx.params.has('page'));
+ const links=Array.from(result.matchAll(/aria-label="Customise [^"]*"/g),m=>m[0]);
+ assert.equal(new Set(links).size,view.items.length);
+ if(query.startsWith('collection=all')&&!query.includes('q=')&&!query.includes('budget=')){
+  assert.equal(links.length,218);
+  assert.equal((result.match(/loading="lazy"/g)||[]).length,215);
+ }
 }
-assert.equal(seen.length,218);
 assert(!vm.runInContext('shopPath(new URLSearchParams("page=8&collection=all"),{category:"mugs"})',ctx).includes('page='));
 assert(vm.runInContext('searchProducts(PRODUCTS,"tshirt").length',ctx)>0);
 assert(vm.runInContext('searchProducts(PRODUCTS,"t-shirt").length',ctx)>0);
 assert.equal(vm.runInContext('searchProducts(PRODUCTS,"INK-193")[0].id',ctx),'dw-black-flip-spout-travel-tumbler');
 for(const f of ['app.js','styles.css','cards.js','artwork.js'])assert(html.includes(f+'?v='));
-console.log('PASS: 218 product pages, retired routes and saved items, dash-free names, thumbnail/gallery files, pagination, filters, search and asset versions.');
+console.log('PASS: 218 product pages, retired routes and saved items, dash-free names, thumbnail/gallery files, continuous scrolling, filters, search and asset versions.');

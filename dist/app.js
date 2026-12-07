@@ -171,6 +171,7 @@ function searchProducts(items,query){
  });
 }
 function shopView(params){
+ params.delete('page');
  const requestedCollection=params.get('collection');
  const collection=Object.hasOwn(collectionData,requestedCollection)?requestedCollection:'all';
  if(requestedCollection!==null&&requestedCollection!==collection)params.set('collection',collection);
@@ -224,12 +225,7 @@ function shopPage(params,view){
  const title=query?`Looking for “${query}”`:selected?selected.name:config.title;
  const countLabel=items.length===1?'product':'products';
  const clearPath=esc(shopPath(params,{q:'',budget:''}));
- const pageSize=24;
- const totalPages=Math.max(1,Math.ceil(items.length/pageSize));
- const page=Math.min(totalPages,Math.max(1,Math.floor(Number(params.get('page')))||1));
- const start=(page-1)*pageSize;
- const pagination=totalPages>1?`<nav class="catalogue-pagination" aria-label="Product pages">${page>1?`<a class="btn light" href="#${esc(shopPath(params,{page:String(page-1)}))}">Previous</a>`:'<span></span>'}<span>Page ${page} of ${totalPages}</span>${page<totalPages?`<a class="btn light" href="#${esc(shopPath(params,{page:String(page+1)}))}">Next</a>`:'<span></span>'}</nav>`:'';
- const results=items.length?productsGrid(items.slice(start,start+pageSize))+pagination:budget&&matching.length
+ const results=items.length?productsGrid(items):budget&&matching.length
   ?empty('No products in this budget.','Try another budget or see all products in this selection.','Clear budget',esc(shopPath(params,{budget:''})),'search')
   :empty('No matches just yet.','Try a broader search or browse the collection.',budget?'Clear search and budget':'Clear search',clearPath,'search');
  return `<section class="collection-heading"><div class="wrap">
@@ -251,7 +247,7 @@ function shopPage(params,view){
  <div class="filter-group"><a class="link" href="#/quote">Need a little help? ${icon('arrow')}</a></div>
  </aside>
  <section aria-label="Products">${['all','corporate'].includes(collection)?`<nav class="drinkware-links" aria-label="Drinkware categories">${['tumblers','mugs','bottles'].map(id=>`<a href="#${shopUrl('corporate',id)}" ${selected?.id===id?'aria-current="page"':''}>${category(id).name}</a>`).join('')}</nav>`:''}<div class="shop-toolbar">
- <span>${items.length?`Showing ${start+1}–${Math.min(start+pageSize,items.length)} of `:''}${items.length} ${countLabel}${query?' found':''}${query||budget?` · <a class="filter-clear" href="#${clearPath}">Clear filters</a>`:''}</span>
+ <span>${items.length} ${countLabel}${query?' found':''}${query||budget?` · <a class="filter-clear" href="#${clearPath}">Clear filters</a>`:''}</span>
  <div class="toolbar-right"><button class="mobile-filters" data-action="filters" aria-controls="filter-sidebar" aria-expanded="false">${icon('filter')} Filters</button>
  <label><span class="hidden">Sort products</span><select class="sort-select" name="sort" aria-label="Sort products">${[['featured','Featured'],['price-low',priceLabel+' low to high'],['price-high',priceLabel+' high to low'],['name','Name: A–Z']].map(([value,label])=>`<option value="${value}" ${value===params.get('sort')?'selected':''}>${label}</option>`).join('')}</select></label>
  </div></div>${results}${priceNote()}</section></div>`;

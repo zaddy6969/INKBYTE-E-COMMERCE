@@ -298,8 +298,6 @@ body.image-viewer-open{overflow:hidden}
  .image-viewer-header p{font-size:16px}.image-viewer .detail-art{height:max(140px,calc(100dvh - 180px))}
  .gallery-enlarge-hint{bottom:10px;font-size:12px}
 }
-.catalogue-pagination { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:32px 0; font-size:14px; }
-.catalogue-pagination .btn { min-height:44px; padding:12px 20px; }
 
 /* Keep a visible Home route and preserve the compact mobile catalogue navigation. */
 @media(max-width:850px){.desktop-nav>a:nth-child(4){display:block}.desktop-nav>a:nth-child(5){display:none}}
