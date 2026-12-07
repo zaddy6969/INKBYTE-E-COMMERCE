@@ -71,7 +71,7 @@ The hero is an optimised WebP image. The supplied logo is preserved as the origi
 
 ## Catalogue update (December 2026)
 
-The published catalogue has 236 active products. `retired-products.json` excludes nineteen requested listings from all storefront routes while preserving historical product numbers and atlas positions. Product display names use spaces instead of dashes; IDs and URLs stay stable.
+The published catalogue has 206 active products. `retired-products.json` excludes 46 requested listings from all storefront routes while preserving historical product numbers and atlas positions. Product display names use spaces instead of dashes; IDs and URLs stay stable.
 
 Catalogue pages show 24 products at a time, with previous/next navigation. Searches and filters cover the entire active catalogue and reset pagination. Cards use small individual thumbnails (about 2.8 MB for all 246, versus 19.5 MB of original cover files); detail galleries keep their original images. Failed thumbnail requests fall back to the original image. CSS and JavaScript URLs carry content hashes to keep releases consistent.
 
