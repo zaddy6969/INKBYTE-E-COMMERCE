@@ -13,6 +13,10 @@ for(const p of data.products){
 const ctx={window:{INKBYTE:data,addEventListener(){}},document:{addEventListener(){}},Intl,URLSearchParams,console,localStorage:{getItem(key){return JSON.stringify(key.endsWith('saved')?retired:[])}}};
 vm.createContext(ctx);
 for(const f of ['artwork.js','cards.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8').replace('renderShell();render();',''),ctx);
+const homepage=vm.runInContext('homePage()',ctx);
+assert(homepage.includes('Gifts that leave')&&homepage.includes('Shop by category'));
+const mainNavigation=vm.runInContext('navLinks()',ctx);
+assert.equal(mainNavigation[0][0],'Home');assert.equal(mainNavigation[0][1],'/');
 for(const p of data.products){
  const page=vm.runInContext(`productPage(${JSON.stringify(p.id)})`,ctx);
  assert(page.includes(p.id),p.id);
