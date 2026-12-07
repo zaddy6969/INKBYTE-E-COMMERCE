@@ -1663,11 +1663,11 @@
     "id": "dw-black-carry-handle-jug",
     "name": "Nomad Carry Jug Midnight",
     "category": "bottles",
-    "description": "A distinctive choice for workday essentials and corporate gifting. 1.5 litre capacity, with stainless steel construction.",
+    "description": "A distinctive choice for workday essentials and corporate gifting. 2 litre capacity, with stainless steel construction.",
     "highlights": [
-      "1.5 litre capacity",
       "Stainless steel construction",
-      "Large carry handle and screw-top lid"
+      "Large carry handle and screw-top lid",
+      "Capacity: 2 L"
     ],
     "keywords": [
       "drinkware",
@@ -1677,7 +1677,7 @@
     "colour": "#263647",
     "price": 1958,
     "gstExtra": true,
-    "capacity": "1.5 L",
+    "capacity": "2 L",
     "material": "Stainless steel"
   },
   {
@@ -1688,7 +1688,8 @@
     "highlights": [
       "Black finish",
       "Flip-up drinking spout",
-      "Tall tapered body"
+      "Tall tapered body",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1697,7 +1698,8 @@
     ],
     "colour": "#263647",
     "price": 519,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-black-cork-base-infuser-bottle",
@@ -1707,7 +1709,8 @@
     "highlights": [
       "Black body with cork-look base",
       "Removable infuser insert",
-      "Screw-on lid"
+      "Screw-on lid",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1716,7 +1719,8 @@
     ],
     "colour": "#263647",
     "price": 608,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-teal-loop-lid-bottle",
@@ -1726,7 +1730,8 @@
     "highlights": [
       "Teal body",
       "Loop-style carrying lid",
-      "Removable lid and drinking opening"
+      "Removable lid and drinking opening",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1735,7 +1740,8 @@
     ],
     "colour": "#263647",
     "price": 297,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-black-wood-accent-bottle",
@@ -1745,7 +1751,8 @@
     "highlights": [
       "Black body",
       "Wood-look accents",
-      "Rounded bottle profile"
+      "Rounded bottle profile",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1754,7 +1761,8 @@
     ],
     "colour": "#263647",
     "price": 608,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-black-carry-loop-wood-cap-bottle",
@@ -1764,7 +1772,8 @@
     "highlights": [
       "Black body",
       "Wood-look cap",
-      "Carry loop attached to lid"
+      "Carry loop attached to lid",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1773,7 +1782,8 @@
     ],
     "colour": "#263647",
     "price": 473,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-slate-wood-cap-bottle",
@@ -1783,7 +1793,8 @@
     "highlights": [
       "Slate-coloured body",
       "Wood-look cap",
-      "Slim cylindrical profile"
+      "Slim cylindrical profile",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1792,7 +1803,8 @@
     ],
     "colour": "#263647",
     "price": 432,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-white-wood-accent-carry-loop-bottle",
@@ -1802,7 +1814,8 @@
     "highlights": [
       "White body",
       "Wood-look lid accent",
-      "Carry-loop top"
+      "Carry-loop top",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1811,7 +1824,8 @@
     ],
     "colour": "#263647",
     "price": 743,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-midnight-minimalist-bottle",
@@ -1821,7 +1835,8 @@
     "highlights": [
       "Dark finish",
       "Matching screw cap",
-      "Minimal cylindrical shape"
+      "Minimal cylindrical shape",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1830,7 +1845,8 @@
     ],
     "colour": "#263647",
     "price": 304,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-woodgrain-infuser-flask",
@@ -1840,7 +1856,8 @@
     "highlights": [
       "Woodgrain finish",
       "Removable infuser insert",
-      "Screw-top closure"
+      "Screw-top closure",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1849,7 +1866,8 @@
     ],
     "colour": "#263647",
     "price": 540,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-silver-curved-water-bottle",
@@ -1859,7 +1877,8 @@
     "highlights": [
       "Silver-coloured finish",
       "Curved bottle profile",
-      "Matching cap"
+      "Matching cap",
+      "Capacity: 1000 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1868,7 +1887,8 @@
     ],
     "colour": "#263647",
     "price": 196,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "1000 ml"
   },
   {
     "id": "dw-pink-bunny-cap-bottle",
@@ -1878,7 +1898,8 @@
     "highlights": [
       "Pink body",
       "Bunny-ear cap design",
-      "Decorative cap detail"
+      "Decorative cap detail",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1887,7 +1908,8 @@
     ],
     "colour": "#263647",
     "price": 567,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-black-wrist-loop-bottle",
@@ -1897,7 +1919,8 @@
     "highlights": [
       "Black body",
       "Wrist carrying loop",
-      "Slim upright profile"
+      "Slim upright profile",
+      "Capacity: 400 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1906,7 +1929,8 @@
     ],
     "colour": "#263647",
     "price": 243,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "400 ml"
   },
   {
     "id": "dw-black-sculpted-cap-bottle",
@@ -1916,7 +1940,8 @@
     "highlights": [
       "Black body",
       "Sculpted cap",
-      "Contoured bottle shape"
+      "Contoured bottle shape",
+      "Capacity: 750 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1925,7 +1950,8 @@
     ],
     "colour": "#263647",
     "price": 540,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "750 ml"
   },
   {
     "id": "dw-white-minimalist-bottle",
@@ -1935,7 +1961,8 @@
     "highlights": [
       "White body",
       "Matching cap",
-      "Minimal cylindrical shape"
+      "Minimal cylindrical shape",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1944,7 +1971,8 @@
     ],
     "colour": "#263647",
     "price": 304,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-woven-sleeve-loop-cap-bottle",
@@ -1954,7 +1982,8 @@
     "highlights": [
       "Woven-look outer sleeve",
       "Loop-style cap",
-      "Contrasting neck trim"
+      "Contrasting neck trim",
+      "Capacity: 500 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1963,7 +1992,8 @@
     ],
     "colour": "#263647",
     "price": 236,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "500 ml"
   },
   {
     "id": "dw-black-silver-cap-contour-bottle",
@@ -1973,7 +2003,8 @@
     "highlights": [
       "Black body",
       "Silver-coloured cap",
-      "Contoured silhouette"
+      "Contoured silhouette",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -1982,7 +2013,8 @@
     ],
     "colour": "#263647",
     "price": 473,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-white-sculpted-silver-cap-bottle",
@@ -1992,7 +2024,8 @@
     "highlights": [
       "White body",
       "Sculpted silver-coloured cap",
-      "Rounded shoulder profile"
+      "Rounded shoulder profile",
+      "Capacity: 750 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2001,7 +2034,8 @@
     ],
     "colour": "#263647",
     "price": 540,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "750 ml"
   },
   {
     "id": "dw-white-loop-top-wood-base-bottle",
@@ -2011,7 +2045,8 @@
     "highlights": [
       "White body",
       "Loop-top lid",
-      "Wood-look base accent"
+      "Wood-look base accent",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2020,7 +2055,8 @@
     ],
     "colour": "#263647",
     "price": 540,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-graphite-rectangular-handle-bottle",
@@ -2030,7 +2066,8 @@
     "highlights": [
       "Graphite finish",
       "Rectangular carrying handle",
-      "Tall cylindrical body"
+      "Tall cylindrical body",
+      "Capacity: 750 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2039,7 +2076,8 @@
     ],
     "colour": "#263647",
     "price": 297,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "750 ml"
   },
   {
     "id": "dw-black-blue-grip-sports-bottle",
@@ -2049,7 +2087,8 @@
     "highlights": [
       "Black body",
       "Blue grip accents",
-      "Sports-style lid"
+      "Sports-style lid",
+      "Capacity: 750 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2058,7 +2097,8 @@
     ],
     "colour": "#263647",
     "price": 297,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "750 ml"
   },
   {
     "id": "dw-white-arch-handle-bottle",
@@ -2068,7 +2108,8 @@
     "highlights": [
       "White body",
       "Arch-shaped lid handle",
-      "Rounded shoulder profile"
+      "Rounded shoulder profile",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2077,7 +2118,8 @@
     ],
     "colour": "#263647",
     "price": 520,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-red-carabiner-bottle",
@@ -2087,7 +2129,8 @@
     "highlights": [
       "Red finish",
       "Carabiner on cap",
-      "Silver-coloured neck trim"
+      "Silver-coloured neck trim",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2096,7 +2139,8 @@
     ],
     "colour": "#263647",
     "price": 196,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-navy-carabiner-bottle",
@@ -2106,7 +2150,8 @@
     "highlights": [
       "Navy finish",
       "Carabiner on cap",
-      "Silver-coloured neck trim"
+      "Silver-coloured neck trim",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2115,7 +2160,8 @@
     ],
     "colour": "#263647",
     "price": 196,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-black-cup-lid-flask",
@@ -2125,7 +2171,8 @@
     "highlights": [
       "Black finish",
       "Cup-style outer lid",
-      "Compact flask shape"
+      "Compact flask shape",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2134,7 +2181,8 @@
     ],
     "colour": "#263647",
     "price": 338,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-white-contrast-cap-bottle",
@@ -2144,7 +2192,8 @@
     "highlights": [
       "White body",
       "Contrasting dark cap",
-      "Straight-sided shape"
+      "Straight-sided shape",
+      "Capacity: 900 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2153,7 +2202,8 @@
     ],
     "colour": "#263647",
     "price": 250,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "900 ml"
   },
   {
     "id": "dw-black-flat-top-bottle",
@@ -2163,7 +2213,8 @@
     "highlights": [
       "Black finish",
       "Flat-top cap",
-      "Minimal straight-sided profile"
+      "Minimal straight-sided profile",
+      "Capacity: 600 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2172,7 +2223,8 @@
     ],
     "colour": "#263647",
     "price": 317,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "600 ml"
   },
   {
     "id": "dw-black-brushed-cap-bottle",
@@ -2182,7 +2234,8 @@
     "highlights": [
       "Black body",
       "Brushed silver-coloured cap",
-      "Straight cylindrical profile"
+      "Straight cylindrical profile",
+      "Capacity: 600 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2191,7 +2244,8 @@
     ],
     "colour": "#263647",
     "price": 297,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "600 ml"
   },
   {
     "id": "dw-black-red-accent-strap-bottle",
@@ -2201,7 +2255,8 @@
     "highlights": [
       "Black body",
       "Red lid accent",
-      "Attached carrying strap"
+      "Attached carrying strap",
+      "Capacity: 550 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2210,7 +2265,8 @@
     ],
     "colour": "#263647",
     "price": 608,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "550 ml"
   },
   {
     "id": "dw-cream-display-lid-travel-cup",
@@ -2220,7 +2276,8 @@
     "highlights": [
       "Cream finish",
       "Display-style lid top",
-      "Tapered cup profile"
+      "Tapered cup profile",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2229,7 +2286,8 @@
     ],
     "colour": "#263647",
     "price": 389,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-sky-blue-handled-straw-tumbler",
@@ -2239,7 +2297,8 @@
     "highlights": [
       "Sky blue body",
       "Side carrying handle",
-      "Straw and fitted lid"
+      "Straw and fitted lid",
+      "Capacity: 1200 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2248,7 +2307,8 @@
     ],
     "colour": "#263647",
     "price": 609,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "1200 ml"
   },
   {
     "id": "dw-black-handled-straw-tumbler",
@@ -2258,7 +2318,8 @@
     "highlights": [
       "Black body",
       "Side carrying handle",
-      "Straw and fitted lid"
+      "Straw and fitted lid",
+      "Capacity: 1200 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2267,7 +2328,8 @@
     ],
     "colour": "#263647",
     "price": 609,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "1200 ml"
   },
   {
     "id": "dw-ivory-blush-handled-straw-tumbler",
@@ -2277,7 +2339,8 @@
     "highlights": [
       "Ivory body with blush accents",
       "Side handle",
-      "Straw-style drinking top"
+      "Straw-style drinking top",
+      "Capacity: 1200 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2286,7 +2349,8 @@
     ],
     "colour": "#263647",
     "price": 699,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "1200 ml"
   },
   {
     "id": "dw-black-sleeve-grip-infuser-tumbler",
@@ -2296,7 +2360,8 @@
     "highlights": [
       "Black body",
       "Stitched grip sleeve with wrist loop",
-      "Removable infuser insert"
+      "Removable infuser insert",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2305,7 +2370,8 @@
     ],
     "colour": "#263647",
     "price": 655,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-black-wood-base-tall-tumbler",
@@ -2315,7 +2381,8 @@
     "highlights": [
       "Black body",
       "Wood-look base accent",
-      "Tall tapered profile"
+      "Tall tapered profile",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2324,7 +2391,8 @@
     ],
     "colour": "#263647",
     "price": 520,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-cream-ribbed-grip-strap-tumbler",
@@ -2334,7 +2402,8 @@
     "highlights": [
       "Cream body",
       "Ribbed grip band",
-      "Attached wrist strap"
+      "Attached wrist strap",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2343,7 +2412,8 @@
     ],
     "colour": "#263647",
     "price": 608,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-charcoal-clear-lid-wood-base-tumbler",
@@ -2353,7 +2423,8 @@
     "highlights": [
       "Charcoal body",
       "Clear lid",
-      "Wood-look base accent"
+      "Wood-look base accent",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2362,7 +2433,8 @@
     ],
     "colour": "#263647",
     "price": 540,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-black-ribbed-grip-flip-lid-tumbler",
@@ -2372,7 +2444,8 @@
     "highlights": [
       "Black body",
       "Ribbed grip section",
-      "Flip-style drinking lid"
+      "Flip-style drinking lid",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2381,7 +2454,8 @@
     ],
     "colour": "#263647",
     "price": 476,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-graphite-locking-lid-travel-cup",
@@ -2391,7 +2465,8 @@
     "highlights": [
       "Graphite body",
       "Locking-style lid closure",
-      "Tapered cup profile"
+      "Tapered cup profile",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2400,7 +2475,8 @@
     ],
     "colour": "#263647",
     "price": 349,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-mint-slim-screw-cap-flask",
@@ -2410,7 +2486,8 @@
     "highlights": [
       "Mint-coloured finish",
       "Screw-on lid",
-      "Slim flask profile"
+      "Slim flask profile",
+      "Capacity: 550 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2419,7 +2496,8 @@
     ],
     "colour": "#263647",
     "price": 338,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "550 ml"
   },
   {
     "id": "dw-white-reflective-lid-slim-flask",
@@ -2429,7 +2507,8 @@
     "highlights": [
       "White body",
       "Reflective lid top",
-      "Slim cylindrical profile"
+      "Slim cylindrical profile",
+      "Capacity: 550 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2438,7 +2517,8 @@
     ],
     "colour": "#263647",
     "price": 182,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "550 ml"
   },
   {
     "id": "dw-black-hinged-handle-sports-bottle",
@@ -2448,7 +2528,8 @@
     "highlights": [
       "Black body",
       "Hinged carrying handle",
-      "Sports-style lid"
+      "Sports-style lid",
+      "Capacity: 790 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2457,7 +2538,8 @@
     ],
     "colour": "#263647",
     "price": 608,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "790 ml"
   },
   {
     "id": "dw-ivory-locking-lid-travel-cup",
@@ -2467,7 +2549,8 @@
     "highlights": [
       "Ivory body",
       "Locking-style lid closure",
-      "Tapered cup profile"
+      "Tapered cup profile",
+      "Capacity: 450 ml"
     ],
     "keywords": [
       "drinkware",
@@ -2476,7 +2559,8 @@
     ],
     "colour": "#263647",
     "price": 379,
-    "gstExtra": true
+    "gstExtra": true,
+    "capacity": "450 ml"
   },
   {
     "id": "dw-black-handled-desk-mug-with-lid",
