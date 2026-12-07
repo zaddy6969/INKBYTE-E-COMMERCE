@@ -1656,7 +1656,8 @@
       "office",
       "drinkware"
     ],
-    "colour": "#846b56"
+    "colour": "#846b56",
+    "price": 179
   },
   {
     "id": "dw-black-carry-handle-jug",
@@ -2512,7 +2513,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 230,
+    "price": 259,
     "gstExtra": true
   },
   {
@@ -2531,7 +2532,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 115,
+    "price": 182,
     "gstExtra": true
   },
   {
@@ -2646,7 +2647,7 @@
       "corporate gifts"
     ],
     "colour": "#263647",
-    "price": 81,
+    "price": 119,
     "gstExtra": true
   },
   {

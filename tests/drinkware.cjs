@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 process.chdir(require('path').resolve(__dirname,'..'));
 const data=JSON.parse(fs.readFileSync('catalogue.json'));data.products.push(...JSON.parse(fs.readFileSync('catalogue-additions.json')));data.cardPricing=JSON.parse(fs.readFileSync('card-pricing.json'));
 const products=data.products.filter(p=>p.id.startsWith('dw-'));assert.equal(products.length,61);
-const updatedDrinkwarePrices={"dw-black-flip-spout-travel-tumbler":519,"dw-cream-display-lid-travel-cup":389,"dw-sky-blue-handled-straw-tumbler":609,"dw-black-handled-straw-tumbler":609,"dw-ivory-blush-handled-straw-tumbler":699,"dw-black-ribbed-grip-flip-lid-tumbler":476,"dw-graphite-locking-lid-travel-cup":349,"dw-ivory-locking-lid-travel-cup":379};
+const updatedDrinkwarePrices={"dw-black-flip-spout-travel-tumbler":519,"dw-cream-display-lid-travel-cup":389,"dw-sky-blue-handled-straw-tumbler":609,"dw-black-handled-straw-tumbler":609,"dw-ivory-blush-handled-straw-tumbler":699,"dw-black-ribbed-grip-flip-lid-tumbler":476,"dw-graphite-locking-lid-travel-cup":349,"dw-ivory-locking-lid-travel-cup":379,"sand-ribbed-handle-mug":179,"dw-black-rounded-clear-lid-cup":259,"dw-brown-windowed-travel-mug":182,"dw-amber-grip-band-takeaway-cup":119}
 for(const [id,price] of Object.entries(updatedDrinkwarePrices))assert.equal(data.products.find(p=>p.id===id).price,price,id);
 const nums=JSON.parse(fs.readFileSync('product-numbers.json'));assert.equal(new Set(Object.values(nums)).size,Object.keys(nums).length);
 const primary=JSON.parse(fs.readFileSync('product-photos.json')).sheets, gallery=JSON.parse(fs.readFileSync('product-gallery.json')).sheets;
