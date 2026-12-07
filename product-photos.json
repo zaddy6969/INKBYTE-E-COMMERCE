@@ -1736,6 +1736,138 @@
       "products": [
         "dw-pink-blue-gradient-silver-rim-mug"
       ]
+    },
+    {
+      "id": "kc-obsidian-loop-view-1",
+      "src": "assets/products/keychains/kc-obsidian-loop-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-obsidian-loop"
+      ]
+    },
+    {
+      "id": "kc-metro-black-clip-view-1",
+      "src": "assets/products/keychains/kc-metro-black-clip-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-metro-black-clip"
+      ]
+    },
+    {
+      "id": "kc-haven-house-view-1",
+      "src": "assets/products/keychains/kc-haven-house-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-haven-house"
+      ]
+    },
+    {
+      "id": "kc-aura-rose-gold-view-1",
+      "src": "assets/products/keychains/kc-aura-rose-gold-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-aura-rose-gold"
+      ]
+    },
+    {
+      "id": "kc-classic-silver-tag-view-1",
+      "src": "assets/products/keychains/kc-classic-silver-tag-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-classic-silver-tag"
+      ]
+    },
+    {
+      "id": "kc-terra-wide-woodgrain-view-1",
+      "src": "assets/products/keychains/kc-terra-wide-woodgrain-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-terra-wide-woodgrain"
+      ]
+    },
+    {
+      "id": "kc-terra-rounded-woodgrain-view-1",
+      "src": "assets/products/keychains/kc-terra-rounded-woodgrain-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-terra-rounded-woodgrain"
+      ]
+    },
+    {
+      "id": "kc-cork-arc-clip-view-1",
+      "src": "assets/products/keychains/kc-cork-arc-clip-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-cork-arc-clip"
+      ]
+    },
+    {
+      "id": "kc-woodgrain-arc-clip-view-1",
+      "src": "assets/products/keychains/kc-woodgrain-arc-clip-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-woodgrain-arc-clip"
+      ]
+    },
+    {
+      "id": "kc-cork-frame-clip-view-1",
+      "src": "assets/products/keychains/kc-cork-frame-clip-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-cork-frame-clip"
+      ]
+    },
+    {
+      "id": "kc-orbit-round-view-1",
+      "src": "assets/products/keychains/kc-orbit-round-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-orbit-round"
+      ]
+    },
+    {
+      "id": "kc-terra-slim-woodgrain-view-1",
+      "src": "assets/products/keychains/kc-terra-slim-woodgrain-1.webp",
+      "width": 627,
+      "height": 627,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kc-terra-slim-woodgrain"
+      ]
     }
   ]
 }

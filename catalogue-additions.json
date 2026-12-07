@@ -2820,5 +2820,266 @@
     "colour": "#263647",
     "price": 243,
     "gstExtra": true
+  },
+  {
+    "id": "kc-obsidian-loop",
+    "name": "Obsidian Black Loop Keychain",
+    "category": "keychains",
+    "description": "A long black loop with a dark rectangular plaque and matching ring, giving everyday keys a clean, understated finish.",
+    "highlights": [
+      "Black textured loop",
+      "Dark rectangular plaque",
+      "Matching black key ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "obsidian",
+      "loop"
+    ],
+    "colour": "#263647",
+    "price": 47,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-metro-black-clip",
+    "name": "Metro Black Clip Keychain",
+    "category": "keychains",
+    "description": "A black loop pairs with a polished silver clip and dark inset for a practical everyday keychain.",
+    "highlights": [
+      "Black textured loop",
+      "Polished silver clip with black inset",
+      "Round split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "metro",
+      "black",
+      "clip"
+    ],
+    "colour": "#263647",
+    "price": 61,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-haven-house",
+    "name": "Haven House Keychain",
+    "category": "keychains",
+    "description": "A house shaped black tag framed in silver, a thoughtful detail for home keys and property handovers.",
+    "highlights": [
+      "House shaped profile",
+      "Black face with silver border",
+      "Metal link and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "haven",
+      "house"
+    ],
+    "colour": "#263647",
+    "price": 43,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-aura-rose-gold",
+    "name": "Aura Rose Gold Tag Keychain",
+    "category": "keychains",
+    "description": "A smooth black tag with warm rose gold coloured edging and a matching ring, designed for a refined everyday look.",
+    "highlights": [
+      "Rounded rectangular tag",
+      "Rose gold coloured border and ring",
+      "Black face"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "aura",
+      "rose",
+      "gold"
+    ],
+    "colour": "#263647",
+    "price": 61,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-classic-silver-tag",
+    "name": "Classic Silver Tag Keychain",
+    "category": "keychains",
+    "description": "A slim black tag with a polished silver border and rounded corners, easy to pair with a personal or corporate gift.",
+    "highlights": [
+      "Rounded rectangular profile",
+      "Black face with silver border",
+      "Silver link and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "classic",
+      "silver",
+      "tag"
+    ],
+    "colour": "#263647",
+    "price": 41,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-terra-wide-woodgrain",
+    "name": "Terra Wide Woodgrain Keychain",
+    "category": "keychains",
+    "description": "A broad rectangular tag combines a warm woodgrain face with a slim silver frame for a simple, natural look.",
+    "highlights": [
+      "Broad rectangular profile",
+      "Golden woodgrain finish",
+      "Silver frame and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "terra",
+      "wide",
+      "woodgrain"
+    ],
+    "colour": "#263647",
+    "price": 88,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-terra-rounded-woodgrain",
+    "name": "Terra Rounded Woodgrain Keychain",
+    "category": "keychains",
+    "description": "Warm woodgrain and softly rounded corners give this silver framed tag an inviting finish for everyday keys.",
+    "highlights": [
+      "Rounded rectangular tag",
+      "Warm woodgrain face",
+      "Silver link, border and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "terra",
+      "rounded",
+      "woodgrain"
+    ],
+    "colour": "#263647",
+    "price": 88,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-cork-arc-clip",
+    "name": "Cork Arc Clip Keychain",
+    "category": "keychains",
+    "description": "A textured cork finish loop contrasts with a polished silver clip and black inset, bringing a warm detail to everyday carry.",
+    "highlights": [
+      "Cork finish loop",
+      "Curved silver clip with black inset",
+      "Round split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "cork",
+      "arc",
+      "clip"
+    ],
+    "colour": "#263647",
+    "price": 88,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-woodgrain-arc-clip",
+    "name": "Woodgrain Arc Clip Keychain",
+    "category": "keychains",
+    "description": "A golden woodgrain finish loop pairs with a curved silver clip and black inset for a distinctive key accessory.",
+    "highlights": [
+      "Woodgrain finish loop",
+      "Curved silver clip with black inset",
+      "Round split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "woodgrain",
+      "arc",
+      "clip"
+    ],
+    "colour": "#263647",
+    "price": 88,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-cork-frame-clip",
+    "name": "Cork Frame Clip Keychain",
+    "category": "keychains",
+    "description": "A cork finish loop with a clean rectangular metal clip, twin visible fasteners and a silver split ring.",
+    "highlights": [
+      "Cork finish loop",
+      "Rectangular silver clip",
+      "Twin fastener detail and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "cork",
+      "frame",
+      "clip"
+    ],
+    "colour": "#263647",
+    "price": 88,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-orbit-round",
+    "name": "Orbit Round Keychain",
+    "category": "keychains",
+    "description": "A circular black face with a fine silver border creates a compact, timeless accessory for daily keys.",
+    "highlights": [
+      "Round black face",
+      "Slim silver border",
+      "Connecting loop and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "orbit",
+      "round"
+    ],
+    "colour": "#263647",
+    "price": 61,
+    "gstExtra": true
+  },
+  {
+    "id": "kc-terra-slim-woodgrain",
+    "name": "Terra Slim Woodgrain Keychain",
+    "category": "keychains",
+    "description": "An elongated woodgrain tag with a narrow silver frame offers a neat, understated addition to a gift set.",
+    "highlights": [
+      "Slim rectangular profile",
+      "Golden woodgrain finish",
+      "Silver frame and split ring"
+    ],
+    "keywords": [
+      "keychain",
+      "keyring",
+      "corporate gifts",
+      "terra",
+      "slim",
+      "woodgrain"
+    ],
+    "colour": "#263647",
+    "price": 88,
+    "gstExtra": true
   }
 ]
