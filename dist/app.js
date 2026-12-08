@@ -7,7 +7,7 @@ const money=amount=>'₹'+(Number.isInteger(amount)?wholeRupees:rupeesWithPaise)
 const category=id=>CATEGORIES.find(c=>c.id===id);
 const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>'Request price';
-const startingPrice=item=>item.price??null;
+const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price??null;
 const unitPrice=(p,size)=>p.sizePrices?.[size]??p.price;
 const sizedProduct=(p,size)=>p.sizePrices?{...p,price:unitPrice(p,size),regularPrice:Math.round(unitPrice(p,size)*120)/100}:p;
 const productNumber=p=>`<span class="product-number">Product ${esc(p.productNumber)}</span>`;
@@ -220,7 +220,7 @@ function categoryLink(params,view,id,label){
 function shopPage(params,view){
  const {collection,categories,selected,query,matching,budget,items}=view;
  const config=collectionData[collection];
- const hasSellingPrices=view.base.some(item=>item.price!=null);
+ const hasSellingPrices=view.base.some(item=>startingPrice(item)!==null);
  const priceLabel=hasSellingPrices?'Price':'Market guide';
  const title=query?`Looking for “${query}”`:selected?selected.name:config.title;
  const countLabel=items.length===1?'product':'products';

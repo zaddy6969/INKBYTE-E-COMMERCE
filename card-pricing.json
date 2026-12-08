@@ -1,10 +1,21 @@
 {
   "checkedAt": "2026-12-02",
-  "discountPercent": 10,
+  "discountPercent": 5,
   "gstPercent": 18,
   "sources": [
     "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards",
-    "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
+    "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card",
+    "https://printo.in/categories/business-cards/customizable-products/matte-visiting-cards",
+    "https://printo.in/categories/business-cards/customizable-products/glossy-visiting-cards",
+    "https://printo.in/categories/premiumfinish-business-cards/customizable-products/spot-uv-visiting-cards",
+    "https://printo.in/categories/business-cards/customizable-products/kraft-paper-visiting-cards",
+    "https://printo.in/categories/business-cards/customizable-products/textured-business-card",
+    "https://printo.in/categories/business-cards/customizable-products/custom-shape-business-card",
+    "https://printo.in/categories/business-cards/customizable-products/square-business-card",
+    "https://printo.in/categories/business-cards/customizable-products/qr-code-visiting-cards",
+    "https://printo.in/categories/premiumfinish-business-cards/customizable-products/gold-foil-visiting-cards",
+    "https://printo.in/categories/premiumfinish-business-cards/customizable-products/silver-foil-visiting-cards",
+    "https://printo.in/categories/business-cards/customizable-products/rounded-corner-business-card"
   ],
   "prices": [
     {
@@ -12,2352 +23,3245 @@
       "finish": "silky",
       "side": "front",
       "quantity": 100,
-      "total": 720
+      "total": 720,
+      "checkedAt": "2026-12-07",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 200,
-      "total": 1440
+      "total": 1440,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 300,
-      "total": 2372
+      "total": 2372,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 400,
-      "total": 3162
+      "total": 3162,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 500,
-      "total": 3422
+      "total": 3422,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 750,
-      "total": 4691
+      "total": 4691,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 1000,
-      "total": 6254
+      "total": 6254,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 1500,
-      "total": 8142
+      "total": 8142,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 2000,
-      "total": 10856
+      "total": 10856,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 3000,
-      "total": 17346
+      "total": 17346,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 4000,
-      "total": 23128
+      "total": 23128,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "front",
       "quantity": 5000,
-      "total": 28910
+      "total": 28910,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 100,
-      "total": 956
+      "total": 956,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 200,
-      "total": 1912
+      "total": 1912,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 300,
-      "total": 2620
+      "total": 2620,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 400,
-      "total": 3493
+      "total": 3493,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 500,
-      "total": 3894
+      "total": 3894,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 750,
-      "total": 5133
+      "total": 5133,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 1000,
-      "total": 6844
+      "total": 6844,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 1500,
-      "total": 9027
+      "total": 9027,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 2000,
-      "total": 12036
+      "total": 12036,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 3000,
-      "total": 17346
+      "total": 17346,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 4000,
-      "total": 23128
+      "total": 23128,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "silky",
       "side": "both",
       "quantity": 5000,
-      "total": 28910
+      "total": 28910,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 100,
-      "total": 779
+      "total": 779,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 200,
-      "total": 1558
+      "total": 1558,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 300,
-      "total": 2195
+      "total": 2195,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 400,
-      "total": 2926
+      "total": 2926,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 500,
-      "total": 3127
+      "total": 3127,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 750,
-      "total": 5133
+      "total": 5133,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 1000,
-      "total": 6844
+      "total": 6844,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 1500,
-      "total": 9027
+      "total": 9027,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 2000,
-      "total": 12036
+      "total": 12036,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 3000,
-      "total": 15576
+      "total": 15576,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 4000,
-      "total": 20768
+      "total": 20768,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "front",
       "quantity": 5000,
-      "total": 25960
+      "total": 25960,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 100,
-      "total": 1015
+      "total": 1015,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 200,
-      "total": 2030
+      "total": 2030,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 300,
-      "total": 2443
+      "total": 2443,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 400,
-      "total": 3257
+      "total": 3257,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 500,
-      "total": 3599
+      "total": 3599,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 750,
-      "total": 5753
+      "total": 5753,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 1000,
-      "total": 7670
+      "total": 7670,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 1500,
-      "total": 9912
+      "total": 9912,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 2000,
-      "total": 13216
+      "total": 13216,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 3000,
-      "total": 15576
+      "total": 15576,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 4000,
-      "total": 20768
+      "total": 20768,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "linen",
       "side": "both",
       "quantity": 5000,
-      "total": 25960
+      "total": 25960,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 100,
-      "total": 720
+      "total": 720,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 200,
-      "total": 1440
+      "total": 1440,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 300,
-      "total": 2372
+      "total": 2372,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 400,
-      "total": 3162
+      "total": 3162,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 500,
-      "total": 3481
+      "total": 3481,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 750,
-      "total": 5222
+      "total": 5222,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 1000,
-      "total": 6254
+      "total": 6254,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 1500,
-      "total": 8142
+      "total": 8142,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 2000,
-      "total": 10856
+      "total": 10856,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 3000,
-      "total": 17346
+      "total": 17346,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 4000,
-      "total": 23128
+      "total": 23128,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "front",
       "quantity": 5000,
-      "total": 28910
+      "total": 28910,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 100,
-      "total": 956
+      "total": 956,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 200,
-      "total": 1912
+      "total": 1912,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 300,
-      "total": 2620
+      "total": 2620,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 400,
-      "total": 3493
+      "total": 3493,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 500,
-      "total": 4012
+      "total": 4012,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 750,
-      "total": 6018
+      "total": 6018,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 1000,
-      "total": 7080
+      "total": 7080,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 1500,
-      "total": 9381
+      "total": 9381,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 2000,
-      "total": 12508
+      "total": 12508,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 3000,
-      "total": 17346
+      "total": 17346,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 4000,
-      "total": 23128
+      "total": 23128,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "velvet",
       "side": "both",
       "quantity": 5000,
-      "total": 28910
+      "total": 28910,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 100,
-      "total": 814
+      "total": 814,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 200,
-      "total": 1628
+      "total": 1628,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 300,
-      "total": 2301
+      "total": 2301,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 400,
-      "total": 3068
+      "total": 3068,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 500,
-      "total": 3363
+      "total": 3363,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 750,
-      "total": 4514
+      "total": 4514,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 1000,
-      "total": 6018
+      "total": 6018,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 1500,
-      "total": 10089
+      "total": 10089,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 2000,
-      "total": 13452
+      "total": 13452,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 3000,
-      "total": 16638
+      "total": 16638,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 4000,
-      "total": 22184
+      "total": 22184,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "front",
       "quantity": 5000,
-      "total": 27730
+      "total": 27730,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 100,
-      "total": 1050
+      "total": 1050,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 200,
-      "total": 2100
+      "total": 2100,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 300,
-      "total": 2549
+      "total": 2549,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 400,
-      "total": 3398
+      "total": 3398,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 500,
-      "total": 3776
+      "total": 3776,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 750,
-      "total": 4956
+      "total": 4956,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 1000,
-      "total": 6608
+      "total": 6608,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 1500,
-      "total": 10443
+      "total": 10443,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 2000,
-      "total": 13924
+      "total": 13924,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 3000,
-      "total": 16638
+      "total": 16638,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 4000,
-      "total": 22184
+      "total": 22184,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "lykam",
       "finish": "matte",
       "side": "both",
       "quantity": 5000,
-      "total": 27730
+      "total": 27730,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 100,
-      "total": 779
+      "total": 779,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 200,
-      "total": 1558
+      "total": 1558,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 300,
-      "total": 2195
+      "total": 2195,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 400,
-      "total": 2926
+      "total": 2926,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 500,
-      "total": 3127
+      "total": 3127,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 750,
-      "total": 5222
+      "total": 5222,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 1000,
-      "total": 6962
+      "total": 6962,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 1500,
-      "total": 9735
+      "total": 9735,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 2000,
-      "total": 12980
+      "total": 12980,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "front",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 100,
-      "total": 1015
+      "total": 1015,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 200,
-      "total": 2030
+      "total": 2030,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 300,
-      "total": 2549
+      "total": 2549,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 400,
-      "total": 3398
+      "total": 3398,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 500,
-      "total": 3717
+      "total": 3717,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 750,
-      "total": 6018
+      "total": 6018,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 1000,
-      "total": 8024
+      "total": 8024,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 1500,
-      "total": 10443
+      "total": 10443,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 2000,
-      "total": 13924
+      "total": 13924,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "silky",
       "side": "both",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 100,
-      "total": 779
+      "total": 779,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 200,
-      "total": 1558
+      "total": 1558,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 300,
-      "total": 2195
+      "total": 2195,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 400,
-      "total": 2926
+      "total": 2926,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 500,
-      "total": 3127
+      "total": 3127,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 750,
-      "total": 5222
+      "total": 5222,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 1000,
-      "total": 6962
+      "total": 6962,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 1500,
-      "total": 9735
+      "total": 9735,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 2000,
-      "total": 12980
+      "total": 12980,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "front",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 100,
-      "total": 1015
+      "total": 1015,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 200,
-      "total": 2030
+      "total": 2030,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 300,
-      "total": 2549
+      "total": 2549,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 400,
-      "total": 3398
+      "total": 3398,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 500,
-      "total": 3717
+      "total": 3717,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 750,
-      "total": 6018
+      "total": 6018,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 1000,
-      "total": 8024
+      "total": 8024,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 1500,
-      "total": 10443
+      "total": 10443,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 2000,
-      "total": 13924
+      "total": 13924,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "linen",
       "side": "both",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 100,
-      "total": 779
+      "total": 779,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 200,
-      "total": 1558
+      "total": 1558,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 300,
-      "total": 2195
+      "total": 2195,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 400,
-      "total": 2926
+      "total": 2926,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 500,
-      "total": 3127
+      "total": 3127,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 750,
-      "total": 5222
+      "total": 5222,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 1000,
-      "total": 6962
+      "total": 6962,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 1500,
-      "total": 9735
+      "total": 9735,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 2000,
-      "total": 12980
+      "total": 12980,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "front",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 100,
-      "total": 1015
+      "total": 1015,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 200,
-      "total": 2030
+      "total": 2030,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 300,
-      "total": 2549
+      "total": 2549,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 400,
-      "total": 3398
+      "total": 3398,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 500,
-      "total": 3717
+      "total": 3717,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 750,
-      "total": 6018
+      "total": 6018,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 1000,
-      "total": 8024
+      "total": 8024,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 1500,
-      "total": 10443
+      "total": 10443,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 2000,
-      "total": 13924
+      "total": 13924,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "velvet",
       "side": "both",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 100,
-      "total": 720
+      "total": 720,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 200,
-      "total": 1440
+      "total": 1440,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 300,
-      "total": 2336
+      "total": 2336,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 400,
-      "total": 3115
+      "total": 3115,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 500,
-      "total": 3599
+      "total": 3599,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 750,
-      "total": 4956
+      "total": 4956,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 1000,
-      "total": 6608
+      "total": 6608,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 1500,
-      "total": 8850
+      "total": 8850,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 2000,
-      "total": 11800
+      "total": 11800,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 3000,
-      "total": 17346
+      "total": 17346,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 4000,
-      "total": 23128
+      "total": 23128,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "front",
       "quantity": 5000,
-      "total": 28910
+      "total": 28910,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 100,
-      "total": 956
+      "total": 956,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 200,
-      "total": 1912
+      "total": 1912,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 300,
-      "total": 2726
+      "total": 2726,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 400,
-      "total": 3634
+      "total": 3634,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 500,
-      "total": 4189
+      "total": 4189,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 750,
-      "total": 5133
+      "total": 5133,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 1000,
-      "total": 6844
+      "total": 6844,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 1500,
-      "total": 9204
+      "total": 9204,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 2000,
-      "total": 12272
+      "total": 12272,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 3000,
-      "total": 17346
+      "total": 17346,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 4000,
-      "total": 23128
+      "total": 23128,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "art",
       "finish": "matte",
       "side": "both",
       "quantity": 5000,
-      "total": 28910
+      "total": 28910,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 100,
-      "total": 1003
+      "total": 1003,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 200,
-      "total": 2006
+      "total": 2006,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 300,
-      "total": 3115
+      "total": 3115,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 400,
-      "total": 4154
+      "total": 4154,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 500,
-      "total": 4720
+      "total": 4720,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 750,
-      "total": 6372
+      "total": 6372,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 1000,
-      "total": 8496
+      "total": 8496,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 1500,
-      "total": 11505
+      "total": 11505,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 2000,
-      "total": 15340
+      "total": 15340,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 3000,
-      "total": 20532
+      "total": 20532,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 4000,
-      "total": 27376
+      "total": 27376,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "front",
       "quantity": 5000,
-      "total": 34220
+      "total": 34220,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 100,
-      "total": 1121
+      "total": 1121,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 200,
-      "total": 2242
+      "total": 2242,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 300,
-      "total": 3469
+      "total": 3469,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 400,
-      "total": 4626
+      "total": 4626,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 500,
-      "total": 5310
+      "total": 5310,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 750,
-      "total": 7257
+      "total": 7257,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 1000,
-      "total": 9676
+      "total": 9676,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 1500,
-      "total": 13275
+      "total": 13275,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 2000,
-      "total": 17700
+      "total": 17700,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 3000,
-      "total": 31152
+      "total": 31152,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 4000,
-      "total": 41536
+      "total": 41536,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "silky",
       "side": "both",
       "quantity": 5000,
-      "total": 51920
+      "total": 51920,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 100,
-      "total": 1003
+      "total": 1003,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 200,
-      "total": 2006
+      "total": 2006,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 300,
-      "total": 3115
+      "total": 3115,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 400,
-      "total": 4154
+      "total": 4154,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 500,
-      "total": 4720
+      "total": 4720,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 750,
-      "total": 6372
+      "total": 6372,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 1000,
-      "total": 8496
+      "total": 8496,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 1500,
-      "total": 11505
+      "total": 11505,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 2000,
-      "total": 15340
+      "total": 15340,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 3000,
-      "total": 20532
+      "total": 20532,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 4000,
-      "total": 27376
+      "total": 27376,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "front",
       "quantity": 5000,
-      "total": 34220
+      "total": 34220,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 100,
-      "total": 1121
+      "total": 1121,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 200,
-      "total": 2242
+      "total": 2242,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 300,
-      "total": 3469
+      "total": 3469,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 400,
-      "total": 4626
+      "total": 4626,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 500,
-      "total": 5310
+      "total": 5310,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 750,
-      "total": 7257
+      "total": 7257,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 1000,
-      "total": 9676
+      "total": 9676,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 1500,
-      "total": 13275
+      "total": 13275,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 2000,
-      "total": 17700
+      "total": 17700,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 3000,
-      "total": 31152
+      "total": 31152,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 4000,
-      "total": 41536
+      "total": 41536,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "linen",
       "side": "both",
       "quantity": 5000,
-      "total": 51920
+      "total": 51920,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 100,
-      "total": 1003
+      "total": 1003,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 200,
-      "total": 2006
+      "total": 2006,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 300,
-      "total": 3115
+      "total": 3115,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 400,
-      "total": 4154
+      "total": 4154,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 500,
-      "total": 4720
+      "total": 4720,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 750,
-      "total": 6372
+      "total": 6372,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 1000,
-      "total": 8496
+      "total": 8496,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 1500,
-      "total": 11505
+      "total": 11505,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 2000,
-      "total": 15340
+      "total": 15340,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 3000,
-      "total": 20532
+      "total": 20532,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 4000,
-      "total": 27376
+      "total": 27376,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "front",
       "quantity": 5000,
-      "total": 34220
+      "total": 34220,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 100,
-      "total": 1121
+      "total": 1121,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 200,
-      "total": 2242
+      "total": 2242,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 300,
-      "total": 3469
+      "total": 3469,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 400,
-      "total": 4626
+      "total": 4626,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 500,
-      "total": 5310
+      "total": 5310,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 750,
-      "total": 7257
+      "total": 7257,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 1000,
-      "total": 9676
+      "total": 9676,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 1500,
-      "total": 13275
+      "total": 13275,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 2000,
-      "total": 17700
+      "total": 17700,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 3000,
-      "total": 31152
+      "total": 31152,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 4000,
-      "total": 41536
+      "total": 41536,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "velvet",
       "side": "both",
       "quantity": 5000,
-      "total": 51920
+      "total": 51920,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 100,
-      "total": 1074
+      "total": 1074,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 200,
-      "total": 2148
+      "total": 2148,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 300,
-      "total": 2974
+      "total": 2974,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 400,
-      "total": 3965
+      "total": 3965,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 500,
-      "total": 4484
+      "total": 4484,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 750,
-      "total": 6461
+      "total": 6461,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 1000,
-      "total": 8614
+      "total": 8614,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 1500,
-      "total": 11682
+      "total": 11682,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 2000,
-      "total": 15576
+      "total": 15576,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 3000,
-      "total": 19116
+      "total": 19116,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 4000,
-      "total": 25488
+      "total": 25488,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "front",
       "quantity": 5000,
-      "total": 31860
+      "total": 31860,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 100,
-      "total": 1133
+      "total": 1133,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 200,
-      "total": 2266
+      "total": 2266,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 300,
-      "total": 3151
+      "total": 3151,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 400,
-      "total": 4201
+      "total": 4201,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 500,
-      "total": 4897
+      "total": 4897,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 750,
-      "total": 7700
+      "total": 7700,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 1000,
-      "total": 10266
+      "total": 10266,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 1500,
-      "total": 12567
+      "total": 12567,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 2000,
-      "total": 16756
+      "total": 16756,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 3000,
-      "total": 22656
+      "total": 22656,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 4000,
-      "total": 30208
+      "total": 30208,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "app",
       "finish": "matte",
       "side": "both",
       "quantity": 5000,
-      "total": 37760
+      "total": 37760,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/premium-laminated-cards"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 100,
-      "total": 661
+      "total": 661,
+      "checkedAt": "2026-12-08",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 200,
-      "total": 1298
+      "total": 1298,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 300,
-      "total": 1947
+      "total": 1947,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 400,
-      "total": 2596
+      "total": 2596,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 500,
-      "total": 3009
+      "total": 3009,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 750,
-      "total": 4514
+      "total": 4514,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 1000,
-      "total": 5900
+      "total": 5900,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 1500,
-      "total": 8850
+      "total": 8850,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 2000,
-      "total": 11800
+      "total": 11800,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 3000,
-      "total": 15930
+      "total": 15930,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 4000,
-      "total": 21240
+      "total": 21240,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "front",
       "quantity": 5000,
-      "total": 26550
+      "total": 26550,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 100,
-      "total": 802
+      "total": 802,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 200,
-      "total": 1581
+      "total": 1581,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 300,
-      "total": 2372
+      "total": 2372,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 400,
-      "total": 3162
+      "total": 3162,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 500,
-      "total": 3776
+      "total": 3776,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 750,
-      "total": 5664
+      "total": 5664,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 1000,
-      "total": 7198
+      "total": 7198,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 1500,
-      "total": 10797
+      "total": 10797,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 2000,
-      "total": 14396
+      "total": 14396,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 3000,
-      "total": 20178
+      "total": 20178,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 4000,
-      "total": 26904
+      "total": 26904,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "straight",
       "side": "both",
       "quantity": 5000,
-      "total": 33630
+      "total": 33630,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 100,
-      "total": 661
+      "total": 661,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 200,
-      "total": 1274
+      "total": 1274,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 300,
-      "total": 1912
+      "total": 1912,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 400,
-      "total": 2549
+      "total": 2549,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 500,
-      "total": 3068
+      "total": 3068,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 750,
-      "total": 4602
+      "total": 4602,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 1000,
-      "total": 5782
+      "total": 5782,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 1500,
-      "total": 8673
+      "total": 8673,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 2000,
-      "total": 11564
+      "total": 11564,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 3000,
-      "total": 16284
+      "total": 16284,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 4000,
-      "total": 21712
+      "total": 21712,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "front",
       "quantity": 5000,
-      "total": 27140
+      "total": 27140,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 100,
-      "total": 791
+      "total": 791,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 200,
-      "total": 1510
+      "total": 1510,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 300,
-      "total": 2266
+      "total": 2266,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 400,
-      "total": 3021
+      "total": 3021,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 500,
-      "total": 3658
+      "total": 3658,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 750,
-      "total": 5487
+      "total": 5487,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 1000,
-      "total": 6962
+      "total": 6962,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 1500,
-      "total": 10443
+      "total": 10443,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 2000,
-      "total": 13924
+      "total": 13924,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 3000,
-      "total": 19824
+      "total": 19824,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 4000,
-      "total": 26432
+      "total": 26432,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
     },
     {
       "material": "plastic",
       "finish": "round",
       "side": "both",
       "quantity": 5000,
-      "total": 33040
+      "total": 33040,
+      "checkedAt": "2026-12-02",
+      "source": "https://printo.in/categories/business-cards/customizable-products/non-tearable-business-card"
+    },
+    {
+      "material": "standardstock",
+      "finish": "standardmatte",
+      "side": "front",
+      "quantity": 100,
+      "total": 319,
+      "source": "https://printo.in/categories/business-cards/customizable-products/matte-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "standardstock",
+      "finish": "standardmatte",
+      "side": "both",
+      "quantity": 100,
+      "total": 460,
+      "source": "https://printo.in/categories/business-cards/customizable-products/matte-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "glossystock",
+      "finish": "gloss",
+      "side": "front",
+      "quantity": 100,
+      "total": 319,
+      "source": "https://printo.in/categories/business-cards/customizable-products/glossy-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "glossystock",
+      "finish": "gloss",
+      "side": "both",
+      "quantity": 100,
+      "total": 460,
+      "source": "https://printo.in/categories/business-cards/customizable-products/glossy-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "doublestock",
+      "finish": "standardmatte",
+      "side": "both",
+      "quantity": 100,
+      "total": 460,
+      "source": "https://printo.in/categories/business-cards/customizable-products/matte-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "doublestock",
+      "finish": "gloss",
+      "side": "both",
+      "quantity": 100,
+      "total": 460,
+      "source": "https://printo.in/categories/business-cards/customizable-products/glossy-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "spotuvstock",
+      "finish": "spotuv",
+      "side": "front",
+      "quantity": 100,
+      "total": 1180,
+      "source": "https://printo.in/categories/premiumfinish-business-cards/customizable-products/spot-uv-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "spotuvstock",
+      "finish": "spotuv",
+      "side": "both",
+      "quantity": 100,
+      "total": 2230,
+      "source": "https://printo.in/categories/premiumfinish-business-cards/customizable-products/spot-uv-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "kraftstock",
+      "finish": "natural",
+      "side": "front",
+      "quantity": 100,
+      "total": 590,
+      "source": "https://printo.in/categories/business-cards/customizable-products/kraft-paper-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "kraftstock",
+      "finish": "natural",
+      "side": "both",
+      "quantity": 100,
+      "total": 732,
+      "source": "https://printo.in/categories/business-cards/customizable-products/kraft-paper-visiting-cards",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "texturedstock",
+      "finish": "texture",
+      "side": "front",
+      "quantity": 100,
+      "total": 543,
+      "source": "https://printo.in/categories/business-cards/customizable-products/textured-business-card",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "texturedstock",
+      "finish": "texture",
+      "side": "both",
+      "quantity": 100,
+      "total": 673,
+      "source": "https://printo.in/categories/business-cards/customizable-products/textured-business-card",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "customshapestock",
+      "finish": "customshape",
+      "side": "front",
+      "quantity": 100,
+      "total": 1900,
+      "source": "https://printo.in/categories/business-cards/customizable-products/custom-shape-business-card",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "customshapestock",
+      "finish": "customshape",
+      "side": "both",
+      "quantity": 100,
+      "total": 2041,
+      "source": "https://printo.in/categories/business-cards/customizable-products/custom-shape-business-card",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "squarestock",
+      "finish": "plain",
+      "side": "front",
+      "quantity": 100,
+      "total": 342,
+      "source": "https://printo.in/categories/business-cards/customizable-products/square-business-card",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "squarestock",
+      "finish": "plain",
+      "side": "both",
+      "quantity": 100,
+      "total": 437,
+      "source": "https://printo.in/categories/business-cards/customizable-products/square-business-card",
+      "checkedAt": "2026-12-07"
+    },
+    {
+      "material": "qrstock",
+      "finish": "plain",
+      "side": "front",
+      "quantity": 100,
+      "total": 236,
+      "source": "https://printo.in/categories/business-cards/customizable-products/qr-code-visiting-cards",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "qrstock",
+      "finish": "plain",
+      "side": "both",
+      "quantity": 100,
+      "total": 307,
+      "source": "https://printo.in/categories/business-cards/customizable-products/qr-code-visiting-cards",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "foilstock",
+      "finish": "goldfoil",
+      "side": "front",
+      "quantity": 100,
+      "total": 1369,
+      "source": "https://printo.in/categories/premiumfinish-business-cards/customizable-products/gold-foil-visiting-cards",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "foilstock",
+      "finish": "goldfoil",
+      "side": "both",
+      "quantity": 100,
+      "total": 2395,
+      "source": "https://printo.in/categories/premiumfinish-business-cards/customizable-products/gold-foil-visiting-cards",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "foilstock",
+      "finish": "silverfoil",
+      "side": "front",
+      "quantity": 100,
+      "total": 1369,
+      "source": "https://printo.in/categories/premiumfinish-business-cards/customizable-products/silver-foil-visiting-cards",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "foilstock",
+      "finish": "silverfoil",
+      "side": "both",
+      "quantity": 100,
+      "total": 2395,
+      "source": "https://printo.in/categories/premiumfinish-business-cards/customizable-products/silver-foil-visiting-cards",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "roundedpaperstock",
+      "finish": "plain",
+      "side": "front",
+      "quantity": 100,
+      "total": 437,
+      "source": "https://printo.in/categories/business-cards/customizable-products/rounded-corner-business-card",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "material": "roundedpaperstock",
+      "finish": "plain",
+      "side": "both",
+      "quantity": 100,
+      "total": 590,
+      "source": "https://printo.in/categories/business-cards/customizable-products/rounded-corner-business-card",
+      "checkedAt": "2026-12-08"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-08",
+  "unmatchedTypes": {
+    "relief": "No like-for-like embossed/debossed Printo rate verified.",
+    "acrylic": "Printo transparent plastic is not equivalent to rigid acrylic."
+  }
 }

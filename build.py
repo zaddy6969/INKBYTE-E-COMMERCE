@@ -113,6 +113,20 @@ for sheet in gallery_manifest['sheets']:
         if len(gallery) >= 4:
             raise ValueError(f'Too many gallery images for {product_id}; use up to four')
         gallery.append({'sheet': key, 'index': index, 'label': label})
+# Finished visiting-card samples replace all old blank catalogue/gallery views.
+card_samples = json.loads((ROOT / 'card-samples.json').read_text())['samples']
+for product_id, sample in card_samples.items():
+    item = products[product_id]
+    if not item.get('cardType'):
+        raise ValueError(f'Card sample assigned to non-card product: {product_id}')
+    source = (DIST / sample['src']).resolve()
+    if not source.is_relative_to(DIST.resolve()) or not source.is_file():
+        raise FileNotFoundError(sample['src'])
+    key = 'finished-card-' + product_id
+    photo_sheets[key] = {**{k: sample[k] for k in ('src', 'width', 'height')}, 'columns': 1, 'rows': 1}
+    item['photo'] = {'sheet': key, 'index': 0}
+    item['gallery'] = [{**item['photo'], 'label': 'Finished sample · front & back'}]
+    item['cardSample'] = {k: v for k, v in sample.items() if k not in ('src', 'width', 'height')}
 # Retire listings without reusing their product numbers or moving atlas tiles.
 retired = set(json.loads((ROOT / 'retired-products.json').read_text()))
 if retired - products.keys():

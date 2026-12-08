@@ -1216,7 +1216,8 @@
         "market_price": "150–500",
         "our_price": null
       },
-      "cardType": "standard"
+      "cardType": "standard",
+      "description": "Explore a finished sample featuring Dr Mohan, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p33",
@@ -1234,7 +1235,8 @@
         "market_price": "200-600",
         "our_price": null
       },
-      "cardType": "glossy"
+      "cardType": "glossy",
+      "description": "Explore a finished sample featuring Dr Zubair, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p34",
@@ -1252,7 +1254,8 @@
         "market_price": "200-700",
         "our_price": null
       },
-      "cardType": "double"
+      "cardType": "double",
+      "description": "Explore a finished sample featuring Dr Rakesh, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p35",
@@ -1271,8 +1274,7 @@
         "our_price": null
       },
       "cardType": "laminated",
-      "price": 549.15,
-      "description": "Choose a paper stock, a tactile finish and your print sides. Design a 3.5 × 2 inch card around your brand, starting at 100 cards."
+      "description": "Explore a finished sample featuring Ananya Sharma, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p36",
@@ -1290,7 +1292,8 @@
         "market_price": "400-1500",
         "our_price": null
       },
-      "cardType": "spotuv"
+      "cardType": "spotuv",
+      "description": "Explore a finished sample featuring Arjun Mehta, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p37",
@@ -1308,7 +1311,8 @@
         "market_price": "700-2500",
         "our_price": null
       },
-      "cardType": "relief"
+      "cardType": "relief",
+      "description": "Explore a finished sample featuring Kavya Rao, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p38",
@@ -1326,7 +1330,8 @@
         "market_price": "300-1200",
         "our_price": null
       },
-      "cardType": "kraft"
+      "cardType": "kraft",
+      "description": "Explore a finished sample featuring Neha Patel, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p39",
@@ -1344,7 +1349,8 @@
         "market_price": "500-2500",
         "our_price": null
       },
-      "cardType": "textured"
+      "cardType": "textured",
+      "description": "Explore a finished sample featuring Dr Aisha, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p40",
@@ -1362,7 +1368,8 @@
         "market_price": "1500-6000",
         "our_price": null
       },
-      "cardType": "acrylic"
+      "cardType": "acrylic",
+      "description": "Explore a finished sample featuring Rahul Verma, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p41",
@@ -1381,8 +1388,7 @@
         "our_price": null
       },
       "cardType": "plastic",
-      "price": 504.15,
-      "description": "200-micron plastic visiting cards with water-resistant, tear-resistant construction. Choose straight edges or 6 mm rounded corners, with printing on one or both sides."
+      "description": "Explore a finished sample featuring Priya Nair, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p42",
@@ -1400,7 +1406,8 @@
         "market_price": "500-2500",
         "our_price": null
       },
-      "cardType": "customshape"
+      "cardType": "customshape",
+      "description": "Explore a finished sample featuring Vikram Singh, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p43",
@@ -1418,7 +1425,8 @@
         "market_price": "300-1200",
         "our_price": null
       },
-      "cardType": "square"
+      "cardType": "square",
+      "description": "Explore a finished sample featuring Meera Shah, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p44",
@@ -1436,7 +1444,8 @@
         "market_price": "200-800",
         "our_price": null
       },
-      "cardType": "qr"
+      "cardType": "qr",
+      "description": "Explore a finished sample featuring Rohan Kumar, then personalise your card with your own name, business and contact details. Choose your print sides, finish and quantity; final artwork is approved before printing."
     },
     {
       "id": "p46",
