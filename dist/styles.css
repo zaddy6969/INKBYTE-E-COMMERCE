@@ -330,3 +330,19 @@ body.image-viewer-open{overflow:hidden}
 /* The sticky search sits inside the normal anchor offset. Exclude that offset
    while editing so the browser does not scroll the caret below the header. */
 html:has(.search-form:focus-within){scroll-padding-top:0;scroll-behavior:auto}
+
+/* A shared, light frame for every product image and thumbnail. */
+:root{--product-radius:12px;--product-border:1px solid #e8e5df;--product-backdrop:#ead3bc}
+.product-card{border:var(--product-border);border-radius:var(--product-radius)}
+.product-media,.product-photo,.cart-item-art,.gallery-thumbnail,.gallery-thumbnail-image,.image-viewer,.image-viewer .detail-art{border-radius:var(--product-radius)}
+.product-gallery{width:min(100%,max(240px,calc(100svh - 300px)),620px);margin-inline:auto}
+.product-gallery .detail-art{width:100%;height:auto;min-height:0;aspect-ratio:1;border:var(--product-border);border-radius:var(--product-radius);background:var(--product-backdrop)}
+.product-media .product-photo,.product-gallery .detail-artwork .product-photo,.image-viewer .product-photo,.gallery-thumbnail .product-photo{background:var(--product-backdrop)}
+.gallery-thumbnail{border-width:1px;padding:2px;box-shadow:none}
+.gallery-thumbnail.active{border-color:var(--blue);background:white}
+.gallery-thumbnail-image{border-radius:var(--product-radius)}
+.gallery-thumbnail>span:last-child{padding-top:7px}
+.gallery-enlarge-hint{padding:6px 12px;font-size:12px;border:1px solid #e8e5df;box-shadow:none}
+.image-viewer .detail-art{width:min(100%,max(180px,calc(100dvh - 200px)));height:auto;aspect-ratio:1;max-height:none;margin-inline:auto;border:var(--product-border)}
+.search-product .product-photo{border-radius:var(--product-radius)}
+@media(max-width:640px){.product-gallery{width:min(100%,max(240px,calc(100svh - 260px)))}.image-viewer .detail-art{width:min(100%,max(180px,calc(100dvh - 180px)))}}

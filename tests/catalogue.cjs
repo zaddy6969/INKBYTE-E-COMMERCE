@@ -3,7 +3,7 @@ process.chdir(require('path').resolve(__dirname,'..'));
 const html=fs.readFileSync('dist/index.html','utf8');
 const data=JSON.parse(html.match(/window.INKBYTE=(.*);<\/script>/)[1]);
 const retired=JSON.parse(fs.readFileSync('retired-products.json'));
-assert.equal(data.products.length,218);
+assert.equal(data.products.length,219);
 assert(data.products.every(p=>!retired.includes(p.id)&&!/[\u2010-\u2015-]/.test(p.name)));
 for(const p of data.products){
  assert(fs.existsSync('dist/'+p.photo.thumbnail),p.id);
@@ -35,8 +35,8 @@ for(const query of ['collection=all','collection=all&page=8','collection=corpora
  const links=Array.from(result.matchAll(/aria-label="Customise [^"]*"/g),m=>m[0]);
  assert.equal(new Set(links).size,view.items.length);
  if(query.startsWith('collection=all')&&!query.includes('q=')&&!query.includes('budget=')){
-  assert.equal(links.length,218);
-  assert.equal((result.match(/loading="lazy"/g)||[]).length,215);
+  assert.equal(links.length,219);
+  assert.equal((result.match(/loading="lazy"/g)||[]).length,216);
  }
 }
 assert(!vm.runInContext('shopPath(new URLSearchParams("page=8&collection=all"),{category:"mugs"})',ctx).includes('page='));
@@ -44,4 +44,12 @@ assert(vm.runInContext('searchProducts(PRODUCTS,"tshirt").length',ctx)>0);
 assert(vm.runInContext('searchProducts(PRODUCTS,"t-shirt").length',ctx)>0);
 assert.equal(vm.runInContext('searchProducts(PRODUCTS,"INK-193")[0].id',ctx),'dw-black-flip-spout-travel-tumbler');
 for(const f of ['app.js','styles.css','cards.js','artwork.js'])assert(html.includes(f+'?v='));
-console.log('PASS: 218 product pages, retired routes and saved items, dash-free names, thumbnail/gallery files, continuous scrolling, filters, search and asset versions.');
+console.log('PASS: 219 product pages, retired routes and saved items, dash-free names, thumbnail/gallery files, continuous scrolling, filters, search and asset versions.');
+
+// A newly added product must also render and total correctly in the cart.
+vm.runInContext("cart=[{id:'dw-white-flip-spout-travel-tumbler',qty:2}]",ctx);
+const cartHtml=vm.runInContext('cartPage()',ctx);
+assert(cartHtml.includes('Metro Flip Spout Tumbler White'));
+const totals=vm.runInContext('cartPrices()',ctx);
+assert.equal(totals.subtotal,1178);assert.equal(totals.gst,212.04);assert.equal(totals.total,1390.04);
+console.log('PASS: white tumbler cart rendering, quantity totals and GST.');

@@ -3165,5 +3165,29 @@
     "colour": "#263647",
     "price": 88,
     "gstExtra": true
+  },
+  {
+    "id": "dw-white-flip-spout-travel-tumbler",
+    "name": "Metro Flip Spout Tumbler White",
+    "category": "tumblers",
+    "description": "A white travel tumbler with a sculpted body, carry handle and flip drinking spout. Personalise it with your brand for everyday use or corporate gifting.",
+    "highlights": [
+      "Capacity: 900 ml",
+      "White finish with silver coloured rim",
+      "Carry handle and flip drinking spout",
+      "Removable lid for access and cleaning"
+    ],
+    "keywords": [
+      "white",
+      "travel",
+      "carry handle",
+      "flip spout",
+      "drinkware",
+      "corporate gifts"
+    ],
+    "colour": "#f4f2ed",
+    "price": 589,
+    "capacity": "900 ml",
+    "gstExtra": true
   }
 ]
