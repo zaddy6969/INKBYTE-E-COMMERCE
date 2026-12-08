@@ -37,7 +37,7 @@ function shopUrl(collection='all',cat=''){return '/shop?'+new URLSearchParams({c
 function toast(message,href='',label=''){clearTimeout(toastTimer);const el=$('#toast');el.innerHTML=`<span>${esc(message)}</span>${href?`<a href="#${esc(href)}">${esc(label)}</a>`:''}`;el.classList.add('show');toastTimer=setTimeout(()=>el.classList.remove('show'),4500)}
 function brand(){return `<a class="brand" href="#/" aria-label="Inkbyte home"><span class="brand-logo"><img src="assets/inkbyte-logo.png" alt="Inkbyte" width="760" height="205"></span></a>`}
 function navLinks(){return [['Home','/'],['All products',shopUrl()],['Corporate gifts',shopUrl('corporate')],['Print & stationery',shopUrl('printing')],['Visiting cards','/product/p35'],['Clothing & bags',shopUrl('apparel')],['Wedding invitations',shopUrl('wedding')],['Gift hampers',shopUrl('hampers')]]}
-function searchForm(extra=''){return `<form class="search-form ${extra}" role="search"><input name="q" type="search" autocomplete="off" placeholder="Search gifts, print, and a little inspiration…" aria-label="Search products" maxlength="100"><button aria-label="Submit product search" type="submit">${icon('search')}</button></form>`}
+function searchForm(extra=''){const id=`search-suggestions-${++searchSequence}`;return `<form class="search-form ${extra}" role="search" autocomplete="off"><input name="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}" autocomplete="off" enterkeyhint="search" placeholder="Search products, categories or codes…" aria-label="Search products" maxlength="100"><button class="search-clear" type="button" aria-label="Clear search" hidden>×</button><button aria-label="Submit product search" type="submit">${icon('search')}</button><div class="search-dropdown" id="${id}" role="listbox" aria-label="Product search suggestions" hidden></div><span class="search-status sr-only" role="status" aria-live="polite"></span></form>`}
 function renderShell(){
  $('#header').innerHTML=`<div class="top-strip"><div class="wrap"><span>${icon('spark')} Your ideas. Printed, personalised & thoughtfully packed.</span><span class="top-right">A little detail. A lasting impression.</span></div></div><header class="site-header"><div class="wrap header-main"><button class="icon-btn mobile-menu-button" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">${icon('menu')}</button>${brand()}${searchForm()}<div class="header-actions"><a class="contact-short" href="#/contact">${icon('chat')} Let’s talk</a><button class="icon-btn mobile-menu-button" data-action="search-menu" aria-label="Open product search">${icon('search')}</button><a class="icon-btn" href="#/saved" aria-label="Saved products">${icon('heart')}<span class="counter saved-counter hidden"></span></a><a class="icon-btn" href="#/cart" aria-label="Shopping cart">${icon('bag')}<span class="counter cart-counter hidden"></span></a></div></div><div class="nav-row"><nav class="wrap desktop-nav" aria-label="Main navigation">${navLinks().map(([name,url])=>`<a href="#${url}">${name}</a>`).join('')}<a class="quote-link" href="#/quote">Bulk order? Get a quote ${icon('up')}</a></nav></div></header>`;
  $('#footer').innerHTML=`<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="footer-brand">${brand()}<p>Thoughtful products for the names, brands and moments that matter.</p><a class="link" href="#/about">A little about us ${icon('arrow')}</a></div><div class="footer-column"><strong>Find your thing</strong><a href="#${shopUrl('corporate')}">Corporate gifts</a><a href="#${shopUrl('printing')}">Print & stationery</a><a href="#${shopUrl('apparel')}">Clothing & bags</a><a href="#${shopUrl('wedding')}">Wedding invitations</a><a href="#${shopUrl('hampers')}">Gift hampers</a></div><div class="footer-column"><strong>Here to help</strong><a href="#/help">Frequently asked questions</a><a href="#/help?topic=artwork">Artwork & personalisation</a><a href="#/help?topic=delivery">Delivery & pricing</a><a href="#/contact">Contact us</a><a href="#/saved">Your saved products</a></div><div class="footer-column"><strong>Talk to INKBYTE</strong><a href="https://wa.me/919606796764" target="_blank" rel="noopener">WhatsApp +91 96067 96764</a><a href="tel:+919606796764">Call +91 96067 96764</a><a href="#/quote">Plan a bulk order ${icon('up')}</a><a href="#/contact">Start a conversation ${icon('up')}</a><a href="#/request">Your saved quotation</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} INKBYTE. Made for your ideas.</span><div class="footer-meta"><span>INR ₹</span><span>Illustrative product imagery</span><span class="preview-chip"><i></i> Personalised gifts & print</span></div></div></div></footer>`;
@@ -160,16 +160,105 @@ function withinBudget(items,budget){
   return price!==null&&(budget==='1000+'?price>=1000:price<=Number(budget));
  });
 }
-function searchProducts(items,query){
- if(!query)return items;
- const synonyms={business:'visiting',diary:'notebook',diaries:'notebook',bottles:'bottle',tshirts:'t shirt',tshirt:'t shirt',tees:'t shirt',weddings:'wedding',hamper:'gift',hampers:'gift',cup:'mug',cups:'mug',pens:'pen',notepad:'notebook'};
- const words=query.toLowerCase().replace(/[,&\u2010-\u2015]/g,' ').split(/\s+/).filter(Boolean);
- return items.filter(item=>{
-  const aliases=item.category==='corporate-hampers'?'diary notebook kit welcome onboarding':'';
-  const haystack=[item.productNumber,item.name,category(item.category).name,item.division,item.art,...(item.keywords||[]),aliases].join(' ').toLowerCase();
-  return words.every(word=>haystack.includes(word)||haystack.includes(word.replace(/-/g,' '))||haystack.includes(synonyms[word]||word));
- });
+// Search is local: typing only updates this overlay, never the route or page focus.
+const SEARCH_ALIASES={business:'visiting',diary:'notebook',diaries:'notebook',notebooks:'notebook',notepad:'notebook',bottles:'bottle',cups:'mug',cup:'mug',mugs:'mug',pens:'pen',hampers:'hamper',tumblers:'tumbler',keychains:'keychain',cards:'card',tees:'tshirt',shirts:'tshirt',weddings:'wedding'};
+function searchText(value){return String(value||'').toLowerCase().replace(/t[\s-]*shirts?\b/g,'tshirt').replace(/key[\s-]+chains?\b/g,'keychain').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).map(w=>SEARCH_ALIASES[w]||w).join(' ')}
+function searchTokens(value){return searchText(value).split(' ').filter(Boolean)}
+// One edit or adjacent transposition, only for words of at least four letters.
+function nearbySearchWord(a,b){
+ if(a.length<4||b.length<4||/\d/.test(a+b)||Math.abs(a.length-b.length)>1)return false;
+ if(a.length===b.length){const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);return diff.length===1||diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]]}
+ if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,skips=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{if(++skips>1)return false;j++}}return true;
 }
+const SEARCH_INDEX=new Map(PRODUCTS.map(item=>{
+ const name=searchText(item.name),group=searchText(category(item.category).name);
+ const aliases=item.category==='corporate-hampers'?'diary notebook kit welcome onboarding gift hamper':'';
+ return [item.id,{name,group,words:searchTokens([item.productNumber,item.name,group,item.division,...(item.keywords||[]),...(item.highlights||[]),aliases].join(' ')),code:item.productNumber.toLowerCase().replace(/[^a-z0-9]/g,'')}];
+}));
+function rankedSearch(items,query){
+ const normalized=searchText(query),words=searchTokens(query),code=normalized.replace(/ /g,'');
+ if(!words.length)return {items,fuzzy:false};
+ const score=(item,fuzzy)=>{
+  const entry=SEARCH_INDEX.get(item.id);
+  if(entry.code===code||/^\d+$/.test(code)&&entry.code===`ink${code}`)return 1000;
+  // Product codes must never resolve to a different item through spelling correction.
+  if(/^ink\d+$/.test(code))return 0;
+  let total=0;
+  for(const word of words){
+   if(entry.words.includes(word))total+=20;
+   else if(entry.words.some(w=>w.startsWith(word)))total+=10;
+   else if(fuzzy&&entry.words.some(w=>nearbySearchWord(word,w)))total+=2;
+   else return 0;
+  }
+  return total+(entry.name===normalized?100:entry.name.startsWith(normalized)?40:entry.name.includes(normalized)?25:0)+(entry.group===normalized?15:0);
+ };
+ const rank=fuzzy=>items.map(item=>({item,score:score(item,fuzzy)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.item);
+ const exact=rank(false);return exact.length?{items:exact,fuzzy:false}:{items:rank(true),fuzzy:true};
+}
+function searchProducts(items,query){return rankedSearch(items,query).items}
+function searchDestination(query){return '/shop?'+new URLSearchParams({collection:'all',...(query.trim()?{q:query.trim()}:{})})}
+let searchSequence=0;
+function closeSearch(form){
+ const forms=form?[form]:$$('.search-form');
+ forms.forEach(f=>{f.querySelector('.search-dropdown').hidden=true;const input=f.querySelector('input');input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');f.dataset.activeOption='-1'});
+}
+function recentSearches(){const values=readStore('searches',[]);return Array.isArray(values)?values.filter(q=>typeof q==='string'&&q.length<=100).slice(0,5):[]}
+function rememberSearch(query){const q=query.trim().slice(0,100);if(q)writeStore('searches',[q,...recentSearches().filter(x=>x.toLowerCase()!==q.toLowerCase())].slice(0,5))}
+function showSearch(input){
+ const form=input.closest('.search-form'),panel=form.querySelector('.search-dropdown'),query=input.value.trim();
+ $$('.search-form').filter(f=>f!==form).forEach(closeSearch);
+ const result=rankedSearch(PRODUCTS,query),matches=result.items;
+ let optionIndex=0;
+ const option=(url,body,extra='')=>`<a id="${panel.id}-${optionIndex++}" class="search-option ${extra}" role="option" aria-selected="false" tabindex="-1" href="#${esc(url)}">${body}</a>`;
+ const heading=text=>`<div class="search-section" role="presentation">${text}</div>`;
+ let html='';
+ if(!query){
+  const recent=recentSearches();
+  if(recent.length)html+=heading('Recent searches')+recent.slice(0,3).map(q=>option(searchDestination(q),`${icon('search')}<span>${esc(q)}</span>`)).join('');
+  html+=heading('Explore the collection')+['Visiting cards','Bottles','Keychains','Gift hampers'].map(q=>option(searchDestination(q),`${icon('search')}<span>${q}</span>`)).join('');
+ }else{
+  const groups=CATEGORIES.filter(c=>matches.some(p=>p.category===c.id)).slice(0,3);
+  if(groups.length)html+=heading('Matching categories')+groups.map(c=>option('/shop?'+new URLSearchParams({collection:'all',category:c.id}),`<span>${esc(c.name)}</span><small>Browse category</small>`)).join('');
+ }
+ const picks=query?matches.slice(0,5):PRODUCTS.filter(p=>p.featured).slice(0,3);
+ if(picks.length){
+  html+=heading(query?(result.fuzzy?'Closest matches':'Products'):'Selected for you');
+  html+=picks.map(p=>{const price=startingPrice(p);return option('/product/'+p.id,`${productImage(p,{eager:true})}<span class="search-product-text"><strong>${esc(p.name)}</strong><small>${esc(p.productNumber)} · ${esc(category(p.category).name)}</small><span class="search-price">${price==null?'Request price':money(price)+(p.cardType?' / 100 cards · incl. GST':' / item')}</span></span>`,'search-product')}).join('');
+ }else if(query){html+=`<div class="search-empty" role="presentation"><strong>No matching products</strong><span>Try a product name, category or code such as INK 193.</span></div>`;html+=heading('Explore instead')+['Visiting cards','Bottles','Keychains'].map(q=>option(searchDestination(q),`${icon('search')}<span>${q}</span>`)).join('')}
+ if(query&&matches.length)html+=option(searchDestination(query),`<strong>See all ${matches.length} results</strong>${icon('arrow')}`,'search-all');
+ panel.innerHTML=html;panel.hidden=false;panel.scrollTop=0;form.dataset.activeOption='-1';input.removeAttribute('aria-activedescendant');input.setAttribute('aria-expanded','true');form.querySelector('.search-clear').hidden=!input.value;
+ form.querySelector('.search-status').textContent=query?`${matches.length} ${result.fuzzy&&matches.length?'close ':''}matches. Use up and down arrows to explore suggestions.`:'Search suggestions available. Use up and down arrows to explore.';
+}
+function selectSearchOption(input,index){
+ const form=input.closest('.search-form'),panel=form.querySelector('.search-dropdown'),options=Array.from(panel.querySelectorAll('[role="option"]'));
+ if(!options.length)return;
+ index=(index+options.length)%options.length;
+ options.forEach((option,i)=>option.setAttribute('aria-selected',String(i===index)));
+ form.dataset.activeOption=String(index);input.setAttribute('aria-activedescendant',options[index].id);
+ // Scroll only the dropdown, never scrollIntoView (which also moves the document).
+ const chosen=options[index],top=chosen.offsetTop,bottom=top+chosen.offsetHeight;
+ if(top<panel.scrollTop)panel.scrollTop=top;
+ else if(bottom>panel.scrollTop+panel.clientHeight)panel.scrollTop=bottom-panel.clientHeight;
+}
+document.addEventListener('focusin',e=>{if(e.target.matches('.search-form input'))showSearch(e.target)});
+document.addEventListener('input',e=>{if(e.target.matches('.search-form input')&&!e.isComposing)showSearch(e.target)});
+document.addEventListener('compositionend',e=>{if(e.target.matches('.search-form input'))showSearch(e.target)});
+document.addEventListener('focusout',e=>{const form=e.target.closest('.search-form');if(form&&!form.contains(e.relatedTarget))closeSearch(form)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search-form'))closeSearch();else if(e.target.closest('.search-option')&&e.pointerType==='mouse')e.preventDefault()});
+document.addEventListener('click',e=>{
+ const clear=e.target.closest('.search-clear');
+ if(clear){const input=clear.closest('form').querySelector('input');input.value='';input.focus({preventScroll:true});showSearch(input);return}
+ const option=e.target.closest('.search-option');if(!option)return;
+ e.preventDefault();const form=option.closest('form');rememberSearch(form.querySelector('input').value);closeSearch();closeDrawer();go(option.getAttribute('href').slice(1));
+});
+document.addEventListener('keydown',e=>{
+ const input=e.target;if(!input.matches('.search-form input')||e.isComposing)return;
+ const form=input.closest('form'),panel=form.querySelector('.search-dropdown');
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(panel.hidden)showSearch(input);const active=Number(form.dataset.activeOption);selectSearchOption(input,active<0?(e.key==='ArrowDown'?0:-1):active+(e.key==='ArrowDown'?1:-1))}
+ else if(e.key==='Escape'&&!panel.hidden){e.preventDefault();closeSearch(form)}
+ else if(e.key==='Enter'&&!panel.hidden&&Number(form.dataset.activeOption)>=0){e.preventDefault();panel.querySelectorAll('[role="option"]')[Number(form.dataset.activeOption)]?.click()}
+});
+
 function shopView(params){
  params.delete('page');
  const requestedCollection=params.get('collection');
@@ -315,7 +404,7 @@ const FAQ=[['Ordering & enquiries',[
 ['How do I remove saved information?','Use Clear my saved data below to remove your cart, favourites and latest request from this browser.']]]];
 function helpPage(params){const topic=params.get('topic');return `<div class="wrap help-layout">${crumb([['A little help',null]])}<div class="page-heading"><div class="eyebrow">The details, explained</div><h1>A little help goes a long way.</h1><p>Answers about products, customisation, pricing and delivery.</p></div>${FAQ.map(([title,qs],gi)=>`<section class="faq-group"><h2>${title}</h2>${qs.map(([q,a],i)=>`<details ${(topic==='artwork'&&gi===1&&i===0)||(topic==='delivery'&&gi===2&&i===0)?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`).join('')}<button class="btn light" data-action="clear-local">Clear my saved data ${icon('close')}</button><section style="margin-top:35px"><div class="cta-band"><div><h2>Still a little curious?</h2><p>Talk to our team on WhatsApp.</p></div><a class="btn" href="#/contact">Let’s talk ${icon('arrow')}</a></div></section></div>`}
 function notFound(){return `<div class="wrap section">${empty('That page has moved on.','There are plenty more good things to discover.','Back to the collection',shopUrl(),'search')}</div>`}
-function render(){closeImageViewer();closeDrawer();currentProduct=null;const r=route();let html,title='INKBYTE — Print. Personalise. Gift.';if(r.path==='/')html=homePage();else if(r.path==='/shop'){
+function render(){closeSearch();closeImageViewer();closeDrawer();currentProduct=null;const r=route();let html,title='INKBYTE — Print. Personalise. Gift.';if(r.path==='/')html=homePage();else if(r.path==='/shop'){
  const before=r.params.toString();
  const view=shopView(r.params);
  if(before!==r.params.toString())history.replaceState(history.state,'','#'+shopPath(r.params));
@@ -336,7 +425,7 @@ function refreshArt() {
 function persistCart(){writeStore('cart',cart);updateCounters()}
 function makeReference(){return 'IB-QUOTE-'+Date.now().toString(36).toUpperCase()}
 function saveRequest(value){value.persisted=true;request=value;const ok=writeStore('request',request);if(!ok){request.persisted=false;toast('Browser storage is unavailable. Download your request to keep a copy.')}go('/request')}
-function openDrawer(search=false){drawerOpener=document.activeElement;$('#drawer-backdrop').classList.add('open');document.body.classList.add('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','true'));setTimeout(()=>{const target=search?$('#mobile-drawer input'):$('#mobile-drawer [data-action="close-menu"]');target?.focus()},20)}
+function openDrawer(search=false){drawerOpener=document.activeElement;$('#drawer-backdrop').classList.add('open');document.body.classList.add('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','true'));setTimeout(()=>{const target=search?$('#mobile-drawer input'):$('#mobile-drawer [data-action="close-menu"]');target?.focus({preventScroll:true})},20)}
 function closeDrawer(){const el=$('#drawer-backdrop');if(!el?.classList.contains('open'))return;el.classList.remove('open');document.body.classList.remove('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','false'));drawerOpener?.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const anchor=e.target.closest('#mobile-drawer a');if(anchor)closeDrawer();if(e.target.id==='drawer-backdrop')closeDrawer();const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id,index=Number(b.dataset.index);if(action==='image-enlarge'){openImageViewer(b.closest('[data-gallery]'),b)}else if(action==='image-close'){closeImageViewer()}else if(action.startsWith('gallery-')){const gallery=b.closest('[data-gallery]');const current=Number(gallery?.dataset.galleryIndex||0);selectGalleryImage(gallery,action==='gallery-select'?index:current+(action==='gallery-next'?1:-1))}else if(action==='menu')openDrawer();else if(action==='search-menu')openDrawer(true);else if(action==='close-menu')closeDrawer();else if(action==='save'){const selected=saved.includes(id);saved=selected?saved.filter(x=>x!==id):[...saved,id];writeStore('saved',saved);updateCounters();$$(`.save-btn[data-id="${id}"]`).forEach(x=>{x.classList.toggle('selected',!selected);x.setAttribute('aria-pressed',String(!selected));x.setAttribute('aria-label',`${selected?'Save':'Unsave'} ${product(id).name}`)});if(route().path==='/saved')render();toast(selected?'Removed from your favourites.':'Saved a little inspiration.','/saved','View saved')}else if(action==='filters'){const el=$('#filter-sidebar');el.classList.toggle('open');b.setAttribute('aria-expanded',String(el.classList.contains('open')));if(el.classList.contains('open'))el.scrollIntoView({block:'start',behavior:'smooth'})}else if(action==='colour'){selectedColor=b.dataset.color;$$('.swatch').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});refreshArt()}else if(action==='product-plus'||action==='product-minus'){const q=$('#product-quantity');q.value=cleanQuantity(Number(q.value)+(action.endsWith('plus')?1:-1))}else if(['cart-plus','cart-minus','remove'].includes(action)){if(!cart[index])return;if(action==='remove')cart.splice(index,1);else cart[index].qty=cleanQuantity(cart[index].qty+(action==='cart-plus'?1:-1));persistCart();render()}else if(action==='save-checkout'){if(checkoutDraft&&cart.length)saveCheckoutRequest()}else if(action==='download-request')downloadQuotationPdf();else if(action==='clear-local'){saved=[];cart=[];request=null;checkoutDraft=null;try{['saved','cart','request'].forEach(k=>localStorage.removeItem('inkbyte-v1-'+k))}catch{}updateCounters();toast('Your saved INKBYTE data has been cleared.')}});
 document.addEventListener('keydown', e => {
@@ -369,7 +458,7 @@ document.addEventListener('pointerup', e => {
 document.addEventListener('pointercancel', () => {gallerySwipe=null}, {passive:true});
 document.addEventListener('input',e=>{if(e.target.id==='brand-name')refreshArt()});
 document.addEventListener('change',async e=>{const el=e.target;if(el.name==='size'&&currentProduct?.sizePrices){$('.detail-price').innerHTML=displayPrice(sizedProduct(currentProduct,el.value))}if(el.name==='sort')updateFilter('sort',el.value);if(el.name==='budget')updateFilter('budget',el.value);if(el.dataset.cartQuantity!==undefined){const i=Number(el.dataset.cartQuantity);if(cart[i]){cart[i].qty=cleanQuantity(el.value);persistCart();render()}}if(el.id==='artwork'){const f=el.files[0],status=$('#file-status');currentArtwork=null;status.textContent='';if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>3*1024*1024){status.textContent='Choose a PNG, JPG or WebP image no larger than 3 MB.';el.value='';return}const img=document.createElement('img');const url=URL.createObjectURL(f);img.src=url;img.className='upload-preview';img.alt='Your chosen artwork, visible only on this device';img.onload=()=>URL.revokeObjectURL(url);img.onerror=()=>{URL.revokeObjectURL(url);currentArtwork=null;status.textContent='This image could not be opened. Choose a different image.';el.value=''};currentArtwork=f.name;status.textContent=f.name+' · local preview only';status.append(img)}});
-document.addEventListener('submit',e=>{const f=e.target;if(f.matches('.search-form')){e.preventDefault();const q=new FormData(f).get('q').trim();closeDrawer();go('/shop?'+new URLSearchParams({collection:'all',...(q?{q}:{})}));return}if(f.id==='product-form'){e.preventDefault();const d=new FormData(f),p=currentProduct;if(!p)return;const item={id:p.id,qty:cleanQuantity(d.get('quantity')),brand:String(d.get('brand')||'').trim(),color:selectedColor,size:String(d.get('size')||''),personalisation:String(d.get('personalisation')||'Your name / logo'),artworkName:currentArtwork||'',notes:String(d.get('notes')||'').trim()};item.key=JSON.stringify([item.id,item.brand,item.color,item.size,item.personalisation,item.artworkName,item.notes]);const previous=cart.find(x=>x.key===item.key);if(previous)previous.qty=cleanQuantity(previous.qty+item.qty);else cart.push(item);persistCart();toast(storageAvailable?'A little something added to your cart.':'Added for this session. Browser storage is unavailable.','/cart','View cart');return}if(f.id==='checkout-form'){e.preventDefault();checkoutDraft=Object.fromEntries(new FormData(f).entries());go('/checkout/review');return}if(f.id==='enquiry-form'){e.preventDefault();saveRequest({reference:makeReference(),type:f.dataset.kind==='quote'?'Custom order preview':'Enquiry preview',createdAt:new Date().toISOString(),contact:Object.fromEntries(new FormData(f).entries()),items:[],sent:false});return}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.matches('.search-form')){e.preventDefault();const q=new FormData(f).get('q').trim();rememberSearch(q);closeSearch();closeDrawer();go(searchDestination(q));return}if(f.id==='product-form'){e.preventDefault();const d=new FormData(f),p=currentProduct;if(!p)return;const item={id:p.id,qty:cleanQuantity(d.get('quantity')),brand:String(d.get('brand')||'').trim(),color:selectedColor,size:String(d.get('size')||''),personalisation:String(d.get('personalisation')||'Your name / logo'),artworkName:currentArtwork||'',notes:String(d.get('notes')||'').trim()};item.key=JSON.stringify([item.id,item.brand,item.color,item.size,item.personalisation,item.artworkName,item.notes]);const previous=cart.find(x=>x.key===item.key);if(previous)previous.qty=cleanQuantity(previous.qty+item.qty);else cart.push(item);persistCart();toast(storageAvailable?'A little something added to your cart.':'Added for this session. Browser storage is unavailable.','/cart','View cart');return}if(f.id==='checkout-form'){e.preventDefault();checkoutDraft=Object.fromEntries(new FormData(f).entries());go('/checkout/review');return}if(f.id==='enquiry-form'){e.preventDefault();saveRequest({reference:makeReference(),type:f.dataset.kind==='quote'?'Custom order preview':'Enquiry preview',createdAt:new Date().toISOString(),contact:Object.fromEntries(new FormData(f).entries()),items:[],sent:false});return}});
 function saveCheckoutRequest(){
  const prices=cartPrices();
  const items=cart.map(item=>{
@@ -385,7 +474,7 @@ function saveCheckoutRequest(){
  });
 }
 function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.price!=null?`Selling price per ${x.pricingUnit}: ${money(x.price)}\nLine subtotal (${x.qty} × ${money(x.price)}): ${money(Math.round(x.price*100)*x.qty/100)}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){closeSearch();closeDrawer()};if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 document.addEventListener('error', event => {
  const image=event.target;
  if(!image.matches?.('img[data-product-image]'))return;
