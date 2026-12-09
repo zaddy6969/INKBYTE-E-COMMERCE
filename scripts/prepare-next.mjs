@@ -10,7 +10,7 @@ await mkdir('generated', { recursive: true });
 await mkdir('public/runtime', { recursive: true });
 await writeFile('generated/catalogue.json', JSON.stringify(data));
 await cp('dist/assets', 'public/assets', { recursive: true });
-for (const name of ['favicon.svg', 'robots.txt', 'site.webmanifest']) {
+for (const name of ['favicon.svg', 'favicon.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'robots.txt', 'site.webmanifest']) {
   await cp(`dist/${name}`, `public/${name}`).catch(error => { if (error.code !== 'ENOENT') throw error; });
 }
 const scripts = [];

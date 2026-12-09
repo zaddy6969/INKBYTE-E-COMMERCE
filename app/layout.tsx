@@ -7,7 +7,12 @@ export const metadata: Metadata = {
   title: 'INKBYTE | Personalised Gifts & Custom Print',
   description: 'Thoughtful corporate gifts, everyday essentials and custom printing. Explore INKBYTE and personalise your next gift, team kit or brand essential.',
   alternates: { canonical: '/' },
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: [{ url: '/favicon.png?v=ib-monogram', type: 'image/png', sizes: '512x512' }],
+    shortcut: '/favicon.ico?v=ib-monogram',
+    apple: [{ url: '/apple-touch-icon.png?v=ib-monogram', sizes: '180x180', type: 'image/png' }],
+  },
+  manifest: '/site.webmanifest',
   openGraph: { title: 'INKBYTE | Made personal. Made memorable.', description: 'Discover gifts, drinkware, stationery and custom print for your people and your brand.', url: '/', siteName: 'INKBYTE', locale: 'en_IN', type: 'website', images: [{ url: '/assets/hero.webp', width: 1536, height: 1024 }] },
   twitter: { card: 'summary_large_image' },
 };
