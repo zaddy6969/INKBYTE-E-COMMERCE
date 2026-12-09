@@ -2579,30 +2579,6 @@
       "label": "Studio view"
     },
     {
-      "id": "actual-sand-sculpted-lid-ribbed-cup",
-      "src": "assets/products/studio-retouched/sand-sculpted-lid-ribbed-cup.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "sand-sculpted-lid-ribbed-cup"
-      ],
-      "label": "Studio view"
-    },
-    {
-      "id": "actual-espresso-ribbed-travel-cup",
-      "src": "assets/products/studio-retouched/espresso-ribbed-travel-cup.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "espresso-ribbed-travel-cup"
-      ],
-      "label": "Studio view"
-    },
-    {
       "id": "actual-sand-ribbed-handle-mug",
       "src": "assets/products/studio-retouched/sand-ribbed-handle-mug.webp",
       "width": 1254,
@@ -2637,18 +2613,6 @@
         "dw-black-carry-handle-jug"
       ],
       "label": "Studio angle"
-    },
-    {
-      "id": "dw-black-carry-handle-jug-original-1",
-      "src": "assets/products/warm-studio/dw-black-carry-handle-jug-original-1.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "dw-black-carry-handle-jug"
-      ],
-      "label": "Studio perspective"
     },
     {
       "id": "dw-black-cork-base-infuser-bottle-original-1",
@@ -2999,18 +2963,6 @@
       "label": "Studio angle"
     },
     {
-      "id": "dw-woven-sleeve-loop-cap-bottle-original-1",
-      "src": "assets/products/warm-studio/dw-woven-sleeve-loop-cap-bottle-original-1.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "dw-woven-sleeve-loop-cap-bottle"
-      ],
-      "label": "Studio perspective"
-    },
-    {
       "id": "dw-black-silver-cap-contour-bottle-angle",
       "src": "assets/products/warm-studio/dw-black-silver-cap-contour-bottle-angle.webp",
       "width": 1254,
@@ -3095,18 +3047,6 @@
       "label": "Studio angle"
     },
     {
-      "id": "dw-graphite-rectangular-handle-bottle-original-1",
-      "src": "assets/products/warm-studio/dw-graphite-rectangular-handle-bottle-original-1.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "dw-graphite-rectangular-handle-bottle"
-      ],
-      "label": "Studio perspective"
-    },
-    {
       "id": "dw-black-blue-grip-sports-bottle-angle",
       "src": "assets/products/warm-studio/dw-black-blue-grip-sports-bottle-angle.webp",
       "width": 1254,
@@ -3117,18 +3057,6 @@
         "dw-black-blue-grip-sports-bottle"
       ],
       "label": "Studio angle"
-    },
-    {
-      "id": "dw-black-blue-grip-sports-bottle-original-1",
-      "src": "assets/products/warm-studio/dw-black-blue-grip-sports-bottle-original-1.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "dw-black-blue-grip-sports-bottle"
-      ],
-      "label": "Studio perspective"
     },
     {
       "id": "dw-white-arch-handle-bottle-angle",
@@ -3623,18 +3551,6 @@
       "label": "Studio angle"
     },
     {
-      "id": "dw-black-handled-desk-mug-with-lid-original-1",
-      "src": "assets/products/warm-studio/dw-black-handled-desk-mug-with-lid-original-1.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "dw-black-handled-desk-mug-with-lid"
-      ],
-      "label": "Studio perspective"
-    },
-    {
       "id": "dw-black-rounded-clear-lid-cup-angle",
       "src": "assets/products/warm-studio/dw-black-rounded-clear-lid-cup-angle.webp",
       "width": 1254,
@@ -3885,18 +3801,6 @@
         "dw-white-yellow-grip-travel-cup"
       ],
       "label": "Studio angle"
-    },
-    {
-      "id": "dw-white-yellow-grip-travel-cup-original-1",
-      "src": "assets/products/warm-studio/dw-white-yellow-grip-travel-cup-original-1.webp",
-      "width": 1254,
-      "height": 1254,
-      "columns": 1,
-      "rows": 1,
-      "products": [
-        "dw-white-yellow-grip-travel-cup"
-      ],
-      "label": "Studio perspective"
     },
     {
       "id": "dw-ornamental-ring-cap-compact-bottle-angle",
@@ -4603,6 +4507,591 @@
       ],
       "label": "Open lid",
       "source": "User supplied December product photographs"
+    },
+    {
+      "id": "open-caps-dw-sky-blue-handled-straw-tumbler-01",
+      "src": "assets/products/open-caps/dw-sky-blue-handled-straw-tumbler-01.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sky-blue-handled-straw-tumbler"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-handled-straw-tumbler-02",
+      "src": "assets/products/open-caps/dw-black-handled-straw-tumbler-02.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-straw-tumbler"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-carry-handle-jug-03",
+      "src": "assets/products/open-caps/dw-black-carry-handle-jug-03.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-handle-jug"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-carry-handle-jug-04",
+      "src": "assets/products/open-caps/dw-black-carry-handle-jug-04.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-handle-jug"
+      ],
+      "label": "Spout detail",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-carry-loop-wood-cap-bottle-05",
+      "src": "assets/products/open-caps/dw-black-carry-loop-wood-cap-bottle-05.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-carry-loop-wood-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-slate-wood-cap-bottle-06",
+      "src": "assets/products/open-caps/dw-slate-wood-cap-bottle-06.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-slate-wood-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-wood-accent-carry-loop-bottle-07",
+      "src": "assets/products/open-caps/dw-white-wood-accent-carry-loop-bottle-07.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-wood-accent-carry-loop-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-wood-accent-bottle-08",
+      "src": "assets/products/open-caps/dw-black-wood-accent-bottle-08.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wood-accent-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-midnight-minimalist-bottle-09",
+      "src": "assets/products/open-caps/dw-midnight-minimalist-bottle-09.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-midnight-minimalist-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-silver-curved-water-bottle-10",
+      "src": "assets/products/open-caps/dw-silver-curved-water-bottle-10.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-silver-curved-water-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-wrist-loop-bottle-11",
+      "src": "assets/products/open-caps/dw-black-wrist-loop-bottle-11.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-wrist-loop-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-sculpted-cap-bottle-12",
+      "src": "assets/products/open-caps/dw-black-sculpted-cap-bottle-12.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-sculpted-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-minimalist-bottle-13",
+      "src": "assets/products/open-caps/dw-white-minimalist-bottle-13.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-minimalist-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-woven-sleeve-loop-cap-bottle-14",
+      "src": "assets/products/open-caps/dw-woven-sleeve-loop-cap-bottle-14.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woven-sleeve-loop-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-woven-sleeve-loop-cap-bottle-15",
+      "src": "assets/products/open-caps/dw-woven-sleeve-loop-cap-bottle-15.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woven-sleeve-loop-cap-bottle"
+      ],
+      "label": "Sleeve and bottle",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-silver-cap-contour-bottle-16",
+      "src": "assets/products/open-caps/dw-black-silver-cap-contour-bottle-16.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-silver-cap-contour-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-sculpted-silver-cap-bottle-17",
+      "src": "assets/products/open-caps/dw-white-sculpted-silver-cap-bottle-17.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-sculpted-silver-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-graphite-rectangular-handle-bottle-18",
+      "src": "assets/products/open-caps/dw-graphite-rectangular-handle-bottle-18.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-graphite-rectangular-handle-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-graphite-rectangular-handle-bottle-19",
+      "src": "assets/products/open-caps/dw-graphite-rectangular-handle-bottle-19.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-graphite-rectangular-handle-bottle"
+      ],
+      "label": "Flip spout detail",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-blue-grip-sports-bottle-20",
+      "src": "assets/products/open-caps/dw-black-blue-grip-sports-bottle-20.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-blue-grip-sports-bottle"
+      ],
+      "label": "Flip spout detail",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-blue-grip-sports-bottle-21",
+      "src": "assets/products/open-caps/dw-black-blue-grip-sports-bottle-21.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-blue-grip-sports-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-arch-handle-bottle-22",
+      "src": "assets/products/open-caps/dw-white-arch-handle-bottle-22.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-arch-handle-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-navy-carabiner-bottle-23",
+      "src": "assets/products/open-caps/dw-navy-carabiner-bottle-23.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-navy-carabiner-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-cup-lid-flask-24",
+      "src": "assets/products/open-caps/dw-black-cup-lid-flask-24.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-cup-lid-flask"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-contrast-cap-bottle-26",
+      "src": "assets/products/open-caps/dw-white-contrast-cap-bottle-26.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-contrast-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-brushed-cap-bottle-28",
+      "src": "assets/products/open-caps/dw-black-brushed-cap-bottle-28.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-brushed-cap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-red-accent-strap-bottle-29",
+      "src": "assets/products/open-caps/dw-black-red-accent-strap-bottle-29.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-red-accent-strap-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-reflective-lid-slim-flask-30",
+      "src": "assets/products/open-caps/dw-white-reflective-lid-slim-flask-30.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-reflective-lid-slim-flask"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-mint-slim-screw-cap-flask-33",
+      "src": "assets/products/open-caps/dw-mint-slim-screw-cap-flask-33.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-mint-slim-screw-cap-flask"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-sand-sculpted-lid-ribbed-cup-34",
+      "src": "assets/products/open-caps/sand-sculpted-lid-ribbed-cup-34.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "sand-sculpted-lid-ribbed-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-espresso-ribbed-travel-cup-35",
+      "src": "assets/products/open-caps/espresso-ribbed-travel-cup-35.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "espresso-ribbed-travel-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-handled-desk-mug-with-lid-36",
+      "src": "assets/products/open-caps/dw-black-handled-desk-mug-with-lid-36.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-desk-mug-with-lid"
+      ],
+      "label": "Flip lid detail",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-handled-desk-mug-with-lid-37",
+      "src": "assets/products/open-caps/dw-black-handled-desk-mug-with-lid-37.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-handled-desk-mug-with-lid"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-rounded-clear-lid-cup-38",
+      "src": "assets/products/open-caps/dw-black-rounded-clear-lid-cup-38.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-rounded-clear-lid-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-brown-windowed-travel-mug-39",
+      "src": "assets/products/open-caps/dw-brown-windowed-travel-mug-39.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-brown-windowed-travel-mug"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-woodgrain-handled-travel-mug-40",
+      "src": "assets/products/open-caps/dw-woodgrain-handled-travel-mug-40.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-woodgrain-handled-travel-mug"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-sand-wood-lid-grip-band-cup-41",
+      "src": "assets/products/open-caps/dw-sand-wood-lid-grip-band-cup-41.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-sand-wood-lid-grip-band-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-cream-green-lid-travel-cup-42",
+      "src": "assets/products/open-caps/dw-cream-green-lid-travel-cup-42.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-green-lid-travel-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-ceramic-base-accent-mug-43",
+      "src": "assets/products/open-caps/dw-black-ceramic-base-accent-mug-43.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-ceramic-base-accent-mug"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-black-clear-lid-travel-cup-44",
+      "src": "assets/products/open-caps/dw-black-clear-lid-travel-cup-44.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-clear-lid-travel-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-amber-grip-band-takeaway-cup-45",
+      "src": "assets/products/open-caps/dw-amber-grip-band-takeaway-cup-45.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-amber-grip-band-takeaway-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-silver-ring-cap-compact-bottle-46",
+      "src": "assets/products/open-caps/dw-silver-ring-cap-compact-bottle-46.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-silver-ring-cap-compact-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-yellow-grip-travel-cup-47",
+      "src": "assets/products/open-caps/dw-white-yellow-grip-travel-cup-47.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-yellow-grip-travel-cup"
+      ],
+      "label": "Flip spout detail",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-white-yellow-grip-travel-cup-48",
+      "src": "assets/products/open-caps/dw-white-yellow-grip-travel-cup-48.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-yellow-grip-travel-cup"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "open-caps-dw-ornamental-ring-cap-compact-bottle-49",
+      "src": "assets/products/open-caps/dw-ornamental-ring-cap-compact-bottle-49.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-ornamental-ring-cap-compact-bottle"
+      ],
+      "label": "Open lid",
+      "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
     }
   ]
 }
