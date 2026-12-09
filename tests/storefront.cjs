@@ -1,0 +1,50 @@
+// Run after npm run build. Optional INKBYTE_CHROMIUM_MODULE points to a serverless Chromium module.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+(async () => {
+  const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '3100'], {stdio:'ignore'});
+  let browser;
+  try {
+    for (let i=0;i<60;i++) {try {await fetch('http://127.0.0.1:3100',{signal:AbortSignal.timeout(1000)});break;} catch {await new Promise(r=>setTimeout(r,250));}}
+    const binary=process.env.INKBYTE_CHROMIUM_MODULE?require(process.env.INKBYTE_CHROMIUM_MODULE).default:null;
+    browser=await chromium.launch(binary?{executablePath:await binary.executablePath(),args:binary.args,headless:true}:{headless:true});
+    const page=await browser.newPage({viewport:{width:1440,height:1000}}), errors=[];
+    page.on('pageerror',error=>{errors.push(error.message);console.error('Browser error',page.url(),error.stack);});
+    await page.goto('http://127.0.0.1:3100');
+    await page.waitForSelector('#mobile-drawer',{state:'attached'});
+    assert.match(await page.locator('h1').innerText(),/Made personal/);
+    assert.equal(await page.locator('#inkbyte-search-guide').count(),0);
+    assert.ok(await page.locator('#footer a[href="mailto:support@inkbyte.co"]').count());
+    const save=page.locator('.editor-product .save-btn').first(), id=await save.getAttribute('data-id');
+    await save.click();assert.equal(await save.getAttribute('aria-pressed'),'true');
+    await page.evaluate(()=>location.hash='/saved');await page.waitForFunction(()=>document.querySelector('#main h1'));
+    await page.evaluate(()=>location.hash='/');await page.waitForSelector('.editor-product');
+    await page.waitForFunction(id=>document.querySelector(`.editor-product .save-btn[data-id="${id}"]`)?.getAttribute('aria-pressed')==='true',id);
+    await page.evaluate(()=>scrollTo(0,700));
+    const input=page.locator('.premium-search input');await input.focus();const y=await page.evaluate(()=>scrollY);
+    await input.fill('INK265');await page.waitForSelector('#premium-search-results:not([hidden])');
+    assert.equal(await page.evaluate(()=>scrollY),y);assert.equal(await page.evaluate(()=>location.hash),'#/');
+    assert.match(await page.locator('#premium-search-results').innerText(),/Metro Flip Spout Tumbler White/);
+    await input.press('Escape');
+    await page.evaluate(()=>location.hash='/product/dw-white-flip-spout-travel-tumbler');
+    await page.waitForSelector('.product-gallery');
+    const arrow=page.locator('.product-gallery .gallery-next');const a=await arrow.boundingBox();await arrow.click();const b=await arrow.boundingBox();assert.ok(Math.abs(a.y-b.y)<2&&Math.abs(a.x-b.x)<2);
+    await page.locator('[data-action="image-enlarge"]').click();await page.waitForSelector('dialog.image-viewer[open]');await page.keyboard.press('Escape');assert.equal(await page.locator('dialog.image-viewer[open]').count(),0);
+    await page.getByRole('button',{name:'Add to cart',exact:false}).click();
+    await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/589/);assert.match(await page.locator('#main').innerText(),/GST/);
+    await page.evaluate(()=>location.hash='/product/p35');await page.waitForSelector('.product-gallery');assert.match(await page.locator('h1').innerText(),/Laminated/);
+    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),219);
+    for (const width of [1440,768,390,360]) {
+      await page.setViewportSize({width,height:844});
+      for (const route of ['/','/product/dw-white-flip-spout-travel-tumbler','/shop?category=tumblers&collection=all','/contact','/quote','/about','/help','/cart']) {
+        await page.evaluate(route=>location.hash=route,route);await page.waitForTimeout(180);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Overflow at ${width}: ${route}`);
+      }
+    }
+    await page.setViewportSize({width:390,height:844});await page.evaluate(()=>location.hash='/');await page.waitForSelector('.premium-home');await page.screenshot({path:'/tmp/inkbyte-mobile.png',fullPage:true});
+    await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.waitForSelector('.drawer-backdrop.open');await page.getByRole('button',{name:'Close menu',exact:true}).click();
+    await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'/tmp/inkbyte-desktop.png',fullPage:true});
+    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 219-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
+  } finally {await browser?.close();server.kill();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

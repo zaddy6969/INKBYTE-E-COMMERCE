@@ -1,78 +1,29 @@
-# INKBYTE — blue and yellow ecommerce storefront
+# INKBYTE storefront
 
-Open `INKBYTE-preview.html` in a modern browser. It is self-contained, including the hero image, catalogue, styling and scripts. No installation or internet connection is required. Keep JavaScript enabled.
+Production: https://inkbyte.co
 
-Approved storefront design for `zaddy6969/INKBYTE-E-COMMERCE`. The supplied INKBYTE logo is used unchanged. Its exact blue (`#2c5d87`) and yellow (`#ffc83d`) drive navigation, buttons, accents, product mockups and the footer. The project is prepared for a Git-linked Vercel deployment.
+## Development
 
-## Included screens
+Node.js 22 or 24 is recommended. Install with `npm ci`, run `npm run dev`, and open http://localhost:3000. Run `npm run build` for the production build and `npm start` to serve it. Vercel builds the connected repository using `vercel.json`.
 
-- Home, new items and all-products catalogue.
-- Corporate gifts, print and stationery, clothing and bags, wedding invitations, and gift hampers.
-- Product details with thumbnail galleries, previous/next controls, keyboard navigation and mobile swipe, plus live name/colour mockups, quantity, optional clothing size, artwork preview and requirements.
-- Saved products, cart, contact-and-delivery form, request review and saved-request confirmation.
-- Bulk enquiry, contact, about and help pages.
+The storefront uses Next.js, React, TypeScript, Tailwind CSS and Framer Motion. The homepage, shared navigation and footer are React components in `components/storefront.tsx`; the visual system is in `app/globals.css`. Fonts are bundled locally. Reduced-motion preferences are respected.
 
-The storefront lists 163 product options in 24 categories. The workbook provides 79 options, including 37 from `Corporate gift` and 42 from `printing`. Those entries retain their source sheet, row and original description. The 84 additional listings are maintained in `catalogue-additions.json` and added during the build. They include 30 designs from the supplied pen image archive and six corporate gift sets from supplied product photographs. Visiting cards are listed in packs of 100.
+Existing hash URLs, customisation, galleries, search, saved products, cart and quotation flows are retained through the delegated commerce runtime in `dist/app.js`, `dist/cards.js` and `dist/artwork.js`. The React shell owns the header, homepage and footer; the runtime owns only the route content and drawer. This bridge preserves existing product links and browser-local selections while the interface is modernised.
 
-## Preview behaviour
+## Catalogue and images
 
-Search recognises terms such as business cards, diary and tshirt. Budget filters and price sorting use the selling price when supplied and the starting market guide for other priced items. Saved items, cart customisations and the latest request persist in this browser when local storage is available. They do not sync between devices. The help page has a control to remove all saved preview data.
+The catalogue contains 219 products. Source data and photo mappings remain in the root JSON files. Install Python build dependencies with `python -m pip install -r requirements-build.txt`, then run `python build.py` after changing catalogue data, photo mappings or the legacy template/runtime. Commit the generated `dist/index.html` alongside source changes.
 
-Artwork selection accepts PNG, JPEG or WebP up to 3 MB. The image is shown locally and is not uploaded. Only its filename enters the cart and downloaded request. Reattach original artwork when arranging a real order.
+`npm run build` runs `scripts/prepare-next.mjs`, which extracts the compiled catalogue and copies the existing optimised assets and versioned runtime into Next.js public files. The generated `public/` and `generated/` directories are ignored. Do not edit these generated files directly.
 
-Checkout and enquiry forms save a clearly labelled local request and download it as text. They do not send a message, place an order, reserve stock or collect payment.
+Run `npm run test:catalogue` for catalogue, drinkware, search, visiting-card pricing and keychain regression checks. These cover product routes, image references, quantity totals, 18% GST and existing quotation rules.
 
-## Pricing and proposed content
+## Enquiries and account scope
 
-The workbook's entire `Our price` column is empty. Its market ranges appear as guide prices. Items without a selling price or a market guide show `Price on request`. The single-sheet calendar has only a starting value. Personalisation, taxes, delivery and actual minimum quantities require confirmation.
+Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Requests are prepared in the browser, reviewed by the customer, and can be shared through WhatsApp or downloaded as a PDF. Preparing a request does not submit an order or take payment. Saved products and cart contents remain local to the browser.
 
-Set `price` in a catalogue listing to show its selling price in INR per listed unit. The optional `regularPrice` displays a crossed-out amount beside the selling price. Both fields accept positive numbers with up to two decimal places. When supplied, `regularPrice` must exceed `price`. Set `gstExtra` to `true` when GST is extra. The cart and quote preview use the selling amount for the priced-items subtotal and show any market guide ranges alongside it.
+Supabase/PostgreSQL, Razorpay, Cloudinary, Redis and a hosted search service are deferred until accounts are configured. The current site does not claim account synchronisation, online payment acceptance, newsletter subscriptions or unconfirmed returns guarantees. Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
 
-Every listing has a distinct primary studio product image. Additional AI-generated views are mapped in `product-gallery.json`; each sheet records its product order, dimensions and view label. The product gallery supports up to four images, with an accessible thumbnail selector, previous/next controls, left/right and Home/End keyboard shortcuts, and horizontal touch swipes. Galleries do not auto-advance. Single-image products remain supported without empty controls. Catalogue and cart thumbnails retain the primary image. The product photo stays visible while the name and colour preview appears in a separate personalisation sketch. `product-photos.json` records the product-to-photo assignments, image dimensions, and available source filenames. The pen photos are served as individual WebP files from `dist/assets/products/pens/`. The six corporate gift sets use AI-enhanced supplied photographs with a grey stone backdrop, soft studio lighting and the original set contents. Their images are in `dist/assets/products/corporate-gifts/`. Their prices show `Price on request` pending supplied amounts.
+## Publishing
 
-## Reference sites reviewed
-
-- [MOO](https://www.moo.com/us/): product presentation, special-finish cards and curated gifting navigation.
-- [VistaPrint India](https://www.vistaprint.in/): print and gifting catalogue structure and category navigation.
-- [Printo](https://printo.in/): combined custom-print, merchandise and corporate-order journeys.
-
-The design and code are original; no reference site's assets, templates or testimonials were copied.
-
-## Local development
-
-`dist/index.html` is a buildless version with separate CSS, JavaScript and assets. Use any static server with `dist` as its document root. There are no npm dependencies.
-
-Install build dependencies with `python -m pip install -r requirements-build.txt`. Run `python build.py` after editing the catalogue, product photo manifest, page template, styles or scripts. It checks that each product has exactly one primary photo, validates additional gallery references, labels and local image files, then recreates `dist/index.html` and individual 480px catalogue thumbnails. Use `python build.py --standalone` only when a self-contained `INKBYTE-preview.html` is needed.
-
-The original workbook is not published in the repository. The generated catalogue records the source sheet and row for audit. To regenerate from your own copy, run `python catalogue.py /absolute/path/to/workbook.xlsx`, then run `python build.py`.
-
-Hash routes make all screens work when the HTML is opened directly as a local file. A production implementation should use clean, indexable URLs and production metadata.
-
-## Verification completed
-
-- JavaScript syntax checks and workbook-to-catalogue reconciliation.
-- Desktop browsing, business-card search, budget filtering and price sorting.
-- Save/unsave, live brand and colour customisation, cart arithmetic and pack-of-100 handling.
-- Contact and delivery validation, request review, local saving and text download.
-- Mobile layouts at a 390-pixel frame width (375 pixels of content with the browser scrollbar), mobile menu/search, category filters, cart and checkout. Checked for horizontal overflow in these screens.
-- Sticky navigation corrected during review.
-
-These are desktop-browser responsive-layout checks. Physical iPhone and Android devices were not tested.
-
-## Production order integration
-
-The approved storefront can be deployed independently of real payment and order integrations. Confirm selling prices and price units, quantities and product specifications, actual artwork/photos, business contact details, shipping and return terms, payment provider, and order/enquiry destination. Production needs secure backend order handling, real validation, inventory/availability, payment verification and final business policies. The present design intentionally remains a reviewable HTML prototype.
-
-## Vercel hosting
-
-The repository root contains `vercel.json`, with framework set to Other, no install/build step, and `dist` as the output directory. The committed static output is deployed directly. No runtime secrets, paid integrations or external services are required for this version. Future pushes to the linked production branch can redeploy automatically.
-
-The hero is an optimised WebP image. The supplied logo is preserved as the original PNG and is sized in CSS. Artwork remains illustrative and order/enquiry flows remain explicitly local demos.
-
-## Catalogue update (December 2026)
-
-The published catalogue has 206 active products. `retired-products.json` excludes 46 requested listings from all storefront routes while preserving historical product numbers and atlas positions. Product display names use spaces instead of dashes; IDs and URLs stay stable.
-
-Catalogue pages show 24 products at a time, with previous/next navigation. Searches and filters cover the entire active catalogue and reset pagination. Cards use small individual thumbnails (about 2.8 MB for all 246, versus 19.5 MB of original cover files); detail galleries keep their original images. Failed thumbnail requests fall back to the original image. CSS and JavaScript URLs carry content hashes to keep releases consistent.
-
-Run `node tests/catalogue.cjs`, `node tests/drinkware.cjs`, and `node tests/card-pricing.cjs` after a build.
+Build and regression checks must pass before publishing. Verify home, catalogue, product galleries, search, saved items, cart and visiting-card customisation at desktop and mobile sizes. Deploy through the existing Git-connected Vercel project. Keep production aliases on the verified production build.

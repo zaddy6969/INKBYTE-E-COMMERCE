@@ -3,12 +3,29 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "esbuild src/analytics.js --bundle --minify --format=iife --platform=browser --target=es2017 --outfile=dist/analytics.js"
+    "dev": "node scripts/prepare-next.mjs && next dev --hostname 0.0.0.0",
+    "build": "node scripts/prepare-next.mjs && next build",
+    "start": "next start --hostname 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test:catalogue": "node tests/catalogue.cjs && node tests/drinkware.cjs && node tests/search.cjs && node tests/card-pricing.cjs && node tests/keychains.cjs"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@fontsource/manrope": "^5.3.2",
+    "@vercel/analytics": "^2.0.1",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.89.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "esbuild": "^0.25.0"
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   }
 }
