@@ -21,7 +21,7 @@ for item in additions:
         'art': category['art'],
         'min': None,
         'max': None,
-        'unit': 'pack of 100' if category['id'] == 'visiting-cards' else 'item',
+        'unit': item.get('unit', 'pack of 100' if category['id'] == 'visiting-cards' else 'item'),
         'isNew': True,
     })
 

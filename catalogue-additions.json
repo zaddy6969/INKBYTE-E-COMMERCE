@@ -3189,5 +3189,182 @@
     "price": 589,
     "capacity": "900 ml",
     "gstExtra": true
+  },
+  {
+    "id": "long-business-envelopes",
+    "name": "Classic Long Business Envelopes",
+    "category": "envelopes",
+    "description": "A polished home for invoices, letters and everyday business correspondence. Sold as a pack of 25 envelopes.",
+    "highlights": [
+      "Pack quantity: 25 envelopes",
+      "Size: #10 long envelope",
+      "Material: 90 GSM smooth paper",
+      "Personalise with your business artwork",
+      "Shown artwork is a sample; approve your final design before printing."
+    ],
+    "keywords": [
+      "envelope",
+      "envelopes",
+      "long",
+      "mailing",
+      "stationery",
+      "pack",
+      "custom printing",
+      "letter",
+      "business"
+    ],
+    "colour": "#faf8f4",
+    "price": 570,
+    "unit": "pack of 25 envelopes",
+    "packSize": 25,
+    "gstExtra": true
+  },
+  {
+    "id": "a5-business-envelopes",
+    "name": "A5 Portrait Business Envelopes",
+    "category": "envelopes",
+    "description": "Present documents, proposals and business stationery in a clean portrait format. Sold as a pack of 25 envelopes.",
+    "highlights": [
+      "Pack quantity: 25 envelopes",
+      "Size: A5 portrait envelope",
+      "Material: 90 GSM smooth paper",
+      "Personalise with your business artwork",
+      "Shown artwork is a sample; approve your final design before printing."
+    ],
+    "keywords": [
+      "envelope",
+      "envelopes",
+      "a5",
+      "mailing",
+      "stationery",
+      "pack",
+      "custom printing",
+      "letter",
+      "business"
+    ],
+    "colour": "#faf8f4",
+    "price": 570,
+    "unit": "pack of 25 envelopes",
+    "packSize": 25,
+    "gstExtra": true
+  },
+  {
+    "id": "a6-note-envelopes",
+    "name": "A6 Personalised Note Envelopes",
+    "category": "envelopes",
+    "description": "A compact finishing touch for notes, thank you cards and personal correspondence. Sold as a pack of 25 envelopes.",
+    "highlights": [
+      "Pack quantity: 25 envelopes",
+      "Size: A6 envelope",
+      "Material: 90 GSM smooth paper",
+      "Personalise with your business artwork",
+      "Shown artwork is a sample; approve your final design before printing."
+    ],
+    "keywords": [
+      "envelope",
+      "envelopes",
+      "a6",
+      "mailing",
+      "stationery",
+      "pack",
+      "custom printing",
+      "letter",
+      "business"
+    ],
+    "colour": "#faf8f4",
+    "price": 451.25,
+    "unit": "pack of 25 envelopes",
+    "packSize": 25,
+    "gstExtra": true
+  },
+  {
+    "id": "bulk-business-envelopes",
+    "name": "Bulk Business Envelopes",
+    "category": "envelopes",
+    "description": "Keep your office stationery consistent with a larger run of branded business envelopes. Sold as a pack of 1000 envelopes.",
+    "highlights": [
+      "Pack quantity: 1,000 envelopes",
+      "Size: #10 long envelope",
+      "Material: 90 GSM smooth paper",
+      "Personalise with your business artwork",
+      "Shown artwork is a sample; approve your final design before printing."
+    ],
+    "keywords": [
+      "envelope",
+      "envelopes",
+      "bulk",
+      "mailing",
+      "stationery",
+      "pack",
+      "custom printing",
+      "letter",
+      "business"
+    ],
+    "colour": "#faf8f4",
+    "price": 16150,
+    "unit": "pack of 1000 envelopes",
+    "packSize": 1000,
+    "gstExtra": true
+  },
+  {
+    "id": "cardboard-shipping-envelopes",
+    "name": "Rigid Cardboard Shipping Envelopes",
+    "category": "envelopes",
+    "description": "Give documents and flat printed items a sturdy, professional presentation for dispatch. Sold as a pack of 50 envelopes.",
+    "highlights": [
+      "Pack quantity: 50 envelopes",
+      "Size: 9 × 7 inches",
+      "Material: Rigid cardboard",
+      "Single colour black printing",
+      "Shown artwork is a sample; approve your final design before printing."
+    ],
+    "keywords": [
+      "envelope",
+      "envelopes",
+      "cardboard",
+      "mailing",
+      "stationery",
+      "pack",
+      "custom printing",
+      "courier",
+      "shipping",
+      "mailer"
+    ],
+    "colour": "#b48355",
+    "price": 1995,
+    "unit": "pack of 50 envelopes",
+    "packSize": 50,
+    "gstExtra": true
+  },
+  {
+    "id": "kraft-shipping-envelopes",
+    "name": "Kraft Paper Shipping Envelopes",
+    "category": "envelopes",
+    "description": "Simple kraft packaging for lightweight mailings, finished with your business branding. Sold as a pack of 100 envelopes.",
+    "highlights": [
+      "Pack quantity: 100 envelopes",
+      "Size: 7 × 9 inches",
+      "Material: 100 GSM kraft paper",
+      "Single colour black printing",
+      "Self adhesive closure with release strip",
+      "Shown artwork is a sample; approve your final design before printing."
+    ],
+    "keywords": [
+      "envelope",
+      "envelopes",
+      "kraft",
+      "mailing",
+      "stationery",
+      "pack",
+      "custom printing",
+      "courier",
+      "shipping",
+      "mailer"
+    ],
+    "colour": "#b48355",
+    "price": 1425,
+    "unit": "pack of 100 envelopes",
+    "packSize": 100,
+    "gstExtra": true
   }
 ]

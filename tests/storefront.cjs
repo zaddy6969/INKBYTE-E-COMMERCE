@@ -34,10 +34,17 @@ const { spawn } = require('node:child_process');
     await page.getByRole('button',{name:'Add to cart',exact:false}).click();
     await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/589/);assert.match(await page.locator('#main').innerText(),/GST/);
     await page.evaluate(()=>location.hash='/product/p35');await page.waitForSelector('.product-gallery');assert.match(await page.locator('h1').innerText(),/Laminated/);
-    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),219);
+    assert.ok(!/Printo|reference price/i.test(await page.locator('#main').innerText()));
+    await page.evaluate(()=>location.hash='/product/a6-note-envelopes');await page.waitForSelector('#product-form');
+    assert.match(await page.locator('.detail-price-note').innerText(),/pack of 25 envelopes/);
+    await page.locator('#product-quantity').fill('2');await page.getByRole('button',{name:'Add to cart',exact:false}).click();
+    await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/50 envelopes total/);
+    await page.evaluate(()=>location.hash='/shop?collection=printing&category=envelopes');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),9);
+    await page.screenshot({path:'/tmp/inkbyte-envelopes.png',fullPage:true});
+    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),225);
     for (const width of [1440,768,390,360]) {
       await page.setViewportSize({width,height:844});
-      for (const route of ['/','/product/dw-white-flip-spout-travel-tumbler','/shop?category=tumblers&collection=all','/contact','/quote','/about','/help','/cart']) {
+      for (const route of ['/','/product/dw-white-flip-spout-travel-tumbler','/product/a6-note-envelopes','/shop?category=tumblers&collection=all','/contact','/quote','/about','/help','/cart']) {
         await page.evaluate(route=>location.hash=route,route);await page.waitForTimeout(180);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Overflow at ${width}: ${route}`);
       }
@@ -45,6 +52,6 @@ const { spawn } = require('node:child_process');
     await page.setViewportSize({width:390,height:844});await page.evaluate(()=>location.hash='/');await page.waitForSelector('.premium-home');await page.screenshot({path:'/tmp/inkbyte-mobile.png',fullPage:true});
     await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.waitForSelector('.drawer-backdrop.open');await page.getByRole('button',{name:'Close menu',exact:true}).click();
     await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'/tmp/inkbyte-desktop.png',fullPage:true});
-    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 219-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
+    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 225-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

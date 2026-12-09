@@ -5092,6 +5092,150 @@
       ],
       "label": "Open lid",
       "prompt": "Supplied real open-cap product photograph edited with built-in image generation: warm peach beige seamless studio backdrop (#ead3bc), soft natural shadow, square framing, complete product and lid visible. Preserve the photographed product, cap mechanism, interior, colours and accessories; remove shop background and hands."
+    },
+    {
+      "id": "envelope-long-2",
+      "src": "assets/products/envelopes/long-2.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "long-business-envelopes"
+      ],
+      "label": "Open flap"
+    },
+    {
+      "id": "envelope-long-3",
+      "src": "assets/products/envelopes/long-3.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "long-business-envelopes"
+      ],
+      "label": "Stack detail"
+    },
+    {
+      "id": "envelope-a5-2",
+      "src": "assets/products/envelopes/a5-2.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "a5-business-envelopes"
+      ],
+      "label": "Open flap"
+    },
+    {
+      "id": "envelope-a5-3",
+      "src": "assets/products/envelopes/a5-3.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "a5-business-envelopes"
+      ],
+      "label": "Stack detail"
+    },
+    {
+      "id": "envelope-a6-2",
+      "src": "assets/products/envelopes/a6-2.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "a6-note-envelopes"
+      ],
+      "label": "Open flap"
+    },
+    {
+      "id": "envelope-a6-3",
+      "src": "assets/products/envelopes/a6-3.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "a6-note-envelopes"
+      ],
+      "label": "Stack detail"
+    },
+    {
+      "id": "envelope-bulk-2",
+      "src": "assets/products/envelopes/bulk-2.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "bulk-business-envelopes"
+      ],
+      "label": "Open flap"
+    },
+    {
+      "id": "envelope-bulk-3",
+      "src": "assets/products/envelopes/bulk-3.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "bulk-business-envelopes"
+      ],
+      "label": "Stack detail"
+    },
+    {
+      "id": "envelope-cardboard-2",
+      "src": "assets/products/envelopes/cardboard-2.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "cardboard-shipping-envelopes"
+      ],
+      "label": "Open flap"
+    },
+    {
+      "id": "envelope-cardboard-3",
+      "src": "assets/products/envelopes/cardboard-3.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "cardboard-shipping-envelopes"
+      ],
+      "label": "Stack detail"
+    },
+    {
+      "id": "envelope-kraft-2",
+      "src": "assets/products/envelopes/kraft-2.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kraft-shipping-envelopes"
+      ],
+      "label": "Open flap"
+    },
+    {
+      "id": "envelope-kraft-3",
+      "src": "assets/products/envelopes/kraft-3.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kraft-shipping-envelopes"
+      ],
+      "label": "Stack detail"
     }
   ]
 }

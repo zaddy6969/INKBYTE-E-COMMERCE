@@ -7,7 +7,7 @@
     "build": "node scripts/prepare-next.mjs && next build",
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test:catalogue": "node tests/catalogue.cjs && node tests/drinkware.cjs && node tests/search.cjs && node tests/card-pricing.cjs && node tests/keychains.cjs"
+    "test:catalogue": "node tests/catalogue.cjs && node tests/drinkware.cjs && node tests/search.cjs && node tests/card-pricing.cjs && node tests/keychains.cjs && node tests/envelopes.cjs"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.2",

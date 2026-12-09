@@ -1883,6 +1883,78 @@
       ],
       "label": "Overview",
       "source": "User supplied December product photographs"
+    },
+    {
+      "id": "envelope-long-1",
+      "src": "assets/products/envelopes/long-1.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "long-business-envelopes"
+      ],
+      "label": "Overview"
+    },
+    {
+      "id": "envelope-a5-1",
+      "src": "assets/products/envelopes/a5-1.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "a5-business-envelopes"
+      ],
+      "label": "Overview"
+    },
+    {
+      "id": "envelope-a6-1",
+      "src": "assets/products/envelopes/a6-1.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "a6-note-envelopes"
+      ],
+      "label": "Overview"
+    },
+    {
+      "id": "envelope-bulk-1",
+      "src": "assets/products/envelopes/bulk-1.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "bulk-business-envelopes"
+      ],
+      "label": "Overview"
+    },
+    {
+      "id": "envelope-cardboard-1",
+      "src": "assets/products/envelopes/cardboard-1.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "cardboard-shipping-envelopes"
+      ],
+      "label": "Overview"
+    },
+    {
+      "id": "envelope-kraft-1",
+      "src": "assets/products/envelopes/kraft-1.webp",
+      "width": 724,
+      "height": 724,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "kraft-shipping-envelopes"
+      ],
+      "label": "Overview"
     }
   ]
 }

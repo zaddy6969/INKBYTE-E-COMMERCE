@@ -1,0 +1,101 @@
+{
+  "currency": "INR",
+  "prices": [
+    {
+      "productId": "long-business-envelopes",
+      "sourceUrl": "https://printo.in/categories/envelopes/customizable-products/10-envelope-long",
+      "checkedAt": "2026-12-09",
+      "sourceQuantity": 25,
+      "sourceTotalIncludingGst": 708,
+      "discountPercent": 5,
+      "sellingBasePrice": 570,
+      "gstPercent": 18,
+      "configuration": {
+        "size": "#10 long envelope",
+        "material": "90 GSM smooth paper",
+        "printing": "Default business envelope configuration"
+      },
+      "note": "Public product configuration, not category starting price. A6 exact total is 560.50; rounded UI displays 561."
+    },
+    {
+      "productId": "a5-business-envelopes",
+      "sourceUrl": "https://printo.in/categories/envelopes/customizable-products/a5-envelope",
+      "checkedAt": "2026-12-09",
+      "sourceQuantity": 25,
+      "sourceTotalIncludingGst": 708,
+      "discountPercent": 5,
+      "sellingBasePrice": 570,
+      "gstPercent": 18,
+      "configuration": {
+        "size": "A5 portrait envelope",
+        "material": "90 GSM smooth paper",
+        "printing": "Default business envelope configuration"
+      },
+      "note": "Public product configuration, not category starting price. A6 exact total is 560.50; rounded UI displays 561."
+    },
+    {
+      "productId": "a6-note-envelopes",
+      "sourceUrl": "https://printo.in/categories/envelopes/customizable-products/a6-envelope",
+      "checkedAt": "2026-12-09",
+      "sourceQuantity": 25,
+      "sourceTotalIncludingGst": 560.5,
+      "discountPercent": 5,
+      "sellingBasePrice": 451.25,
+      "gstPercent": 18,
+      "configuration": {
+        "size": "A6 envelope",
+        "material": "90 GSM smooth paper",
+        "printing": "Default business envelope configuration"
+      },
+      "note": "Public product configuration, not category starting price. A6 exact total is 560.50; rounded UI displays 561."
+    },
+    {
+      "productId": "bulk-business-envelopes",
+      "sourceUrl": "https://printo.in/categories/envelopes/customizable-products/bulk-envelopes",
+      "checkedAt": "2026-12-09",
+      "sourceQuantity": 1000,
+      "sourceTotalIncludingGst": 20060,
+      "discountPercent": 5,
+      "sellingBasePrice": 16150,
+      "gstPercent": 18,
+      "configuration": {
+        "size": "#10 long envelope",
+        "material": "90 GSM smooth paper",
+        "printing": "Default business envelope configuration"
+      },
+      "note": "Public product configuration, not category starting price. A6 exact total is 560.50; rounded UI displays 561."
+    },
+    {
+      "productId": "cardboard-shipping-envelopes",
+      "sourceUrl": "https://printo.in/categories/shipping-envelopes/customizable-products/cardboard-envelopes",
+      "checkedAt": "2026-12-09",
+      "sourceQuantity": 50,
+      "sourceTotalIncludingGst": 2478,
+      "discountPercent": 5,
+      "sellingBasePrice": 1995,
+      "gstPercent": 18,
+      "configuration": {
+        "size": "9 × 7 inches",
+        "material": "Rigid cardboard",
+        "printing": "Black"
+      },
+      "note": "Public product configuration, not category starting price. A6 exact total is 560.50; rounded UI displays 561."
+    },
+    {
+      "productId": "kraft-shipping-envelopes",
+      "sourceUrl": "https://printo.in/categories/shipping-envelopes/customizable-products/kraft-shipping-envelopes",
+      "checkedAt": "2026-12-09",
+      "sourceQuantity": 100,
+      "sourceTotalIncludingGst": 1770,
+      "discountPercent": 5,
+      "sellingBasePrice": 1425,
+      "gstPercent": 18,
+      "configuration": {
+        "size": "7 × 9 inches",
+        "material": "100 GSM kraft paper",
+        "printing": "Black"
+      },
+      "note": "Public product configuration, not category starting price. A6 exact total is 560.50; rounded UI displays 561."
+    }
+  ]
+}
