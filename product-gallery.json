@@ -5249,6 +5249,30 @@
       ],
       "label": "Open lid",
       "source": "User supplied product photograph, studio background retouched"
+    },
+    {
+      "id": "dw-red-carabiner-bottle-open-cap",
+      "src": "assets/products/december-views/dw-red-carabiner-bottle-open-cap.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-red-carabiner-bottle"
+      ],
+      "label": "Open cap"
+    },
+    {
+      "id": "dw-black-flat-top-bottle-open-cap",
+      "src": "assets/products/december-views/dw-black-flat-top-bottle-open-cap.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-black-flat-top-bottle"
+      ],
+      "label": "Open cap"
     }
   ]
 }
