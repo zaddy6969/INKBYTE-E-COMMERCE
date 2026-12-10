@@ -37,7 +37,7 @@ for(const p of visiting){
  ctx.p=p;const c=run('cardDefault(p)');ctx.config=c;const v=run('cardPrice(config)');
  if(v)priced++;
  assert(p.cardSample?.name&&p.cardSample.email.endsWith('@example.com'),p.id);
- assert(p.gallery.length&&p.gallery.every(g=>data.photoSheets[g.sheet].src.includes('/finished-cards/')),p.id+' no blank gallery');
+ assert.equal(p.gallery.length,3,p.id+' three gallery views');assert.equal(new Set(p.gallery.map(g=>g.sheet)).size,3);assert(p.gallery.every(g=>data.photoSheets[g.sheet].src.includes('/finished-cards/')),p.id+' no blank gallery');
  const html=run('cardPage(p)');assert(html.includes(p.cardSample.name),p.id+' populated editor');
  if(v){ctx.cart=[{id:p.id,qty:2,card:c}];assert.equal(run('cartPrices().total'),v.grossPaise*2/100);}
 }

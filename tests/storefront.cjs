@@ -34,6 +34,23 @@ const { spawn } = require('node:child_process');
     await page.getByRole('button',{name:'Add to cart',exact:false}).click();
     await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/589/);assert.match(await page.locator('#main').innerText(),/GST/);
     await page.evaluate(()=>location.hash='/product/p35');await page.waitForSelector('.product-gallery');assert.match(await page.locator('h1').innerText(),/Laminated/);
+    const cards=await page.evaluate(()=>window.INKBYTE.products.filter(p=>p.category==='visiting-cards').map(p=>p.id));
+    for(const id of cards){
+      await page.evaluate(id=>location.hash='/product/'+id,id);await page.waitForSelector('.product-gallery');
+      assert.equal(await page.locator('.gallery-thumbnail').count(),3,id);
+      const arrow=page.locator('.product-gallery .gallery-next');
+      const positionOf=()=>arrow.evaluate(el=>{const a=el.getBoundingClientRect(),g=el.closest('.product-gallery').getBoundingClientRect();return {x:a.x-g.x,y:a.y-g.y}});
+      const position=await positionOf();
+      for(let i=0;i<3;i++){
+        await page.locator('.gallery-thumbnail').nth(i).click();
+        await page.waitForFunction(()=>{const image=document.querySelector('.product-gallery .detail-artwork img');return image?.complete&&image.naturalWidth>0;});
+        assert.equal(await page.locator('.product-gallery .gallery-count').innerText(),`${i+1} / 3`);
+        const current=await positionOf();assert.ok(Math.abs(current.x-position.x)<2&&Math.abs(current.y-position.y)<2,id+' stable arrows');
+      }
+      await page.locator('[data-action="image-enlarge"]').click();await page.waitForSelector('dialog.image-viewer[open]');
+      assert.equal(await page.locator('.image-viewer .gallery-count').innerText(),'3 / 3');await page.keyboard.press('Escape');
+    }
+    console.log('PASS: all 15 visiting cards have three loaded views, stable gallery controls and working enlargement.');
     assert.ok(!/Printo|reference price/i.test(await page.locator('#main').innerText()));
     await page.evaluate(()=>location.hash='/product/a6-note-envelopes');await page.waitForSelector('#product-form');
     assert.match(await page.locator('.detail-price-note').innerText(),/pack of 25 envelopes/);

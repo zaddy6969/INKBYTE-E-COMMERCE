@@ -14,7 +14,21 @@
       "website": "example.com",
       "back": "Care for every generation.",
       "colour": "#142b45",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p32-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p32-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p33": {
       "src": "assets/products/finished-cards/p33.webp",
@@ -28,7 +42,21 @@
       "website": "example.com",
       "back": "Precision care. Confident smiles.",
       "colour": "#123c62",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p33-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p33-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p34": {
       "src": "assets/products/finished-cards/p34.webp",
@@ -42,7 +70,21 @@
       "website": "example.com",
       "back": "Thoughtful care for your heart.",
       "colour": "#1e513d",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p34-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p34-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p35": {
       "src": "assets/products/finished-cards/p35.webp",
@@ -56,7 +98,21 @@
       "website": "example.com",
       "back": "Spaces with purpose.",
       "colour": "#142b45",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p35-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p35-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p36": {
       "src": "assets/products/finished-cards/p36.webp",
@@ -70,7 +126,21 @@
       "website": "example.com",
       "back": "Ideas made tangible.",
       "colour": "#272727",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p36-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p36-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p37": {
       "src": "assets/products/finished-cards/p37.webp",
@@ -84,7 +154,21 @@
       "website": "example.com",
       "back": "Considered spaces. Quiet luxury.",
       "colour": "#7c6953",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p37-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p37-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p38": {
       "src": "assets/products/finished-cards/p38.webp",
@@ -98,7 +182,21 @@
       "website": "example.com",
       "back": "Naturally thoughtful.",
       "colour": "#315136",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p38-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p38-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p39": {
       "src": "assets/products/finished-cards/p39.webp",
@@ -112,7 +210,21 @@
       "website": "example.com",
       "back": "Care that feels personal.",
       "colour": "#926b70",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p39-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p39-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p40": {
       "src": "assets/products/finished-cards/p40.webp",
@@ -126,7 +238,21 @@
       "website": "example.com",
       "back": "Clarity in every detail.",
       "colour": "#155354",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p40-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p40-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p41": {
       "src": "assets/products/finished-cards/p41.webp",
@@ -140,7 +266,21 @@
       "website": "example.com",
       "back": "Moving business forward.",
       "colour": "#123c62",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p41-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p41-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p42": {
       "src": "assets/products/finished-cards/p42.webp",
@@ -154,7 +294,21 @@
       "website": "example.com",
       "back": "Find your next beginning.",
       "colour": "#142b45",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p42-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p42-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p43": {
       "src": "assets/products/finished-cards/p43.webp",
@@ -168,7 +322,21 @@
       "website": "example.com",
       "back": "Small details. Big ideas.",
       "colour": "#ad563b",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p43-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p43-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "p44": {
       "src": "assets/products/finished-cards/p44.webp",
@@ -182,7 +350,21 @@
       "website": "example.com",
       "back": "Connect with possibilities.",
       "colour": "#142b45",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/p44-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/p44-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "foil-stamped-visiting-cards": {
       "src": "assets/products/finished-cards/foil-stamped-visiting-cards.webp",
@@ -196,7 +378,21 @@
       "website": "example.com",
       "back": "Elegance in every detail.",
       "colour": "#202020",
-      "template": "signature"
+      "template": "signature",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/foil-stamped-visiting-cards-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/foil-stamped-visiting-cards-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     },
     "rounded-corner-visiting-cards": {
       "src": "assets/products/finished-cards/rounded-corner-visiting-cards.webp",
@@ -210,7 +406,21 @@
       "website": "example.com",
       "back": "Wellness for every day.",
       "colour": "#5b7054",
-      "template": "minimal"
+      "template": "minimal",
+      "gallery": [
+        {
+          "src": "assets/products/finished-cards/gallery/rounded-corner-visiting-cards-front.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Front design"
+        },
+        {
+          "src": "assets/products/finished-cards/gallery/rounded-corner-visiting-cards-back.webp",
+          "width": 887,
+          "height": 887,
+          "label": "Back & finish"
+        }
+      ]
     }
   }
 }

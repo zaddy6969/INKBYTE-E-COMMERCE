@@ -126,7 +126,19 @@ for product_id, sample in card_samples.items():
     photo_sheets[key] = {**{k: sample[k] for k in ('src', 'width', 'height')}, 'columns': 1, 'rows': 1}
     item['photo'] = {'sheet': key, 'index': 0}
     item['gallery'] = [{**item['photo'], 'label': 'Finished sample · front & back'}]
-    item['cardSample'] = {k: v for k, v in sample.items() if k not in ('src', 'width', 'height')}
+    for index, view in enumerate(sample.get('gallery', []), 1):
+        source = (DIST / view['src']).resolve()
+        if not source.is_relative_to(DIST.resolve()) or not source.is_file():
+            raise FileNotFoundError(view['src'])
+        with Image.open(source) as image:
+            if image.size != (view['width'], view['height']):
+                raise ValueError(f'Wrong card gallery dimensions: {source}')
+        view_key = f'{key}-{index}'
+        photo_sheets[view_key] = {**{k: view[k] for k in ('src', 'width', 'height')}, 'columns': 1, 'rows': 1}
+        item['gallery'].append({'sheet': view_key, 'index': 0, 'label': view['label']})
+    if len(item['gallery']) != 3:
+        raise ValueError(f'Visiting card {product_id} must have three finished gallery views')
+    item['cardSample'] = {k: v for k, v in sample.items() if k not in ('src', 'width', 'height', 'gallery')}
 # Retire listings without reusing their product numbers or moving atlas tiles.
 retired = set(json.loads((ROOT / 'retired-products.json').read_text()))
 if retired - products.keys():
