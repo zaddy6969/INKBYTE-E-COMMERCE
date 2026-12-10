@@ -716,7 +716,8 @@
         "description": "Cotton Tote Bags",
         "market_price": "80-180",
         "our_price": null
-      }
+      },
+      "price": 105
     },
     {
       "id": "g45",
@@ -750,7 +751,8 @@
         "description": "Canvas Bags",
         "market_price": "100-220",
         "our_price": null
-      }
+      },
+      "price": 155
     },
     {
       "id": "g48",
