@@ -37,12 +37,6 @@
       "art": "cleaning"
     },
     {
-      "id": "eco-bags",
-      "name": "Eco-friendly bags",
-      "division": "corporate",
-      "art": "bag"
-    },
-    {
       "id": "mugs",
       "name": "Mugs",
       "division": "corporate",
@@ -86,7 +80,7 @@
     },
     {
       "id": "bags",
-      "name": "Tote & jute bags",
+      "name": "BAGS",
       "division": "corporate",
       "art": "bag"
     },
@@ -251,7 +245,7 @@
     {
       "id": "g08",
       "name": "Eco friendly jute / canvas bag",
-      "category": "eco-bags",
+      "category": "bags",
       "division": "corporate",
       "art": "bag",
       "min": 80,

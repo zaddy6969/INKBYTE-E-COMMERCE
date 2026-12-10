@@ -30,7 +30,7 @@ function collectionProducts(key){
   ...PRODUCTS.filter(item=>item.isNew&&item.featured),
   ...PRODUCTS.filter(item=>item.isNew&&!item.featured),
  ];
- return PRODUCTS.filter(p=>key==='all'||!key||p.division===key||key==='wedding'&&p.category==='wedding-cards'||key==='apparel'&&['t-shirts','bags','eco-bags','hoodies'].includes(p.category)||key==='hampers'&&['corporate-hampers','festival-hampers'].includes(p.category))}
+ return PRODUCTS.filter(p=>key==='all'||!key||p.division===key||key==='wedding'&&p.category==='wedding-cards'||key==='apparel'&&['t-shirts','bags','hoodies'].includes(p.category)||key==='hampers'&&['corporate-hampers','festival-hampers'].includes(p.category))}
 function route(){const raw=location.hash.slice(1)||'/';const [path,query='']=raw.split('?');return {path,params:new URLSearchParams(query)}}
 function go(path){if(location.hash==='#'+path)render();else location.hash=path}
 function shopUrl(collection='all',cat=''){return '/shop?'+new URLSearchParams({collection,...(cat?{category:cat}:{})})}
@@ -136,7 +136,7 @@ function homePage(){
   ['Drinkware','dw-black-carry-handle-jug','corporate','Mugs, bottles & tumblers','bottles'],
   ['Visiting cards','p32','printing','A great first impression','visiting-cards'],
   ['Desk essentials','a5-hardcover-notebook','corporate','For a little everyday joy','notebooks'],
-  ['Bags & totes','g44','apparel','Carry your identity','bags'],
+  ['BAGS','g44','apparel','Carry your identity','bags'],
   ['Wedding invitations','foil-wedding-invitation-suite','wedding','For your next chapter','wedding-cards'],
  ];
  const featured=['blue-notebook-card-holder-four-piece-gift-set','grey-notebook-bottle-and-pen-gift-set','sand-ribbed-bottle-two-mug-gift-set','tan-wrap-flap-notebook-pen-gift-set'].map(product).filter(Boolean);
@@ -263,6 +263,7 @@ document.addEventListener('keydown',e=>{
 
 function shopView(params){
  params.delete('page');
+ if(params.get('category')==='eco-bags')params.set('category','bags');
  const requestedCollection=params.get('collection');
  const collection=Object.hasOwn(collectionData,requestedCollection)?requestedCollection:'all';
  if(requestedCollection!==null&&requestedCollection!==collection)params.set('collection',collection);

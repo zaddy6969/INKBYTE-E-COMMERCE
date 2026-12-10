@@ -83,7 +83,7 @@ const categoryTiles = [
   ['Gift sets', 'Thoughtfully put together', 'blue-notebook-card-holder-four-piece-gift-set', shop('', 'hampers')],
   ['Visiting cards', 'Make a first impression', 'p32', shop('visiting-cards')],
   ['Notebooks & pens', 'For your everyday ideas', 'silver-woodgrain-elastic-notebook', shop('notebooks')],
-  ['Bags & apparel', 'Wear it. Carry it.', 'g44', shop('', 'apparel')],
+  ['BAGS', 'Made to carry more.', 'g44', shop('bags')],
   ['Invitations', 'Celebrate your story', 'foil-wedding-invitation-suite', shop('', 'wedding')],
 ];
 
@@ -106,7 +106,7 @@ function Home() {
 }
 
 const footerGroups = [
-  { title: 'Shop categories', links: [['Mugs & drinkware', shop('mugs')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks & stationery', shop('notebooks')], ['Pens & keychains', shop('', 'corporate')], ['Bags & clothing', shop('', 'apparel')], ['Visiting cards', shop('visiting-cards')], ['Explore all products', shop()]] },
+  { title: 'Shop categories', links: [['Mugs & drinkware', shop('mugs')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks & stationery', shop('notebooks')], ['Pens & keychains', shop('', 'corporate')], ['BAGS', shop('bags')], ['Visiting cards', shop('visiting-cards')], ['Explore all products', shop()]] },
   { title: 'Corporate gifts', links: [['Bulk orders', '#/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '#/quote']] },
   { title: 'Here to help', links: [['Contact us', '#/contact'], ['FAQs', '#/help'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Your quotation', '#/request'], ['About INKBYTE', '#/about']] },
 ];
