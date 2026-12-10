@@ -3370,5 +3370,34 @@
     "unit": "pack of 100 envelopes",
     "packSize": 100,
     "gstExtra": true
+  },
+  {
+    "id": "non-woven-loop-handle-bag",
+    "name": "Non Woven Loop Handle Bag",
+    "category": "bags",
+    "description": "A clean white non-woven carry bag with loop handles and a gusseted base, suitable for retail packaging, promotional events and custom logo printing. Share your required dimensions, fabric weight, quantity and artwork for a tailored quote.",
+    "highlights": [
+      "White non-woven fabric",
+      "Loop handles and gusseted base",
+      "Custom logo printing available by enquiry",
+      "Confirm size, fabric weight and minimum quantity when requesting a quote",
+      "Illustrative product images; confirm final appearance before ordering."
+    ],
+    "keywords": [
+      "bag",
+      "bags",
+      "non woven",
+      "non-woven",
+      "nonwoven",
+      "tote",
+      "loop handle",
+      "shopping bag",
+      "carry bag",
+      "retail packaging",
+      "promotional bag",
+      "custom printed bag"
+    ],
+    "colour": "#f8f7f3",
+    "unit": "item"
   }
 ]

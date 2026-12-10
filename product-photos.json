@@ -1955,6 +1955,17 @@
         "kraft-shipping-envelopes"
       ],
       "label": "Overview"
+    },
+    {
+      "id": "non-woven-loop-handle-bag-overview",
+      "src": "assets/products/bags/non-woven-loop-handle-bag-overview.webp",
+      "width": 548,
+      "height": 600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "non-woven-loop-handle-bag"
+      ]
     }
   ]
 }

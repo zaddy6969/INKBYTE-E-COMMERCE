@@ -5285,6 +5285,30 @@
         "dw-white-black-handle-lidded-mug"
       ],
       "label": "Open lid"
+    },
+    {
+      "id": "non-woven-loop-handle-bag-angle",
+      "src": "assets/products/bags/non-woven-loop-handle-bag-angle.webp",
+      "width": 548,
+      "height": 600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "non-woven-loop-handle-bag"
+      ],
+      "label": "Angled view"
+    },
+    {
+      "id": "non-woven-loop-handle-bag-alternate",
+      "src": "assets/products/bags/non-woven-loop-handle-bag-alternate.webp",
+      "width": 600,
+      "height": 600,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "non-woven-loop-handle-bag"
+      ],
+      "label": "Alternate view"
     }
   ]
 }
