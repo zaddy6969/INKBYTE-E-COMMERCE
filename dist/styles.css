@@ -271,6 +271,13 @@
 .detail-form>.field:empty{display:none}
 .detail-purchase .btn{font-size:15px;min-height:52px;border-radius:8px}
 .detail-purchase .qty{border-radius:8px}
+.quantity-select{min-width:0;margin:0}
+.quantity-select label{display:block;font-size:12px;margin-bottom:7px;color:#637184}
+.quantity-select select{width:100%;min-height:48px;padding:10px 32px 10px 12px;border:1px solid #cdd3da;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.quantity-select select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.detail-purchase:has(.quantity-select){align-items:end}
+.detail-purchase>.quantity-select{flex:1}
+.cart-item .quantity-select{max-width:190px;margin-top:12px}
 .customisation-panel{background:#fff;border-radius:12px}
 .customisation-panel summary,.details-list summary{font-size:14px}
 .product-info h3{font-size:16px}

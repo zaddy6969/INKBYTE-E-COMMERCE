@@ -977,20 +977,27 @@
     },
     {
       "id": "p16",
-      "name": "Single sided flyer",
+      "name": "A3 flyer",
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 2,
-      "max": 4,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 16,
         "description": "Single-Side Flyer-2-4",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 8.5,
+      "description": "A3 flyer for promotions, announcements and events. Share your artwork and preferred print details."
     },
     {
       "id": "p17",
@@ -998,16 +1005,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 3,
-      "max": 12,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 17,
         "description": "Double-Side Flyer-3-12",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 12.5
     },
     {
       "id": "p18",
@@ -1015,16 +1028,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 3,
-      "max": 10,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 18,
         "description": "DL Flyer3-10",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 8.5
     },
     {
       "id": "p19",
@@ -1032,16 +1051,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 5,
-      "max": 20,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 19,
         "description": "A4 Flyer-5-20",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 10.5
     },
     {
       "id": "p20",
@@ -1049,16 +1074,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 10,
-      "max": 35,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 20,
         "description": "A3 Flyer-10-35",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 15
     },
     {
       "id": "p21",
@@ -1066,16 +1097,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 8,
-      "max": 30,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 21,
         "description": "Tri-Fold Flyer-8-30",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 27
     },
     {
       "id": "p22",
@@ -1083,16 +1120,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 7,
-      "max": 25,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 22,
         "description": "Bi-Fold Flyer-7-25",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 28
     },
     {
       "id": "p23",
@@ -1100,16 +1143,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 15,
-      "max": 60,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 23,
         "description": "Die-Cut Flyer-15-60",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "quoteLabel": "Request price as per design"
     },
     {
       "id": "p24",
@@ -1117,16 +1166,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 5,
-      "max": 30,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 24,
         "description": "Event / Promotional Flyer-5-30",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 25,
+        "max": 500,
+        "step": 25
+      },
+      "price": 34
     },
     {
       "id": "p25",
@@ -1134,16 +1189,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 8,
-      "max": 40,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 25,
         "description": "Menu Flyer-8-40",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 10,
+        "max": 100,
+        "step": 10
+      },
+      "price": 50
     },
     {
       "id": "p26",
@@ -1151,16 +1212,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 8,
-      "max": 40,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 26,
         "description": "Real Estate Flyer-8-40",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 12.5
     },
     {
       "id": "p27",
@@ -1168,16 +1235,22 @@
       "category": "flyers",
       "division": "printing",
       "art": "flyer",
-      "min": 8,
-      "max": 50,
-      "unit": "item",
+      "min": null,
+      "max": null,
+      "unit": "flyer",
       "source": {
         "sheet": "printing",
         "row": 27,
         "description": "Corporate Flyer-8-50",
         "market_price": "",
         "our_price": null
-      }
+      },
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "price": 12.5
     },
     {
       "id": "p28",

@@ -58,10 +58,28 @@ const { spawn } = require('node:child_process');
     await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/50 envelopes total/);
     await page.evaluate(()=>location.hash='/shop?collection=printing&category=envelopes');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),9);
     await page.screenshot({path:'/tmp/inkbyte-envelopes.png',fullPage:true});
-    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),224);
+    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),223);
+    for(const [id,min,max,price,total] of [['p16','100','1000','₹850','₹8,500'],['p24','25','500','₹850','₹17,000'],['p25','10','100','₹500','₹5,000']]) {
+      await page.evaluate(id=>location.hash='/product/'+id,id);await page.waitForSelector(`.product-gallery[data-gallery="${id}"]`);
+      assert.equal(await page.locator('#product-quantity').inputValue(),min);
+      assert.match(await page.locator('.detail-price').innerText(),new RegExp(price.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
+      await page.locator('#product-quantity').selectOption(max);assert.ok((await page.locator('.detail-price').innerText()).includes(total));
+      await page.getByRole('button',{name:'Add to cart',exact:false}).click();
+      await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');
+      const item=page.locator('.cart-item').filter({has:page.locator(`a[href="#/product/${id}"]`)});
+      assert.equal(await item.locator('select[data-cart-quantity]').inputValue(),max);
+      await item.locator('select[data-cart-quantity]').selectOption(min);
+      assert.ok((await item.locator('.cart-item-end strong').innerText()).includes(price));
+      await page.reload();await page.waitForSelector('.cart-layout');assert.equal(await item.locator('select[data-cart-quantity]').inputValue(),min);
+    }
+    await page.evaluate(()=>location.hash='/product/p23');await page.waitForSelector('.product-gallery[data-gallery="p23"]');
+    assert.match(await page.locator('.detail-price').innerText(),/Request price as per design/);
+    await page.locator('#product-quantity').selectOption('1000');await page.getByRole('button',{name:'Add to quote',exact:false}).click();
+    await page.evaluate(()=>location.hash='/shop?category=flyers');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),13);
+    assert.equal(await page.locator('a[href="#/product/a5-handout-flyer"]').count(),0);
     for (const width of [1440,768,390,360]) {
       await page.setViewportSize({width,height:844});
-      for (const route of ['/','/product/dw-white-flip-spout-travel-tumbler','/product/a6-note-envelopes','/shop?category=tumblers&collection=all','/contact','/quote','/about','/help','/cart']) {
+      for (const route of ['/','/product/dw-white-flip-spout-travel-tumbler','/product/a6-note-envelopes','/product/p16','/product/p24','/product/p25','/shop?category=tumblers&collection=all','/contact','/quote','/about','/help','/cart']) {
         await page.evaluate(route=>location.hash=route,route);await page.waitForTimeout(180);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`Overflow at ${width}: ${route}`);
       }
@@ -69,6 +87,6 @@ const { spawn } = require('node:child_process');
     await page.setViewportSize({width:390,height:844});await page.evaluate(()=>location.hash='/');await page.waitForSelector('.premium-home');await page.screenshot({path:'/tmp/inkbyte-mobile.png',fullPage:true});
     await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.waitForSelector('.drawer-backdrop.open');await page.getByRole('button',{name:'Close menu',exact:true}).click();
     await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'/tmp/inkbyte-desktop.png',fullPage:true});
-    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 224-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
+    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 223-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

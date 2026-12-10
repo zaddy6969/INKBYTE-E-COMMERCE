@@ -472,7 +472,14 @@
       "tri fold",
       "marketing"
     ],
-    "colour": "#2c5d87"
+    "colour": "#2c5d87",
+    "unit": "flyer",
+    "quantityOptions": {
+      "min": 100,
+      "max": 1000,
+      "step": 100
+    },
+    "price": 28
   },
   {
     "id": "saddle-stitched-product-booklet",

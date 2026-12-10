@@ -51,6 +51,14 @@ for product_id, item in products.items():
         raise ValueError(f'gstExtra for {product_id} must be true or false.')
     if item.get('gstExtra') and price is None:
         raise ValueError(f'Selling price required to show GST for {product_id}.')
+    if 'quantityOptions' in item:
+        options = item['quantityOptions']
+        if (not isinstance(options, dict) or set(options) != {'min', 'max', 'step'}
+                or any(type(value) is not int for value in options.values())
+                or not 1 <= options['min'] <= options['max'] <= 10000
+                or options['step'] < 1
+                or (options['max'] - options['min']) % options['step']):
+            raise ValueError(f'Invalid quantity dropdown for {product_id}')
 
 photo_manifest = json.loads((ROOT / 'product-photos.json').read_text(encoding='utf-8'))
 photo_sheets = {}
