@@ -31,6 +31,8 @@ for(const query of ['collection=all','collection=all&page=8','collection=corpora
  const result=vm.runInContext('shopPage(params,view)',ctx);
  assert.equal((result.match(/class="product-card"/g)||[]).length,view.items.length);
  assert(!result.includes('Product pages'));
+ assert(!result.includes('class="drinkware-links"'));
+ assert(result.includes('class="filter-sidebar"'));
  assert(!ctx.params.has('page'));
  const links=Array.from(result.matchAll(/aria-label="Customise [^"]*"/g),m=>m[0]);
  assert.equal(new Set(links).size,view.items.length);

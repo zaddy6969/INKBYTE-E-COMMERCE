@@ -238,7 +238,6 @@
 .product-gallery .detail-artwork .product-photo-frame { width:min(100cqw,calc(100cqh * var(--photo-aspect))); max-width:none; height:auto; aspect-ratio:var(--photo-aspect); }
 .product-media .product-photo, .product-gallery .detail-artwork .product-photo { background:#f1e5d5; }
 
-.drinkware-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}.drinkware-links a{padding:10px 22px;border:1px solid #d9dfe5;border-radius:30px;font-weight:600}.drinkware-links a:hover,.drinkware-links a[aria-current=page]{background:var(--ink);color:white;border-color:var(--ink)}
 
 .gallery-thumbnail .product-photo-frame { width:min(100cqw,calc(100cqh * var(--photo-aspect))); }
 

@@ -338,7 +338,7 @@ function shopPage(params,view){
  </div>
  <div class="filter-group"><a class="link" href="#/quote">Need a little help? ${icon('arrow')}</a></div>
  </aside>
- <section aria-label="Products">${['all','corporate'].includes(collection)?`<nav class="drinkware-links" aria-label="Drinkware categories">${['tumblers','mugs','bottles'].map(id=>`<a href="#${shopUrl('corporate',id)}" ${selected?.id===id?'aria-current="page"':''}>${category(id).name}</a>`).join('')}</nav>`:''}<div class="shop-toolbar">
+ <section aria-label="Products"><div class="shop-toolbar">
  <span>${items.length} ${countLabel}${query?' found':''}${query||budget?` · <a class="filter-clear" href="#${clearPath}">Clear filters</a>`:''}</span>
  <div class="toolbar-right"><button class="mobile-filters" data-action="filters" aria-controls="filter-sidebar" aria-expanded="false">${icon('filter')} Filters</button>
  <label><span class="hidden">Sort products</span><select class="sort-select" name="sort" aria-label="Sort products">${[['featured','Featured'],['price-low',priceLabel+' low to high'],['price-high',priceLabel+' high to low'],['name','Name: A–Z']].map(([value,label])=>`<option value="${value}" ${value===params.get('sort')?'selected':''}>${label}</option>`).join('')}</select></label>
