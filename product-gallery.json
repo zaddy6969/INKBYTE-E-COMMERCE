@@ -5236,6 +5236,19 @@
         "kraft-shipping-envelopes"
       ],
       "label": "Stack detail"
+    },
+    {
+      "id": "dw-cream-display-lid-travel-cup-open-lid",
+      "src": "assets/products/december-views/dw-cream-display-lid-travel-cup-open-lid.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-cream-display-lid-travel-cup"
+      ],
+      "label": "Open lid",
+      "source": "User supplied product photograph, studio background retouched"
     }
   ]
 }
