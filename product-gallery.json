@@ -5273,6 +5273,18 @@
         "dw-black-flat-top-bottle"
       ],
       "label": "Open cap"
+    },
+    {
+      "id": "dw-white-black-handle-lidded-mug-open-lid",
+      "src": "assets/products/december-views/dw-white-black-handle-lidded-mug-open-lid.webp",
+      "width": 1254,
+      "height": 1254,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "dw-white-black-handle-lidded-mug"
+      ],
+      "label": "Open lid"
     }
   ]
 }
