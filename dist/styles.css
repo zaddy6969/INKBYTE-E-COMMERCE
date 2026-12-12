@@ -134,6 +134,19 @@
   overflow: hidden;
 }
 
+.product-gallery[data-gallery="non-woven-loop-handle-bag"] .gallery-enlarge-hint {
+  inset: 12px auto auto 12px;
+  transform: none;
+}
+
+.extend-backdrop > :is(img,.product-photo-frame) {
+  mask-image: linear-gradient(to right, transparent 5%, black 10% 90%, transparent 95%);
+}
+
+.price-guide, .editor-price { min-width: 0; }
+.product-arrow { flex-shrink: 0; }
+.cart-item-end { flex-wrap: wrap; }
+
 .price-pair {
   display: inline-flex;
   flex-wrap: wrap;

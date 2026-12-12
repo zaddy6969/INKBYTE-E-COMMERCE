@@ -9,14 +9,18 @@ const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>p.quoteLabel||'Request price';
 const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:Math.round(item.price*100)*(item.quantityOptions?.min||1)/100;
 const unitPrice=(p,size)=>p.sizePrices?.[size]??p.price;
-const sizedProduct=(p,size)=>p.sizePrices?{...p,price:unitPrice(p,size),regularPrice:Math.round(unitPrice(p,size)*120)/100}:p;
+// Only use a stored regular price for the variant it belongs to.
+function sizedProduct(p,size){
+ const price=unitPrice(p,size);
+ return price===p.price?p:{...p,price,regularPrice:p.sizeRegularPrices?.[size]};
+}
 // Multipliers apply to the unit rate in paise before quantity and tax.
 const FLYER_RATES={120:100,200:120,300:140};
 const paperWeight=value=>Object.hasOwn(FLYER_RATES,value)?Number(value):120;
 function flyerVariant(p,weight){
  const gsm=paperWeight(weight);
  const price=p.price==null?null:Math.round(Math.round(p.price*100)*FLYER_RATES[gsm]/100)/100;
- return {...p,gsm,price};
+ return {...p,gsm,price,regularPrice:gsm===120?p.regularPrice:undefined};
 }
 function flyerPicker(p,compact=false){
  const name=compact?'paper-'+p.id:'product-gsm';
@@ -30,12 +34,22 @@ function updateFlyerCard(el){
  card.querySelectorAll('a').forEach(link=>link.href='#/product/'+p.id+'?gsm='+variant.gsm);
 }
 const productNumber=p=>`<span class="product-number">Product ${esc(p.productNumber)}</span>`;
-function displayPrice(item,quantity=item.quantityOptions?.min||1){
- if(item.cardType){const v=cardPrice(cardDefault(item));return v?money(v.grossPaise/100):'Request price';}
- if(item.price==null)return guide(item);
- const regular=item.regularPrice==null?'':`<s class="regular-price"><span class="sr-only">Regular price </span>${money(item.regularPrice)}</s>`;
- const total=item.quantityOptions?Math.round(item.price*100)*productQuantity(item,quantity)/100:item.price;
+// Comparison amounts are display-only. Checkout and quotes use selling prices.
+function pricePair(total,list){
+ const regular=list>total?`<s class="regular-price"><span class="sr-only">Regular price </span>${money(list)}</s>`:'';
  return `<span class="price-pair">${regular}<span class="selling-price"><span class="sr-only">Selling price </span>${money(total)}</span></span>`;
+}
+function linePrice(item,quantity){
+ if(item.price==null)return esc(guide(item));
+ const total=amount=>Math.round(amount*100)*quantity/100;
+ return pricePair(total(item.price),item.regularPrice==null?null:total(item.regularPrice));
+}
+function displayPrice(item,quantity=item.quantityOptions?.min||1){
+ if(item.cardType){
+  const price=startingPrice(item);
+  return price==null?'Request price':pricePair(price);
+ }
+ return linePrice(item,productQuantity(item,quantity));
 }
 const cleanQuantity=value=>Math.min(10000,Math.max(1,Math.floor(Number(value)||1)));
 function productQuantity(p,value){
@@ -89,15 +103,19 @@ function photoAspect(photo) {
  return (s.width * s.rows) / (s.height * s.columns);
 }
 function productImage(item, { eager = false, photo = item.photo, full = false } = {}) {
+ // Extend the studio backdrop into the side margins without cropping the handles.
+ const extend = item.id==='non-woven-loop-handle-bag' && photoAspect(photo)<1;
+ const source = !full && photo.thumbnail ? photo.thumbnail : PHOTO_SHEETS[photo.sheet].src;
+ const backdrop = extend ? ` style="background-image:url('${esc(source)}');background-size:100% 100%"` : '';
  if (photo.thumbnail && !full) {
-  return `<span class="product-photo product-photo-single" role="img" aria-label="${esc(item.name)} AI studio illustration"><img src="${esc(photo.thumbnail)}" data-product-image="${esc(item.id)}" alt="" width="${photo.thumbnailWidth}" height="${photo.thumbnailHeight}" loading="${eager?'eager':'lazy'}" decoding="async"></span>`;
+  return `<span class="product-photo product-photo-single${extend?' extend-backdrop':''}"${backdrop} role="img" aria-label="${esc(item.name)} AI studio illustration"><img src="${esc(photo.thumbnail)}" data-product-image="${esc(item.id)}" alt="" width="${photo.thumbnailWidth}" height="${photo.thumbnailHeight}" loading="${eager?'eager':'lazy'}" decoding="async"></span>`;
  }
  const { sheet, index } = photo;
  const { src, columns, rows, width, height } = PHOTO_SHEETS[sheet];
  const column = index % columns;
  const row = Math.floor(index / columns);
  const aspect = (width * rows) / (height * columns);
- return `<span class="product-photo" role="img" aria-label="${esc(item.name)}${photo.label?' — '+esc(photo.label):''} AI studio illustration"><span class="product-photo-frame" style="--photo-column:${column};--photo-row:${row};--photo-columns:${columns};--photo-rows:${rows};--photo-aspect:${aspect};--photo-native-width:${width/columns}px"><img src="${esc(src)}" alt="" width="${width}" height="${height}" loading="${eager?'eager':'lazy'}" decoding="async"></span></span>`;
+ return `<span class="product-photo${extend?' extend-backdrop':''}"${backdrop} role="img" aria-label="${esc(item.name)}${photo.label?' — '+esc(photo.label):''} AI studio illustration"><span class="product-photo-frame" style="--photo-column:${column};--photo-row:${row};--photo-columns:${columns};--photo-rows:${rows};--photo-aspect:${aspect};--photo-native-width:${width/columns}px"><img src="${esc(src)}" alt="" width="${width}" height="${height}" loading="${eager?'eager':'lazy'}" decoding="async"></span></span>`;
 }
 function productViews(p) {
  return p.gallery?.length ? p.gallery : [{ ...p.photo, label: 'Overview' }];
@@ -271,7 +289,7 @@ function showSearch(input){
  const picks=query?matches.slice(0,5):PRODUCTS.filter(p=>p.featured).slice(0,3);
  if(picks.length){
   html+=heading(query?(result.fuzzy?'Closest matches':'Products'):'Selected for you');
-  html+=picks.map(p=>{const price=startingPrice(p);return option('/product/'+p.id,`${productImage(p,{eager:true})}<span class="search-product-text"><strong>${esc(p.name)}</strong><small>${esc(p.productNumber)} · ${esc(category(p.category).name)}</small><span class="search-price">${price==null?esc(guide(p)):money(price)+(p.cardType?' / 100 cards · incl. GST':p.quantityOptions?` / ${p.quantityOptions.min} flyers`:' / item')}</span></span>`,'search-product')}).join('');
+  html+=picks.map(p=>{const price=startingPrice(p);return option('/product/'+p.id,`${productImage(p,{eager:true})}<span class="search-product-text"><strong>${esc(p.name)}</strong><small>${esc(p.productNumber)} · ${esc(category(p.category).name)}</small><span class="search-price">${price==null?esc(guide(p)):displayPrice(p)+(p.cardType?' / 100 cards · incl. GST':p.quantityOptions?` / ${p.quantityOptions.min} flyers`:' / '+esc(p.unit))}</span></span>`,'search-product')}).join('');
  }else if(query){html+=`<div class="search-empty" role="presentation"><strong>No matching products</strong><span>Try a product name, category or code such as P-01.</span></div>`;html+=heading('Explore instead')+['Visiting cards','Bottles','Keychains'].map(q=>option(searchDestination(q),`${icon('search')}<span>${q}</span>`)).join('')}
  if(query&&matches.length)html+=option(searchDestination(query),`<strong>See all ${matches.length} results</strong>${icon('arrow')}`,'search-all');
  panel.innerHTML=html;panel.hidden=false;panel.scrollTop=0;form.dataset.activeOption='-1';input.removeAttribute('aria-activedescendant');input.setAttribute('aria-expanded','true');form.querySelector('.search-clear').hidden=!input.value;
@@ -471,18 +489,13 @@ function orderSummary(p,quantity){
  const count=p.packSize?quantity*p.packSize:null;
  return `${money(p.price)} per ${esc(p.unit)}${count?' · '+count.toLocaleString('en-IN')+' envelopes':''} · GST extra`;
 }
-function orderAmount(p,quantity){
- if(p.price==null)return esc(guide(p));
- if(p.quantityOptions)return displayPrice(p,quantity);
- return displayPrice({...p,price:Math.round(p.price*100)*quantity/100,regularPrice:p.regularPrice?Math.round(p.regularPrice*100)*quantity/100:undefined});
-}
 function updateProductQuantityPrice(){
  const p=currentProduct,form=$('#product-form');
  if(!p||!form)return;
  const fields=new FormData(form);
  const q=productQuantity(p,fields.get('quantity'));
  const chosen=p.quantityOptions?flyerVariant(p,fields.get('gsm')):sizedProduct(p,fields.get('size'));
- $('.detail-price').innerHTML=orderAmount(chosen,q);
+ $('.detail-price').innerHTML=displayPrice(chosen,q);
  $('.detail-price-note').textContent=orderSummary(chosen,q);
  $('#order-action').textContent=chosen.price==null?'Add to quote':'Add to cart';
  $('#order-sum').textContent=chosen.price==null?'':money(Math.round(chosen.price*100)*q/100);
@@ -513,7 +526,7 @@ function productPage(id,weight){
  <div class="order-meta"><a href="#${shopUrl(coll,p.category)}">${esc(category(p.category).name)}</a>${productNumber(p)}</div>
  <h1>${esc(p.name)}</h1>
  ${specs.length?`<div class="order-specs">${specs.map(v=>`<span>${esc(v)}</span>`).join('')}</div>`:''}
- <div class="order-price" aria-live="polite" aria-atomic="true"><div class="detail-price">${orderAmount(initial,qty)}</div><div class="detail-price-note">${orderSummary(initial,qty)}</div></div>
+ <div class="order-price" aria-live="polite" aria-atomic="true"><div class="detail-price">${displayPrice(initial,qty)}</div><div class="detail-price-note">${orderSummary(initial,qty)}</div></div>
  <form id="product-form" class="order-form">
  ${sizePicker(p)}
  ${p.quantityOptions?`<div class="order-pair">${flyerPicker(initial)}${orderQuantity(p)}</div>`:''}
@@ -619,8 +632,7 @@ function summary(action=true){
  <p class="summary-note">${note}</p></aside>`;
 }
 function cartLinePrice(p,quantity,size){
- if(p.price!=null)return money(Math.round(unitPrice(p,size)*100)*quantity/100);
- return guide(p);
+ return linePrice(sizedProduct(p,size),quantity);
 }
 function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Let’s bring it all together</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review your selection, then send it on WhatsApp for order confirmation.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="#/product/${p.id}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="#/product/${p.id}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size))} × ${item.qty}</small>`:''}<button class="remove-btn" data-action="remove" data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
 function inputField(id,label,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input type="${type}" id="${id}" name="${id}" value="${esc(value)}" ${extra}></div>`}

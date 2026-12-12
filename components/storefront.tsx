@@ -74,7 +74,12 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
 function ProductTile({ product }: { product: Product }) {
   return <article className="editor-product">
     <div className="editor-product-image"><a href={`#/product/${product.id}`} aria-label={`View ${product.name}`}><ProductPhoto product={product} /></a><button className="save-btn" data-action="save" data-id={product.id} aria-label={`Save ${product.name}`} aria-pressed="false"><Heart size={18} /></button></div>
-    <div className="editor-product-copy"><span className="editor-product-code">{product.productNumber} <span>·</span> {catalogue.categories.find(c => c.id === product.category)?.name}</span><h3><a href={`#/product/${product.id}`}>{product.name}</a></h3><div className="flex items-center justify-between gap-3"><p className="editor-price">{product.price ? money(product.price) : 'Request price'}<small>{product.price ? `Per ${product.unit}` : 'Personalised quotation'}</small></p><a className="tile-arrow" href={`#/product/${product.id}`} aria-label={`Explore ${product.name}`}><ArrowUpRight size={19} /></a></div></div>
+    <div className="editor-product-copy"><span className="editor-product-code">{product.productNumber} <span>·</span> {catalogue.categories.find(c => c.id === product.category)?.name}</span><h3><a href={`#/product/${product.id}`}>{product.name}</a></h3><div className="flex items-center justify-between gap-3"><p className="editor-price">{product.price ? (
+        <span className="price-pair">
+          {product.regularPrice && product.regularPrice > product.price && <s className="regular-price"><span className="sr-only">Regular price </span>{money(product.regularPrice)}</s>}
+          <span className="selling-price"><span className="sr-only">Selling price </span>{money(product.price)}</span>
+        </span>
+      ) : 'Request price'}<small>{product.price ? `Per ${product.unit}` : 'Personalised quotation'}</small></p><a className="tile-arrow" href={`#/product/${product.id}`} aria-label={`Explore ${product.name}`}><ArrowUpRight size={19} /></a></div></div>
   </article>;
 }
 

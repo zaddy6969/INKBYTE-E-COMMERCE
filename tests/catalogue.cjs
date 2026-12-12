@@ -65,3 +65,27 @@ assert(cartHtml.includes('Metro Flip Spout Tumbler White'));
 const totals=vm.runInContext('cartPrices()',ctx);
 assert.equal(totals.subtotal,1178);assert.equal(totals.gst,212.04);assert.equal(totals.total,1390.04);
 console.log('PASS: white tumbler cart rendering, quantity totals and GST.');
+
+// A comparison must be backed by the catalogue and never enter the selling total.
+for(const p of data.products){
+ ctx.p=p;
+ const listed=vm.runInContext('displayPrice(p)',ctx);
+ assert.equal(listed.includes('class="regular-price"'),p.regularPrice>p.price,p.productNumber);
+ if(p.regularPrice){
+  const pair=vm.runInContext('displayPrice(p,2)',ctx);
+  assert(pair.includes(vm.runInContext('money(p.regularPrice*2)',ctx)));
+  assert(pair.includes(vm.runInContext('money(p.price*2)',ctx)));
+  assert.equal(vm.runInContext('cartLinePrice(p,2)',ctx),pair);
+ }
+}
+const bag=data.products.find(p=>p.productNumber==='B-07');
+assert.equal(bag.price,45);
+ctx.bag=bag;
+assert(vm.runInContext('productCard(bag)',ctx).includes('₹45'));
+assert(vm.runInContext('productPage(bag.id)',ctx).includes('Add to cart'));
+vm.runInContext("cart=[{id:bag.id,qty:2},{id:'cobalt-and-chrome-pen',qty:2}]",ctx);
+assert.equal(vm.runInContext('cartPrices().subtotal',ctx),214);
+assert.equal(vm.runInContext('cartPrices().total',ctx),252.52);
+assert(vm.runInContext('checkoutItems()',ctx).includes('₹148.80'));
+assert(!vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
+console.log('PASS: B-07, stored comparison prices, variant isolation and mixed cart totals.');
