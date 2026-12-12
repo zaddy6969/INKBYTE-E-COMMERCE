@@ -4,7 +4,7 @@ const html=fs.readFileSync('dist/index.html','utf8');
 const data=JSON.parse(html.match(/window.INKBYTE=(.*);<\/script>/)[1]);
 const retired=JSON.parse(fs.readFileSync('retired-products.json'));
 assert.equal(data.products.length,232);
-assert(!data.products.some(p=>['INK-007','INK-035'].includes(p.productNumber)));
+assert(!data.products.some(p=>['INK-007','INK-035'].includes(p.legacyProductNumber)));
 assert(['g08','g45'].every(id=>retired.includes(id)));
 assert(data.products.every(p=>!retired.includes(p.id)&&!/[\u2010-\u2015-]/.test(p.name)));
 for(const p of data.products){
@@ -12,7 +12,7 @@ for(const p of data.products){
  assert(p.photo.thumbnailWidth<=480&&p.photo.thumbnailHeight<=480);
  for(const view of p.gallery)assert(fs.existsSync('dist/'+data.photoSheets[view.sheet].src),p.id);
 }
-const newStamps=data.products.filter(p=>/^INK-(27[3-9]|28[01])$/.test(p.productNumber));
+const newStamps=data.products.filter(p=>/^RS-(0[4-9]|1[0-2])$/.test(p.productNumber));
 assert.equal(newStamps.length,9);
 for(const stamp of newStamps){
  assert.equal(stamp.category,'stamps');

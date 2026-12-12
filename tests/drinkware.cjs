@@ -21,7 +21,7 @@ console.log('PASS: drinkware category assignments and no raw supplier gallery la
 const white=products.find(p=>p.id==='dw-white-flip-spout-travel-tumbler');
 assert.equal(white.price,589);assert.equal(white.capacity,'900 ml');
 assert(white.highlights.includes('Capacity: 900 ml'));
-assert.equal(nums[white.id],'INK-265');
+assert.equal(nums[white.id],'T-13');
 for(const id of ['dw-white-flip-spout-travel-tumbler','dw-black-flip-spout-travel-tumbler','dw-charcoal-clear-lid-wood-base-tumbler','dw-black-ribbed-grip-flip-lid-tumbler','dw-black-wood-base-tall-tumbler','dw-ivory-blush-handled-straw-tumbler','dw-cream-ribbed-grip-strap-tumbler']){
  assert(gallery.some(s=>s.products.includes(id)&&s.label==='Open lid'),id+' open lid photo');
 }

@@ -12,7 +12,9 @@ Existing hash URLs, customisation, galleries, search, saved products, cart and q
 
 ## Catalogue and images
 
-The catalogue contains 219 products. Source data and photo mappings remain in the root JSON files. Install Python build dependencies with `python -m pip install -r requirements-build.txt`, then run `python build.py` after changing catalogue data, photo mappings or the legacy template/runtime. Commit the generated `dist/index.html` alongside source changes.
+The catalogue contains 232 products. Each section has a unique prefix and starts at 01. Assign the next unused code in `product-numbers.json` when adding a product. Keep existing assignments, including retired codes, so previous orders remain identifiable. The original INK codes in `legacy-product-numbers.json` are search aliases for older enquiries.
+
+Source data and photo mappings remain in the root JSON files. Install Python build dependencies with `python -m pip install -r requirements-build.txt`, then run `python build.py` after changing catalogue data, photo mappings or the legacy template/runtime. Commit the generated `dist/index.html` alongside source changes.
 
 `npm run build` runs `scripts/prepare-next.mjs`, which extracts the compiled catalogue and copies the existing optimised assets and versioned runtime into Next.js public files. The generated `public/` and `generated/` directories are ignored. Do not edit these generated files directly.
 

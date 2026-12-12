@@ -6,7 +6,7 @@ const events={},stored=[{id:'p16',key:'old-flyer',qty:1},{id:'p24',key:'old-even
 const ctx={window:{INKBYTE:data,addEventListener(){}},document:{addEventListener(type,fn){(events[type]??=[]).push(fn)}},Intl,URLSearchParams,console,localStorage:{getItem(key){return key.endsWith('cart')?JSON.stringify(stored):null}},FormData:class{constructor(form){this.values=form.values}get(key){return this.values[key]??null}}};
 vm.createContext(ctx);
 for(const f of ['artwork.js','cards.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8').replace('renderShell();render();',''),ctx);
-const run=s=>vm.runInContext(s,ctx),byCode=code=>data.products.find(p=>p.productNumber===code);
+const run=s=>vm.runInContext(s,ctx),byCode=code=>data.products.find(p=>p.legacyProductNumber===code);
 assert.equal(run('cart.length'),2);assert.equal(run('cart[0].qty'),100);assert.equal(run('cart[1].qty'),500);
 assert.equal(data.products.filter(p=>p.category==='flyers').length,13);
 assert(!byCode('INK-114'));assert.equal(run('productPage("a5-handout-flyer")'),run('notFound()'));
@@ -35,6 +35,6 @@ run('toast=()=>{};persistCart=()=>{};render=()=>{};cart=[];currentProduct=produc
 const submit=qty=>events.submit.forEach(fn=>fn({preventDefault(){},target:{id:'product-form',matches(){return false},values:{quantity:String(qty)}}}));
 submit(100);assert.equal(run('cart[0].qty'),100);submit(200);assert.equal(run('cart[0].qty'),300);submit(1000);assert.equal(run('cart[0].qty'),1000);
 events.change.forEach(fn=>fn({target:{dataset:{cartQuantity:'0'},value:'200'}}));assert.equal(run('cart[0].qty'),200);assert.equal(run('cartPrices().subtotal'),1700);
-run('saveRequest=r=>{request=r};saveCheckoutRequest()');assert.equal(run('request.items[0].price'),8.5);assert.equal(run('request.items[0].qty'),200);assert.equal(run('request.pricedSubtotal'),1700);
+run('saveRequest=r=>{request=r};saveCheckoutRequest()');assert.equal(run('request.items[0].productNumber'),'F-01');assert.equal(run('request.items[0].price'),8.5);assert.equal(run('request.items[0].qty'),200);assert.equal(run('request.pricedSubtotal'),1700);
 assert(run('quotationHtml(request)').includes('1,700'));assert(decodeURIComponent(run('whatsappRequestUrl(request)')).includes('200'));
 console.log('PASS: flyer unit rates, quantity limits/defaults, old carts, removal, repeated additions, live cart edits, mixed totals/GST and quote quantities without double multiplication.');

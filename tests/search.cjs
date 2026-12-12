@@ -6,15 +6,37 @@ const ctx={window:{INKBYTE:data,addEventListener(){},scrollTo(){throw Error('Typ
 vm.createContext(ctx);
 for(const f of ['artwork.js','cards.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8').replace('renderShell();render();',''),ctx);
 const run=s=>vm.runInContext(s,ctx),find=q=>run(`rankedSearch(PRODUCTS,${JSON.stringify(q)})`);
-for(const q of ['INK-193','ink 193','ink193','193'])assert.equal(find(q).items[0].productNumber,'INK-193',q);
-assert.equal(find('INK-999').items.length,0);
+for(const q of ['INK-193','ink 193','ink193','193'])assert.equal(find(q).items[0].productNumber,'T-01',q);
+const sectionCodes=new Map(),assigned=JSON.parse(fs.readFileSync('product-numbers.json'));
+const legacy=JSON.parse(fs.readFileSync('legacy-product-numbers.json'));
+for(const p of data.products){
+ const prefix=p.productNumber.split('-')[0];
+ assert.equal(p.productNumber,assigned[p.id]);
+ assert.equal(p.legacyProductNumber,legacy[p.id]);
+ assert.equal(prefix,sectionCodes.get(p.category)||prefix,p.category);
+ sectionCodes.set(p.category,prefix);
+ for(const q of [p.productNumber,p.productNumber.toLowerCase().replace('-',''),p.legacyProductNumber].filter(Boolean)){
+  assert.deepEqual(Array.from(find(q).items,item=>item.id),[p.id],q);
+ }
+}
+assert.equal(new Set(sectionCodes.values()).size,sectionCodes.size);
+for(const prefix of sectionCodes.values()){
+ // Count reserved codes as well, so removing a product never requires renumbering.
+ const numbers=Object.values(assigned).filter(code=>code.startsWith(prefix+'-')).map(code=>Number(code.split('-')[1])).sort((a,b)=>a-b);
+ assert.deepEqual(numbers,numbers.map((_,i)=>i+1),prefix);
+}
+for(const q of ['P-01','p 01','p1'])assert.equal(find(q).items[0].category,'pens');
+assert.equal(find('B-01').items[0].category,'bags');
+assert.equal(find('BT-01').items[0].category,'bottles');
+for(const type of ['calendars','flyers'])assert(find('A3').items.some(p=>p.category===type&&p.name.includes('A3')));
+for(const q of ['INK-999','INK-007','P-99','B-00'])assert.equal(find(q).items.length,0,q);
 for(const [a,b] of [['business cards','visiting cards'],['t-shirts','tshirt'],['key chains','keychains'],['cups','mugs']])assert.deepEqual(Array.from(find(a).items,p=>p.id),Array.from(find(b).items,p=>p.id));
 for(const [q,category] of [['bottel','bottles'],['visiitng cards','visiting-cards'],['keychian','keychains']]){const r=find(q);assert(r.fuzzy&&r.items.length,q);assert(r.items.some(p=>p.category===category),q)}
 assert.equal(find('black bottle').fuzzy,false);
 assert(find('black bottle').items.every(p=>[p.name,...(p.highlights||[]),...(p.keywords||[])].join(' ').toLowerCase().includes('black')));
 assert.equal(find('zzzzzz unknown').items.length,0);
 assert.equal(find('   ').items.length,data.products.length);
-const p=data.products.find(p=>p.productNumber==='INK-224');assert.equal(find(p.name).items[0].id,p.id);
+const p=data.products.find(p=>p.productNumber==='T-05');assert.equal(find(p.name).items[0].id,p.id);
 const forms=[run('searchForm()'),run('searchForm()')];
 assert.notEqual(forms[0].match(/aria-controls="([^"]+)/)[1],forms[1].match(/aria-controls="([^"]+)/)[1]);
 // Exercise actual delegated input/keyboard handlers with an overlay DOM stub.

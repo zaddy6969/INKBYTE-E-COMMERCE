@@ -194,19 +194,30 @@ function nearbySearchWord(a,b){
  if(a.length===b.length){const diff=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])diff.push(i);return diff.length===1||diff.length===2&&diff[1]===diff[0]+1&&a[diff[0]]===b[diff[1]]&&a[diff[1]]===b[diff[0]]}
  if(a.length>b.length)[a,b]=[b,a];let i=0,j=0,skips=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{if(++skips>1)return false;j++}}return true;
 }
+const CODE_PREFIXES=new Set(PRODUCTS.map(p=>p.productNumber.split('-')[0].toLowerCase()));
 const SEARCH_INDEX=new Map(PRODUCTS.map(item=>{
  const name=searchText(item.name),group=searchText(category(item.category).name);
  const aliases=item.category==='corporate-hampers'?'diary notebook kit welcome onboarding gift hamper':'';
- return [item.id,{name,group,words:searchTokens([item.productNumber,item.name,group,item.division,...(item.keywords||[]),...(item.highlights||[]),aliases].join(' ')),code:item.productNumber.toLowerCase().replace(/[^a-z0-9]/g,'')}];
+ return [item.id,{name,group,words:searchTokens([item.name,group,item.division,...(item.keywords||[]),...(item.highlights||[]),aliases].join(' '))}];
 }));
 function rankedSearch(items,query){
  const normalized=searchText(query),words=searchTokens(query),code=normalized.replace(/ /g,'');
  if(!words.length)return {items,fuzzy:false};
+ // Resolve identifiers before fuzzy text matching. Keep paper sizes like A3 searchable.
+ const match=code.match(/^([a-z]+)(\d+)$/);
+ if(match&&(match[1]==='ink'||CODE_PREFIXES.has(match[1]))){
+  const [,prefix,digits]=match;
+  const legacy=prefix==='ink';
+  const field=legacy?'legacyProductNumber':'productNumber';
+  const key=prefix.toUpperCase()+'-'+digits.padStart(legacy?3:2,'0');
+  return {items:items.filter(p=>p[field]===key),fuzzy:false};
+ }
+ if(/^\d{3}$/.test(code)){
+  const previous=items.filter(p=>p.legacyProductNumber==='INK-'+code);
+  if(previous.length)return {items:previous,fuzzy:false};
+ }
  const score=(item,fuzzy)=>{
   const entry=SEARCH_INDEX.get(item.id);
-  if(entry.code===code||/^\d+$/.test(code)&&entry.code===`ink${code}`)return 1000;
-  // Product codes must never resolve to a different item through spelling correction.
-  if(/^ink\d+$/.test(code))return 0;
   let total=0;
   for(const word of words){
    if(entry.words.includes(word))total+=20;
@@ -248,7 +259,7 @@ function showSearch(input){
  if(picks.length){
   html+=heading(query?(result.fuzzy?'Closest matches':'Products'):'Selected for you');
   html+=picks.map(p=>{const price=startingPrice(p);return option('/product/'+p.id,`${productImage(p,{eager:true})}<span class="search-product-text"><strong>${esc(p.name)}</strong><small>${esc(p.productNumber)} · ${esc(category(p.category).name)}</small><span class="search-price">${price==null?esc(guide(p)):money(price)+(p.cardType?' / 100 cards · incl. GST':p.quantityOptions?` / ${p.quantityOptions.min} flyers`:' / item')}</span></span>`,'search-product')}).join('');
- }else if(query){html+=`<div class="search-empty" role="presentation"><strong>No matching products</strong><span>Try a product name, category or code such as INK 193.</span></div>`;html+=heading('Explore instead')+['Visiting cards','Bottles','Keychains'].map(q=>option(searchDestination(q),`${icon('search')}<span>${q}</span>`)).join('')}
+ }else if(query){html+=`<div class="search-empty" role="presentation"><strong>No matching products</strong><span>Try a product name, category or code such as P-01.</span></div>`;html+=heading('Explore instead')+['Visiting cards','Bottles','Keychains'].map(q=>option(searchDestination(q),`${icon('search')}<span>${q}</span>`)).join('')}
  if(query&&matches.length)html+=option(searchDestination(query),`<strong>See all ${matches.length} results</strong>${icon('arrow')}`,'search-all');
  panel.innerHTML=html;panel.hidden=false;panel.scrollTop=0;form.dataset.activeOption='-1';input.removeAttribute('aria-activedescendant');input.setAttribute('aria-expanded','true');form.querySelector('.search-clear').hidden=!input.value;
  form.querySelector('.search-status').textContent=query?`${matches.length} ${result.fuzzy&&matches.length?'close ':''}matches. Use up and down arrows to explore suggestions.`:'Search suggestions available. Use up and down arrows to explore.';

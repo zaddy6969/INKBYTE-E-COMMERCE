@@ -10,7 +10,7 @@ const expected=[
 assert.equal(data.products.filter(p=>p.id.startsWith('kc-')).length,12);
 for(const [i,[id,price]] of expected.entries()){
  const p=data.products.find(p=>p.id===id);assert(p,id);
- assert.equal(p.price,price,id);assert.equal(p.productNumber,`INK-${253+i}`);
+ assert.equal(p.price,price,id);assert.equal(p.productNumber,`K-${String(i+1).padStart(2,'0')}`);assert.equal(p.legacyProductNumber,`INK-${253+i}`);
  assert.equal(p.category,'keychains');assert.equal(p.gstExtra,true);
  assert.equal(p.gallery.length,4);assert.equal(new Set(p.gallery.map(g=>g.sheet)).size,4);
  assert(p.highlights.length>=3);assert(!('supplierPrice' in p));

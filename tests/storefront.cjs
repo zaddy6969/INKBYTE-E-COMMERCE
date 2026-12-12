@@ -23,6 +23,14 @@ const { spawn } = require('node:child_process');
     await page.waitForFunction(id=>document.querySelector(`.editor-product .save-btn[data-id="${id}"]`)?.getAttribute('aria-pressed')==='true',id);
     await page.evaluate(()=>scrollTo(0,700));
     const input=page.locator('.premium-search input');await input.focus();const y=await page.evaluate(()=>scrollY);
+    for(const [query,code,name] of [['p01','P-01','Cobalt and chrome pen'],['B-01','B-01','Cotton Tote Bags'],['ink034','B-01','Cotton Tote Bags']]){
+      await input.fill(query);
+      const result=page.locator('#premium-search-results .search-product');
+      await result.first().waitFor();
+      assert.equal(await result.count(),1);
+      const text=await result.innerText();
+      assert.ok(text.includes(code)&&text.includes(name),text);
+    }
     await input.fill('INK265');await page.waitForSelector('#premium-search-results:not([hidden])');
     assert.equal(await page.evaluate(()=>scrollY),y);assert.equal(await page.evaluate(()=>location.hash),'#/');
     assert.match(await page.locator('#premium-search-results').innerText(),/Metro Flip Spout Tumbler White/);

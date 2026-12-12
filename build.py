@@ -1,7 +1,7 @@
 """Produce a buildless development preview and a fully self-contained HTML."""
 from pathlib import Path
 from decimal import Decimal
-import json, base64, hashlib, sys
+import json, base64, hashlib, sys, re
 from PIL import Image
 ROOT=Path(__file__).parent
 DIST=ROOT/'dist'
@@ -26,11 +26,6 @@ for item in additions:
     })
 
 products = {item['id']: item for item in data['products']}
-product_numbers = json.loads((ROOT / 'product-numbers.json').read_text())
-if len(set(product_numbers.values())) != len(product_numbers):
-    raise ValueError('Product numbers must be unique')
-for product_id, item in products.items():
-    item['productNumber'] = product_numbers[product_id]
 for product_id, item in products.items():
     price = item.get('price')
     regular_price = item.get('regularPrice')
@@ -152,6 +147,27 @@ retired = set(json.loads((ROOT / 'retired-products.json').read_text()))
 if retired - products.keys():
     raise ValueError('Unknown retired product ID')
 data['products'] = [item for item in data['products'] if item['id'] not in retired]
+# Numbers are stored per product so reordering or retiring a listing cannot renumber others.
+product_numbers = json.loads((ROOT / 'product-numbers.json').read_text())
+legacy_numbers = json.loads((ROOT / 'legacy-product-numbers.json').read_text())
+for numbers in (product_numbers, legacy_numbers):
+    if len(set(numbers.values())) != len(numbers):
+        raise ValueError('Product numbers must be unique')
+category_prefixes = {}
+for item in data['products']:
+    product_id = item['id']
+    code = product_numbers.get(product_id, '')
+    if not re.fullmatch(r'[A-Z]+-(?:0[1-9]|[1-9][0-9]+)', code):
+        raise ValueError(f'Missing or invalid product number for {product_id}')
+    prefix = code.split('-')[0]
+    if prefix == 'INK' or category_prefixes.setdefault(item['category'], prefix) != prefix:
+        raise ValueError(f'Incorrect section prefix for {product_id}: {code}')
+    item['productNumber'] = code
+    if product_id in legacy_numbers:
+        item['legacyProductNumber'] = legacy_numbers[product_id]
+if len(set(category_prefixes.values())) != len(category_prefixes):
+    raise ValueError('Each section needs its own product prefix')
+
 active_sheets = {view['sheet'] for item in data['products'] for view in item['gallery']}
 photo_sheets = {key: sheet for key, sheet in photo_sheets.items() if key in active_sheets}
 
