@@ -5309,6 +5309,222 @@
         "non-woven-loop-handle-bag"
       ],
       "label": "Alternate view"
+    },
+    {
+      "id": "adjustable-date-stamp-angle",
+      "src": "assets/products/stamps/adjustable-date-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "adjustable-date-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "adjustable-date-stamp-impression",
+      "src": "assets/products/stamps/adjustable-date-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "adjustable-date-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "six-digit-number-stamp-angle",
+      "src": "assets/products/stamps/six-digit-number-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "six-digit-number-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "six-digit-number-stamp-impression",
+      "src": "assets/products/stamps/six-digit-number-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "six-digit-number-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "round-company-stamp-angle",
+      "src": "assets/products/stamps/round-company-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "round-company-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "round-company-stamp-impression",
+      "src": "assets/products/stamps/round-company-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "round-company-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "return-address-stamp-angle",
+      "src": "assets/products/stamps/return-address-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "return-address-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "return-address-stamp-impression",
+      "src": "assets/products/stamps/return-address-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "return-address-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "paid-stamp-angle",
+      "src": "assets/products/stamps/paid-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "paid-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "paid-stamp-impression",
+      "src": "assets/products/stamps/paid-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "paid-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "received-stamp-angle",
+      "src": "assets/products/stamps/received-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "received-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "received-stamp-impression",
+      "src": "assets/products/stamps/received-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "received-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "teacher-reward-stamp-angle",
+      "src": "assets/products/stamps/teacher-reward-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "teacher-reward-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "teacher-reward-stamp-impression",
+      "src": "assets/products/stamps/teacher-reward-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "teacher-reward-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "custom-packaging-stamp-angle",
+      "src": "assets/products/stamps/custom-packaging-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "custom-packaging-stamp"
+      ],
+      "label": "Rubber face"
+    },
+    {
+      "id": "custom-packaging-stamp-impression",
+      "src": "assets/products/stamps/custom-packaging-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "custom-packaging-stamp"
+      ],
+      "label": "Sample impression"
+    },
+    {
+      "id": "personalised-name-stamp-angle",
+      "src": "assets/products/stamps/personalised-name-stamp-angle.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "personalised-name-stamp"
+      ],
+      "label": "Alternate angle"
+    },
+    {
+      "id": "personalised-name-stamp-impression",
+      "src": "assets/products/stamps/personalised-name-stamp-impression.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "personalised-name-stamp"
+      ],
+      "label": "Sample impression"
     }
   ]
 }

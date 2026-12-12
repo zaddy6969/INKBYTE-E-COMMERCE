@@ -270,5 +270,14 @@
   "bulk-business-envelopes": "INK-269",
   "cardboard-shipping-envelopes": "INK-270",
   "kraft-shipping-envelopes": "INK-271",
-  "non-woven-loop-handle-bag": "INK-272"
+  "non-woven-loop-handle-bag": "INK-272",
+  "adjustable-date-stamp": "INK-273",
+  "six-digit-number-stamp": "INK-274",
+  "round-company-stamp": "INK-275",
+  "return-address-stamp": "INK-276",
+  "paid-stamp": "INK-277",
+  "received-stamp": "INK-278",
+  "teacher-reward-stamp": "INK-279",
+  "custom-packaging-stamp": "INK-280",
+  "personalised-name-stamp": "INK-281"
 }

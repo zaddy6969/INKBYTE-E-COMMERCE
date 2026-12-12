@@ -1966,6 +1966,105 @@
       "products": [
         "non-woven-loop-handle-bag"
       ]
+    },
+    {
+      "id": "adjustable-date-stamp-overview",
+      "src": "assets/products/stamps/adjustable-date-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "adjustable-date-stamp"
+      ]
+    },
+    {
+      "id": "six-digit-number-stamp-overview",
+      "src": "assets/products/stamps/six-digit-number-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "six-digit-number-stamp"
+      ]
+    },
+    {
+      "id": "round-company-stamp-overview",
+      "src": "assets/products/stamps/round-company-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "round-company-stamp"
+      ]
+    },
+    {
+      "id": "return-address-stamp-overview",
+      "src": "assets/products/stamps/return-address-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "return-address-stamp"
+      ]
+    },
+    {
+      "id": "paid-stamp-overview",
+      "src": "assets/products/stamps/paid-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "paid-stamp"
+      ]
+    },
+    {
+      "id": "received-stamp-overview",
+      "src": "assets/products/stamps/received-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "received-stamp"
+      ]
+    },
+    {
+      "id": "teacher-reward-stamp-overview",
+      "src": "assets/products/stamps/teacher-reward-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "teacher-reward-stamp"
+      ]
+    },
+    {
+      "id": "custom-packaging-stamp-overview",
+      "src": "assets/products/stamps/custom-packaging-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "custom-packaging-stamp"
+      ]
+    },
+    {
+      "id": "personalised-name-stamp-overview",
+      "src": "assets/products/stamps/personalised-name-stamp-overview.webp",
+      "width": 621,
+      "height": 621,
+      "columns": 1,
+      "rows": 1,
+      "products": [
+        "personalised-name-stamp"
+      ]
     }
   ]
 }

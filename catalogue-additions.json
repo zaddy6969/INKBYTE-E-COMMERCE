@@ -3406,5 +3406,215 @@
     ],
     "colour": "#f8f7f3",
     "unit": "item"
+  },
+  {
+    "id": "adjustable-date-stamp",
+    "name": "Adjustable date stamp",
+    "category": "stamps",
+    "description": "Set the day, month and year on the rotating bands to date incoming mail, delivery notes and office records.",
+    "highlights": [
+      "Adjustable day, month and year",
+      "Use with a separate ink pad",
+      "Specify the date format and year range when requesting a quote",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "dater",
+      "date seal",
+      "date wheel",
+      "date marker",
+      "office",
+      "inward mail"
+    ],
+    "colour": "#282828"
+  },
+  {
+    "id": "six-digit-number-stamp",
+    "name": "Six digit number stamp",
+    "category": "stamps",
+    "description": "Set a six digit reference by turning the number bands individually. Use it to mark stock cards, invoices or job sheets.",
+    "highlights": [
+      "Six manually adjustable digits",
+      "Use with a separate ink pad",
+      "Specify the digit height for your forms",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "6 digit",
+      "serial number",
+      "numbering",
+      "manual number",
+      "stock control",
+      "inventory"
+    ],
+    "colour": "#284578"
+  },
+  {
+    "id": "round-company-stamp",
+    "name": "Round company stamp",
+    "category": "stamps",
+    "description": "Arrange your initials, business name or logo in a circular design for letterheads, receipts and other company stationery.",
+    "highlights": [
+      "Round impression with a wooden handle",
+      "Use with a separate ink pad",
+      "Send your artwork and preferred diameter for a quote",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "company seal",
+      "round seal",
+      "business logo",
+      "monogram",
+      "circular",
+      "office"
+    ],
+    "colour": "#704023"
+  },
+  {
+    "id": "return-address-stamp",
+    "name": "Return address stamp",
+    "category": "stamps",
+    "description": "Print your return address on envelopes, mailing labels and parcels. Share the exact line breaks you want for the name and address.",
+    "highlights": [
+      "Rectangular wooden mount",
+      "Use with a separate ink pad",
+      "Custom layout for your address",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "postal",
+      "mailing",
+      "envelope",
+      "sender",
+      "address seal",
+      "parcel"
+    ],
+    "colour": "#dbb78b"
+  },
+  {
+    "id": "paid-stamp",
+    "name": "Paid stamp",
+    "category": "stamps",
+    "description": "Mark settled invoices and receipts with a clear PAID impression so your accounts team can spot them at a glance.",
+    "highlights": [
+      "Self inking design",
+      "Boxed PAID impression",
+      "Specify your preferred ink colour and print size",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "payment",
+      "accounts",
+      "invoice",
+      "receipt",
+      "self inking",
+      "cashier"
+    ],
+    "colour": "#bf292e"
+  },
+  {
+    "id": "received-stamp",
+    "name": "Received stamp",
+    "category": "stamps",
+    "description": "Mark incoming letters, forms and delivery paperwork with a boxed RECEIVED impression at the front desk or in the mailroom.",
+    "highlights": [
+      "Self inking design",
+      "Boxed RECEIVED impression",
+      "Specify your preferred ink colour and print size",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "inward",
+      "incoming",
+      "mailroom",
+      "delivery",
+      "self inking",
+      "office"
+    ],
+    "colour": "#16477e"
+  },
+  {
+    "id": "teacher-reward-stamp",
+    "name": "Teacher reward stamp",
+    "category": "stamps",
+    "description": "Add a smiling star to exercise books, worksheets and reading charts to recognise a pupil’s effort.",
+    "highlights": [
+      "Smiling star motif",
+      "Compact round stamp",
+      "Ask about available motifs and ink colours",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "school",
+      "classroom",
+      "student",
+      "smiley",
+      "star",
+      "kids",
+      "school teacher"
+    ],
+    "colour": "#ffc52c"
+  },
+  {
+    "id": "custom-packaging-stamp",
+    "name": "Custom packaging stamp",
+    "category": "stamps",
+    "description": "Turn your logo or illustration into a repeatable mark for paper bags, kraft boxes and wrapping paper.",
+    "highlights": [
+      "Flat wooden block with side grips",
+      "Use with a separate ink pad",
+      "Share your artwork, desired print size and packaging material",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "wood block",
+      "logo",
+      "kraft",
+      "paper bag",
+      "box",
+      "brand",
+      "handmade"
+    ],
+    "colour": "#b68858"
+  },
+  {
+    "id": "personalised-name-stamp",
+    "name": "Personalised name stamp",
+    "category": "stamps",
+    "description": "Add a name to notebooks, book labels and school stationery. Send the spelling and capitalisation exactly as you want them printed.",
+    "highlights": [
+      "Compact pre inked format",
+      "Single line name impression",
+      "Specify the lettering style and ink colour you prefer",
+      "Illustrative images. Confirm the final design and size before ordering."
+    ],
+    "keywords": [
+      "rubber stamp",
+      "stamps",
+      "personalized",
+      "custom name",
+      "name seal",
+      "student",
+      "school",
+      "pre inked",
+      "label"
+    ],
+    "colour": "#90cbbb"
   }
 ]

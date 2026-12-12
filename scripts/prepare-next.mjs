@@ -5,7 +5,7 @@ const html = await readFile('dist/index.html', 'utf8');
 const match = html.match(/window.INKBYTE=(.*);<\/script>/);
 if (!match) throw new Error('Build the catalogue with python build.py before preparing the storefront.');
 const data = JSON.parse(match[1]);
-if (data.products.length !== 223) throw new Error('Unexpected catalogue count; review the data before publishing.');
+if (data.products.length !== 232) throw new Error('Unexpected catalogue count; review the data before publishing.');
 await mkdir('generated', { recursive: true });
 await mkdir('public/runtime', { recursive: true });
 await writeFile('generated/catalogue.json', JSON.stringify(data));

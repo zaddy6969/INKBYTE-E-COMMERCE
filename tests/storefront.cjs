@@ -58,7 +58,7 @@ const { spawn } = require('node:child_process');
     await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/50 envelopes total/);
     await page.evaluate(()=>location.hash='/shop?collection=printing&category=envelopes');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),9);
     await page.screenshot({path:'/tmp/inkbyte-envelopes.png',fullPage:true});
-    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),223);
+    await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),232);
     for(const [id,min,max,price,total] of [['p16','100','1000','₹850','₹8,500'],['p24','25','500','₹850','₹17,000'],['p25','10','100','₹500','₹5,000']]) {
       await page.evaluate(id=>location.hash='/product/'+id,id);await page.waitForSelector(`.product-gallery[data-gallery="${id}"]`);
       assert.equal(await page.locator('#product-quantity').inputValue(),min);
@@ -87,6 +87,6 @@ const { spawn } = require('node:child_process');
     await page.setViewportSize({width:390,height:844});await page.evaluate(()=>location.hash='/');await page.waitForSelector('.premium-home');await page.screenshot({path:'/tmp/inkbyte-mobile.png',fullPage:true});
     await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.waitForSelector('.drawer-backdrop.open');await page.getByRole('button',{name:'Close menu',exact:true}).click();
     await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'/tmp/inkbyte-desktop.png',fullPage:true});
-    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 223-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
+    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 232-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
