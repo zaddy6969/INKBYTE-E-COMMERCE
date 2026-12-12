@@ -48,7 +48,7 @@ for(const query of ['collection=all','collection=all&page=8','collection=corpora
  assert.equal(new Set(links).size,view.items.length);
  if(query.startsWith('collection=all')&&!query.includes('q=')&&!query.includes('budget=')){
   assert.equal(links.length,232);
-  assert.equal((result.match(/loading="lazy"/g)||[]).length,data.products.length-3);
+  assert.equal((result.match(/loading="lazy"/g)||[]).length,data.products.length-4);
  }
 }
 assert(!vm.runInContext('shopPath(new URLSearchParams("page=8&collection=all"),{category:"mugs"})',ctx).includes('page='));
@@ -70,8 +70,13 @@ console.log('PASS: white tumbler cart rendering, quantity totals and GST.');
 for(const p of data.products){
  ctx.p=p;
  const listed=vm.runInContext('displayPrice(p)',ctx);
- assert.equal(listed.includes('class="regular-price"'),p.regularPrice>p.price,p.productNumber);
- if(p.regularPrice){
+ const amount=vm.runInContext('startingPrice(p)',ctx);
+ assert.equal(listed.includes('class="regular-price"'),amount!=null,p.productNumber);
+ if(amount!=null){
+  ctx.amount=amount;
+  assert(listed.includes(vm.runInContext('money(Math.round(Math.round(amount*100)*1.2)/100)',ctx)),p.productNumber);
+ }
+ if(p.regularPrice&&!p.quantityOptions){
   const pair=vm.runInContext('displayPrice(p,2)',ctx);
   assert(pair.includes(vm.runInContext('money(p.regularPrice*2)',ctx)));
   assert(pair.includes(vm.runInContext('money(p.price*2)',ctx)));
@@ -79,7 +84,7 @@ for(const p of data.products){
  }
 }
 const bag=data.products.find(p=>p.productNumber==='B-07');
-assert.equal(bag.price,45);
+assert.equal(bag.price,45);assert.equal(bag.regularPrice,54);
 ctx.bag=bag;
 assert(vm.runInContext('productCard(bag)',ctx).includes('₹45'));
 assert(vm.runInContext('productPage(bag.id)',ctx).includes('Add to cart'));
@@ -87,5 +92,5 @@ vm.runInContext("cart=[{id:bag.id,qty:2},{id:'cobalt-and-chrome-pen',qty:2}]",ct
 assert.equal(vm.runInContext('cartPrices().subtotal',ctx),214);
 assert.equal(vm.runInContext('cartPrices().total',ctx),252.52);
 assert(vm.runInContext('checkoutItems()',ctx).includes('₹148.80'));
-assert(!vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
+assert(vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
 console.log('PASS: B-07, stored comparison prices, variant isolation and mixed cart totals.');

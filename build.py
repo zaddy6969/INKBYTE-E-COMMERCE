@@ -1,6 +1,6 @@
 """Produce a buildless development preview and a fully self-contained HTML."""
 from pathlib import Path
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 import json, base64, hashlib, sys, re
 from PIL import Image
 ROOT=Path(__file__).parent
@@ -28,6 +28,9 @@ for item in additions:
 products = {item['id']: item for item in data['products']}
 for product_id, item in products.items():
     price = item.get('price')
+    # Store the regular unit price separately from the selling amount.
+    if price is not None and item.get('regularPrice') is None:
+        item['regularPrice'] = float((Decimal(str(price)) * Decimal('1.20')).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
     regular_price = item.get('regularPrice')
     for amount in (price, regular_price):
         if amount is None:
