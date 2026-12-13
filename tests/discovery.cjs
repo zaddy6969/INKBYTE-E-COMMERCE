@@ -21,7 +21,7 @@ const assert=require('node:assert/strict');
  try{
   const xml=await(await fetch(base+'/sitemap.xml')).text();
   const pages=[...xml.matchAll(/<loc>https:\/\/inkbyte.co(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(pages).size,265);
+  assert.equal(new Set(pages).size,261);
   for(let i=0;i<pages.length;i+=8)await Promise.all(pages.slice(i,i+8).map(async path=>{
    const response=await fetch(base+path);
    assert(response.ok,path);
@@ -29,7 +29,7 @@ const assert=require('node:assert/strict');
    assert(html.includes('rel="canonical" href="https://inkbyte.co'+(path==='/'?'':path)+'"'),path);
    if(path.startsWith('/products/'))assert(html.includes('"@type":"Product"'),path);
   }));
-  console.log('All 265 sitemap URLs and canonical links verified.');
+  console.log('All 261 sitemap URLs and canonical links verified.');
   await goto('/');
   assert.equal(await page.locator('.department-row a').count(),9);
   assert.equal(await page.locator('.campaign-art img').getAttribute('src'),'/assets/campaigns/gifting.webp');

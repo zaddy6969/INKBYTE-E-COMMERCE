@@ -35,3 +35,7 @@ Build and regression checks must pass before publishing. Verify home, catalogue,
 Next.js generates the product and collection pages, canonical metadata and sitemap from the prepared catalogue. Keep shared names and group membership in sync between lib/catalogue.ts and the browser runtime. Missing descriptions are filled from scripts/product-copy.mjs by section code. The first 32 matching products render immediately and subsequent batches append on scroll.
 
 After a production build, run node tests/filters.cjs, node tests/orders.cjs and node tests/storefront.cjs. With Next listening on port 3202, run node tests/discovery.cjs to check sitemap URLs, direct product links, mobile search, quotation drafts and catalogue behaviour. These checks never send a message.
+
+## Loading and asset checks
+
+Run `node tests/loading.cjs` against a production build on port 3202. It checks the first HTML response for every collection, delayed scripts, a failed thumbnail, saved items across tabs and recovery after a blocked script. Build preparation renders the initial product grid with the same catalogue functions as the browser. Only active sheets, thumbnails, campaigns, branding and PDF assets are published. The public assets and runtime directories are regenerated on every build. Keep source images referenced by the Python build manifests even if a finished card sample supersedes them online.

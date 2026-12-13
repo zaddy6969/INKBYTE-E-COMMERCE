@@ -17,7 +17,7 @@ export async function generateMetadata(props:Props) {
 export default async function ProductPage(props:Props){
   const p=await lookup(props);
   const quantity=p.quantityOptions?.min||1;
-  const price=p.price ? Math.round(p.price*100)*quantity/100 : undefined;
+  const price=p.initialPrice;
   const structured={
     '@context':'https://schema.org','@type':'Product',name:p.name,description:p.description,
     sku:p.productNumber,image:'https://inkbyte.co/'+p.photo.thumbnail,url:'https://inkbyte.co'+productUrl(p),
@@ -28,7 +28,7 @@ export default async function ProductPage(props:Props){
     <Storefront initialPath={'/product/'+p.id}>
       <article className="wrap ib-initial"><img alt={p.name} src={'/'+p.photo.thumbnail} width="420" height="420"/>
       <div><p>{p.productNumber}</p><h1>{p.name}</h1><p>{p.description}</p>
-      {price&&<b>{money(price)} for {quantity} {p.unit}{quantity>1?'s':''}</b>}
+      {price ? <b>{money(price)} {p.cardType ? 'for 100 cards · incl. GST' : quantity>1 ? 'for '+quantity+' flyers' : 'per '+p.unit}</b> : <b>Request price</b>}
       <p><a href={'/collections/'+p.category}>Explore similar products</a></p></div></article>
     </Storefront></>;
 }

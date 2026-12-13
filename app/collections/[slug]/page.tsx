@@ -1,5 +1,6 @@
 import { Storefront } from '@/components/storefront';
-import { collections, productUrl } from '@/lib/catalogue';
+import grids from '@/generated/collections.json';
+import { collections } from '@/lib/catalogue';
 import { notFound } from 'next/navigation';
 
 type Props = {params:Promise<{slug:string}>};
@@ -17,7 +18,7 @@ export async function generateMetadata(props:Props){
 }
 export default async function CollectionPage(props:Props){
   const c=await lookup(props);
-  return <Storefront initialPath={c.route}><section className="wrap ib-index"><h1>{c.title}</h1>
-    <div>{c.items.map(p=><a key={p.id} href={productUrl(p)}>{p.name}</a>)}</div>
-  </section></Storefront>;
+  const grid = (grids as Record<string, string>)[c.route];
+  if (!grid) throw Error('Missing collection grid for ' + c.slug);
+  return <Storefront initialPath={c.route} initialGrid={grid} />;
 }

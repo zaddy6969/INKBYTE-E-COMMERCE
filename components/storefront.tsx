@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { LazyMotion, domAnimation, m, MotionConfig } from 'framer-motion';
 import { House, LayoutGrid, ChevronLeft, ArrowUp, ArrowRight, ArrowUpRight, ChevronRight, Heart, Mail, Menu, MessageCircle, PackageCheck, Palette, Phone, Search, ShoppingBag, Sparkles, Gift, PenTool } from 'lucide-react';
 import { catalogue, money, shop, productUrl, type Product } from '@/lib/catalogue';
-import runtimeScripts from '@/generated/runtime.json';
+import { runtime } from '@/generated/runtime.json';
 
 declare global { interface Window { INKBYTE: typeof catalogue; INKBYTE_NEXT?: boolean; INKBYTE_ROUTE?: string; } }
 let runtimePromise: Promise<void> | undefined;
@@ -12,12 +12,19 @@ function loadCommerce() {
   if (!runtimePromise) runtimePromise = (async () => {
     window.INKBYTE = catalogue;
     window.INKBYTE_NEXT = true;
-    for (const src of runtimeScripts) await new Promise<void>((resolve, reject) => {
+    await new Promise<void>((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = src; script.async = false;
-      script.onload = () => resolve();
-      script.onerror = () => reject(new Error('Unable to load the shopping tools.'));
-      document.body.appendChild(script);
+      let started = false;
+      const onReady = () => { started = true; };
+      window.addEventListener('inkbyte:ready', onReady, { once: true });
+      const finish = () => {
+        window.removeEventListener('inkbyte:ready', onReady);
+        if (started) resolve();
+        else reject(new Error('Store unavailable'));
+      };
+      script.src = runtime;
+      script.onload = script.onerror = finish;
+      document.head.appendChild(script);
     });
   })();
   return runtimePromise;
@@ -232,7 +239,9 @@ function Footer() {
   return <footer className="premium-footer" id="footer"><div className="wrap"><div className="footer-gold-line" /><div className="premium-footer-grid"><div className="premium-footer-brand"><Logo /><p>Premium everyday essentials, thoughtfully chosen for individuals, teams and businesses.</p><div className="footer-project"><strong>Let’s make something yours.</strong><p>A product question or a big gifting idea?<br />We’re here to help.</p><a className="footer-mail-button" href="mailto:support@inkbyte.co"><Mail size={18} /><span>Email our team</span><ArrowRight size={18} /></a></div></div>{footerGroups.map(group => <div className="premium-footer-column" key={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}<div className="premium-footer-column footer-contact"><h2>Contact</h2><a className="footer-contact-item" href="tel:+919606796764"><span><Phone size={20} /></span><div><strong>+91 96067 96764</strong><small>Call our team</small></div></a><a className="footer-contact-item" href="mailto:support@inkbyte.co"><span><Mail size={20} /></span><div><strong>support@inkbyte.co</strong><small>Product & order enquiries</small></div></a><a className="footer-contact-item" href="https://wa.me/919606796764" target="_blank" rel="noopener noreferrer"><span><MessageCircle size={20} /></span><div><strong>Chat on WhatsApp</strong><small>Let’s talk about your idea <ArrowUpRight size={12} /></small></div></a></div></div><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
 }
 
-export function Storefront({ initialPath = '/', children }: { initialPath?: string; children?:ReactNode }) {
+export function Storefront({ initialPath = '/', initialGrid, children }: { initialPath?: string; initialGrid?: string; children?:ReactNode }) {
+  // The runtime takes over this node once, then owns filters and scrolling.
+  const [grid] = useState(() => initialGrid ? { __html: initialGrid } : undefined);
   const [path, setPath] = useState(initialPath);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -248,8 +257,16 @@ export function Storefront({ initialPath = '/', children }: { initialPath?: stri
   useEffect(() => { if (ready) window.dispatchEvent(new Event('inkbyte:sync')); }, [path, ready]);
   return <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><a href="#content" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to content</a><Header path={path} /><main id="content" tabIndex={-1} className="store-content">
     {path === '/' && <Home />}
-    {!ready && !failed && path === initialPath && children}
-    {!ready && path !== '/' && (!children||failed||path!==initialPath) && <div className="store-loading" role="status">{failed ? <><h1>Let’s reconnect.</h1><p>The shopping tools could not load. Refresh the page or contact our team.</p><button className="btn" onClick={() => window.location.reload()}>Try again <ArrowRight size={18} /></button></> : <><span className="loading-dot" /><p>Getting everything ready for you…</p></>}</div>}
-    <div id="main" tabIndex={-1} className={path === '/' ? 'commerce-home-host' : 'commerce-pages'} />
+    {failed && <div className="wrap shop-retry" role="alert">
+      <span>Shopping tools couldn’t load. <a href="mailto:support@inkbyte.co">Email us for help</a></span>
+      <button className="btn" onClick={() => window.location.reload()}>Try again</button>
+    </div>}
+    {!ready && path === initialPath && children}
+    {!ready && !failed && path !== '/' && ((!children && !grid) || path!==initialPath) &&
+      <div className="store-loading" role="status"><span className="loading-dot" /><p>Loading…</p></div>}
+    <div id="main" tabIndex={-1} data-initial-grid={grid && !ready ? '' : undefined}
+      hidden={!ready && !!grid && path!==initialPath}
+      dangerouslySetInnerHTML={grid}
+      className={path === '/' ? 'commerce-home-host' : 'commerce-pages'} />
   </main><Footer /><MobileTools path={path}/><div id="drawer-backdrop" className="drawer-backdrop" /><div id="toast" className="toast" role="status" aria-live="polite" /><noscript><p className="wrap py-8">Enable JavaScript to browse products and customise your selection. For help, email <a href="mailto:support@inkbyte.co">support@inkbyte.co</a>.</p></noscript></LazyMotion></MotionConfig>;
 }

@@ -71,8 +71,16 @@ function sellingPriceNote(p,quantity=p.quantityOptions?.min||1){
 let storageAvailable=true;
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem('inkbyte-v1-'+key))??fallback}catch{return fallback}}
 function writeStore(key,value){try{localStorage.setItem('inkbyte-v1-'+key,JSON.stringify(value));return true}catch{storageAvailable=false;return false}}
-let saved=readStore('saved',[]);if(!Array.isArray(saved))saved=[];saved=saved.filter(id=>product(id));
-let cart=readStore('cart',[]);if(!Array.isArray(cart))cart=[];cart=cart.filter(x=>x&&product(x.id)&&typeof x.key==='string').map(x=>({...x,qty:productQuantity(product(x.id),x.qty),gsm:product(x.id).quantityOptions?paperWeight(x.gsm):null,brand:String(x.brand||'').slice(0,30),size:String(x.size||''),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#2c5d87',artworkName:String(x.artworkName||''),notes:String(x.notes||'').slice(0,2000)}));
+function readSaved(){
+ const ids=readStore('saved',[]);
+ return Array.isArray(ids)?[...new Set(ids.filter(id=>product(id)))]:[];
+}
+function readCart(){
+ const rows=readStore('cart',[]);
+ if(!Array.isArray(rows))return [];
+ return rows.filter(x=>x&&product(x.id)&&typeof x.key==='string').map(x=>({...x,qty:productQuantity(product(x.id),x.qty),gsm:product(x.id).quantityOptions?paperWeight(x.gsm):null,brand:String(x.brand||'').slice(0,30),size:String(x.size||''),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#2c5d87',artworkName:String(x.artworkName||''),notes:String(x.notes||'').slice(0,2000)}));
+}
+let saved=readSaved(),cart=readCart();
 let checkoutDraft=null,request=readStore('request',null),toastTimer,currentProduct=null,selectedColor='#2c5d87',currentArtwork=null,drawerOpener=null;
 const combinedGroups={
  drinkware:['bottles','mugs','tumblers'],writing:['notebooks','pens'],accessories:['pens','keychains']
@@ -908,13 +916,24 @@ const FAQ=[['Ordering & enquiries',[
 ['How do I remove saved information?','Use Clear my saved data below to remove your cart, favourites and latest request from this browser.']]]];
 function helpPage(params){const topic=params.get('topic');return `<div class="wrap help-layout">${crumb([['A little help',null]])}<div class="page-heading"><div class="eyebrow">The details, explained</div><h1>A little help goes a long way.</h1><p>Answers about products, customisation, pricing and delivery.</p></div>${FAQ.map(([title,qs],gi)=>`<section class="faq-group"><h2>${title}</h2>${qs.map(([q,a],i)=>`<details ${(topic==='artwork'&&gi===1&&i===0)||(topic==='delivery'&&gi===2&&i===0)?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`).join('')}<button class="btn light" data-action="clear-local">Clear my saved data ${icon('close')}</button><section style="margin-top:35px"><div class="cta-band"><div><h2>Still a little curious?</h2><p>Talk to our team on WhatsApp.</p></div><a class="btn" href="#/contact">Let’s talk ${icon('arrow')}</a></div></section></div>`}
 function notFound(){return `<div class="wrap section">${empty('That page has moved on.','There are plenty more good things to discover.','Back to the collection',shopUrl(),'search')}</div>`}
-function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();closeDrawer();currentProduct=null;const r=route();let html,title='INKBYTE — Print. Personalise. Gift.';if(r.path==='/')html=window.INKBYTE_NEXT?'':homePage();else if(r.path==='/shop'){
+function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();closeDrawer();currentProduct=null;const r=route();
+ // Keep the first grid, its images and scroll position. Filters and browser
+ // history restores can require a different order or a larger batch.
+ const main=$('#main');
+ const reuse=main.hasAttribute('data-initial-grid')&&!location.hash&&!history.state?.shopReturn&&r.path==='/shop';
+ let html,title='INKBYTE — Print. Personalise. Gift.';if(r.path==='/')html=window.INKBYTE_NEXT?'':homePage();else if(r.path==='/shop'){
  const before=r.params.toString();
  const view=shopView(r.params);
  if(location.hash && before!==r.params.toString())history.replaceState(history.state,'','#'+shopPath(r.params));
- html=shopPage(r.params,view);
- title=(view.query?'Search':collectionData[view.collection].name)+' | INKBYTE';
-}else if(r.path.startsWith('/product/')){const id=r.path.split('/')[2];html=productPage(id,r.params.get('gsm'));title=(product(id)?.name||'Product')+' | INKBYTE'}else if(r.path==='/saved'){html=savedPage();title='Your saved products | INKBYTE'}else if(r.path==='/cart'){html=cartPage();title='Your cart | INKBYTE'}else if(r.path==='/checkout'){html=checkoutPage();title='Quote request | INKBYTE'}else if(r.path==='/checkout/review'){html=checkoutReview();title='Review your request | INKBYTE'}else if(r.path==='/quote'||r.path==='/contact'){html=enquiryPage(r.path.slice(1));title=(r.path==='/quote'?'Plan a custom order':'Contact')+' | INKBYTE'}else if(['/privacy','/guidance'].includes(r.path)){html=shoppingGuide(r.path==='/privacy');title='Shopping guide | INKBYTE'}else if(r.path==='/about'){html=aboutPage();title='Our story | INKBYTE'}else if(r.path==='/help'){html=helpPage(r.params);title='A little help | INKBYTE'}else if(r.path==='/request'){html=requestPage();title='Your quotation | INKBYTE'}else html=notFound();$('#main').innerHTML=html;initCardPage();enhancePage(r);document.title=title;updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');window.scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true});if(r.path==='/shop')restoreShopPosition();const date=$('input[name="requiredDate"]');if(date){const now=new Date();date.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}}
+ if(reuse)visibleItems=view.items;
+ else html=shopPage(r.params,view);
+ title=(view.query?'Search':view.selected?.name||collectionData[view.collection].name)+' | INKBYTE';
+}else if(r.path.startsWith('/product/')){const id=r.path.split('/')[2];html=productPage(id,r.params.get('gsm'));title=(product(id)?.name||'Product')+' | INKBYTE'}else if(r.path==='/saved'){html=savedPage();title='Your saved products | INKBYTE'}else if(r.path==='/cart'){html=cartPage();title='Your cart | INKBYTE'}else if(r.path==='/checkout'){html=checkoutPage();title='Quote request | INKBYTE'}else if(r.path==='/checkout/review'){html=checkoutReview();title='Review your request | INKBYTE'}else if(r.path==='/quote'||r.path==='/contact'){html=enquiryPage(r.path.slice(1));title=(r.path==='/quote'?'Plan a custom order':'Contact')+' | INKBYTE'}else if(['/privacy','/guidance'].includes(r.path)){html=shoppingGuide(r.path==='/privacy');title='Shopping guide | INKBYTE'}else if(r.path==='/about'){html=aboutPage();title='Our story | INKBYTE'}else if(r.path==='/help'){html=helpPage(r.params);title='A little help | INKBYTE'}else if(r.path==='/request'){html=requestPage();title='Your quotation | INKBYTE'}else html=notFound();main.removeAttribute('data-initial-grid');
+ if(!reuse)main.innerHTML=html;
+ else for(const img of main.querySelectorAll('img[data-product-image]')){
+  if(img.complete&&!img.naturalWidth)recoverImage(img);
+ }
+ initCardPage();enhancePage(r);document.title=title;updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');if(!reuse){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}if(r.path==='/shop')restoreShopPosition();const date=$('input[name="requiredDate"]');if(date){const now=new Date();date.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}}
 function updateFilter(key,value){go(shopPath(route().params,{[key]:value}))}
 function refreshArt() {
  if (!currentProduct) return;
@@ -985,12 +1004,13 @@ function saveCheckoutRequest(){
 }
 function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.price!=null?`Selling price per ${x.pricingUnit}: ${money(x.price)}\nLine subtotal (${x.qty} × ${money(x.price)}): ${money(Math.round(x.price*100)*x.qty/100)}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){closeSearch();closeDrawer()};if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-document.addEventListener('error', event => {
- const image=event.target;
+function recoverImage(image){
  if(!image.matches?.('img[data-product-image]'))return;
  const item=product(image.dataset.productImage);
- if(item)image.closest('.product-photo').outerHTML=productImage(item,{eager:true,full:true});
-},true);
+ const holder=image.closest('.product-photo');
+ if(item&&holder)holder.outerHTML=productImage(item,{eager:true,full:true});
+}
+document.addEventListener('error',event=>recoverImage(event.target),true);
 
 function relatedProducts(p){
  const rank=x=>(x.category===p.category?10:0)+(p.capacity&&x.capacity===p.capacity?4:0)+(p.price&&x.price?Math.min(p.price,x.price)/Math.max(p.price,x.price):0);
@@ -1098,6 +1118,7 @@ function enhancePage(r){
    window.open('https://wa.me/919606796764?text='+encodeURIComponent(`Can you confirm delivery time and charges for ${p.productNumber} ${p.name} to PIN ${pin.value}?`),'_blank','noopener');
   };
   info.append(enquiry);
+  if(window.IntersectionObserver){
   const bar=document.createElement('button');
   bar.className='ib-buy';bar.type='button';
   bar.onclick=()=>{const target=$('.order-form');target.setAttribute('tabindex','-1');target.scrollIntoView({block:'start',behavior:'instant'});target.focus({preventScroll:true})};
@@ -1108,6 +1129,7 @@ function enhancePage(r){
   priceObserver.observe($('.order-price'),{childList:true,subtree:true,characterData:true});
   buyObserver=new IntersectionObserver(([entry])=>{bar.hidden=entry.isIntersecting||entry.boundingClientRect.top<0});
   buyObserver.observe(add);
+  }
  }
  const old=readStore('viewed',[]);
  const recent=(Array.isArray(old)?old:[]).map(product).filter(p=>p&&r.path!=='/product/'+p.id).slice(0,4);
@@ -1153,9 +1175,20 @@ document.addEventListener('pointerover',e=>{
 });
 
 window.addEventListener('hashchange',render);
-window.addEventListener('storage',e=>{if(e.key==='inkbyte-v1-saved'||e.key==='inkbyte-v1-cart'){saved=readStore('saved',[]).filter(id=>product(id));cart=readStore('cart',[]).filter(x=>product(x.id));updateCounters();if(['/cart','/saved'].includes(route().path))render()}});
-renderShell();render();
-window.addEventListener('inkbyte:sync',()=>{updateCounters();$$('.save-btn[data-id]').forEach(el=>{const selected=saved.includes(el.dataset.id);el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));el.setAttribute('aria-label',`${selected?'Unsave':'Save'} ${product(el.dataset.id)?.name||'product'}`)})});
+function syncSaved(){updateCounters();$$('.save-btn[data-id]').forEach(el=>{const selected=saved.includes(el.dataset.id);el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',String(selected));el.setAttribute('aria-label',`${selected?'Unsave':'Save'} ${product(el.dataset.id)?.name||'product'}`)})}
+function refreshStoredItems(key){
+ saved=readSaved();
+ cart=readCart();
+ syncSaved();
+ const path=route().path;
+ if(path==='/saved'||path==='/cart'||(path==='/checkout/review'&&key!=='inkbyte-v1-saved'))render();
+}
+window.addEventListener('storage',e=>{
+ if(e.key===null||e.key==='inkbyte-v1-saved'||e.key==='inkbyte-v1-cart')refreshStoredItems(e.key);
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)refreshStoredItems()});
+if(!window.INKBYTE_BUILD){renderShell();render();}
+window.addEventListener('inkbyte:sync',syncSaved);
 window.dispatchEvent?.(new Event('inkbyte:ready'));
 
 function quotationHtml(r){

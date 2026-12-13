@@ -1,3 +1,4 @@
+import { runtime as shopRuntime } from '@/generated/runtime.json';
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
@@ -20,5 +21,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#15334c', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en-IN"><body>{children}<Analytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'INKBYTE', url: 'https://inkbyte.co', logo: 'https://inkbyte.co/assets/inkbyte-logo.png', email: 'support@inkbyte.co', telephone: '+91-96067-96764', areaServed: 'India' }) }} /></body></html>;
+  return <html lang="en-IN"><head><link rel="preload" as="script" href={shopRuntime} /></head><body>{children}<Analytics /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'INKBYTE', url: 'https://inkbyte.co', logo: 'https://inkbyte.co/assets/inkbyte-logo.png', email: 'support@inkbyte.co', telephone: '+91-96067-96764', areaServed: 'India' }) }} /></body></html>;
 }
