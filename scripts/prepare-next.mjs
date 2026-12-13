@@ -1,3 +1,4 @@
+import { prepareImages } from './product-images.mjs';
 import { descriptions } from "./product-copy.mjs";
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { transform } from 'esbuild';
@@ -24,10 +25,9 @@ await mkdir('generated', { recursive: true });
 for (const dir of ['public/assets', 'public/runtime']) await rm(dir, { recursive: true, force: true });
 await mkdir('public/runtime', { recursive: true });
 data.categories = data.categories.filter(c => data.products.some(p => p.category === c.id));
+await prepareImages(data);
 // Ship only live gallery sheets, thumbnails, brand and checkout assets.
 const assets = new Set([
-  ...Object.values(data.photoSheets).map(sheet => sheet.src),
-  ...data.products.map(p => p.photo.thumbnail),
   'assets/campaigns', 'assets/inkbyte-logo.png', 'assets/vendor'
 ]);
 for (const file of assets) {

@@ -80,7 +80,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .ib-quick p {font-size:14px;line-height:1.7;margin-block:20px}
 .ib-quick .product-photo {border-radius:12px;aspect-ratio:1}
 .ib-alt {position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none}
-.product-media>a:hover .ib-alt:has(img) {opacity:1}
+.product-media>a:hover .ib-alt.loaded {opacity:1}
 .ib-pin {display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:700;align-items:center;margin-top:22px}
 .ib-pin input {width:103px;border:1px solid #d6dfe3;border-radius:7px;padding:9px;margin-left:6px;font-weight:500}
 .ib-pin button {color:#27577d;text-decoration:underline;text-underline-offset:4px}
@@ -160,3 +160,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .shop-retry .btn {min-height:40px;padding:8px 14px}
 #main[hidden] {display:none}
 #main[data-initial-grid] :is(button,select,input) {pointer-events:none}
+
+/* Individual views avoid atlas scaling, subpixel seams and neighbouring tiles. */
+.isolated-view .product-photo-frame {width:100%;height:100%;aspect-ratio:auto}
+.isolated-view .product-photo-frame img {display:block;position:static;width:100%;height:100%;object-fit:contain}
+.missing-photo {display:grid;place-items:center;width:100%;height:100%;font-size:13px;color:#4c6171}
+.image-viewer .detail-artwork {cursor:zoom-in;overflow:hidden}
+.image-viewer .detail-artwork.magnified {cursor:zoom-out;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom}
+.image-viewer .magnified .product-photo {width:210%;height:210%}
+.image-viewer .viewer-help {text-align:center;margin:10px 0 0}
+.zoom-toggle {font-size:14px;font-weight:700;border:1px solid #d6dfe6;padding:8px 17px;border-radius:22px;color:#15334c}
+.zoom-toggle:hover {background:#edf4fa}
+.image-viewer .detail-art:has(.magnified) {touch-action:pan-x pan-y pinch-zoom}

@@ -116,7 +116,16 @@ function photoAspect(photo) {
  return (s.width * s.rows) / (s.height * s.columns);
 }
 const asset=url=>window.INKBYTE_NEXT && url.startsWith('assets/')?'/'+url:url;
-function productImage(item, { eager = false, photo = item.photo, full = false } = {}) {
+function productImage(item, { eager = false, photo = item.photo, full = false, small = false } = {}) {
+ if(photo.small && window.INKBYTE_NEXT){
+  const sheet=PHOTO_SHEETS[photo.sheet], original=asset(sheet.src);
+  const thumb=small ? photo.small : full ? null : photo.thumbnail;
+  const src=thumb?asset(thumb):original;
+  const responsive=thumb&&!small&&sheet.width>photo.thumbnailWidth
+   ? ' srcset="'+src+' '+photo.thumbnailWidth+'w, '+original+' '+sheet.width+'w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 320px"':'';
+  const label=esc(item.name+' · '+(photo.label||'Overview'));
+  return `<span class="product-photo isolated-view" role="img" aria-label="${label}"><span class="product-photo-frame" style="--photo-aspect:${sheet.width/sheet.height}"><img src="${src}"${responsive} alt="${label}" width="${sheet.width}" height="${sheet.height}" loading="${eager?'eager':'lazy'}" decoding="async" data-product-image="${esc(item.id)}" data-view-key="${photo.sheet}" data-original="${original}"></span></span>`;
+ }
  // Extend the studio backdrop into the side margins without cropping the handles.
  const extend = item.id==='non-woven-loop-handle-bag' && photoAspect(photo)<1;
  const source = asset(!full && photo.thumbnail ? photo.thumbnail : PHOTO_SHEETS[photo.sheet].src);
@@ -143,7 +152,7 @@ function productGallery(p) {
    <button class="save-btn ${saved.includes(p.id)?'selected':''}" data-action="save" data-id="${p.id}" aria-label="${saved.includes(p.id)?'Unsave':'Save'} ${esc(p.name)}" aria-pressed="${saved.includes(p.id)}">${icon('heart')}</button>
    ${multiple?`<button class="gallery-arrow gallery-previous" type="button" data-action="gallery-previous" aria-label="Previous product image">${icon('chevron')}</button><button class="gallery-arrow gallery-next" type="button" data-action="gallery-next" aria-label="Next product image">${icon('chevron')}</button>`:''}
   </div>
-  ${multiple?`<div class="gallery-summary" aria-live="polite" aria-atomic="true"><span class="gallery-label">${esc(views[0].label)}</span><span class="gallery-count">1 / ${views.length}</span></div><div class="gallery-thumbnails" role="group" aria-label="Choose product image">${views.map((photo,i)=>`<button class="gallery-thumbnail ${i===0?'active':''}" type="button" data-action="gallery-select" data-index="${i}" aria-label="Show ${esc(photo.label)}, image ${i+1} of ${views.length}" aria-pressed="${i===0}"><span class="gallery-thumbnail-image" aria-hidden="true">${productImage(p,{photo})}</span><span>${esc(photo.label)}</span></button>`).join('')}</div>`:''}
+  ${multiple?`<div class="gallery-summary" aria-live="polite" aria-atomic="true"><span class="gallery-label">${esc(views[0].label)}</span><span class="gallery-count">1 / ${views.length}</span></div><div class="gallery-thumbnails" role="group" aria-label="Choose product image">${views.map((photo,i)=>`<button class="gallery-thumbnail ${i===0?'active':''}" type="button" data-action="gallery-select" data-index="${i}" aria-label="Show ${esc(photo.label)}, image ${i+1} of ${views.length}" aria-pressed="${i===0}"><span class="gallery-thumbnail-image" aria-hidden="true">${productImage(p,{photo,small:true})}</span><span>${esc(photo.label)}</span></button>`).join('')}</div>`:''}
   <p class="detail-caption">${p.cardType?'Illustrative card design with sample details.':'Studio illustration · colours and finishes may vary.'}</p>
  </section>`;
 }
@@ -156,6 +165,7 @@ function selectGalleryImage(gallery, requestedIndex) {
  if (index === Number(gallery.dataset.galleryIndex)) return;
  gallery.dataset.galleryIndex = String(index);
  gallery.querySelector('.detail-artwork').innerHTML = productImage(p,{eager:true,photo:views[index],full:true});
+ if(gallery.matches('.image-viewer'))setupZoom(gallery,views[index]);
  gallery.querySelector('.gallery-label').textContent = views[index].label;
  gallery.querySelector('.gallery-count').textContent = `${index+1} / ${views.length}`;
  gallery.querySelectorAll('.gallery-thumbnail').forEach((button,i)=>{
@@ -191,7 +201,43 @@ function openImageViewer(gallery, opener) {
  document.body.append(dialog);
  document.body.classList.add('image-viewer-open');
  dialog.showModal();
+ setupZoom(dialog,views[index]);
  dialog.querySelector('.viewer-close').focus();
+}
+// Keep the source visible while the full enlargement decodes. Never allow
+// a slow response for an earlier slide to replace the current selection.
+function setupZoom(dialog,view){
+ if(!window.INKBYTE_NEXT||!view.small)return;
+ const box=dialog.querySelector('.detail-artwork');
+ const image=box.querySelector('img');
+ box.classList.remove('magnified');
+ box.scrollTo(0,0);
+ const help=dialog.querySelector('.viewer-help');
+ help.innerHTML='<button type="button" class="zoom-toggle" aria-pressed="false">＋ Zoom in</button>';
+ const toggle=help.firstChild;
+ function change(){
+  if(Date.now()<galleryClickBlockedUntil)return;
+  const zoomed=box.classList.toggle('magnified');
+  toggle.textContent=zoomed?'− Zoom out':'＋ Zoom in';
+  toggle.setAttribute('aria-pressed',String(zoomed));
+  if(zoomed){
+   box.scrollTo((box.scrollWidth-box.clientWidth)/2,(box.scrollHeight-box.clientHeight)/2);
+  }else box.scrollTo(0,0);
+ }
+ toggle.onclick=change;
+ box.onclick=change;
+ // Avoid requesting a file for each intermediate slide during rapid swipes.
+ setTimeout(()=>{
+ if(!image.isConnected||!dialog.open)return;
+ const large=new Image();
+ large.decoding='async';
+ large.src='/zoom/'+view.sheet;
+ large.decode().then(()=>{
+  if(!image.isConnected||!dialog.open)return;
+  image.removeAttribute('srcset');
+  image.src=large.src;
+ }).catch(()=>{/* Leave the local source available if offline. */});
+ },160);
 }
 function canAddPlain(p){
  return p.price!=null&&!p.sizePrices&&orderFields(p)[0]?.values?.[0]==='Plain';
@@ -965,7 +1011,7 @@ document.addEventListener('keydown', e => {
 let gallerySwipe = null;
 document.addEventListener('pointerdown', e => {
  const stage = e.target.closest('[data-gallery] .detail-art');
- if (!stage || e.target.closest('button:not(.detail-artwork)') || !e.isPrimary || !['touch','pen'].includes(e.pointerType)) return;
+ if (!stage || stage.querySelector('.magnified') || e.target.closest('button:not(.detail-artwork)') || !e.isPrimary || !['touch','pen'].includes(e.pointerType)) return;
  gallerySwipe = {gallery:stage.closest('[data-gallery]'),id:e.pointerId,x:e.clientX,y:e.clientY};
 }, {passive:true});
 document.addEventListener('pointerup', e => {
@@ -1007,6 +1053,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented
 function recoverImage(image){
  if(!image.matches?.('img[data-product-image]'))return;
  const item=product(image.dataset.productImage);
+ if(image.dataset.original){
+  const original=image.dataset.original;
+  const current=image.currentSrc||image.src;
+  image.removeAttribute('srcset');
+  if(!image.dataset.triedOriginal && !current.endsWith(original)){
+   image.dataset.triedOriginal='1';
+   image.src=original;
+  }else if(!image.dataset.triedZoom && image.dataset.viewKey){
+   image.dataset.triedZoom='1';
+   image.src='/zoom/'+image.dataset.viewKey;
+  }else{
+   const fallback=document.createElement('span');
+   fallback.className='missing-photo';
+   fallback.textContent='Image unavailable';
+   image.replaceWith(fallback);
+  }
+  return;
+ }
  const holder=image.closest('.product-photo');
  if(item&&holder)holder.outerHTML=productImage(item,{eager:true,full:true});
 }
@@ -1171,7 +1235,11 @@ document.addEventListener('pointerover',e=>{
  const link=e.target.closest('.product-media > a');
  if(!link||link.querySelector('.ib-alt'))return;
  const p=product(link.parentElement.querySelector('[data-id]').dataset.id);
- if(p?.gallery?.[1])link.insertAdjacentHTML('beforeend',`<span class="ib-alt">${productImage(p,{photo:p.gallery[1],eager:true})}</span>`);
+ if(p?.gallery?.[1]){
+  link.insertAdjacentHTML('beforeend',`<span class="ib-alt">${productImage(p,{photo:p.gallery[1],eager:true})}</span>`);
+  const alt=link.querySelector('.ib-alt');
+  alt.querySelector('img').decode().then(()=>alt.classList.add('loaded')).catch(()=>alt.remove());
+ }
 });
 
 window.addEventListener('hashchange',render);

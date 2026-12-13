@@ -8,6 +8,7 @@ const config: NextConfig = {
       permanent: false,
     }));
   },
+  outputFileTracingIncludes: { '/zoom/*': ['./public/assets/views/????????????????????.webp'] },
   poweredByHeader: false,
   reactStrictMode: true,
 };

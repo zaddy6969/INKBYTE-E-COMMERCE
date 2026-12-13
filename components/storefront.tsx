@@ -43,7 +43,10 @@ function Logo() {
 
 function ProductPhoto({ product, full = false, eager = false }: { product: Product; full?: boolean; eager?: boolean }) {
   const photo = product.photo, sheet = catalogue.photoSheets[photo.sheet];
-  if (photo.thumbnail && !full) return <img className="editor-photo" src={`/${photo.thumbnail}`} alt={product.name} width={480} height={480} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
+  if (photo.thumbnail && !full) return <img className="editor-photo" src={`/${photo.thumbnail}`}
+    srcSet={sheet.width>(photo.thumbnailWidth||0)?`/${photo.thumbnail} ${photo.thumbnailWidth}w, /${sheet.src} ${sheet.width}w`:undefined}
+    sizes="(max-width:640px) 46vw, 296px"
+    onError={event=>{const image=event.currentTarget;if(!image.dataset.retried){image.dataset.retried='1';image.removeAttribute('srcset');image.src='/'+sheet.src}else if(image.dataset.retried==='1'){image.dataset.retried='2';image.src='/zoom/'+photo.sheet}}} alt={product.name} width={480} height={480} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
   const style = { '--photo-column': photo.index % sheet.columns, '--photo-row': Math.floor(photo.index / sheet.columns), '--photo-columns': sheet.columns, '--photo-rows': sheet.rows, '--photo-aspect': (sheet.width * sheet.rows) / (sheet.height * sheet.columns) } as CSSProperties;
   return <span className="product-photo" role="img" aria-label={product.name}><span className="product-photo-frame" style={style}><img src={`/${sheet.src}`} alt="" width={sheet.width} height={sheet.height} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span></span>;
 }

@@ -39,3 +39,9 @@ After a production build, run node tests/filters.cjs, node tests/orders.cjs and 
 ## Loading and asset checks
 
 Run `node tests/loading.cjs` against a production build on port 3202. It checks the first HTML response for every collection, delayed scripts, a failed thumbnail, saved items across tabs and recovery after a blocked script. Build preparation renders the initial product grid with the same catalogue functions as the browser. Only active sheets, thumbnails, campaigns, branding and PDF assets are published. The public assets and runtime directories are regenerated on every build. Keep source images referenced by the Python build manifests even if a finished card sample supersedes them online.
+
+## Product image delivery
+
+The Next.js build runs `scripts/product-images.mjs` on the approved catalogue sources. It separates contact-sheet tiles, curates similar views, builds close-ups, and prepares dedicated thumbnails and individual photos under `public/assets/views`. The B-07 contact sheet is an illustrative studio rendering. Check framing when replacing a source or changing a gallery order.
+
+The enlarged viewer shows that view immediately and requests a cached 3840-pixel long-edge WebP from `/zoom/[image]`. These are upscaled renditions. Use higher-resolution photography wherever available. The route accepts only content keys in the generated manifest. Run `node tests/gallery.cjs` on port 3202 after a production build to verify gallery assets and enlarged-view behaviour.
