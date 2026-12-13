@@ -37,6 +37,7 @@ const { spawn } = require('node:child_process');
     await check('.checkout-items',/200 GSM/);
     await check('.checkout-items',/300 GSM/);
     await check('.summary-row.total',/4,012/);
+    await click('.ib-optional summary');
     for(const [name,value] of Object.entries({name:'Sample',email:'test@example.com',phone:'9999999999',address:'Test address',city:'Bengaluru',postcode:'560001',state:'Karnataka'})){
      await page.locator('#checkout-form [name="'+name+'"]').fill(value);
     }
@@ -47,7 +48,7 @@ const { spawn } = require('node:child_process');
     await click('[data-action="save-checkout"]');
     await page.waitForSelector('.success-panel');
     const url=await page.locator('.success-panel a[href*="wa.me"]').first().getAttribute('href');
-    for(const pattern of [/300 GSM/,/200 GSM/,/4,012/])assert.match(decodeURIComponent(url),pattern);
+    for(const pattern of [/300 GSM/,/200 GSM/,/4,012/,/state: Karnataka/])assert.match(decodeURIComponent(url),pattern);
     await go('/cart');await page.waitForSelector('.cart-layout');await page.reload();await page.waitForSelector('.cart-layout');
     assert.equal(await page.locator('.cart-item').count(),2);
     await check('.summary-row.total',/4,012/);

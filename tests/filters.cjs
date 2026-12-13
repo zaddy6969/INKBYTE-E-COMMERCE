@@ -21,6 +21,8 @@ const { spawn } = require('node:child_process');
     await go('/shop?collection=all');
     const cards=page.locator('.catalogue .product-card');
     const results=async count=>{
+      await page.waitForFunction(n=>document.querySelector(".catalogue-title [role=status]")?.textContent===n+" product"+(n===1?"":"s"),count);
+      if(count>32){while(await page.locator(".ib-more").count())await page.evaluate(()=>document.querySelector(".ib-more")?.click());}
       await page.waitForFunction(n=>document.querySelectorAll('.catalogue .product-card').length===n,count);
     };
     await results(232);

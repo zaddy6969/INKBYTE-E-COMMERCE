@@ -56,3 +56,13 @@ assert(key('Escape').defaultPrevented);assert(panel.hidden);assert.equal(attrs['
 input.value='<img src=x onerror=alert(1)>';run('showSearch(input)');assert(!panel.innerHTML.includes('onerror='));
 run('rememberSearch("bottles");rememberSearch("BOTTLES");rememberSearch("cards")');assert.equal(run('recentSearches().length'),2);
 console.log('PASS: ranked exact/code/alias/typo matching, unknown queries, unique accessible dropdowns, input preserves route/focus/scroll, dropdown-only keyboard scrolling, selection, Escape and recent-search deduplication.');
+for (const q of ['900ml tumbler','900 ml tumbler','0.9L tumbler'])assert.equal(find(q).items.length,2,q);
+for (const q of ['pens under 100','gifts under ₹500']){
+ const results=find(q).items;
+ assert.ok(results.length,q);
+ assert(results.every(p=>run('startingPrice(product('+JSON.stringify(p.id)+'))')<(q.includes('pens')?100:500)));
+}
+assert.ok(find('employee joining kit').items.length);
+assert.equal(find('tumbeler').items.length,find('tumbler').items.length);
+assert.equal(run("collectionProducts('drinkware').length"),65);
+assert.equal(run("collectionProducts('writing').length"),49);

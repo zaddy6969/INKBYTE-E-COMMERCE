@@ -39,16 +39,16 @@ for(const query of ['collection=all','collection=all&page=8','collection=corpora
  ctx.params=new URLSearchParams(query);
  const view=vm.runInContext('shopView(params)',ctx);ctx.view=view;
  const result=vm.runInContext('shopPage(params,view)',ctx);
- assert.equal((result.match(/class="product-card"/g)||[]).length,view.items.length);
+ assert.equal((result.match(/class="product-card"/g)||[]).length,Math.min(32,view.items.length));
  assert(!result.includes('Product pages'));
  assert(!result.includes('class="drinkware-links"'));
  assert(result.includes('class="filter-sidebar"'));
  assert(!ctx.params.has('page'));
  const links=Array.from(result.matchAll(/aria-label="Customise [^"]*"/g),m=>m[0]);
- assert.equal(new Set(links).size,view.items.length);
+ assert.equal(new Set(links).size,Math.min(32,view.items.length));
  if(query.startsWith('collection=all')&&!query.includes('q=')&&!query.includes('budget=')){
-  assert.equal(links.length,232);
-  assert.equal((result.match(/loading="lazy"/g)||[]).length,data.products.length-4);
+  assert.equal(view.items.length,232);assert.equal(links.length,32);assert(result.includes("ib-more"));
+  assert.equal((result.match(/loading="lazy"/g)||[]).length,32-4);
  }
 }
 assert(!vm.runInContext('shopPath(new URLSearchParams("page=8&collection=all"),{category:"mugs"})',ctx).includes('page='));

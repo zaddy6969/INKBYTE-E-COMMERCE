@@ -1,0 +1,84 @@
+// Run after npm run build, with next start on port 3202.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const binary=process.env.INKBYTE_CHROMIUM_MODULE?require(process.env.INKBYTE_CHROMIUM_MODULE).default:null;
+ const b=await chromium.launch(binary?{executablePath:await binary.executablePath(),args:binary.args}:{headless:true});
+ const page=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ page.setDefaultTimeout(8500);
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.status()>=400&&!r.url().includes('_vercel'))errors.push(r.url())});
+ const base='http://127.0.0.1:3202';
+ const goto=async path=>{
+  await page.goto(base+path);
+  await page.waitForSelector('#mobile-drawer',{state:'attached'});
+ };
+ const shot=async name=>{
+  if(name.startsWith('banner'))await page.waitForFunction(()=>document.querySelector('.home-hero-image .product-photo img')?.naturalWidth>0);
+  await page.screenshot({path:'/tmp/inkbyte-'+name+'.jpg'});
+ };
+ try{
+  const xml=await(await fetch(base+'/sitemap.xml')).text();
+  const pages=[...xml.matchAll(/<loc>https:\/\/inkbyte.co(.*?)<\/loc>/g)].map(m=>m[1]);
+  assert.equal(new Set(pages).size,265);
+  for(let i=0;i<pages.length;i+=8)await Promise.all(pages.slice(i,i+8).map(async path=>{
+   const response=await fetch(base+path);
+   assert(response.ok,path);
+   const html=await response.text();
+   assert(html.includes('rel="canonical" href="https://inkbyte.co'+(path==='/'?'':path)+'"'),path);
+   if(path.startsWith('/products/'))assert(html.includes('"@type":"Product"'),path);
+  }));
+  console.log('All 265 sitemap URLs and canonical links verified.');
+  await goto('/');
+  await page.click('[aria-label="Next banner"]');await shot('banner2');
+  await page.click('[aria-label="Next banner"]');await shot('banner3');
+  await page.fill('.premium-search input','900ml tumbler');
+  await page.waitForSelector('.search-product');
+  assert.equal(await page.locator('.search-product').count(),2);
+  await page.locator('.search-product').filter({hasText:'T-13'}).click();
+  await page.waitForSelector('[data-gallery="dw-white-flip-spout-travel-tumbler"]');
+  assert(page.url().includes('/products/'));
+  await page.waitForFunction(()=>document.querySelector('.detail-artwork img')?.naturalWidth>0);
+  await shot('white');
+  await page.click('.order-checkout');
+  await page.waitForSelector('#checkout-form');
+  for(const [key,value] of Object.entries({name:'Example',phone:'9999999999',postcode:'560001'}))await page.fill('#checkout-form [name="'+key+'"]',value);
+  await page.check('[name=acknowledge]');
+  await page.click('#checkout-form button[type=submit]');
+  await page.click('[data-action=save-checkout]');
+  await page.waitForSelector('[data-repeat]');
+  const draft=new URL(await page.getAttribute('.success-panel a[href*="wa.me"]','href')).searchParams.get('text');
+  assert.match(draft,/T-13/);assert.match(draft,/560001/);assert.doesNotMatch(draft,/undefined/);
+  await page.click('[data-repeat]');await page.waitForSelector('.cart-item');
+  assert.equal(await page.locator('.cart-item').count(),1);
+  await goto('/collections/drinkware');
+  assert.match(await page.innerText('.catalogue-title'),/65 products/);
+  await page.locator('.ib-preview').first().click();
+  await page.waitForSelector('.ib-quick[open]');await shot('quick');
+  await page.keyboard.press('Escape');
+  await page.locator('.ib-more').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.querySelectorAll('.catalogue .product-card').length>32);
+  await goto('/collections/pens');
+  await page.click('.mobile-filters');await page.click('label:has([name=feature][value=Matte])');
+  await page.click('.show-results');
+  await page.waitForSelector('.filter-chips [aria-label="Remove Matte"]');
+  for(const name of await page.locator('.catalogue h3').allInnerTexts())assert.match(name,/matte/i);
+  await goto('/collections/flyers');
+  await page.click('.mobile-filters');await page.click('label:has([name=gsm][value="300"])');
+  await page.click('.show-results');
+  await page.waitForSelector('.filter-chips [aria-label="Remove 300 GSM"]');
+  assert.equal(await page.inputValue('#paper-p16'),'300');
+  await page.click('.product-card:has(#paper-p16) h3 a');await page.waitForSelector('#product-gsm');
+  assert.equal(await page.inputValue('#product-gsm'),'300');
+  await goto('/products/standard-matte-visiting-cards');
+  await page.click('#card-add-button');
+  await page.click('a[aria-label="Shopping cart"]');
+  await page.waitForSelector('.cart-item');
+  assert.match(await page.innerText('.cart-items'),/₹303.05/);
+  await goto('/#/privacy');await page.waitForSelector('.ib-guide');
+  await goto('/');await page.waitForSelector('.ib-recent');
+  assert.deepEqual(errors,[]);
+  console.log('PASS: search to product, PIN-only delivery details, WhatsApp draft, reuse, quick view, infinite scroll, material & GSM filters, GST, recently viewed.');
+ }finally{if(errors.length)console.log(errors.slice(0,5));await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
