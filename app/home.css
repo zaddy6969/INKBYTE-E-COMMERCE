@@ -1,0 +1,162 @@
+/* The home header puts search beside the logo and leaves the entire banner visible. */
+#header.flagship-header {top:0}
+.flagship-header .announcement {display:none}
+.flagship-header .premium-search {margin-inline:auto;max-width:min(50vw,740px);border-radius:28px;background:#f5f7fa;padding-inline:20px 6px}
+.flagship-header .premium-search .search-submit {border-radius:100%;width:36px;height:36px;background:#102e50;color:white;border:0}
+.flagship-header .header-contact {font-size:11px}
+.premium-header .desktop-nav>a:first-child {display:flex;align-items:center;gap:8px}
+.flagship-header .desktop-nav {font-size:13px}
+.flagship-header .desktop-nav .quote-link {background:#fff4cc;border-radius:8px;padding:7px 13px;color:#15334c}
+.flagship-header .desktop-nav .quote-link:hover {background:#ffce46}
+.flagship {color:#102b4a}
+.flagship .wrap {max-width:1440px}
+.gifting {--stage:#081f40}
+.drinkware {--stage:#012f33}
+.printing {--stage:#2d132a}
+.campaign {position:relative;overflow:hidden;background:var(--stage);color:white;isolation:isolate}
+.campaign-inner {position:relative;display:flex;flex-direction:column;align-items:start;justify-content:center;min-height:clamp(414px,32.7vw,534px);padding:38px 0 31px}
+.campaign-art {position:absolute;display:block;top:0;right:calc((100% - 100vw)/2);height:100%;aspect-ratio:1.5;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 22%)}
+.campaign-art img {display:block;width:100%;height:100%;object-fit:contain}
+.campaign-copy {padding-left:3%;width:51%}
+.campaign-label {display:flex;align-items:center;gap:12px;letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:800;color:#ffcf54}
+.campaign-label:before {content:"";height:2px;width:28px;background:currentColor}
+.campaign h1 {font-size:clamp(53px,4.9vw,80px);letter-spacing:-.056em;line-height:1.035;font-weight:800;color:#fff;margin:18px 0}
+.campaign h1 span {color:#ffca3c}
+.campaign-copy p {font-size:clamp(15px,1.16vw,19px);line-height:1.58;max-width:28em;color:#e1ebf6;margin-bottom:25px}
+.campaign-actions {display:flex;gap:28px;align-items:center}
+.campaign-actions a {display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.015em;font-size:14px}
+.campaign-actions a:first-child {border-radius:8px;color:#0a243f;padding-inline:23px}
+.campaign-actions a:last-child {color:white;padding-block:8px}
+.campaign-actions a:last-child:hover {color:#ffc83d}
+.campaign-controls {display:flex;align-items:center;gap:6px;margin:24px 0 0 3%}
+.campaign-controls button {display:grid;place-items:center;height:34px;width:34px;border-radius:50%;border:1px solid #ffffff55;color:white;background:transparent}
+.campaign-controls button:hover {border-color:white}
+.campaign-controls .campaign-indicator {width:23px;border:0;border-radius:0}
+.campaign-indicator::after {content:'';width:100%;height:3px;border-radius:6px;background:#ffffff55}
+.campaign-indicator[aria-pressed=true]::after {background:#ffca3c}
+.campaign-indicator:nth-child(2) {margin-left:10px}
+.campaign-indicator:nth-last-child(2) {margin-right:10px}
+.departments {padding:33px 0 36px;border-bottom:1px solid #e3e9ef}
+.department-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:23px}
+.department-heading h2,.flagship .ib-budgets h2 {font-size:clamp(24px,2vw,32px);font-weight:800;letter-spacing:-.046em}
+.department-heading a {display:flex;gap:8px;align-items:center;color:#225784;font-size:14px;font-weight:750}
+.department-row {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:14px}
+.department-row a {display:grid;justify-items:center;align-content:start;text-align:center;font-size:14px;font-weight:750;gap:12px}
+.department-row span {width:min(100%,clamp(96px,8.35vw,134px));aspect-ratio:1;overflow:hidden;border-radius:100%;background:#f1e6d9}
+.department-row img {display:block;object-fit:cover;transition:transform .3s}
+.department-row a:hover img,.editor-product-image a:hover img {transform:scale(1.05)}
+.department-row a:hover,.department-heading a:hover {color:#236498;text-decoration:underline;text-underline-offset:5px}
+.storefront-shelf {padding-block:40px 50px}
+.shelf-tabs {display:flex;gap:9px;margin-bottom:22px}
+.shelf-tabs button {padding:9px 19px;border-radius:26px;color:#254361;border:1px solid #d8e1e7;font-size:13px;font-weight:700;white-space:nowrap}
+.shelf-tabs button[aria-pressed=true] {background:#102e50;color:white;border-color:#102e50}
+.shelf-items {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.shelf-items .editor-product {display:flex;flex-direction:column}
+.shelf-items .editor-product-image {border:0}
+.shelf-items .editor-product-image img {transition:transform .3s}
+.shelf-items .editor-product-copy {display:flex;flex:1;flex-direction:column}
+.shelf-items .editor-product-copy>div {margin-top:auto}
+.shelf-items .editor-product-code,.shelf-items .editor-price small {color:#53677b;font-size:11px}
+.shelf-items h3 {font-size:15px}
+.shelf-actions {display:flex;gap:6px;margin-top:14px}
+.shelf-actions>* {display:flex;align-items:center;justify-content:center;gap:6px;flex:1;border-radius:8px;min-height:40px;font-size:12px;font-weight:750;padding-inline:4px}
+.shelf-actions .card-buy {background:#102e50;color:white}
+.shelf-actions .card-buy:hover {background:#285d88}
+.shelf-actions a {border:1px solid #d4dfe6}
+.shelf-actions a:hover {background:#f6f9fb}
+.shop-stories {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:46px}
+.shop-stories>a {display:flex;position:relative;align-items:center;overflow:hidden;isolation:isolate;aspect-ratio:2.32;background:var(--stage);padding-left:5%;border-radius:16px;color:white}
+.shop-stories img {position:absolute;right:0;top:0;height:100%;width:auto;mask-image:linear-gradient(to right,transparent,#000 26%);z-index:-1}
+.shop-stories h2 {font-size:clamp(24px,2.25vw,36px);letter-spacing:-.05em;font-weight:800;color:white;margin:9px 0 24px;max-width:7em}
+.shop-stories small,.team-heading small {letter-spacing:.14em;font-weight:800;font-size:11px}
+.shop-stories span {display:inline-flex;align-items:center;gap:8px;color:#ffce48;font-size:13px;font-weight:750}
+.team-orders {background:#edf4f9;padding:56px 0}
+.team-orders .wrap {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.team-heading h2 {margin:10px 0 16px;font-size:clamp(31px,3vw,50px);font-weight:800}
+.team-heading .btn {margin-top:24px}
+.team-orders p {font-size:15px;line-height:1.6;max-width:470px;color:#415972}
+.team-orders li {display:flex;gap:20px;align-items:center;padding:20px 0}
+.team-orders li+li {border-top:1px solid #cddce6}
+.team-orders li span {background:white;color:#1e4f7a;font-size:17px;font-weight:800;display:grid;place-items:center;width:46px;height:46px;flex:none;border-radius:50%}
+.team-orders h3 {margin-bottom:5px;font-size:18px;letter-spacing:-.025em}
+@media(min-width:1600px){
+ .campaign-art {right:0;mask-image:linear-gradient(to right,transparent,#000 21%,#000 97%,transparent)}
+}
+@media(min-width:1001px){
+ .shelf-items article:nth-child(6) {display:none}
+}
+@media(max-width:1200px){
+ .flagship-header .desktop-nav {font-size:11px}
+ .campaign-art {max-width:60vw}
+ .campaign-art img {object-fit:cover;object-position:right}
+ .campaign-copy {padding-left:1%;width:48%}
+ .campaign-controls {margin-left:1%}
+ .shelf-actions .card-buy svg {display:none}
+ .shelf-items {gap:13px}
+}
+@media(max-width:1000px){
+ .campaign-art {max-width:55vw;mask-image:linear-gradient(to right,transparent,#000 13%)}
+ .campaign-inner {min-height:0;padding-block:32px 26px}
+ .campaign h1 {font-size:4.9vw}
+ .campaign-label {font-size:9px;letter-spacing:.11em;gap:6px}
+ .campaign-copy p {font-size:14px;margin-bottom:17px}
+ .campaign-actions {gap:15px}
+ .campaign-actions a {font-size:12px;gap:5px}
+ .campaign-actions a:first-child {padding:10px 14px;min-height:44px}
+ .campaign-controls {margin-top:14px}
+ .department-row {gap:10px}
+ .department-row a {font-size:12px}
+ .shelf-items {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 14px}
+ .shop-stories {gap:12px}
+ .shop-stories h2 {font-size:23px;margin-bottom:12px}
+ .shop-stories span {font-size:12px}
+}
+@media(max-width:760px){
+ .flagship-header .premium-search {max-width:none;padding:0 6px 0 14px}
+ .flagship-header .premium-search .search-submit {height:31px;width:31px}
+ .campaign-inner {padding:25px 0 0;align-items:center;width:100%}
+ .campaign-copy {width:100%;padding:0 15px;text-align:center}
+ .campaign-label {font-size:9px;justify-content:center}
+ .campaign-label:before {display:none}
+ .campaign h1 {font-size:clamp(34px,10.2vw,49px);margin:10px 0 12px}
+ .campaign-copy p {max-width:356px;margin:0 auto 16px;font-size:13px}
+ .campaign-actions {justify-content:center;gap:18px}
+ .campaign-actions a {font-size:12px}
+ .campaign-art {position:relative;max-width:none;width:min(100%,465px);height:auto;right:auto;transform:translateX(-6%);mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 85%,transparent),linear-gradient(to right,transparent,#000 20%,#000 97%,transparent);mask-composite:intersect;margin-top:6px}
+ .campaign-art img {object-fit:contain}
+ .campaign-controls {margin:-6px 0 12px;z-index:2}
+ .department-row {grid-template-columns:repeat(5,1fr);gap:16px 10px}
+ .department-heading {margin-bottom:18px}
+ .department-heading h2,.flagship .ib-budgets h2 {font-size:22px}
+ .department-heading a {font-size:12px;gap:4px}
+ .department-heading a svg {width:15px}
+ .departments {padding:24px 0}
+ .storefront-shelf {padding:26px 0 30px}
+ .shelf-tabs {overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:0 16px;gap:6px}
+ .shelf-tabs button {font-size:12px;padding:8px 12px}
+ .shelf-items {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shelf-items .editor-product-code,.shelf-items .editor-price small {font-size:10px}
+ .shelf-items h3 {font-size:13px;min-height:40px;margin-bottom:8px}
+ .shelf-actions {gap:5px;flex-wrap:wrap}
+ .shelf-actions>* {font-size:11px;white-space:nowrap}
+ .shop-stories,.team-orders .wrap {grid-template-columns:1fr}
+ .shop-stories {margin-bottom:26px}
+ .team-orders {padding:30px 0}
+ .team-orders .wrap {gap:10px}
+ .team-orders p {font-size:14px}
+}
+@media(max-width:640px){
+ .ib-scrolled #header.flagship-header {top:-48px}
+}
+@media(max-width:520px){
+ .department-row {grid-template-columns:repeat(3,1fr)}
+ .department-row span {width:min(90%,86px)}
+ .department-row a {gap:7px}
+}
+@media(max-width:365px){
+ .department-heading a {font-size:11px}
+ .department-heading h2 {font-size:19px}
+ .shelf-actions>* {flex:1 1 100%}
+ .campaign-actions {gap:10px}
+ .campaign-actions a {font-size:11px}
+}

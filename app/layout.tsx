@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
+import './home.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://inkbyte.co'),
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png?v=ib-monogram', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/site.webmanifest',
-  openGraph: { title: 'INKBYTE | Made personal. Made memorable.', description: 'Discover gifts, drinkware, stationery and custom print for your people and your brand.', url: '/', siteName: 'INKBYTE', locale: 'en_IN', type: 'website', images: [{ url: '/assets/hero.webp', width: 1536, height: 1024 }] },
+  openGraph: { title: 'INKBYTE | Custom Printing & Corporate Gifts', description: 'Discover gifts, drinkware, stationery and custom print for your people and your brand.', url: '/', siteName: 'INKBYTE', locale: 'en_IN', type: 'website', images: [{ url: '/assets/campaigns/gifting.webp', width: 1536, height: 1024 }] },
   twitter: { card: 'summary_large_image' },
 };
 export const viewport: Viewport = { themeColor: '#15334c', width: 'device-width', initialScale: 1 };

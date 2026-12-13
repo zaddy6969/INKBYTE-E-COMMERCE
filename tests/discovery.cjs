@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
   await page.waitForSelector('#mobile-drawer',{state:'attached'});
  };
  const shot=async name=>{
-  if(name.startsWith('banner'))await page.waitForFunction(()=>document.querySelector('.home-hero-image .product-photo img')?.naturalWidth>0);
+  if(name.startsWith('banner'))await page.waitForFunction(()=>document.querySelector('.campaign-art img')?.naturalWidth>0);
   await page.screenshot({path:'/tmp/inkbyte-'+name+'.jpg'});
  };
  try{
@@ -31,7 +31,10 @@ const assert=require('node:assert/strict');
   }));
   console.log('All 265 sitemap URLs and canonical links verified.');
   await goto('/');
+  assert.equal(await page.locator('.department-row a').count(),9);
+  assert.equal(await page.locator('.campaign-art img').getAttribute('src'),'/assets/campaigns/gifting.webp');
   await page.click('[aria-label="Next banner"]');await shot('banner2');
+  assert.equal(await page.locator('.campaign-art').getAttribute('href'),'/collections/drinkware');
   await page.click('[aria-label="Next banner"]');await shot('banner3');
   await page.fill('.premium-search input','900ml tumbler');
   await page.waitForSelector('.search-product');
@@ -78,6 +81,16 @@ const assert=require('node:assert/strict');
   assert.match(await page.innerText('.cart-items'),/₹303.05/);
   await goto('/#/privacy');await page.waitForSelector('.ib-guide');
   await goto('/');await page.waitForSelector('.ib-recent');
+  for(const tab of await page.locator('.shelf-tabs button').all()){
+   await tab.click();
+   assert.equal(await tab.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.shelf-items .selling-price:visible').count(),6);
+  }
+  for(const price of await page.locator('.shelf-items .selling-price').allTextContents())assert(Number(price.split('₹')[1])<100);
+  await page.locator('.shelf-items .card-buy').first().click();
+  await page.waitForSelector('.toast.show');
+  await page.click('a[aria-label="Shopping cart"]');
+  await page.waitForSelector('.cart-item:has-text("K-03")');
   assert.deepEqual(errors,[]);
   console.log('PASS: search to product, PIN-only delivery details, WhatsApp draft, reuse, quick view, infinite scroll, material & GSM filters, GST, recently viewed.');
  }finally{if(errors.length)console.log(errors.slice(0,5));await b.close()}

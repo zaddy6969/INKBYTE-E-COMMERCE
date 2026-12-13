@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { LazyMotion, domAnimation, m, MotionConfig } from 'framer-motion';
-import { House, LayoutGrid, ChevronLeft, ArrowUp, ArrowRight, ArrowUpRight, Check, ChevronRight, Heart, Mail, Menu, MessageCircle, PackageCheck, Palette, Phone, Search, ShoppingBag, Sparkles, Gift, PenTool } from 'lucide-react';
-import { catalogue, findProduct, money, shop, productUrl, type Product } from '@/lib/catalogue';
+import { House, LayoutGrid, ChevronLeft, ArrowUp, ArrowRight, ArrowUpRight, ChevronRight, Heart, Mail, Menu, MessageCircle, PackageCheck, Palette, Phone, Search, ShoppingBag, Sparkles, Gift, PenTool } from 'lucide-react';
+import { catalogue, money, shop, productUrl, type Product } from '@/lib/catalogue';
 import runtimeScripts from '@/generated/runtime.json';
 
 declare global { interface Window { INKBYTE: typeof catalogue; INKBYTE_NEXT?: boolean; INKBYTE_ROUTE?: string; } }
@@ -53,17 +53,17 @@ function SearchBox() {
 }
 
 function Header({ path }: { path: string }) {
-  return <div id="header" className="premium-header">
+  return <div id="header" className={path==='/'?'premium-header flagship-header':'premium-header'}>
     <div className="announcement"><div className="wrap flex items-center justify-between gap-4"><span className="flex items-center gap-2"><Sparkles size={13} /> Custom printing & bulk gifting enquiries</span><a href="mailto:support@inkbyte.co" className="announcement-email">support@inkbyte.co <ArrowUpRight size={13} /></a></div></div>
     <header className="site-header"><div className="wrap header-main">
       <button className="icon-btn mobile-menu-button" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><Menu size={23} /></button>
       <Logo /><SearchBox />
       <div className="header-actions">
-        <a className="header-contact" href="#/contact"><MessageCircle size={21} /><span>Need a hand?<b>Let’s talk</b></span></a>
+        <a className="header-contact" href="#/contact"><MessageCircle size={21} /><span>Need help?<b>Contact us</b></span></a>
         <a className="icon-btn" href="#/saved" aria-label="Saved products"><Heart size={22} /><span className="counter saved-counter hidden" /></a>
         <a className="icon-btn" href="#/cart" aria-label="Shopping cart"><ShoppingBag size={22} /><span className="counter cart-counter hidden" /></a>
       </div>
-    </div><div className="nav-row"><nav className="wrap desktop-nav" aria-label="Main navigation">{navigation.map(([label, href]) => <a key={label} href={href} className={path === href ? 'active' : ''}>{label}</a>)}<a className="quote-link" href="#/quote">Get a quote <ArrowUpRight size={16} /></a></nav></div></header>
+    </div><div className="nav-row"><nav className="wrap desktop-nav" aria-label="Main navigation">{navigation.map(([label, href]) => <a key={label} href={href} className={path === href ? 'active' : ''}>{label==='All products'&&<LayoutGrid size={16}/>}{label}</a>)}<a className="quote-link" href="#/quote">Bulk orders <ArrowUpRight size={16} /></a></nav></div></header>
   </div>;
 }
 
@@ -79,45 +79,57 @@ function ProductTile({ product }: { product: Product }) {
           {product.regularPrice && product.regularPrice > product.price && <s className="regular-price"><span className="sr-only">Regular price </span>{money(product.regularPrice)}</s>}
           <span className="selling-price"><span className="sr-only">Selling price </span>{money(product.price)}</span>
         </span>
-      ) : 'Request price'}<small>{product.price ? `Per ${product.unit} · GST extra` : 'Personalised quotation'}</small></p><a className="tile-arrow" href={productUrl(product)} aria-label={`Explore ${product.name}`}><ArrowUpRight size={19} /></a></div></div>
+      ) : 'Request price'}<small>{product.price ? `Per ${product.unit} · GST extra` : 'Personalised quotation'}</small></p></div></div>
+    <div className="shelf-actions">
+      <button type="button" className="card-buy" data-action="quick-add" data-id={product.id} aria-label={`Add ${product.name} to cart without personalisation`}><ShoppingBag size={16}/>Add to cart</button>
+      <a href={productUrl(product)}>Customise</a>
+    </div>
   </article>;
 }
 
-const categoryTiles = [
-  ['Drinkware', 'Bottles, mugs & tumblers', 'dw-white-flip-spout-travel-tumbler', shop('', 'drinkware')],
-  ['Gift sets', 'Thoughtfully put together', 'blue-notebook-card-holder-four-piece-gift-set', shop('', 'hampers')],
-  ['Visiting cards', 'Make a first impression', 'p32', shop('visiting-cards')],
-  ['Notebooks & pens', 'For your everyday ideas', 'silver-woodgrain-elastic-notebook', shop('', 'writing')],
-  ['BAGS', 'Made to carry more.', 'g44', shop('bags')],
-  ['Invitations', 'Celebrate your story', 'foil-wedding-invitation-suite', shop('', 'wedding')],
+const productByCode = (code:string) => catalogue.products.find(item=>item.productNumber===code)!;
+const departments = [
+  ['Gift sets','GH-03',shop('', 'hampers')],
+  ['Drinkware','T-05',shop('', 'drinkware')],
+  ['Visiting cards','VC-01',shop('visiting-cards')],
+  ['Pens','P-01',shop('pens')],
+  ['Bags','B-06',shop('bags')],
+  ['Notebooks','N-11',shop('notebooks')],
+  ['Clothing','TS-02',shop('t-shirts')],
+  ['Keychains','K-04',shop('keychains')],
+  ['Stamps','RS-02',shop('stamps')],
 ];
-
 const slides = [
-  {label:'Corporate gifting',title:'Custom printing &',accent:'corporate gifts',body:'Personalise gifts, stationery and team essentials with your name or logo.',src:'/assets/hero.webp',alt:'Gift set with notebook, bottle and mug',link:shop(),cta:'Explore products'},
-  {label:'Personalised drinkware',title:'Your brand,',accent:'on the go',body:'Compare capacities, lids and colours across bottles, tumblers and mugs.',id:'dw-white-flip-spout-travel-tumbler',link:shop('', 'drinkware'),cta:'Shop drinkware'},
-  {label:'Print & stationery',title:'From first card',accent:'to full campaign',body:'Choose a visiting card finish, plan your flyers and put together matching stationery.',id:'p32',link:shop('', 'printing'),cta:'Explore printing'}
+  {name:'gifting', label:'Custom printing & corporate gifts',title:'Your brand,',accent:'on everything.',body:'Put your logo on team kits, everyday essentials and print that people will remember.',alt:'Inkbyte tote, notebook, bottle and mug in navy and gold',link:shop(),cta:'Shop all products'},
+  {name:'drinkware',label:'Personalised drinkware',title:'Made for',accent:'every sip.',body:'Explore bottles, travel mugs and tumblers in colours to match your team.',alt:'Branded bottle, straw tumbler and golden mug',link:shop('', 'drinkware'),cta:'Shop drinkware'},
+  {name:'printing',label:'Print & stationery',title:'Make your',accent:'first impression.',body:'Choose the right paper, finish and format for your visiting cards, envelopes and flyers.',alt:'Coordinated foil cards, envelope and printed stationery',link:shop('', 'printing'),cta:'Explore printing'}
 ];
 
 function Hero(){
   const [index,setIndex]=useState(0);
   const slide=slides[index];
-  return <section className="home-hero" aria-label="Featured collections" aria-roledescription="carousel"><div className="wrap home-hero-grid">
-    <div className="home-hero-copy" aria-live="polite">
-      <span className="section-kicker"><span /> {slide.label}</span>
-      <h1>{slide.title}<br /><span>{slide.accent}</span></h1>
-      <p>{slide.body}</p>
-      <div className="flex flex-wrap gap-3"><a href={slide.link} className="btn">{slide.cta} <ArrowRight size={18} /></a><a href="#/quote" className="btn light">Get a bulk quote <ArrowUpRight size={18} /></a></div>
-    </div>
-    <div className="home-hero-image">
-      {slide.id&&<img className="ib-wash" src={'/'+findProduct(slide.id).photo.thumbnail} alt="" aria-hidden="true" />}
-      {slide.src?<img src={slide.src} alt={slide.alt} width={1536} height={1024} fetchPriority="high" />:<ProductPhoto product={findProduct(slide.id!)} full eager />}
-      <div className="ib-slides">
-        <button aria-label="Previous banner" onClick={()=>setIndex((index+2)%3)}><ChevronLeft size={19}/></button>
-        <span>0{index+1} / 03</span>
-        <button aria-label="Next banner" onClick={()=>setIndex((index+1)%3)}><ChevronRight size={19}/></button>
+  const change=(step:number)=>setIndex(value=>(value+slides.length+step)%slides.length);
+  return <section className={'campaign '+slide.name} aria-label="Featured collections" aria-roledescription="carousel">
+    <div className="wrap campaign-inner">
+      <div className="campaign-copy" aria-live="polite" aria-atomic="true">
+        <div className="campaign-label">{slide.label}</div>
+        <h1>{slide.title}<br/><span>{slide.accent}</span></h1>
+        <p>{slide.body}</p>
+        <div className="campaign-actions">
+          <a className="btn" href={slide.link}>{slide.cta}<ArrowRight size={18}/></a>
+          <a href="#/quote">Get a bulk quote <ArrowUpRight size={17}/></a>
+        </div>
+      </div>
+      <a className="campaign-art" href={slide.link} aria-label={slide.cta}>
+        <img src={'/assets/campaigns/'+slide.name+'.webp'} alt={slide.alt} width={1536} height={1024} fetchPriority="high"/>
+      </a>
+      <div className="campaign-controls">
+        <button aria-label="Previous banner" onClick={()=>change(-1)}><ChevronLeft size={18}/></button>
+        {slides.map((item,i)=><button className="campaign-indicator" key={item.name} aria-label={'Show '+item.label} aria-pressed={index===i} onClick={()=>setIndex(i)} />)}
+        <button aria-label="Next banner" onClick={()=>change(1)}><ChevronRight size={18}/></button>
       </div>
     </div>
-  </div></section>;
+  </section>;
 }
 
 function MobileTools({path}:{path:string}){
@@ -139,27 +151,74 @@ function MobileTools({path}:{path:string}){
   </>;
 }
 
+const shelves = [
+  {name:'Featured',codes:['T-05','GH-03','P-01','B-06','N-11','K-01'],link:shop()},
+  {name:'Gift sets', codes:['GH-02','GH-01','GH-07','GH-06','GH-03','GH-04'],link:shop('', 'hampers')},
+  {name:'Drinkware',codes:['T-13','BT-03','T-01','T-02','BT-07','BT-02'],link:shop('', 'drinkware')},
+  {name:'Under ₹100',codes:['K-03','P-02','B-07','K-04','P-05','P-03'],link:'#/shop?collection=all&max=99'}
+];
+function ProductShelf(){
+  const [selected,setSelected]=useState(0);
+  const shelf=shelves[selected];
+  useEffect(()=>{window.dispatchEvent(new Event('inkbyte:sync'))},[selected]);
+  return <section className="wrap storefront-shelf">
+    <div className="department-heading">
+      <h2>Shop the collection</h2>
+      <a href={shelf.link}>View all <ArrowRight size={17}/></a>
+    </div>
+    <div className="shelf-tabs" role="group" aria-label="Product collections">
+      {shelves.map((s,i)=><button key={s.name} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{s.name}</button>)}
+    </div>
+    <div key={shelf.name} className="shelf-items" aria-live="polite">
+      {shelf.codes.map(code=><ProductTile key={code} product={productByCode(code)}/>)}
+    </div>
+  </section>
+}
+
 function Home() {
-  const picks = ['P-01','B-07','T-05','N-11'].map(code=>catalogue.products.find(p=>p.productNumber===code)!);
-  const gifts = ['blue-notebook-card-holder-four-piece-gift-set', 'grey-notebook-bottle-and-pen-gift-set', 'sand-ribbed-bottle-two-mug-gift-set', 'tan-wrap-flap-notebook-pen-gift-set'];
-  const favourites = ['dw-white-flip-spout-travel-tumbler', 'dw-ivory-blush-handled-straw-tumbler', 'dw-woodgrain-handled-travel-mug', 'dw-woven-sleeve-loop-cap-bottle'];
-  return <div className="premium-home">
-    <Hero />
-    <div className="home-service-strip"><div className="wrap grid grid-cols-2 gap-5 md:grid-cols-4"><span><Palette size={21} /> Your logo. Your identity.</span><span><Gift size={21} /> Thoughtful combinations</span><span><PenTool size={21} /> Print & personalisation</span><span><MessageCircle size={21} /> Help from a real person</span></div></div>
-    <section className="wrap home-section"><div className="home-section-head"><div><span className="section-kicker">THE COLLECTIONS</span><h2>Shop by category</h2></div><a href={shop()} className="text-link">All products <ArrowRight size={18} /></a></div><div className="home-category-grid">{categoryTiles.map(([title, text, id, href]) => <a key={title} href={href} className="home-category"><div className="home-category-photo"><ProductPhoto product={findProduct(id)} /><span><ArrowUpRight size={18} /></span></div><h3>{title}</h3><p>{text}</p></a>)}</div></section>
-    <section className="wrap home-section ib-featured">
-      <div className="home-section-head"><div><span className="section-kicker">THE INKBYTE EDIT</span><h2>Featured products</h2></div><a className="text-link" href={shop()}>See all <ArrowRight size={18}/></a></div>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4 lg:gap-6">{picks.map(p=><ProductTile product={p} key={p.id}/>)}</div>
+  return <div className="premium-home flagship">
+    <Hero/>
+    <section className="wrap departments">
+      <div className="department-heading">
+        <h2>Shop by category</h2>
+        <a href={shop()}>View all products <ArrowRight size={17}/></a>
+      </div>
+      <div className="department-row">
+        {departments.map(([name,code,link])=><a key={code} href={link}>
+          <span><ProductPhoto product={productByCode(code)}/></span>{name}
+        </a>)}
+      </div>
+    </section>
+    <ProductShelf/>
+    <section className="wrap shop-stories" aria-label="More collections">
+      <a href={shop('visiting-cards')} className="printing">
+        <img loading="lazy" src="/assets/campaigns/printing.webp" alt="" width="1536" height="1024"/>
+        <div><small>PRINT STUDIO</small><h2>Visiting cards</h2><span>Explore finishes <ArrowRight size={16}/></span></div>
+      </a>
+      <a href={shop('', 'drinkware')} className="drinkware">
+        <img loading="lazy" src="/assets/campaigns/drinkware.webp" alt="" width="1536" height="1024"/>
+        <div><small>DRINKWARE</small><h2>Bottles &amp; mugs</h2><span>Shop drinkware <ArrowRight size={16}/></span></div>
+      </a>
     </section>
     <section className="wrap ib-budgets">
       <h2>Shop by budget</h2>
       <div>{[100,250,500,750,1000].map(n=><a href={`#/shop?collection=all&max=${n}`} key={n}>Up to {money(n)} <ArrowUpRight size={16}/></a>)}</div>
     </section>
-    <section className="home-curated"><div className="wrap home-section"><div className="home-section-head"><div><span className="section-kicker">CORPORATE GIFTING</span><h2>Gift sets for teams and clients</h2></div><a href={shop('', 'hampers')} className="text-link">Shop gift sets <ArrowRight size={18} /></a></div><div className="grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4 lg:gap-6">{gifts.map(id => <ProductTile key={id} product={findProduct(id)} />)}</div></div></section>
-    <section className="wrap home-section"><Reveal className="business-feature"><div className="business-feature-copy"><span className="section-kicker">FOR THE PEOPLE BEHIND YOUR BRAND</span><h2>Good gifts.<br />Great connections.</h2><p>Welcome a new teammate. Thank a client. Bring your event to life. We’ll help you put together something that feels like your brand.</p><a className="btn" href="#/quote">Let’s plan your gift <ArrowRight size={18} /></a><span className="business-feature-footnote">Your occasion. Your budget. Your personal touch.</span></div><div className="business-feature-photo"><ProductPhoto full product={findProduct('grey-notebook-bottle-and-pen-gift-set')} /></div></Reveal></section>
-    <section className="wrap home-section home-favourites"><div className="home-section-head"><div><span className="section-kicker">THE DRINKWARE EDIT</span><h2>Featured drinkware</h2></div><a href={shop('tumblers')} className="text-link">Explore drinkware <ArrowRight size={18} /></a></div><div className="grid grid-cols-2 gap-x-4 gap-y-7 lg:grid-cols-4 lg:gap-6">{favourites.map(id => <ProductTile key={id} product={findProduct(id)} />)}</div></section>
-    <section className="wrap home-section"><Reveal className="print-feature"><div className="print-feature-photo"><ProductPhoto full product={findProduct('p32')} /></div><div className="print-feature-copy"><span className="section-kicker">YOUR NEXT GREAT FIRST IMPRESSION</span><h2>Small card.<br />Big personality.</h2><p>From a clean matte finish to a distinctive detail, find a visiting card that feels like you. Explore finished samples and make the design your own.</p><a href={shop('visiting-cards')} className="btn light">Find your finish <ArrowUpRight size={18} /></a></div></Reveal></section>
-    <section className="home-process"><div className="wrap"><div className="home-section-head"><div><span className="section-kicker">FROM AN IDEA TO SOMETHING REAL</span><h2>Make it yours in three simple steps.</h2></div></div><div className="grid gap-8 md:grid-cols-3">{[['01', 'Find your favourite', 'Browse the collection and choose the pieces that fit your people and your occasion.'], ['02', 'Add your personal touch', 'Tell us about your logo, artwork, names and the details that make it yours.'], ['03', 'Bring it all together', 'Share your selection. We’ll confirm the details, final quote and delivery with you.']].map(([n, title, text]) => <div className="home-step" key={n}><span>{n}</span><h3>{title}</h3><p>{text}</p></div>)}</div></div></section>
+    <section className="team-orders">
+      <div className="wrap">
+        <Reveal className="team-heading">
+          <small>CORPORATE ORDERS</small>
+          <h2>Gifting for a team?</h2>
+          <p>Send us your quantity, budget and delivery PIN for a personalised quotation.</p>
+          <a href="#/quote" className="btn">Request a bulk quote <ArrowRight size={17}/></a>
+        </Reveal>
+        <ol>{[
+          ['Choose your products','Pick individual items or build a welcome kit.'],
+          ['Plan the branding','Select your colours, logo placement and quantities.'],
+          ['Confirm on WhatsApp','Send your request and attach your artwork for a final quote.']
+        ].map(([title,details],i)=><li key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{details}</p></div></li>)}</ol>
+      </div>
+    </section>
   </div>;
 }
 
