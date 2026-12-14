@@ -2,7 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 process.chdir(require('path').resolve(__dirname,'..'));
 const app=fs.readFileSync('dist/app.js','utf8'),cards=fs.readFileSync('dist/cards.js','utf8');
 const data=JSON.parse(fs.readFileSync('dist/index.html','utf8').match(/window.INKBYTE=(.*);<\/script>/)[1]);
-const ctx={window:{INKBYTE:data},document:{addEventListener(){}},Intl,cart:[],product:id=>data.products.find(p=>p.id===id)};vm.createContext(ctx);
+const ctx={window:{INKBYTE:data},document:{addEventListener(){}},Intl,editing:()=>null,cart:[],product:id=>data.products.find(p=>p.id===id)};vm.createContext(ctx);
 vm.runInContext(cards,ctx);vm.runInContext(app.slice(app.indexOf('const unitPrice='),app.indexOf('const productNumber='))+app.slice(app.indexOf('function cartPrices()'),app.indexOf('function rangeLabel(')),ctx);
 const run=s=>vm.runInContext(s,ctx);
 for(const row of data.cardPricing.prices){ctx.config=row;const v=run('cardPrice(config)');assert.equal(v.grossPaise,Math.round(row.total*95));assert.equal(v.basePaise+v.gstPaise,v.grossPaise);assert(Math.abs(v.gstPaise-v.basePaise*.18)<=1);}

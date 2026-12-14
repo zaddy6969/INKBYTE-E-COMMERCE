@@ -20,9 +20,9 @@ export default async function ProductPage(props:Props){
   const price=p.initialPrice;
   const structured={
     '@context':'https://schema.org','@type':'Product',name:p.name,description:p.description,
-    sku:p.productNumber,image:'https://inkbyte.co/'+catalogue.photoSheets[p.photo.sheet].src,url:'https://inkbyte.co'+productUrl(p),
+    sku:p.productNumber,category:catalogue.categories.find(c=>c.id===p.category)?.name, image:p.gallery.map(photo=>'https://inkbyte.co/'+catalogue.photoSheets[photo.sheet].src),url:'https://inkbyte.co'+productUrl(p),
     ...(price?{offers:{'@type':'Offer',priceCurrency:'INR',price,url:'https://inkbyte.co'+productUrl(p),
-      eligibleQuantity:{'@type':'QuantitativeValue',minValue:quantity}}}:{})
+      eligibleQuantity:{'@type':'QuantitativeValue',minValue:p.cardType ? 100 : quantity}}}:{})
   };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,'\\u003c')}}/>
     <Storefront initialPath={'/product/'+p.id}>

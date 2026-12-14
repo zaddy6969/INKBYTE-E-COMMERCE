@@ -20,5 +20,11 @@ export default async function CollectionPage(props:Props){
   const c=await lookup(props);
   const grid = (grids as Record<string, string>)[c.route];
   if (!grid) throw Error('Missing collection grid for ' + c.slug);
-  return <Storefront initialPath={c.route} initialGrid={grid} />;
+  const collectionData={
+    '@context':'https://schema.org','@type':'CollectionPage',name:c.title,url:'https://inkbyte.co/collections/'+c.slug,
+    mainEntity:{'@type':'ItemList',numberOfItems:c.items.length,
+      itemListElement:c.items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.name,url:'https://inkbyte.co/products/'+item.slug}))}
+  };
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(collectionData).replace(/</g,'\\u003c')}}/>
+    <Storefront initialPath={c.route} initialGrid={grid} /></>;
 }

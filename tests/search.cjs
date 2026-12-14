@@ -66,3 +66,14 @@ assert.ok(find('employee joining kit').items.length);
 assert.equal(find('tumbeler').items.length,find('tumbler').items.length);
 assert.equal(run("collectionProducts('drinkware').length"),65);
 assert.equal(run("collectionProducts('writing').length"),49);
+
+for(const [first,second] of [['water bottle','bottle'],['100 business cards','business cards'],['100 pens','pens'],['100 bottles under ₹500 each','bottle under 500']]){
+ const ids=q=>Array.from(find(q).items,p=>p.id);
+ assert(ids(first).length,first);
+ assert.deepEqual(ids(first),ids(second),first);
+}
+assert.equal(find('F-05').items.length,0);
+assert.equal(find('INK-054').items.length,0);
+assert.equal(find('A3 flyer').items.length,1);
+assert.equal(run("shopView(new URLSearchParams('custom=design')).items.length"),15);
+console.log('PASS: bulk search and budgets, retired A3 code and customisation filters.');

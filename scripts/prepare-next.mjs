@@ -19,7 +19,7 @@ for(const p of data.products){
   if(slugs.has(p.slug)) p.slug += "-" + p.productNumber.toLowerCase();
   slugs.add(p.slug);
 }
-if (data.products.length !== 232) throw new Error('Unexpected catalogue count; review the data before publishing.');
+if (data.products.length !== 231) throw new Error('Unexpected catalogue count; review the data before publishing.');
 await mkdir('generated', { recursive: true });
 // These two output directories are generated exclusively by this script.
 for (const dir of ['public/assets', 'public/runtime']) await rm(dir, { recursive: true, force: true });

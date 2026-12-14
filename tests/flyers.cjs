@@ -1,14 +1,14 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 process.chdir(require('path').resolve(__dirname,'..'));
 const data=JSON.parse(fs.readFileSync('dist/index.html','utf8').match(/window.INKBYTE=(.*);<\/script>/)[1]);
-const prices={'INK-050':8.5,'INK-051':12.5,'INK-052':8.5,'INK-053':10.5,'INK-054':15,'INK-055':27,'INK-056':28,'INK-058':34,'INK-059':50,'INK-060':12.5,'INK-061':12.5,'INK-115':28};
+const prices={'INK-050':8.5,'INK-051':12.5,'INK-052':8.5,'INK-053':10.5,'INK-055':27,'INK-056':28,'INK-058':34,'INK-059':50,'INK-060':12.5,'INK-061':12.5,'INK-115':28};
 const events={},stored=[{id:'p16',key:'old-flyer',qty:1},{id:'p24',key:'old-event',qty:501},{id:'a5-handout-flyer',key:'retired',qty:100}];
-const ctx={window:{INKBYTE:data,addEventListener(){}},document:{addEventListener(type,fn){(events[type]??=[]).push(fn)}},Intl,URLSearchParams,console,localStorage:{getItem(key){return key.endsWith('cart')?JSON.stringify(stored):null}},FormData:class{constructor(form){this.values=form.values}get(key){return this.values[key]??null}}};
+const ctx={window:{INKBYTE:data,addEventListener(){}},document:{addEventListener(type,fn){(events[type]??=[]).push(fn)}},Intl,URLSearchParams,console,localStorage:{getItem(key){return key.endsWith('cart')?JSON.stringify(stored):null}},FormData:class{constructor(form){this.values=form.values}entries(){return Object.entries(this.values)}get(key){return this.values[key]??null}}};
 vm.createContext(ctx);
 for(const f of ['artwork.js','cards.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8').replace('renderShell();render();',''),ctx);
 const run=s=>vm.runInContext(s,ctx),byCode=code=>data.products.find(p=>p.legacyProductNumber===code);
 assert.equal(run('cart.length'),2);assert.equal(run('cart[0].qty'),100);assert.equal(run('cart[1].qty'),500);
-assert.equal(data.products.filter(p=>p.category==='flyers').length,13);
+assert.equal(data.products.filter(p=>p.category==='flyers').length,12);
 assert(!byCode('INK-114'));assert.equal(run('productPage("a5-handout-flyer")'),run('notFound()'));
 assert.equal(byCode('INK-050').name,'A3 flyer');assert.match(byCode('INK-050').description,/A3 flyer/);
 assert.equal(byCode('INK-157').price,188,'Pen price must remain unchanged');
@@ -32,7 +32,7 @@ assert.equal(run('cartLinePrice(product("p23"),100)'), 'Request price as per des
 ctx.items=[{id:'p16',qty:100},{id:'p24',qty:25},{id:'p25',qty:10},{id:'p23',qty:100}];run('cart=items');
 assert.equal(run('cartPrices().subtotal'),2200);assert.equal(run('cartPrices().gst'),396);assert.equal(run('cartPrices().total'),2596);assert.equal(run('cartPrices().partial'),true);
 run('toast=()=>{};persistCart=()=>{};render=()=>{};cart=[];currentProduct=product("p16")');
-const submit=qty=>events.submit.forEach(fn=>fn({preventDefault(){},target:{id:'product-form',matches(){return false},values:{quantity:String(qty)}}}));
+const submit=qty=>events.submit.forEach(fn=>fn({preventDefault(){},target:{id:'product-form',hasAttribute(){return false},matches(){return false},values:{quantity:String(qty)}}}));
 submit(100);assert.equal(run('cart[0].qty'),100);submit(200);assert.equal(run('cart[0].qty'),300);submit(1000);assert.equal(run('cart[0].qty'),1000);
 events.change.forEach(fn=>fn({target:{dataset:{cartQuantity:'0'},value:'200'}}));assert.equal(run('cart[0].qty'),200);assert.equal(run('cartPrices().subtotal'),1700);
 run('saveRequest=r=>{request=r};saveCheckoutRequest()');assert.equal(run('request.items[0].productNumber'),'F-01');assert.equal(run('request.items[0].price'),8.5);assert.equal(run('request.items[0].qty'),200);assert.equal(run('request.pricedSubtotal'),1700);

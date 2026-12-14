@@ -3,7 +3,7 @@ process.chdir(require('path').resolve(__dirname,'..'));
 const html=fs.readFileSync('dist/index.html','utf8');
 const data=JSON.parse(html.match(/window.INKBYTE=(.*);<\/script>/)[1]);
 const retired=JSON.parse(fs.readFileSync('retired-products.json'));
-assert.equal(data.products.length,232);
+assert.equal(data.products.length,231);
 assert(!data.products.some(p=>['INK-007','INK-035'].includes(p.legacyProductNumber)));
 assert(['g08','g45'].every(id=>retired.includes(id)));
 assert(data.products.every(p=>!retired.includes(p.id)&&!/[\u2010-\u2015-]/.test(p.name)));
@@ -47,7 +47,7 @@ for(const query of ['collection=all','collection=all&page=8','collection=corpora
  const links=Array.from(result.matchAll(/aria-label="Customise [^"]*"/g),m=>m[0]);
  assert.equal(new Set(links).size,Math.min(32,view.items.length));
  if(query.startsWith('collection=all')&&!query.includes('q=')&&!query.includes('budget=')){
-  assert.equal(view.items.length,232);assert.equal(links.length,32);assert(result.includes("ib-more"));
+  assert.equal(view.items.length,231);assert.equal(links.length,32);assert(result.includes("ib-more"));
   assert.equal((result.match(/loading="lazy"/g)||[]).length,32-4);
  }
 }
@@ -56,7 +56,7 @@ assert(vm.runInContext('searchProducts(PRODUCTS,"tshirt").length',ctx)>0);
 assert(vm.runInContext('searchProducts(PRODUCTS,"t-shirt").length',ctx)>0);
 assert.equal(vm.runInContext('searchProducts(PRODUCTS,"INK-193")[0].id',ctx),'dw-black-flip-spout-travel-tumbler');
 for(const f of ['app.js','styles.css','cards.js','artwork.js'])assert(html.includes(f+'?v='));
-console.log('PASS: 232 product pages, retired routes and saved items, dash-free names, thumbnail/gallery files, continuous scrolling, filters, search and asset versions.');
+console.log('PASS: 231 product pages, retired routes and saved items, dash-free names, thumbnail/gallery files, continuous scrolling, filters, search and asset versions.');
 
 // A newly added product must also render and total correctly in the cart.
 vm.runInContext("cart=[{id:'dw-white-flip-spout-travel-tumbler',qty:2}]",ctx);
@@ -71,10 +71,10 @@ for(const p of data.products){
  ctx.p=p;
  const listed=vm.runInContext('displayPrice(p)',ctx);
  const amount=vm.runInContext('startingPrice(p)',ctx);
- assert.equal(listed.includes('class="regular-price"'),amount!=null,p.productNumber);
+ assert.equal(listed.includes('class="regular-price"'),Boolean(p.regularPrice),p.productNumber);
  if(amount!=null){
   ctx.amount=amount;
-  assert(listed.includes(vm.runInContext('money(Math.round(Math.round(amount*100)*1.2)/100)',ctx)),p.productNumber);
+  assert(listed.includes(vm.runInContext('money(amount)',ctx)),p.productNumber);
  }
  if(p.regularPrice&&!p.quantityOptions){
   const pair=vm.runInContext('displayPrice(p,2)',ctx);
@@ -84,7 +84,7 @@ for(const p of data.products){
  }
 }
 const bag=data.products.find(p=>p.productNumber==='B-07');
-assert.equal(bag.price,45);assert.equal(bag.regularPrice,54);
+assert.equal(bag.price,45);assert.equal(bag.regularPrice,undefined);
 ctx.bag=bag;
 assert(vm.runInContext('productCard(bag)',ctx).includes('₹45'));
 assert(vm.runInContext('productPage(bag.id)',ctx).includes('Add to cart'));
@@ -92,5 +92,5 @@ vm.runInContext("cart=[{id:bag.id,qty:2},{id:'cobalt-and-chrome-pen',qty:2}]",ct
 assert.equal(vm.runInContext('cartPrices().subtotal',ctx),214);
 assert.equal(vm.runInContext('cartPrices().total',ctx),252.52);
 assert(vm.runInContext('checkoutItems()',ctx).includes('₹148.80'));
-assert(vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
+assert(!vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
 console.log('PASS: B-07, stored comparison prices, variant isolation and mixed cart totals.');

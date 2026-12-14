@@ -12,7 +12,7 @@ Existing hash URLs, customisation, galleries, search, saved products, cart and q
 
 ## Catalogue and images
 
-The catalogue contains 232 products. Each section has a unique prefix and starts at 01. Assign the next unused code in `product-numbers.json` when adding a product. Keep existing assignments, including retired codes, so previous orders remain identifiable. The original INK codes in `legacy-product-numbers.json` are search aliases for older enquiries.
+The catalogue contains 231 products. Each section has a unique prefix and starts at 01. Assign the next unused code in `product-numbers.json` when adding a product. Keep existing assignments, including retired codes, so previous orders remain identifiable. The original INK codes in `legacy-product-numbers.json` are search aliases for older enquiries.
 
 Source data and photo mappings remain in the root JSON files. Install Python build dependencies with `python -m pip install -r requirements-build.txt`, then run `python build.py` after changing catalogue data, photo mappings or the legacy template/runtime. Commit the generated `dist/index.html` alongside source changes.
 
@@ -42,6 +42,14 @@ Run `node tests/loading.cjs` against a production build on port 3202. It checks 
 
 ## Product image delivery
 
-The Next.js build runs `scripts/product-images.mjs` on the approved catalogue sources. It separates contact-sheet tiles, curates similar views, builds close-ups, and prepares dedicated thumbnails and individual photos under `public/assets/views`. The B-07 contact sheet is an illustrative studio rendering. Check framing when replacing a source or changing a gallery order.
+The Next.js build runs `scripts/product-images.mjs` on the approved catalogue sources. It separates contact-sheet tiles, curates similar views, builds close-ups, and prepares dedicated thumbnails and individual photos under `public/assets/views`. B-06, B-07 and F-01 use illustrative studio renderings. Check framing when replacing a source or changing a gallery order.
 
 The enlarged viewer shows that view immediately and requests a cached 3840-pixel long-edge WebP from `/zoom/[image]`. These are upscaled renditions. Use higher-resolution photography wherever available. The route accepts only content keys in the generated manifest. Run `node tests/gallery.cjs` on port 3202 after a production build to verify gallery assets and enlarged-view behaviour.
+
+## Shopping and quotes
+
+F-05 is retired and redirects to F-01. Product codes are reserved. Only the regular prices explicitly stored on products are displayed. Quote-only items, branding, shipping and hamper packaging require confirmation.
+
+The hamper builder shares quantities across components in a set. Customers can compare three products and keep eight recent drafts per browser. Large WhatsApp requests split into numbered messages by encoded length. Customers send each part or attach a downloaded PDF. Vercel events measure the handoff, without recording search strings or personal details in the event payload.
+
+With the production build on port 3202, run `node tests/shopping.cjs` to check the retired link, comparison, cart editing, logo mockups, hamper quantities, multilingual messages, history and PDF download.

@@ -13,7 +13,7 @@ const { spawn } = require('node:child_process');
     page.on('pageerror',error=>{errors.push(error.message);console.error('Browser error',page.url(),error.stack);});
     await page.goto('http://127.0.0.1:3100');
     await page.waitForSelector('#mobile-drawer',{state:'attached'});
-    assert.match(await page.locator('h1').innerText(),/Your brand,/);
+    assert.match(await page.locator('h1').innerText(),/Gifts & print,/);
     assert.equal(await page.locator('#inkbyte-search-guide').count(),0);
     assert.ok(await page.locator('#footer a[href="mailto:support@inkbyte.co"]').count());
     const save=page.locator('.editor-product .save-btn').first(), id=await save.getAttribute('data-id');
@@ -83,7 +83,7 @@ const { spawn } = require('node:child_process');
     await page.evaluate(()=>location.hash='/product/p23');await page.waitForSelector('.product-gallery[data-gallery="p23"]');
     assert.match(await page.locator('.detail-price').innerText(),/Request price as per design/);
     await page.locator('#product-quantity').selectOption('1000');await page.getByRole('button',{name:'Add to quote',exact:false}).click();
-    await page.evaluate(()=>location.hash='/shop?category=flyers');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),13);
+    await page.evaluate(()=>location.hash='/shop?category=flyers');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),12);
     assert.equal(await page.locator('a[href="#/product/a5-handout-flyer"]').count(),0);
     for (const width of [1440,768,390,360]) {
       await page.setViewportSize({width,height:844});
@@ -95,6 +95,6 @@ const { spawn } = require('node:child_process');
     await page.setViewportSize({width:390,height:844});await page.evaluate(()=>location.hash='/');await page.waitForSelector('.premium-home');await page.screenshot({path:'/tmp/inkbyte-mobile.png',fullPage:true});
     await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.waitForSelector('.drawer-backdrop.open');await page.getByRole('button',{name:'Close menu',exact:true}).click();
     await page.setViewportSize({width:1440,height:1000});await page.screenshot({path:'/tmp/inkbyte-desktop.png',fullPage:true});
-    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 232-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
+    assert.deepEqual(errors,[]);console.log('PASS: React/runtime navigation, saved state, search without scrolling, gallery geometry and zoom, cart/GST, card product, 231-product continuous catalogue, footer email, mobile drawer and no overflow at 360/390/768/1440px.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

@@ -20,7 +20,7 @@ const { spawn } = require('node:child_process');
     const check=async (selector,pattern)=>assert.match(await page.locator(selector).innerText(),pattern,selector);
     await go('/shop?collection=printing&category=flyers');
     await page.waitForSelector('#paper-p16');
-    assert.equal(await page.locator('[data-flyer-id]').count(),13);
+    assert.equal(await page.locator('[data-flyer-id]').count(),12);
     await page.selectOption('#paper-p16','200');
     await check('.product-card:has(#paper-p16) .price-guide',/₹1,020/);
     await click('.product-card:has(#paper-p16) h3 a');
@@ -43,9 +43,6 @@ const { spawn } = require('node:child_process');
     }
     await page.check('[name="acknowledge"]');
     await click('#checkout-form button[type="submit"]');
-    await page.waitForSelector('[data-action="save-checkout"]');
-    await check('.form-panel',/300 GSM/);
-    await click('[data-action="save-checkout"]');
     await page.waitForSelector('.success-panel');
     const url=await page.locator('.success-panel a[href*="wa.me"]').first().getAttribute('href');
     for(const pattern of [/300 GSM/,/200 GSM/,/4,012/,/state: Karnataka/])assert.match(decodeURIComponent(url),pattern);

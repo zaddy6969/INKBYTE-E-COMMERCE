@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
 import './home.css';
+import './shopping.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://inkbyte.co'),

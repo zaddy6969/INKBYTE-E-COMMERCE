@@ -28,9 +28,7 @@ for item in additions:
 products = {item['id']: item for item in data['products']}
 for product_id, item in products.items():
     price = item.get('price')
-    # Store the regular unit price separately from the selling amount.
-    if price is not None and item.get('regularPrice') is None:
-        item['regularPrice'] = float((Decimal(str(price)) * Decimal('1.20')).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
+    # Show only regular prices explicitly supplied in the source catalogue.
     regular_price = item.get('regularPrice')
     for amount in (price, regular_price):
         if amount is None:

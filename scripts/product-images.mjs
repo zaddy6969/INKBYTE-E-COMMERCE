@@ -20,11 +20,20 @@ function framing(code,position){
 }
 
 export async function prepareImages(data) {
-  const sources=data.photoSheets, output={}, zoom={}, tasks=[];
+  const sources=data.photoSheets, output={}, zoom={}, tasks=[], seenImages=new Map();
   const folder='assets/views';
   await mkdir('public/'+folder,{recursive:true});
   for (const p of data.products) {
     const code=p.productNumber;
+    if(code==='F-01'){
+      sources.flyerStudio={src:'assets/products/flyer-studio.webp',columns:2,rows:1,width:1774,height:887};
+      p.gallery[0]={sheet:'flyerStudio',index:0,label:'Overview'};
+      p.gallery.push({sheet:'flyerStudio',index:1,label:'Sample design'});
+    }
+    if(code==='B-06'){
+      sources.jute={src:'assets/products/bags/jute-studio.webp',columns:2,rows:2,width:1254,height:1254};
+      p.gallery=['Overview','Side view','Open top','Handle detail'].map((label,index)=>({sheet:'jute',index,label}));
+    }
     if(code==='B-07'){
       sources.loopBag={src:'assets/products/bags/loop-bag-views.webp',columns:2,rows:2,width:1254,height:1254};
       p.gallery=['Overview','Side view','Open top','Handle detail'].map((label,index)=>({sheet:'loopBag',index,label}));
@@ -63,6 +72,8 @@ export async function prepareImages(data) {
       const single=sheet.columns===1 && sheet.rows===1 && !focus;
       const bytes=single ? source : await image.extract({left,top,width,height}).webp({quality:96,effort:2,smartSubsample:true}).toBuffer();
       const key=createHash('sha256').update(bytes).digest('hex').slice(0,20);
+      if(seenImages.has(key))throw Error('Duplicate view for '+code+' and '+seenImages.get(key));
+      seenImages.set(key,code);
       const src=folder+'/'+key+'.webp';
       await writeFile('public/'+src,bytes);
       zoom[key]=src;
@@ -75,8 +86,8 @@ export async function prepareImages(data) {
       view.small=thumb;
       if(i===0){
         const thumbnail=folder+'/'+key+'-card.webp';
-        const card=await sharp(bytes).resize(560,560,{fit:'inside',withoutEnlargement:true}).webp({quality:92,smartSubsample:true,effort:2}).toFile('public/'+thumbnail);
-        Object.assign(view,{thumbnail,thumbnailWidth:card.width,thumbnailHeight:card.height});
+        const card=width<=560 && height<=560 ? {width,height} : await sharp(bytes).resize(560,560,{fit:'inside',withoutEnlargement:true}).webp({quality:92,smartSubsample:true,effort:2}).toFile('public/'+thumbnail);
+        Object.assign(view,{thumbnail:width<=560 && height<=560?src:thumbnail,thumbnailWidth:card.width,thumbnailHeight:card.height});
         p.photo={...view};
       }
     });

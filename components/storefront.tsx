@@ -46,7 +46,7 @@ function ProductPhoto({ product, full = false, eager = false }: { product: Produ
   if (photo.thumbnail && !full) return <img className="editor-photo" src={`/${photo.thumbnail}`}
     srcSet={sheet.width>(photo.thumbnailWidth||0)?`/${photo.thumbnail} ${photo.thumbnailWidth}w, /${sheet.src} ${sheet.width}w`:undefined}
     sizes="(max-width:640px) 46vw, 296px"
-    onError={event=>{const image=event.currentTarget;if(!image.dataset.retried){image.dataset.retried='1';image.removeAttribute('srcset');image.src='/'+sheet.src}else if(image.dataset.retried==='1'){image.dataset.retried='2';image.src='/zoom/'+photo.sheet}}} alt={product.name} width={480} height={480} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
+    onError={event=>{const image=event.currentTarget;if(!image.dataset.retried){image.dataset.retried='1';image.removeAttribute('srcset');image.src='/'+sheet.src}else if(image.dataset.retried==='1'){image.dataset.retried='2';image.src='/zoom/'+photo.sheet}else{image.hidden=true;image.parentElement?.setAttribute('aria-label',product.name)}}} alt={product.name} width={480} height={480} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
   const style = { '--photo-column': photo.index % sheet.columns, '--photo-row': Math.floor(photo.index / sheet.columns), '--photo-columns': sheet.columns, '--photo-rows': sheet.rows, '--photo-aspect': (sheet.width * sheet.rows) / (sheet.height * sheet.columns) } as CSSProperties;
   return <span className="product-photo" role="img" aria-label={product.name}><span className="product-photo-frame" style={style}><img src={`/${sheet.src}`} alt="" width={sheet.width} height={sheet.height} loading={eager ? 'eager' : 'lazy'} decoding="async" /></span></span>;
 }
@@ -54,7 +54,7 @@ function ProductPhoto({ product, full = false, eager = false }: { product: Produ
 function SearchBox() {
   return <form className="search-form premium-search" role="search" autoComplete="off">
     <Search size={19} className="search-leading" aria-hidden="true" />
-    <input name="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="premium-search-results" autoComplete="off" enterKeyHint="search" placeholder="Search gifts, products or product codes" aria-label="Search products" maxLength={100} />
+    <input name="q" type="search" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="premium-search-results" autoComplete="off" enterKeyHint="search" placeholder="Try 100 pens or bottles under ₹500" aria-label="Search products" maxLength={100} />
     <button className="search-clear" type="button" aria-label="Clear search" hidden>×</button>
     <button className="search-submit" aria-label="Submit product search" type="submit"><ArrowRight size={19} /></button>
     <div className="search-dropdown" id="premium-search-results" role="listbox" aria-label="Product search suggestions" hidden />
@@ -83,7 +83,7 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
 
 function ProductTile({ product }: { product: Product }) {
   return <article className="editor-product">
-    <div className="editor-product-image"><a href={productUrl(product)} aria-label={`View ${product.name}`}><ProductPhoto product={product} /></a><button className="save-btn" data-action="save" data-id={product.id} aria-label={`Save ${product.name}`} aria-pressed="false"><Heart size={18} /></button></div>
+    <div className="editor-product-image"><button type="button" className="ib-preview" data-preview={product.id} aria-label={`Quick view ${product.name}`}><Search size={16}/></button><a href={productUrl(product)} aria-label={`View ${product.name}`}><ProductPhoto product={product} /></a><button className="save-btn" data-action="save" data-id={product.id} aria-label={`Save ${product.name}`} aria-pressed="false"><Heart size={18} /></button></div>
     <div className="editor-product-copy"><span className="editor-product-code">{product.productNumber} <span>·</span> {catalogue.categories.find(c => c.id === product.category)?.name}</span><h3><a href={productUrl(product)}>{product.name}</a></h3><div className="flex items-center justify-between gap-3"><p className="editor-price">{product.price ? (
         <span className="price-pair">
           {product.regularPrice && product.regularPrice > product.price && <s className="regular-price"><span className="sr-only">Regular price </span>{money(product.regularPrice)}</s>}
@@ -99,7 +99,7 @@ function ProductTile({ product }: { product: Product }) {
 
 const productByCode = (code:string) => catalogue.products.find(item=>item.productNumber===code)!;
 const departments = [
-  ['Gift sets','GH-03',shop('', 'hampers')],
+  ['Build a kit','GH-03','#/hamper'],
   ['Drinkware','T-05',shop('', 'drinkware')],
   ['Visiting cards','VC-01',shop('visiting-cards')],
   ['Pens','P-01',shop('pens')],
@@ -110,9 +110,9 @@ const departments = [
   ['Stamps','RS-02',shop('stamps')],
 ];
 const slides = [
-  {name:'gifting', label:'Custom printing & corporate gifts',title:'Your brand,',accent:'on everything.',body:'Put your logo on team kits, everyday essentials and print that people will remember.',alt:'Inkbyte tote, notebook, bottle and mug in navy and gold',link:shop(),cta:'Shop all products'},
-  {name:'drinkware',label:'Personalised drinkware',title:'Made for',accent:'every sip.',body:'Explore bottles, travel mugs and tumblers in colours to match your team.',alt:'Branded bottle, straw tumbler and golden mug',link:shop('', 'drinkware'),cta:'Shop drinkware'},
-  {name:'printing',label:'Print & stationery',title:'Make your',accent:'first impression.',body:'Choose the right paper, finish and format for your visiting cards, envelopes and flyers.',alt:'Coordinated foil cards, envelope and printed stationery',link:shop('', 'printing'),cta:'Explore printing'}
+  {name:'gifting', label:'Corporate gifting',title:'Gifts & print,',accent:'made yours.',body:'Put your logo on team kits, drinkware and stationery.',alt:'Inkbyte tote, notebook, bottle and mug in navy and gold',link:shop(),cta:'Shop all'},
+  {name:'drinkware',label:'Personalised drinkware',title:'Made for',accent:'every sip.',body:'Explore bottles, travel mugs and tumblers in colours to match your team.',alt:'Branded bottle, straw tumbler and golden mug',link:shop('', 'drinkware'),cta:'Drinkware'},
+  {name:'printing',label:'Print & stationery',title:'Make your',accent:'first impression.',body:'Choose the right paper, finish and format for your visiting cards, envelopes and flyers.',alt:'Coordinated foil cards, envelope and printed stationery',link:shop('', 'printing'),cta:'Shop print'}
 ];
 
 function Hero(){
@@ -127,7 +127,7 @@ function Hero(){
         <p>{slide.body}</p>
         <div className="campaign-actions">
           <a className="btn" href={slide.link}>{slide.cta}<ArrowRight size={18}/></a>
-          <a href="#/quote">Get a bulk quote <ArrowUpRight size={17}/></a>
+          <a href="#/quote">Bulk quote <ArrowUpRight size={17}/></a>
         </div>
       </div>
       <a className="campaign-art" href={slide.link} aria-label={slide.cta}>
@@ -173,7 +173,7 @@ function ProductShelf(){
   useEffect(()=>{window.dispatchEvent(new Event('inkbyte:sync'))},[selected]);
   return <section className="wrap storefront-shelf">
     <div className="department-heading">
-      <h2>Shop the collection</h2>
+      <h2>Inkbyte picks</h2>
       <a href={shelf.link}>View all <ArrowRight size={17}/></a>
     </div>
     <div className="shelf-tabs" role="group" aria-label="Product collections">
@@ -183,6 +183,15 @@ function ProductShelf(){
       {shelf.codes.map(code=><ProductTile key={code} product={productByCode(code)}/>)}
     </div>
   </section>
+}
+
+function departmentRate(link:string) {
+  if (link==='#/hamper') return 'Custom kit';
+  const group=link.split('/').pop();
+  const prices=catalogue.products.filter(p=>group==='drinkware'
+    ? ['bottles','tumblers','mugs'].includes(p.category) : p.category===group)
+    .map(p=>p.initialPrice).filter((n):n is number=>typeof n==='number');
+  return prices.length ? 'From '+money(Math.min(...prices))+(group==='visiting-cards'?' / 100':'') : 'Get a quote';
 }
 
 function Home() {
@@ -195,24 +204,24 @@ function Home() {
       </div>
       <div className="department-row">
         {departments.map(([name,code,link])=><a key={code} href={link}>
-          <span><ProductPhoto product={productByCode(code)}/></span>{name}
+          <span><ProductPhoto product={productByCode(code)}/></span>{name}<small className="dept-rate">{departmentRate(link)}</small>
         </a>)}
       </div>
     </section>
     <ProductShelf/>
-    <section className="wrap shop-stories" aria-label="More collections">
-      <a href={shop('visiting-cards')} className="printing">
-        <img loading="lazy" src="/assets/campaigns/printing.webp" alt="" width="1536" height="1024"/>
-        <div><small>PRINT STUDIO</small><h2>Visiting cards</h2><span>Explore finishes <ArrowRight size={16}/></span></div>
-      </a>
-      <a href={shop('', 'drinkware')} className="drinkware">
-        <img loading="lazy" src="/assets/campaigns/drinkware.webp" alt="" width="1536" height="1024"/>
-        <div><small>DRINKWARE</small><h2>Bottles &amp; mugs</h2><span>Shop drinkware <ArrowRight size={16}/></span></div>
-      </a>
-    </section>
     <section className="wrap ib-budgets">
       <h2>Shop by budget</h2>
-      <div>{[100,250,500,750,1000].map(n=><a href={`#/shop?collection=all&max=${n}`} key={n}>Up to {money(n)} <ArrowUpRight size={16}/></a>)}</div>
+      <div>{[100,250,500,1000].map(n=><a href={`#/shop?collection=all&max=${n-0.01}`} key={n}>Under {money(n)} <ArrowUpRight size={16}/></a>)}</div>
+    </section>
+    <section className="wrap shop-stories" aria-label="More collections">
+      <a href={shop("", "printing")} className="printing">
+        <img loading="lazy" src="/assets/campaigns/printing.webp" alt="" width="1536" height="1024"/>
+        <div><small>PRINT STUDIO</small><h2>Custom printing</h2><span>Explore stationery <ArrowRight size={16}/></span></div>
+      </a>
+      <a href="#/hamper" className="drinkware">
+        <img loading="lazy" src="/assets/campaigns/drinkware.webp" alt="" width="1536" height="1024"/>
+        <div><small>TEAM GIFTING</small><h2>Build a hamper</h2><span>Choose your gifts <ArrowRight size={16}/></span></div>
+      </a>
     </section>
     <section className="team-orders">
       <div className="wrap">
@@ -220,7 +229,7 @@ function Home() {
           <small>CORPORATE ORDERS</small>
           <h2>Gifting for a team?</h2>
           <p>Send us your quantity, budget and delivery PIN for a personalised quotation.</p>
-          <a href="#/quote" className="btn">Request a bulk quote <ArrowRight size={17}/></a>
+          <a href="#/hamper" className="btn">Build a gift hamper <ArrowRight size={17}/></a>
         </Reveal>
         <ol>{[
           ['Choose your products','Pick individual items or build a welcome kit.'],
@@ -234,8 +243,8 @@ function Home() {
 
 const footerGroups = [
   { title: 'Shop categories', links: [['Mugs & drinkware', shop('', 'drinkware')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks', shop('notebooks')], ['Pens & keychains', shop('', 'accessories')], ['BAGS', shop('bags')], ['Visiting cards', shop('visiting-cards')], ['Explore all products', shop()]] },
-  { title: 'Corporate gifts', links: [['Bulk orders', '#/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '#/quote']] },
-  { title: 'Here to help', links: [['Contact us', '#/contact'], ['FAQs', '#/help'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Your quotation', '#/request'], ['About INKBYTE', '#/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
+  { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '#/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '#/quote']] },
+  { title: 'Here to help', links: [['Contact us', '#/contact'], ['FAQs', '#/help'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved quotations', '#/history'], ['About INKBYTE', '#/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
 ];
 
 function Footer() {
