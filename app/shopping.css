@@ -135,3 +135,21 @@
  .flagship .shelf-items{grid-template-columns:repeat(5,minmax(0,1fr))}
  .flagship .shelf-items article:nth-child(6){display:none}
 }
+
+#card-tier-table{overflow:auto;max-height:min(384px,49svh);margin-top:10px;border:1px solid #dce3ea;border-radius:12px;font-variant-numeric:tabular-nums}
+#card-tier-table caption{font-size:12px;color:#52687d;padding:12px;text-align:left}
+#card-tier-table th{position:sticky;top:0;background:#eef3f7;font-size:12px;color:#223e59}
+#card-tier-table :is(th,td){padding:5px 10px;font-size:13px}
+#card-tier-table th{padding-block:10px}
+#card-tier-table button{color:#205780;border:1px solid #bed0de;border-radius:8px;min-height:40px;min-width:67px;background:white;font-weight:700}
+#card-tier-table button:hover,#card-tier-table button[aria-pressed=true]{background:#153654;border-color:#153654;color:white}
+#card-tier-table button:focus-visible{outline:3px solid #db9700;outline-offset:2px}
+#card-tier-table td:nth-child(2),#card-tier-table th:nth-child(2){text-align:right}
+.quote-volume{background:#f2f6f9;border-radius:10px;padding:12px}
+@media(max-width:440px){
+ #card-tier-table :is(th,td){font-size:12px;padding-inline:6px}
+ .draft-list article>div{flex-basis:100%}
+ .draft-list article{gap:10px;font-size:13px}
+}
+#card-tier-table .tier-inquiry{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;padding:12px}
+#card-tier-table .tier-inquiry p{grid-column:1/-1;margin:0 0 5px;font-size:13px;color:#334e64}

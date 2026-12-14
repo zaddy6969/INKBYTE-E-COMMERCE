@@ -15,12 +15,14 @@ const baseURL='http://127.0.0.1:3202';
    const s=photoSheets[v.sheet];
    assert.equal(s.columns*s.rows,1);
    assert.equal(s.src,urls[v.sheet]);
-   for(const src of [s.src,v.small,v.thumbnail].filter(Boolean)){
+   for(const src of [s.src,v.small,v.thumbnail,v.detail].filter(Boolean)){
     jobs.push(async()=>{
      const r=await fetch(baseURL+'/'+src);
      assert.equal(r.status,200,src);
      const info=await sharp(Buffer.from(await r.arrayBuffer())).metadata();
      assert(info.width>0 && info.height>0,src);
+     if(src===v.detail)assert(info.width===v.detailWidth&&info.width>s.width);
+     if(Math.max(s.width,s.height)<800)assert(v.detail);
      if(src===s.src)assert.deepEqual([info.width,info.height],[s.width,s.height]);
     });
    }
@@ -53,17 +55,32 @@ const baseURL='http://127.0.0.1:3202';
     },v.sheet);
    }
    await page.click('.product-gallery .detail-artwork');
-   await page.waitForFunction(()=>Math.max(document.querySelector('dialog .detail-artwork img')?.naturalWidth,document.querySelector('dialog .detail-artwork img')?.naturalHeight)===3840);
    const dlg=page.locator('dialog.image-viewer');
+   await page.waitForFunction(()=>document.querySelector('dialog .detail-artwork img')?.naturalWidth);
+   assert.equal(zooms.length,count);
    await dlg.locator('.zoom-toggle').click();
+   await page.waitForFunction(()=>Math.max(document.querySelector('dialog .detail-artwork img')?.naturalWidth,document.querySelector('dialog .detail-artwork img')?.naturalHeight)===3840);
    assert(await dlg.locator('.magnified').evaluate(el=>el.scrollWidth>el.clientWidth));
    await dlg.locator('.gallery-next').click();
-   await page.waitForFunction(key=>document.querySelector('dialog .detail-artwork img')?.src.endsWith('/zoom/'+key),p.gallery[0].sheet);
+   await page.waitForFunction(key=>document.querySelector('dialog .detail-artwork img')?.dataset.viewKey===key,p.gallery[0].sheet);
+   assert.equal(zooms.length,count+1);
    assert.equal(await dlg.locator('.magnified').count(),0);
    await page.keyboard.press('Escape');
    await page.waitForSelector("dialog.image-viewer",{state:"detached"});
    assert.equal(await page.locator('.product-gallery .gallery-count').innerText(),'1 / '+p.gallery.length);
   }
+  // An offline slide should retain its thumbnail and recover on reconnect.
+  const bag=products.find(p=>p.productNumber==='B-07');
+  const id=bag.gallery[0].sheet;
+  await page.setViewportSize({width:1440,height:900});
+  const fail=route=>route.request().url().match(/-small|-card/)?route.continue():route.abort();
+  await page.route('**/*'+id+'*',fail);
+  await page.goto('/products/'+bag.slug);
+  await page.waitForFunction(()=>document.querySelector('.product-gallery .detail-artwork img[data-tried-preview]')?.naturalWidth);
+  await page.unroute('**/*'+id+'*',fail);
+  await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+  await page.waitForFunction(()=>document.querySelector('.product-gallery .detail-artwork img')?.currentSrc.includes('-detail.webp'));
+  await page.waitForFunction(()=>document.querySelector('.product-gallery .detail-artwork img')?.naturalWidth);
   assert.deepEqual(errors,[]);
   console.log('PASS: desktop and mobile galleries, delayed 4K delivery, zoom, pan, wrapping and keyboard close');
  }finally{await browser.close()}

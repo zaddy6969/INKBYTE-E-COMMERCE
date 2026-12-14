@@ -20,6 +20,52 @@ const assert=require('node:assert/strict');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name);
     await p.screenshot({path:'/tmp/new-'+name+width+'.jpg'});
    };
+   await go('/products/standard-matte-visiting-cards');
+   await p.click('.card-bulk-table summary');
+   assert.equal(await p.locator('#card-tier-table [data-tier]').count(),12);
+   await p.click('[data-tier="500"]');
+   assert.equal(await p.inputValue('#card-quantity'),'500');
+   assert.equal(await p.locator('[data-tier="500"]').getAttribute('aria-pressed'),'true');
+   assert.match(await p.innerText('#card-price'),/Request price/);
+   assert.equal(await p.locator('.ib-pin').count(),0);
+   await p.click('[data-tier="100"]');
+   assert((await p.innerText('#card-price')).includes(await p.innerText('#card-tier-table tr.selected td:last-child')));
+   await shot('tier');
+   await p.click('.order-extra:has(#card-pin) summary');
+   await p.fill('#card-pin','560001');
+   await p.click('#card-delivery-form button');
+   assert.match(new URL(await p.getAttribute('#card-delivery-result a','href')).searchParams.get('text'),/100 cards/);
+   await p.selectOption('#card-quantity','500');
+   assert.equal(await p.locator('#card-delivery-result a').count(),0);
+   await go('/products/a3-flyer');
+   await p.selectOption('#product-quantity','200');
+   await p.selectOption('#product-gsm','300');
+   await p.fill('.ib-pin input','560001');
+   await p.evaluate(()=>{window.open=url=>{window.lastDelivery=url}});
+   await p.click('.ib-pin button');
+   assert.match(await p.evaluate(()=>new URL(window.lastDelivery).searchParams.get('text')),/200 · 300 GSM.*560001/);
+   for(const kind of ['quote','contact']){
+    await go('/#/'+kind);
+    const form=p.locator('#enquiry-form');
+    await form.locator('[name=name]').fill('Example');
+    await form.locator('[name=phone]').fill('9999999999');
+    if(kind==='quote'){
+     await form.locator('[name=postcode]').fill('560001');
+     await form.locator('[name=requiredDate]').fill('2032-02-21');
+     await form.locator('[name=bulkPricing]').check();
+    }else await form.locator('#interest').selectOption({label:'Product feedback'});
+    await form.locator('#message').fill('Test message for review');
+    await form.locator('input[type=checkbox]:not([name])').check();
+    await form.locator('button[type=submit]').click();
+    const body=new URL(await p.getAttribute('.success-panel a[href*="wa.me"]','href')).searchParams.get('text');
+    if(kind==='quote'){
+     for(const term of ['560001','2032-02-21','check volume pricing'])assert(body.includes(term));
+    }else{
+     assert(body.includes('Product feedback'));
+     assert(!body.includes('would like a quote'));
+    }
+   }
+   await p.evaluate(()=>localStorage.clear());
    await go('/');
    await shot('home');
    console.log(width,'first price',await p.locator('.selling-price').first().evaluate(el=>el.getBoundingClientRect().top));
@@ -68,13 +114,15 @@ const assert=require('node:assert/strict');
    await p.click('[href="#/checkout"]');
    await p.waitForSelector('#checkout-form');
    for(const [key,value] of Object.entries({name:'Example',phone:'9999999999',postcode:'560001',notes:'ಉ'.repeat(1500)+'last word'}))await p.fill('#checkout-form [name="'+key+'"]',value);
+   await p.check('[name=bulkPricing]');
+   assert(await p.getAttribute('[name=requiredDate]','min'));
    await p.check('[name=acknowledge]');
    await p.click('#checkout-form button[type=submit]');
    await p.waitForSelector('.quote-parts');
    const messages=await p.locator('.quote-parts a').evaluateAll(links=>links.map(a=>new URL(a.href).searchParams.get('text')));
    assert(messages.length>1);
    const joined=messages.map(m=>m.slice(m.indexOf('\n')+1)).join('');
-   for(const value of ['Priya','T-13','ಉ'.repeat(1500)+'last word','delivery are extra','560001'])assert(joined.includes(value),value.slice(0,15));
+   for(const value of ['Please check volume pricing','Priya','T-13','ಉ'.repeat(1500)+'last word','delivery are extra','560001'])assert(joined.includes(value),value.slice(0,15));
    await p.click('.success-panel [href="#/history"]');
    await p.waitForSelector('[data-open-draft]');
    await p.reload();
@@ -84,6 +132,7 @@ const assert=require('node:assert/strict');
    await p.click('[data-action=download-request]');
    assert.match((await pdf).suggestedFilename(),/\.pdf$/);
    await p.click('.success-panel [href="#/history"]');
+   assert(new URL(await p.getAttribute('.draft-list article a','href')).searchParams.get('text').includes(await p.innerText('.draft-list article strong')));
    await p.click('[data-delete-draft]');
    assert.equal(await p.locator('[data-open-draft]').count(),0);
   }

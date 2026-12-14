@@ -119,7 +119,9 @@ function productImage(item, { eager = false, photo = item.photo, full = false, s
   const sheet=PHOTO_SHEETS[photo.sheet], original=asset(sheet.src);
   const thumb=small ? photo.small : full ? null : photo.thumbnail;
   const src=thumb?asset(thumb):original;
-  const responsive=thumb&&!small&&sheet.width>photo.thumbnailWidth
+  const responsive=full&&photo.detail
+   ? ' srcset="'+original+' '+sheet.width+'w, '+asset(photo.detail)+' '+photo.detailWidth+'w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 50vw, 640px"'
+   : thumb&&!small&&sheet.width>photo.thumbnailWidth
    ? ' srcset="'+src+' '+photo.thumbnailWidth+'w, '+original+' '+sheet.width+'w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 320px"':'';
   const label=esc(item.name+' · '+(photo.label||'Overview'));
   return `<span class="product-photo isolated-view" role="img" aria-label="${label}"><span class="product-photo-frame" style="--photo-aspect:${sheet.width/sheet.height}"><img src="${src}"${responsive} alt="${label}" width="${sheet.width}" height="${sheet.height}" loading="${eager?'eager':'lazy'}" decoding="async" data-product-image="${esc(item.id)}" data-view-key="${photo.sheet}" data-original="${original}"></span></span>`;
@@ -207,7 +209,8 @@ function openImageViewer(gallery, opener) {
 function setupZoom(dialog,view){
  if(!window.INKBYTE_NEXT||!view.small)return;
  const box=dialog.querySelector('.detail-artwork');
- const image=box.querySelector('img');
+ let image=box.querySelector('img');
+ if(!image)return;
  box.classList.remove('magnified');
  box.scrollTo(0,0);
  const help=dialog.querySelector('.viewer-help');
@@ -219,23 +222,31 @@ function setupZoom(dialog,view){
   toggle.textContent=zoomed?'− Zoom out':'＋ Zoom in';
   toggle.setAttribute('aria-pressed',String(zoomed));
   if(zoomed){
+   loadZoom();
    box.scrollTo((box.scrollWidth-box.clientWidth)/2,(box.scrollHeight-box.clientHeight)/2);
   }else box.scrollTo(0,0);
  }
  toggle.onclick=change;
  box.onclick=change;
- // Avoid requesting a file for each intermediate slide during rapid swipes.
- setTimeout(()=>{
- if(!image.isConnected||!dialog.open)return;
- const large=new Image();
- large.decoding='async';
- large.src='/zoom/'+view.sheet;
- large.decode().then(()=>{
-  if(!image.isConnected||!dialog.open)return;
-  image.removeAttribute('srcset');
-  image.src=large.src;
- }).catch(()=>{/* Leave the local source available if offline. */});
- },160);
+ let loading=false;
+ function loadZoom(){
+  if(loading||image.src.endsWith('/zoom/'+view.sheet))return;
+  loading=true;
+  const large=new Image();
+  large.decoding='async';
+  large.src='/zoom/'+view.sheet;
+  large.decode().then(()=>{
+   if(!image.isConnected||!dialog.open)return;
+   // A responsive thumbnail can retain its density correction after a
+   // src swap. Use the decoded full-size element with no responsive sizing.
+   large.alt=image.alt;
+   large.width=large.naturalWidth;
+   large.height=large.naturalHeight;
+   Object.assign(large.dataset,{productImage:image.dataset.productImage,viewKey:view.sheet,original:image.dataset.original});
+   image.replaceWith(large);
+   image=large;
+  }).catch(()=>{loading=false;/* Retain the local image and allow a retry. */});
+ }
 }
 function canAddPlain(p){
  return p.price!=null&&!p.sizePrices&&orderFields(p)[0]?.values?.[0]==='Plain';
@@ -597,8 +608,8 @@ function restoreShopPosition(){
  const restore=()=>requestAnimationFrame(()=>{
   if(card.isConnected&&location.hash===last.hash)window.scrollTo({top:last.top,behavior:'instant'});
  });
+ restore();
  if($('.store-loading'))window.addEventListener('inkbyte:sync',restore,{once:true});
- else restore();
 }
 function filterParams(form){
  const params=route().params,values=new FormData(form);
@@ -945,10 +956,16 @@ function cartLinePrice(p,quantity,size){
 }
 function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Review your selection</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review quantities and pricing. Send your request on WhatsApp for a final quote.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
 function inputField(id,label,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input type="${type}" id="${id}" name="${id}" value="${esc(value)}" ${extra}></div>`}
-function checkoutPage(){if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;const d=checkoutDraft||{};return `<div class="wrap">${crumb([['Your cart','/cart'],['Quote request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Contact & delivery</h1><p>Prepare your request for a final, personalised quote.</p></div><div class="checkout-steps"><span class="current">01 · Review & details</span>${icon('chevron')}<span>02 · Send enquiry</span></div><div class="preview-notice">${icon('info')} Review your selection and enter your name, phone and PIN. You’ll send the draft in WhatsApp. No payment is collected here.</div><div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields"><div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" title="Enter 7–20 characters using digits, +, spaces, brackets or hyphens." maxlength="20" autocomplete="tel"')}</div><div class="form-row">${inputField('postcode','Indian PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a valid six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date',d.requiredDate)}</div><details class="ib-optional" ${d.email||d.address||d.company||d.city||d.state?'open':''}><summary>Company, email & address (optional)</summary><div class="form-row">${inputField('company','Company / organisation','text',d.company,'maxlength="150" autocomplete="organization"')}${inputField('email','Email address (optional)','email',d.email,' maxlength="150" autocomplete="email"')}</div>${inputField('address','Delivery address (optional)','text',d.address,' maxlength="300" autocomplete="street-address"')}<div class="form-row">${inputField('city','City (optional)','text',d.city,' maxlength="100" autocomplete="address-level2"')}${inputField('state','State (optional)','text',d.state,' maxlength="100" autocomplete="address-level1"')}</div></details><div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Your occasion, packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div><label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand my selection needs confirmation from INKBYTE before an order is placed.</span></label><button class="btn full" type="submit">Prepare WhatsApp draft ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`}
+function deliveryDay(){
+ return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function quoteOptions(d={}){
+ return `<label class="check-line quote-volume"><input type="checkbox" name="bulkPricing" value="Please check volume pricing for these quantities." ${d.bulkPricing?'checked':''}><span>Ask about bulk pricing for my quantities</span></label>`;
+}
+function checkoutPage(){if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;const d=checkoutDraft||{};return `<div class="wrap">${crumb([['Your cart','/cart'],['Quote request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Contact & delivery</h1><p>Prepare your request for a final, personalised quote.</p></div><div class="checkout-steps"><span class="current">01 · Review & details</span>${icon('chevron')}<span>02 · Send enquiry</span></div><div class="preview-notice">${icon('info')} Review your selection and enter your name, phone and PIN. You’ll send the draft in WhatsApp. No payment is collected here.</div><div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields"><div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" title="Enter 7–20 characters using digits, +, spaces, brackets or hyphens." maxlength="20" autocomplete="tel"')}</div><div class="form-row">${inputField('postcode','Indian PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a valid six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date',d.requiredDate,'min="'+deliveryDay()+'"')}</div><details class="ib-optional" ${d.email||d.address||d.company||d.city||d.state?'open':''}><summary>Company, email & address (optional)</summary><div class="form-row">${inputField('company','Company / organisation','text',d.company,'maxlength="150" autocomplete="organization"')}${inputField('email','Email address (optional)','email',d.email,' maxlength="150" autocomplete="email"')}</div>${inputField('address','Delivery address (optional)','text',d.address,' maxlength="300" autocomplete="street-address"')}<div class="form-row">${inputField('city','City (optional)','text',d.city,' maxlength="100" autocomplete="address-level2"')}${inputField('state','State (optional)','text',d.state,' maxlength="100" autocomplete="address-level1"')}</div></details><div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Your occasion, packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}<label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand my selection needs confirmation from INKBYTE before an order is placed.</span></label><button class="btn full" type="submit">Prepare WhatsApp draft ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`}
 function checkoutReview(){if(!checkoutDraft||!cart.length)return checkoutPage();const d=checkoutDraft;return `<div class="wrap">${crumb([['Your cart','/cart'],['Review request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Review your request</h1><p>Review your selection before preparing your quotation.</p></div><div class="checkout-steps"><span>01 · Review & details</span>${icon('chevron')}<span class="current">02 · Send enquiry</span></div><div class="cart-layout"><div class="form-panel"><h2>Your request</h2><div class="review-detail"><h3>Contact</h3><p>${esc(d.name)}${d.company?' · '+esc(d.company):''}\n${esc(d.email)}\n${esc(d.phone)}</p></div><div class="review-detail"><h3>Delivery</h3><p>${esc([d.address,d.city,d.state,d.postcode].filter(Boolean).join(', '))}${d.requiredDate?'\nPreferred date: '+esc(d.requiredDate):''}</p></div><div class="review-detail"><h3>Your products</h3><p>${cart.map(i=>`${esc(product(i.id).productNumber)} · ${esc(product(i.id).name)} × ${i.qty}${i.card?' batches of '+normaliseCard(i.card,product(i.id).cardType).quantity+' cards':product(i.id).packSize?' packs of '+product(i.id).packSize+' envelopes':product(i.id).unit==='pack of 100'?' packs of 100':''}${orderOptions(i)?' · '+esc(orderOptions(i)):''}${i.brand?' · '+esc(i.brand):''}${i.size?' · '+esc(i.size):''}`).join('\n')}</p></div>${d.notes?`<div class="review-detail"><h3>Your notes</h3><p>${esc(d.notes)}</p></div>`:''}<div class="preview-notice" style="margin-top:22px">Prepare your quotation, then send it to INKBYTE on WhatsApp for confirmation.</div><div class="form-actions"><a class="btn light" href="#/checkout">Edit details</a><button class="btn" data-action="save-checkout">Prepare quotation ${icon('check')}</button></div></div>${summary(false)}</div></div>`}
 function requestPage(){if(!request||typeof request!=='object'||!request.reference)return `<div class="wrap">${crumb([['Your request',null]])}${empty('Your next idea starts here.','Build a selection or tell us about your project to prepare a request.','Plan a custom order','/quote','mail')}</div>`;return `<div class="wrap">${crumb([['Your quotation',null]])}<section class="success-panel"><div class="success-icon">${icon('mail')}</div><div class="reference-code">${esc(request.reference)}</div><h1>Draft ready to send</h1><p>${request.persisted===false?'Your request is ready for download. Browser storage is unavailable, so it will only remain here while this page stays open.':'Your quotation is saved on this device.'} Save a PDF copy to share when you are ready. <a class="link" href="#/history">Saved quotations</a></p><p><strong>Your enquiry hasn’t been sent yet.</strong><br>Open WhatsApp and press Send to request confirmation. Attach any artwork separately in the chat.</p><div class="hero-actions">${shareQuote(request)}<button class="btn light" data-action="download-request">Save quotation as PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div></section></div>`}
-function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">${crumb([[quote?'Bulk & custom orders':'Contact us',null]])}<section class="split-content section" style="padding-top:18px"><div class="quote-copy"><div class="eyebrow">${quote?'Made for your big idea':'A little conversation goes a long way'}</div><h1>${quote?'Something special<br>in mind?':'Let’s make<br>something yours.'}</h1><p>${quote?'A welcome kit for your team. Gifts for a celebration. Print that brings your brand to life. Tell us what you’re planning.':'Have a question about a product, personalisation or a project? Chat with us on WhatsApp or prepare your enquiry below.'}</p><p><a class="btn" href="https://wa.me/919606796764" target="_blank" rel="noopener">Chat on WhatsApp ${icon('arrow')}</a></p><p class="contact-email"><a href="mailto:support@inkbyte.co">${icon('mail')} support@inkbyte.co</a><a href="tel:+919606796764">${icon('chat')} +91 96067 96764</a></p><div class="quote-highlights"><span>${icon('check')} Gifts, print & everything in between</span><span>${icon('check')} Your branding, colours & personal touches</span><span>${icon('check')} A request tailored to your requirements</span></div><div class="art-panel">${productImage(product(quote?'blue-notebook-card-holder-four-piece-gift-set':'dw-white-flip-spout-travel-tumbler'))}</div></div><form id="enquiry-form" class="form-panel" data-kind="${kind}"><h2>${quote?'Tell us about your project.':'How can we help?'}</h2><div class="preview-notice">Prepare your enquiry, then review and send it to INKBYTE on WhatsApp.</div><div class="form-fields"><div class="form-row">${inputField('name','Your name *','text','','required maxlength="100" autocomplete="name"')}${inputField('company','Company / organisation','text','','maxlength="150" autocomplete="organization"')}</div><div class="form-row">${inputField('email','Email address (optional)','email','',' maxlength="150" autocomplete="email"')}${inputField('phone','Phone number *','tel','','required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div><div class="form-row"><div class="field"><label for="interest">I’m interested in</label><select id="interest" name="interest">${['Corporate gifts','Print & stationery','Clothing & bags','Wedding invitations','Gift hampers','Something else'].map(x=>`<option>${x}</option>`).join('')}</select></div>${inputField('quantity','Approximate quantity','number','','min="1" max="100000" step="1" placeholder="e.g. 100"')}</div><div class="field"><label for="message">Tell us a little more *</label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Your products, budget, occasion and any personal touches you have in mind…"></textarea></div><label class="check-line"><input type="checkbox" required><span>I understand I will review and send this enquiry on WhatsApp.</span></label><button class="btn full" type="submit">Review enquiry ${icon('arrow')}</button></div></form></section></div>`}
+function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">${crumb([[quote?'Bulk & custom orders':'Contact us',null]])}<section class="split-content section" style="padding-top:18px"><div class="quote-copy"><div class="eyebrow">${quote?'Made for your big idea':'A little conversation goes a long way'}</div><h1>${quote?'Something special<br>in mind?':'Let’s make<br>something yours.'}</h1><p>${quote?'A welcome kit for your team. Gifts for a celebration. Print that brings your brand to life. Tell us what you’re planning.':'Have a question about a product, personalisation or a project? Chat with us on WhatsApp or prepare your enquiry below.'}</p><p><a class="btn" href="https://wa.me/919606796764" target="_blank" rel="noopener">Chat on WhatsApp ${icon('arrow')}</a></p><p class="contact-email"><a href="mailto:support@inkbyte.co">${icon('mail')} support@inkbyte.co</a><a href="tel:+919606796764">${icon('chat')} +91 96067 96764</a></p><div class="quote-highlights"><span>${icon('check')} Gifts, print & everything in between</span><span>${icon('check')} Your branding, colours & personal touches</span><span>${icon('check')} A request tailored to your requirements</span></div><div class="art-panel">${productImage(product(quote?'blue-notebook-card-holder-four-piece-gift-set':'dw-white-flip-spout-travel-tumbler'))}</div></div><form id="enquiry-form" class="form-panel" data-kind="${kind}"><h2>${quote?'Tell us about your project.':'How can we help?'}</h2><div class="preview-notice">Prepare your enquiry, then review and send it to INKBYTE on WhatsApp.</div><div class="form-fields"><div class="form-row">${inputField('name','Your name *','text','','required maxlength="100" autocomplete="name"')}${inputField('company','Company / organisation','text','','maxlength="150" autocomplete="organization"')}</div><div class="form-row">${inputField('email','Email address (optional)','email','',' maxlength="150" autocomplete="email"')}${inputField('phone','Phone number *','tel','','required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div><div class="form-row"><div class="field"><label for="interest">I’m interested in</label><select id="interest" name="interest">${['Corporate gifts','Print & stationery','Clothing & bags','Wedding invitations','Gift hampers',...(quote?[]:['Order status','Product feedback']),'Something else'].map(x=>`<option>${x}</option>`).join('')}</select></div>${inputField('quantity','Approximate quantity','number','','min="1" max="100000" step="1" placeholder="e.g. 100"')}</div>${quote?`<div class="form-row">${inputField('postcode','Delivery PIN (optional)','text','','pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date','','min="'+deliveryDay()+'"')}</div>${quoteOptions()}`:''}<div class="field"><label for="message">Tell us a little more *</label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Your products, budget, occasion and any personal touches you have in mind…"></textarea></div><label class="check-line"><input type="checkbox" required><span>I understand I will review and send this enquiry on WhatsApp.</span></label><button class="btn full" type="submit">Review enquiry ${icon('arrow')}</button></div></form></section></div>`}
 function shoppingGuide(privacy){
  const topics=privacy?[
   ['Using your information','Your cart, saved products, recent searches, viewed items, design drafts and up to eight recent quotation drafts including contact information can be stored in this browser. Clear site data in your browser to remove them. Clearing site data also removes saved selections.'],
@@ -995,7 +1012,7 @@ function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();c
  else for(const img of main.querySelectorAll('img[data-product-image]')){
   if(img.complete&&!img.naturalWidth)recoverImage(img);
  }
- initCardPage();enhancePage(r);compareBar();document.title=title;updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');if(!reuse){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}if(r.path==='/shop')restoreShopPosition();const date=$('input[name="requiredDate"]');if(date){const now=new Date();date.min=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`}}
+ initCardPage();enhancePage(r);compareBar();document.title=title;updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');if(!reuse){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}if(r.path==='/shop')restoreShopPosition();}
 function updateFilter(key,value){go(shopPath(route().params,{[key]:value}))}
 function refreshArt() {
  if (!currentProduct) return;
@@ -1082,7 +1099,7 @@ function recoverImage(image){
  if(image.dataset.original){
   const original=image.dataset.original;
   const current=image.currentSrc||image.src;
-  image.removeAttribute('srcset');
+  image.removeAttribute('sizes');image.removeAttribute('srcset');
   if(!image.dataset.triedOriginal && !current.endsWith(original)){
    image.dataset.triedOriginal='1';
    image.src=original;
@@ -1090,8 +1107,17 @@ function recoverImage(image){
    image.dataset.triedZoom='1';
    image.src='/zoom/'+image.dataset.viewKey;
   }else{
+   const view=item?.gallery?.find(v=>v.sheet===image.dataset.viewKey);
+   const preview=view?.thumbnail&&asset(view.thumbnail)!==image.dataset.original?view.thumbnail:view?.small;
+   if(preview&&!image.dataset.triedPreview){
+    image.dataset.triedPreview='1';
+    image.src=asset(preview);
+    return;
+   }
    const fallback=document.createElement('span');
    fallback.className='missing-photo';
+   fallback.dataset.retryProduct=image.dataset.productImage;
+   fallback.dataset.retryView=image.dataset.viewKey;
    fallback.textContent='Image unavailable';
    image.replaceWith(fallback);
   }
@@ -1101,6 +1127,19 @@ function recoverImage(image){
  if(item&&holder)holder.outerHTML=productImage(item,{eager:true,full:true});
 }
 document.addEventListener('error',event=>recoverImage(event.target),true);
+window.addEventListener('online',()=>{
+ for(const el of $$('[data-retry-product], img[data-tried-preview]')){
+  const p=product(el.dataset.retryProduct||el.dataset.productImage);
+  const photo=p?.gallery?.find(v=>v.sheet===(el.dataset.retryView||el.dataset.viewKey));
+  const holder=el.closest('.isolated-view');
+  if(!photo||!holder)continue;
+  const small=!!holder.closest('.gallery-thumbnail');
+  const full=!!holder.closest('.detail-artwork');
+  holder.outerHTML=productImage(p,{photo,small,full});
+  const viewer=document.querySelector('dialog.image-viewer');
+  if(full&&viewer?.dataset.gallery===p.id&&viewer.querySelector('.detail-artwork img')?.dataset.viewKey===photo.sheet)setupZoom(viewer,photo);
+ }
+});
 
 function relatedProducts(p){
  const rank=x=>(x.category===p.category?10:0)+(p.capacity&&x.capacity===p.capacity?4:0)+(p.price&&x.price?Math.min(p.price,x.price)/Math.max(p.price,x.price):0);
@@ -1175,6 +1214,24 @@ function quickView(id){
  dialog.onclose=()=>dialog.remove();
  dialog.showModal();
 }
+function mountDeliveryEnquiry(p){
+  const info=$('.detail-info');
+  const enquiry=document.createElement('div');
+  enquiry.className='ib-pin';
+  enquiry.innerHTML=`<label>Delivery PIN <input inputmode="numeric" placeholder="6 digits" maxlength="6" aria-label="Delivery PIN"></label><button type="button">Ask about delivery ↗</button><span role="status"></span>`;
+  const pin=enquiry.querySelector('input');
+  pin.value=checkoutDraft?.postcode||'';
+  enquiry.querySelector('button').onclick=()=>{
+   if(!/^[1-9]\d{5}$/.test(pin.value)){enquiry.querySelector('span').textContent='Enter a valid six-digit Indian PIN.';pin.focus();return}
+   enquiry.querySelector('span').textContent='';
+   checkoutDraft={...checkoutDraft,postcode:pin.value};
+   const selection=new FormData($('#product-form'));
+   const qty=productQuantity(p,selection.get('quantity'));
+   const paper=p.quantityOptions?' · '+paperWeight(selection.get('gsm'))+' GSM':'';
+   window.open('https://wa.me/919606796764?text='+encodeURIComponent(`Can you confirm delivery time and charges for ${p.productNumber} ${p.name} (quantity ${qty}${paper}) to PIN ${pin.value}?`),'_blank','noopener');
+  };
+  info.append(enquiry);
+}
 function enhancePage(r){
  document.querySelectorAll('.shop-modal[open]').forEach(modal=>modal.close());
  if(!r.params.has('edit'))editLine=null;
@@ -1204,18 +1261,8 @@ function enhancePage(r){
   trackShop('Product viewed',{code:p.productNumber});
   restoreOptions(p);
   $('#main').insertAdjacentHTML('beforeend',pairings(p));
-  const info=$('.detail-info');
-  const enquiry=document.createElement('div');
-  enquiry.className='ib-pin';
-  enquiry.innerHTML=`<label>Delivery PIN <input inputmode="numeric" placeholder="6 digits" maxlength="6" aria-label="Delivery PIN"></label><button type="button">Ask about delivery ↗</button><span role="status"></span>`;
-  const pin=enquiry.querySelector('input');
-  enquiry.querySelector('button').onclick=()=>{
-   if(!/^[1-9]\d{5}$/.test(pin.value)){enquiry.querySelector('span').textContent='Enter a valid six-digit Indian PIN.';pin.focus();return}
-   enquiry.querySelector('span').textContent='';
-   checkoutDraft={...checkoutDraft,postcode:pin.value};
-   window.open('https://wa.me/919606796764?text='+encodeURIComponent(`Can you confirm delivery time and charges for ${p.productNumber} ${p.name} to PIN ${pin.value}?`),'_blank','noopener');
-  };
-  info.append(enquiry);
+  if(!p.cardType)mountDeliveryEnquiry(p);
+  else $('#card-pin').value=checkoutDraft?.postcode||'';
   if(window.IntersectionObserver){
   const bar=document.createElement('div');
   bar.className='ib-buy';
@@ -1507,15 +1554,15 @@ function printQuotation(){
 }
 
 function quotationText(r){
- const lines=['Hello INKBYTE, I would like a quote.', 'Reference: '+r.reference];
+ const lines=[r.type==='Enquiry preview'?'Hello INKBYTE, I have an enquiry.':'Hello INKBYTE, I would like a quote.', 'Reference: '+r.reference];
  if(r.contact?.name)lines.push('Name: '+r.contact.name);
  if(r.contact?.company)lines.push('Company: '+r.contact.company);
  for(const x of r.items||[])lines.push((x.productNumber||'')+' '+x.name+(x.size?' ('+x.size+')':'')+' x '+x.qty+(x.card?' batches ('+x.card.quantity*x.qty+' cards)':x.pricingUnit?' ('+x.pricingUnit+')':'')+(x.price!=null?' — '+money(Math.round(x.price*100)*x.qty/100)+' before GST':' — request price')+(orderOptions(x)?' | '+orderOptions(x):'')+(x.artworkName?' | Artwork: '+x.artworkName:'')+(x.brand?' | Branding: '+x.brand:'')+(x.notes?' | '+x.notes:''));
  if(r.pricedSubtotal!=null)lines.push('Subtotal: '+money(r.pricedSubtotal),'GST (18%): '+money(r.gstAmount),'Total'+(r.partialTotal?' (priced items)':'')+': '+money(r.totalIncludingGst));
- for(const key of ['email','phone','address','city','state','postcode','interest','quantity','requiredDate','message','notes'])if(r.contact?.[key])lines.push(key+': '+r.contact[key]);
+ for(const key of ['email','phone','address','city','state','postcode','interest','quantity','requiredDate','message','notes','bulkPricing'])if(r.contact?.[key])lines.push(key+': '+r.contact[key]);
  if(r.pricedSubtotal!=null)lines.push('Estimate only. Customisation and delivery are extra.'+(r.partialTotal?' Unpriced items are excluded.':''));
  if(r.items?.some(x=>x.artworkName))lines.push('Artwork to be attached separately.');
- lines.push('Please confirm availability, customisation and delivery.');
+ if(r.type!=='Enquiry preview')lines.push('Please confirm availability, customisation, delivery charges and timing.');
  const message=lines.join('\n');
  return message.toWellFormed?.()??message;
 }
@@ -1553,10 +1600,14 @@ function draftRows(){
  if(request?.reference&&!rows.some(x=>x.reference===request.reference))rows.unshift(request);
  return rows;
 }
+function followUp(r){
+ const text='Hello INKBYTE, could you check the status of my enquiry '+r.reference+'?';
+ return '<a class="link" href="https://wa.me/919606796764?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">Ask for an update ↗</a>';
+}
 function historyPage(){
  const rows=draftRows();
- return '<section class="wrap section draft-list"><h1>Saved quotations</h1><p>Up to eight drafts on this device. Confirm status in WhatsApp.</p>'+
- (rows.length?rows.map((r,i)=>'<article><div><strong>'+esc(r.reference)+'</strong><p>'+esc(String(r.createdAt||'').slice(0,10))+' · '+(r.items?.length||0)+' products'+(r.totalIncludingGst?' · '+money(r.totalIncludingGst)+' estimated':'')+'</p></div><button class="btn light" data-open-draft="'+i+'">View & share</button><button class="link" data-delete-draft="'+i+'">Delete</button></article>').join(''):'<p>No saved quotations yet.</p>')+'<a class="link" href="#/cart">Your cart →</a></section>';
+ return '<section class="wrap section draft-list"><h1>Saved quotations</h1><p>Up to eight drafts on this device. If you’ve already sent one, ask for an update on WhatsApp.</p>'+
+ (rows.length?rows.map((r,i)=>'<article><div><strong>'+esc(r.reference)+'</strong><p>'+esc(String(r.createdAt||'').slice(0,10))+' · '+(r.items?.length||0)+' products'+(r.totalIncludingGst?' · '+money(r.totalIncludingGst)+' estimated':'')+'</p></div><button class="btn light" data-open-draft="'+i+'">View & share</button>'+followUp(r)+'<button class="link" data-delete-draft="'+i+'">Delete</button></article>').join(''):'<p>No saved quotations yet.</p>')+'<a class="link" href="#/cart">Your cart →</a></section>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-open-draft],button[data-delete-draft]');

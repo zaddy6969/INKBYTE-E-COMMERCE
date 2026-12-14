@@ -12,9 +12,9 @@ const noThird = new Set([
 const covers = new Set([...numbers('N',Array.from({length:19},(_,i)=>i+1)), 'GH-04','GH-05','GH-06','GH-07','GH-02']);
 const rim = new Set([...noThird, ...numbers('M',[1,2,3,13,17,19,20,21]),...numbers('BT',[9,10,11,18]),'T-11','T-12']);
 function framing(code,position){
-  if (position===2 && rim.has(code)) return ['Top detail',0.5,0.30,0.58];
-  if (position===3 && covers.has(code)) return ['Cover detail',0.53,0.48,0.6];
-  if (position===3 && ['M-13','M-17','M-19','M-20','M-21'].includes(code)) return ['Handle detail',0.74,0.5,0.52];
+  if (position===2 && rim.has(code)) return ['Top detail',0.5,0.33,0.66];
+  if (position===3 && covers.has(code)) return ['Cover detail',0.53,0.48,0.68];
+  if (position===3 && ['M-13','M-17','M-19','M-20','M-21'].includes(code)) return ['Handle detail',0.68,0.5,0.65];
   if (position===3 && ['K-03','K-04','K-05','K-11'].includes(code)) return ['Fob detail',0.5,0.63,0.66];
   return null;
 }
@@ -23,6 +23,16 @@ export async function prepareImages(data) {
   const sources=data.photoSheets, output={}, zoom={}, tasks=[], seenImages=new Map();
   const folder='assets/views';
   await mkdir('public/'+folder,{recursive:true});
+  const studioPairs={
+    shirts:['TS-01','TS-02'], totes:['B-01','B-02'], pouches:['B-03','B-04']
+  };
+  for(const [sheet,codes] of Object.entries(studioPairs)){
+    sources[sheet+'Studio']={src:'assets/products/'+sheet+'-studio.webp',columns:2,rows:1,width:1774,height:887};
+    codes.forEach((code,index)=>{
+      const product=data.products.find(p=>p.productNumber===code);
+      product.gallery[0]={sheet:sheet+'Studio',index,label:'Overview'};
+    });
+  }
   for (const p of data.products) {
     const code=p.productNumber;
     if(code==='F-01'){
@@ -60,6 +70,10 @@ export async function prepareImages(data) {
       // prevent fractional CSS offsets from bleeding adjacent products.
       let left=Math.round(x*tileW),top=Math.round(y*tileH);
       let width=Math.round((x+1)*tileW)-left,height=Math.round((y+1)*tileH)-top;
+      // Exclude the narrow divider and outer edge of the diptychs.
+      if(Object.hasOwn(studioPairs,view.sheet.replace(/Studio$/,'')) && view.sheet.endsWith('Studio')){
+        left+=2;top+=2;width-=4;height-=4;
+      }
       const focus=framing(code,i+1);
       if(focus){
         const [label,cx,cy,scale]=focus;
@@ -78,6 +92,18 @@ export async function prepareImages(data) {
       await writeFile('public/'+src,bytes);
       zoom[key]=src;
       output[key]={src,width,height,columns:1,rows:1};
+      // Produce a separate display rendition for small tiles, directly from
+      // the input sheet. Preserve the real source size and the zoom master.
+      if(Math.max(width,height)<800){
+        const size=Math.min(1080,Math.max(width,height)*2);
+        const enhanced=await sharp(source).extract({left,top,width,height})
+          .resize(size,size,{fit:'inside',kernel:'lanczos3'}).sharpen()
+          .webp({quality:91,smartSubsample:true,effort:2}).toBuffer({resolveWithObject:true});
+        const hd=folder+'/'+key+'-detail.webp';
+        await writeFile('public/'+hd,enhanced.data);
+        view.detail=hd;
+        view.detailWidth=enhanced.info.width;
+      }
       view.sheet=key;
       view.index=0;
       // Tiny selectors should never download an entire product sheet.
