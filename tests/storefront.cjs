@@ -61,13 +61,13 @@ const { spawn } = require('node:child_process');
     console.log('PASS: all 15 visiting cards have three loaded views, stable gallery controls and working enlargement.');
     assert.ok(!/Printo|reference price/i.test(await page.locator('#main').innerText()));
     await page.evaluate(()=>location.hash='/product/a6-note-envelopes');await page.waitForSelector('#product-form');
-    assert.match(await page.locator('.detail-price-note').innerText(),/pack of 25 envelopes/);
+    assert.match(await page.locator('.detail-price-note').innerText(),/25 envelopes · ₹18[.]05 each · ₹451[.]25 per pack/);
     await page.locator('#product-quantity').fill('2');await page.getByRole('button',{name:'Add to cart',exact:false}).click();
     await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/50 envelopes total/);
     await page.evaluate(()=>location.hash='/shop?collection=printing&category=envelopes');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),9);
     await page.screenshot({path:'/tmp/inkbyte-envelopes.png',fullPage:true});
     await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),32);
-    for(const [id,min,max,price,total] of [['p16','100','1000','₹850','₹8,500'],['p24','25','500','₹850','₹17,000'],['p25','10','100','₹500','₹5,000']]) {
+    for(const [id,min,max,price,total] of [['p16','100','1000','₹850','₹8,100'],['p24','25','500','₹850','₹16,800'],['p25','10','100','₹500','₹5,000']]) {
       await page.evaluate(id=>location.hash='/product/'+id,id);await page.waitForSelector(`.product-gallery[data-gallery="${id}"]`);
       assert.equal(await page.locator('#product-quantity').inputValue(),min);
       assert.match(await page.locator('.detail-price').innerText(),new RegExp(price.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));

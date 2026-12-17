@@ -7,10 +7,17 @@ const money=amount=>'₹'+(Number.isInteger(amount)?wholeRupees:rupeesWithPaise)
 const category=id=>CATEGORIES.find(c=>c.id===id);
 const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>p.quoteLabel||'Request price';
-const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:Math.round(item.price*100)*(item.quantityOptions?.min||1)/100;
-const unitPrice=(p,size)=>p.sizePrices?.[size]??p.price;
+const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:Math.round(unitPrice(item)*100)*(item.quantityOptions?.min||1)/100;
+const unitPrice=(p,size,quantity=1)=>{
+ const rate=p.sizePrices?.[size]??p.price;
+ if(rate==null||!['flyers','envelopes'].includes(p.category))return rate;
+ // Flyer stock is already priced. Envelope quantities are stored as packs.
+ const pieces=p.packSize||1;
+ const discount=printDiscountPaise(pieces*quantity);
+ return (Math.round(rate*100)-discount*pieces)/100;
+};
 function sizedProduct(p,size){
- const price=unitPrice(p,size);
+ const price=p.sizePrices?.[size]??p.price;
  return price===p.price?p:{...p,price,regularPrice:null};
 }
 // Multipliers apply to the unit rate in paise before quantity and tax.
@@ -41,7 +48,7 @@ function pricePair(total,list=null){
 function linePrice(item,quantity){
  if(item.price==null)return esc(guide(item));
  const total=amount=>Math.round(amount*100)*quantity/100;
- return pricePair(total(item.price),item.regularPrice==null?null:total(item.regularPrice));
+ return pricePair(total(unitPrice(item,null,quantity)),item.regularPrice==null?null:total(item.regularPrice));
 }
 function displayPrice(item,quantity=item.quantityOptions?.min||1){
  if(item.cardType){
@@ -64,7 +71,7 @@ function quantitySelect(p,value,index=null){
 }
 function sellingPriceNote(p,quantity=p.quantityOptions?.min||1){
  if(!p.quantityOptions)return p.price!=null?`Per ${p.unit}`:'Ask for a personalised quote';
- return `For ${productQuantity(p,quantity).toLocaleString('en-IN')} flyers${p.price!=null?` · ${money(p.price)} each · GST extra`:' · Priced after design review'}`;
+ return `For ${productQuantity(p,quantity).toLocaleString('en-IN')} flyers${p.price!=null?` · ${money(unitPrice(p,null,quantity))} each · GST extra`:' · Priced after design review'}`;
 }
 let storageAvailable=true;
 function readStore(key,fallback){try{return JSON.parse(localStorage.getItem('inkbyte-v1-'+key))??fallback}catch{return fallback}}
@@ -791,7 +798,18 @@ function orderSummary(p,quantity){
  if(p.quantityOptions)return sellingPriceNote(p,quantity);
  if(p.price==null)return 'Choose your options to request a quote';
  const count=p.packSize?quantity*p.packSize:null;
- return `${money(p.price)} per ${esc(p.unit)}${count?' · '+count.toLocaleString('en-IN')+' envelopes':''} · GST extra`;
+ const rate=unitPrice(p,null,quantity);
+ if(count)return `${count.toLocaleString('en-IN')} envelopes · ${money(rate/p.packSize)} each · ${money(rate)} per pack · GST extra`;
+ return `${money(rate)} per ${esc(p.unit)} · GST extra`;
+}
+function printSteps(p){
+ if(p.price==null||!(p.packSize||p.quantityOptions))return '';
+ const counts=[100,200,300,400,500,600,700,800,900,1000].filter(n=>
+  p.packSize?n%p.packSize===0:productQuantity(p,n)===n);
+ if(counts.length<2)return '';
+ const options=p.packSize?counts.map(n=>`<option value="${n/p.packSize}" ${n===p.packSize?'selected':''}>${n.toLocaleString('en-IN')} envelopes</option>`):[];
+ const picker=p.packSize?`<div class="field"><label for="envelope-count">Quick quantity</label><select id="envelope-count"><option value="">Custom pack count</option>${options.join('')}</select></div>`:'';
+ return picker+'<small class="tier-hint">Save ₹0.10 per piece at each 100-piece step from 200 to 500. '+(p.quantityOptions?.max===500?'':'The 500-piece rate continues through 1,000.')+'</small>';
 }
 function updateProductQuantityPrice(){
  const p=currentProduct,form=$('#product-form');
@@ -799,10 +817,12 @@ function updateProductQuantityPrice(){
  const fields=new FormData(form);
  const q=productQuantity(p,fields.get('quantity'));
  const chosen=p.quantityOptions?flyerVariant(p,fields.get('gsm')):sizedProduct(p,fields.get('size'));
+ const packs=$('#envelope-count');
+ if(packs)packs.value=Array.from(packs.options).some(opt=>opt.value===String(q))?String(q):'';
  $('.detail-price').innerHTML=displayPrice(chosen,q);
  $('.detail-price-note').textContent=orderSummary(chosen,q);
  $('#order-action').textContent=form.hasAttribute('data-editing')?'Save changes':chosen.price==null?'Add to quote':'Add to cart';
- $('#order-sum').textContent=chosen.price==null?'':money(Math.round(chosen.price*100)*q/100);
+ $('#order-sum').textContent=chosen.price==null?'':money(Math.round(unitPrice(chosen,null,q)*100)*q/100);
  const first=fields.get('option0');
  form.querySelectorAll('[data-if-branded]').forEach(el=>el.hidden=first==='Plain');
  const nameField=$('#order-name');
@@ -840,7 +860,8 @@ function productPage(id,weight){
  ${nameInput?`<div class="field" id="order-name" hidden><label for="brand-name">Name to print</label><input id="brand-name" name="brand" placeholder="Enter the exact lettering" maxlength="30" disabled><figure class="personalisation-preview" id="personalisation-preview" hidden><div class="personalisation-preview-art"></div><figcaption>Lettering preview · placement may vary</figcaption></figure></div>`:''}
  ${artworkOptions(p)}
  ${p.packSize?`<small>Each unit is one pack of ${p.packSize.toLocaleString('en-IN')} envelopes.</small>`:''}
- <div class="order-submit">${p.quantityOptions?'':orderQuantity(p)}<button type="submit" class="btn order-add">${icon('bag')}<span id="order-action">${p.price==null?'Add to quote':'Add to cart'}</span><span id="order-sum">${initial.price==null?'':money(Math.round(initial.price*100)*qty/100)}</span></button></div>
+ ${printSteps(p)}
+ <div class="order-submit">${p.quantityOptions?'':orderQuantity(p)}<button type="submit" class="btn order-add">${icon('bag')}<span id="order-action">${p.price==null?'Add to quote':'Add to cart'}</span><span id="order-sum">${initial.price==null?'':money(Math.round(unitPrice(initial,null,qty)*100)*qty/100)}</span></button></div>
  <button type="submit" class="order-checkout" name="next" value="checkout">Request quote on WhatsApp ${icon('arrow')}</button>
  <small class="order-hint">Review your cart and confirm pricing on WhatsApp. Customisation and delivery are quoted separately.</small>
  </form>
@@ -920,8 +941,8 @@ function cartPrices(){
  for(const item of cart){
   const p=cartProduct(item);
   if(p.price!=null){
-   const base=Math.round(unitPrice(p,item.size)*100)*item.qty;subtotalPaise+=base;
-   if(p.card){cardGstPaise+=cardPrice(p.card).gstPaise*item.qty;}else ordinarySubtotalPaise+=base;
+   const base=Math.round(unitPrice(p,item.size,item.qty)*100)*item.qty;subtotalPaise+=base;
+   if(p.card){cardGstPaise+=p.cardRate.gstPaise*item.qty;}else ordinarySubtotalPaise+=base;
    gstExtra||=p.gstExtra===true;
   }else{unknown=true;}
  }
@@ -949,12 +970,12 @@ function summary(action=true){
  <p class="summary-note">${note}</p></aside>`;
 }
 function cartLinePrice(p,quantity,size){
- const price=p.card&&cardPrice(p.card);
+ const price=p.cardRate;
  if(p.card&&!price)return esc(guide(p));
  if(price)return pricePair(price.grossPaise*quantity/100)+'<small> incl. GST</small>';
  return linePrice(sizedProduct(p,size),quantity);
 }
-function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Review your selection</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review quantities and pricing. Send your request on WhatsApp for a final quote.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
+function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Review your selection</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review quantities and pricing. Send your request on WhatsApp for a final quote.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
 function inputField(id,label,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input type="${type}" id="${id}" name="${id}" value="${esc(value)}" ${extra}></div>`}
 function deliveryDay(){
  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -1068,6 +1089,11 @@ document.addEventListener('pointercancel', () => {gallerySwipe=null}, {passive:t
 document.addEventListener('input',e=>{if(e.target.id==='brand-name')refreshArt();if(e.target.id==='product-quantity')updateProductQuantityPrice()});
 document.addEventListener('change',async e=>{const el=e.target;if(el.dataset.flyerId)updateFlyerCard(el);
  if(el.form?.id==='product-form'){
+  if(el.id==='envelope-count'){
+   const qty=$('#product-quantity');
+   if(!el.value){qty.focus();qty.select();return}
+   qty.value=el.value;
+  }
   if(el.id==='product-quantity')el.value=productQuantity(currentProduct,el.value);
   updateProductQuantityPrice();
  }
@@ -1077,7 +1103,7 @@ function cartQuote(){
  const prices=cartPrices();
  const items=cart.map(item=>{
   const p=cartProduct(item);
-  const pricing=p.price==null?{marketGuide:guide(p)}:{price:unitPrice(p,item.size)};
+  const pricing=p.price==null?{marketGuide:guide(p)}:{price:unitPrice(p,item.size,item.qty)};
   return {...item,productNumber:p.productNumber,name:p.name,pricingUnit:p.unit,...pricing};
  });
  return {
@@ -1228,7 +1254,7 @@ function mountDeliveryEnquiry(p){
    const selection=new FormData($('#product-form'));
    const qty=productQuantity(p,selection.get('quantity'));
    const paper=p.quantityOptions?' · '+paperWeight(selection.get('gsm'))+' GSM':'';
-   window.open('https://wa.me/919606796764?text='+encodeURIComponent(`Can you confirm delivery time and charges for ${p.productNumber} ${p.name} (quantity ${qty}${paper}) to PIN ${pin.value}?`),'_blank','noopener');
+   window.open('https://wa.me/919606796764?text='+encodeURIComponent(`Can you confirm delivery time and charges for ${p.productNumber} ${p.name} (${p.packSize?qty*p.packSize+' envelopes':'quantity '+qty+paper}) to PIN ${pin.value}?`),'_blank','noopener');
   };
   info.append(enquiry);
 }

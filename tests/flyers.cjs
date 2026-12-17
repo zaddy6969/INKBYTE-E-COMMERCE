@@ -21,8 +21,8 @@ for(const [code,rate] of Object.entries(prices)){
  const page=run(`productPage(${JSON.stringify(p.id)})`);assert(page.includes('<select id="product-quantity"'));assert(page.includes(`value="${min}" selected`));assert(page.includes(`value="${max}"`));
  for(const qty of [min,min*2,max]){
   ctx.items=[{id:p.id,qty}];run('cart=items');const totals=run('cartPrices()');
-  assert.equal(totals.subtotal,rate*qty,code+' must multiply the unit rate once');
-  assert.equal(Math.round(totals.gst*100),Math.round(rate*100*qty*.18));
+  assert.equal(totals.subtotal,(rate*100-Math.max(0,Math.min(4,Math.floor(qty/100)-1))*10)*qty/100,code+' must multiply the unit rate once');
+  assert.equal(Math.round(totals.gst*100),Math.round(totals.subtotal*100*.18));
   assert(run('cartPage()').includes(`value="${qty}" selected`));
  }
 }
@@ -34,9 +34,9 @@ assert.equal(run('cartPrices().subtotal'),2200);assert.equal(run('cartPrices().g
 run('toast=()=>{};persistCart=()=>{};render=()=>{};cart=[];currentProduct=product("p16")');
 const submit=qty=>events.submit.forEach(fn=>fn({preventDefault(){},target:{id:'product-form',hasAttribute(){return false},matches(){return false},values:{quantity:String(qty)}}}));
 submit(100);assert.equal(run('cart[0].qty'),100);submit(200);assert.equal(run('cart[0].qty'),300);submit(1000);assert.equal(run('cart[0].qty'),1000);
-events.change.forEach(fn=>fn({target:{dataset:{cartQuantity:'0'},value:'200'}}));assert.equal(run('cart[0].qty'),200);assert.equal(run('cartPrices().subtotal'),1700);
-run('saveRequest=r=>{request=r};saveCheckoutRequest()');assert.equal(run('request.items[0].productNumber'),'F-01');assert.equal(run('request.items[0].price'),8.5);assert.equal(run('request.items[0].qty'),200);assert.equal(run('request.pricedSubtotal'),1700);
-assert(run('quotationHtml(request)').includes('1,700'));assert(decodeURIComponent(run('whatsappRequestUrl(request)')).includes('200'));
+events.change.forEach(fn=>fn({target:{dataset:{cartQuantity:'0'},value:'200'}}));assert.equal(run('cart[0].qty'),200);assert.equal(run('cartPrices().subtotal'),1680);
+run('saveRequest=r=>{request=r};saveCheckoutRequest()');assert.equal(run('request.items[0].productNumber'),'F-01');assert.equal(run('request.items[0].price'),8.4);assert.equal(run('request.items[0].qty'),200);assert.equal(run('request.pricedSubtotal'),1680);
+assert(run('quotationHtml(request)').includes('1,680'));assert(decodeURIComponent(run('whatsappRequestUrl(request)')).includes('200'));
 console.log('PASS: flyer unit rates, quantity limits/defaults, old carts, removal, repeated additions, live cart edits, mixed totals/GST and quote quantities without double multiplication.');
 
 for(const p of data.products.filter(p=>p.category==='flyers')){
@@ -47,10 +47,13 @@ for(const p of data.products.filter(p=>p.category==='flyers')){
   const variant=run('flyerVariant(p,gsm)');
   assert.equal(variant.price,price);
   assert(run('productPage(p.id,gsm)').includes('value="'+gsm+'" selected'));
-  for(const qty of [p.quantityOptions.min,p.quantityOptions.max]){
+  for(let qty=p.quantityOptions.min;qty<=p.quantityOptions.max;qty+=p.quantityOptions.step){
    ctx.items=[{id:p.id,qty,gsm}];
    run('cart=items; saveCheckoutRequest()');
-   assert.equal(run('cartPrices().subtotal'),Math.round(price*100)*qty/100);
+   const reduction=qty>=500?40:qty>=400?30:qty>=300?20:qty>=200?10:0;
+   const adjusted=price==null?0:Math.round(price*100)-reduction;
+   assert.equal(run('cartPrices().subtotal'),adjusted*qty/100);
+   if(price!=null)assert.equal(run('request.items[0].price'),adjusted/100);
    assert.equal(run('cartPrices().partial'),price==null);
    assert(run('quotationHtml(request)').includes(gsm+' GSM'));
    assert(decodeURIComponent(run('whatsappRequestUrl(request)')).includes(gsm+' GSM'));
@@ -63,7 +66,7 @@ for(const gsm of [120,200,300,200]){
  run('submitProduct(choice,false)');
 }
 assert.equal(run('cart.length'),3);
-assert.equal(run('cartPrices().subtotal'),4080);
-assert.equal(run('cartPrices().total'),4814.4);
+assert.equal(run('cartPrices().subtotal'),4060);
+assert.equal(run('cartPrices().total'),4790.8);
 assert.equal(run('cartProduct({id:"p16"}).price'),8.5);
 console.log('PASS: all flyer paper weights, price adjustments, design quotes, mixed stocks and saved quotes.');

@@ -96,7 +96,7 @@ const { spawn } = require('node:child_process');
     await detail('p16');
     await page.selectOption('#product-gsm','300');
     await page.selectOption('#product-quantity','200');
-    await check('.detail-price',/₹2,380/);
+    await check('.detail-price',/₹2,360/);
     await detail('p32');
     await page.waitForSelector('#card-price .selling-price');
     assert.deepEqual(errors,[]);
