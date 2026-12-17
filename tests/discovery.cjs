@@ -27,7 +27,10 @@ const assert=require('node:assert/strict');
    assert(response.ok,path);
    const html=await response.text();
    assert(html.includes('rel="canonical" href="https://inkbyte.co'+(path==='/'?'':path)+'"'),path);
-   if(path.startsWith('/products/'))assert(html.includes('"@type":"Product"'),path);
+   if(path.startsWith('/products/')){
+    const item=require('../generated/catalogue.json').products.find(p=>'/products/'+p.slug===path);
+    assert(html.includes(item.initialPrice?'"@type":"Product"':'"@type":"ItemPage"'),path);
+   }
   }));
   console.log('All 260 sitemap URLs and canonical links verified.');
   await goto('/');

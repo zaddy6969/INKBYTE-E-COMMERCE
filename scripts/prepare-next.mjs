@@ -9,6 +9,8 @@ const html = await readFile('dist/index.html', 'utf8');
 const match = html.match(/window.INKBYTE=(.*);<\/script>/);
 if (!match) throw new Error('Build the catalogue with python build.py before preparing the storefront.');
 const data = JSON.parse(match[1]);
+const guides = JSON.parse(await readFile('lib/collection-guides.json', 'utf8'));
+data.collectionIntros = Object.fromEntries(Object.entries(guides).map(([slug, [, intro]]) => [slug, intro]));
 for (const p of data.products) {
   p.description ||= descriptions[p.productNumber];
   if (!p.description) throw Error("Missing copy for " + p.productNumber);

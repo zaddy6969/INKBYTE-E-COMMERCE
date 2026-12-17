@@ -114,7 +114,15 @@ function renderShell(){
  updateCounters();
 }
 function updateCounters(){const count=cart.reduce((s,c)=>s+c.qty,0);for(const [selector,val] of [['.saved-counter',saved.length],['.cart-counter',count]]){$$(selector).forEach(el=>{el.textContent=val>99?'99+':val;el.classList.toggle('hidden',!val)})}}
-function crumb(items){return `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#/">Home</a>${items.map(([name,url])=>`${icon('chevron')}${url?`<a href="#${esc(url)}">${esc(name)}</a>`:`<span aria-current="page">${esc(name)}</span>`}`).join('')}</nav>`}
+function crumbHref(path){
+ if(window.INKBYTE_NEXT && path==='/')return '/';
+ if(window.INKBYTE_NEXT && path.startsWith('/shop?')){
+  const params=new URLSearchParams(path.split('?')[1]);
+  return '/collections/'+(params.get('category')||params.get('collection')||'all');
+ }
+ return '#'+path;
+}
+function crumb(items){return `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${crumbHref('/')}">Home</a>${items.map(([name,url])=>`${icon('chevron')}${url?`<a href="${esc(crumbHref(url))}">${esc(name)}</a>`:`<span aria-current="page">${esc(name)}</span>`}`).join('')}</nav>`}
 function priceNote(){return `<div class="inline-note">${icon('info')}<span>Products without a listed price are quoted to your quantity and customisation.</span></div>`}
 function photoAspect(photo) {
  const s = PHOTO_SHEETS[photo.sheet];
@@ -557,6 +565,16 @@ function filterControls(view){
  <div class="filter-scroll">${groups}${prices}${modes}${weights}${personal}${featureFilters(view)}${volumeOptions}${swatches}</div>
  <button class="btn show-results" type="submit">Show ${view.items.length} products</button></form>`;
 }
+// Expose subcategories in the initial HTML, including items beyond the first scroll batch.
+function collectionGuide(view){
+ const {selected,collection,query,categories}=view;
+ const intro=window.INKBYTE.collectionIntros?.[selected?.id||collection];
+ if(!intro||query)return '';
+ const links=selected?[]:collection==='all'
+  ?['corporate','printing','drinkware','writing','accessories','apparel','wedding','hampers'].map(id=>[id,collectionData[id].name])
+  :categories.map(c=>[c.id,c.name]);
+ return `<div class="collection-guide"><p>${esc(intro)}</p>${links.length?`<nav aria-label="Shop by category">${links.map(([id,label])=>`<a href="/collections/${esc(id)}">${esc(label)}</a>`).join('')}</nav>`:''}</div>`;
+}
 function shopPage(params,view){
  const {collection,selected,query,pricing,budget,min,max,colour,capacity,items,sort}=view;
  const config=collectionData[collection],list=params.get('view')==='list';
@@ -586,6 +604,7 @@ function shopPage(params,view){
  <label class="sort-label"><span>Sort by</span><select class="sort-select" name="sort" aria-label="Sort products">${sortModes.map(([value,label])=>`<option value="${value}" ${sort===value?'selected':''}>${label}</option>`).join('')}</select>${icon('down')}</label>
  <div class="view-toggle">${toggle('grid','M2 2h7v7H2zM11 2h7v7h-7zM2 11h7v7H2zM11 11h7v7h-7z')}${toggle('list','M2 3h3v3H2zM7 3h11v3H7zM2 9h3v3H2zM7 9h11v3H7zM2 15h3v3H2zM7 15h11v3H7z')}</div>
  </div></div>
+ ${collectionGuide(view)}
  <div class="shop-layout">
  <aside class="filter-sidebar" id="filter-sidebar" aria-label="Filter products">${filterControls(view)}</aside>
  <section class="catalogue-results ${list?'list-mode':''}" aria-label="Products">
@@ -1016,6 +1035,7 @@ const FAQ=[['Ordering & enquiries',[
 ['How do I remove saved information?','Use Clear my saved data below to remove your cart, favourites and quotation drafts from this browser.']]]];
 function helpPage(params){const topic=params.get('topic');return `<div class="wrap help-layout">${crumb([['A little help',null]])}<div class="page-heading"><div class="eyebrow">The details, explained</div><h1>A little help goes a long way.</h1><p>Answers about products, customisation, pricing and delivery.</p></div>${FAQ.map(([title,qs],gi)=>`<section class="faq-group"><h2>${title}</h2>${qs.map(([q,a],i)=>`<details ${(topic==='artwork'&&gi===1&&i===0)||(topic==='delivery'&&gi===2&&i===0)?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`).join('')}<button class="btn light" data-action="clear-local">Clear my saved data ${icon('close')}</button><section style="margin-top:35px"><div class="cta-band"><div><h2>Still a little curious?</h2><p>Talk to our team on WhatsApp.</p></div><a class="btn" href="#/contact">Let’s talk ${icon('arrow')}</a></div></section></div>`}
 function notFound(){return `<div class="wrap section">${empty('That page has moved on.','There are plenty more good things to discover.','Back to the collection',shopUrl(),'search')}</div>`}
+const initialPageTitle=window.INKBYTE_NEXT?document.title:'';
 function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();closeDrawer();currentProduct=null;const r=route();
  // Keep the first grid, its images and scroll position. Filters and browser
  // history restores can require a different order or a larger batch.
@@ -1033,7 +1053,9 @@ function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();c
  else for(const img of main.querySelectorAll('img[data-product-image]')){
   if(img.complete&&!img.naturalWidth)recoverImage(img);
  }
- initCardPage();enhancePage(r);compareBar();document.title=title;updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');if(!reuse){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}if(r.path==='/shop')restoreShopPosition();}
+ initCardPage();enhancePage(r);compareBar();
+ document.title=initialPageTitle&&!location.hash?initialPageTitle:title;
+ updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');if(!reuse){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}if(r.path==='/shop')restoreShopPosition();}
 function updateFilter(key,value){go(shopPath(route().params,{[key]:value}))}
 function refreshArt() {
  if (!currentProduct) return;

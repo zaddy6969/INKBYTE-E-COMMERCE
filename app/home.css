@@ -160,3 +160,7 @@
  .campaign-actions {gap:10px}
  .campaign-actions a {font-size:11px}
 }
+
+.campaign.gifting h1 {font-size:clamp(40px,4.25vw,72px)}
+@media (max-width:1000px) { .campaign.gifting h1 {font-size:4.6vw} }
+@media (max-width:760px) { .campaign.gifting h1 {font-size:clamp(30px,8.5vw,46px)} }

@@ -13,7 +13,7 @@ const { spawn } = require('node:child_process');
     page.on('pageerror',error=>{errors.push(error.message);console.error('Browser error',page.url(),error.stack);});
     await page.goto('http://127.0.0.1:3100');
     await page.waitForSelector('#mobile-drawer',{state:'attached'});
-    assert.match(await page.locator('h1').innerText(),/Gifts & print,/);
+    assert.match(await page.locator('h1').innerText(),/Corporate gifts\s+& custom print/);
     assert.equal(await page.locator('#inkbyte-search-guide').count(),0);
     assert.ok(await page.locator('#footer a[href="mailto:support@inkbyte.co"]').count());
     const save=page.locator('.editor-product .save-btn').first(), id=await save.getAttribute('data-id');

@@ -53,3 +53,7 @@ F-05 is retired and redirects to F-01. Product codes are reserved. Only the regu
 The hamper builder shares quantities across components in a set. Customers can compare three products and keep eight recent drafts per browser. Large WhatsApp requests split into numbered messages by encoded length. Customers send each part or attach a downloaded PDF. Vercel events measure the handoff, without recording search strings or personal details in the event payload.
 
 With the production build on port 3202, run `node tests/shopping.cjs` to check the retired link, comparison, cart editing, logo mockups, hamper quantities, multilingual messages, history and PDF download.
+
+## Search visibility
+
+Keep the category copy in `lib/collection-guides.json` aligned with the catalogue. After a production build, run `node tests/seo.cjs` to check the link graph without JavaScript, image sitemap, titles, descriptions, breadcrumbs and price data. Items sold by quotation alone use ItemPage markup until accurate offer details are available. The sitemap remains at https://inkbyte.co/sitemap.xml.

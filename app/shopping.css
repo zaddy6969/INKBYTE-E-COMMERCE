@@ -153,3 +153,14 @@
 }
 #card-tier-table .tier-inquiry{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;padding:12px}
 #card-tier-table .tier-inquiry p{grid-column:1/-1;margin:0 0 5px;font-size:13px;color:#334e64}
+
+.collection-guide {margin:0 0 20px;color:#465e72;font-size:14px;line-height:1.6}
+.collection-guide p {max-width:85ch}
+.collection-guide nav {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.collection-guide a {display:inline-flex;align-items:center;white-space:nowrap;border:1px solid #d7e1e9;color:#173c5b;padding:7px 13px;border-radius:20px;font-size:13px;font-weight:700}
+.collection-guide a:hover,.collection-guide a:focus-visible {border-color:#28567a;background:#edf5fc}
+@media(max-width:760px) {
+  .collection-guide {font-size:13px;margin-bottom:13px}
+  .collection-guide nav {flex-wrap:nowrap;overflow-x:auto;padding:3px 2px 7px;margin-top:6px}
+  .collection-guide a {min-height:40px}
+}
