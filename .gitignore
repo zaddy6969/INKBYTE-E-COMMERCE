@@ -12,3 +12,6 @@ generated/
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+firebase-debug*.log
+database-debug*.log

@@ -22,9 +22,13 @@ Run `npm run test:catalogue` for catalogue, drinkware, search, visiting-card pri
 
 ## Enquiries and account scope
 
-Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Requests are prepared in the browser, reviewed by the customer, and can be shared through WhatsApp or downloaded as a PDF. Preparing a request does not submit an order or take payment. Saved products and cart contents remain local to the browser.
+Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Requests are prepared in the browser, reviewed by the customer, and can be shared through WhatsApp or downloaded as a PDF. Preparing a request does not submit an order or take payment. Guests keep their saved products and cart in the browser. Sign-in is optional and the cart stays local.
 
-Supabase/PostgreSQL, Razorpay, Cloudinary, Redis and a hosted search service are deferred until accounts are configured. The current site does not claim account synchronisation, online payment acceptance, newsletter subscriptions or unconfirmed returns guarantees. Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
+Firebase Authentication handles email and password sign-in, verification and password resets. The account button loads Firebase on demand. After verification, sign in again to start a tab session. Signed-in favourites and quote reference numbers sync to the Singapore Realtime Database. Full signed-in drafts stay in session storage until sign-out. Guests and customers use separate lists.
+
+The public Firebase web config lives in `lib/customer.ts`. Keep the deployed database rules aligned with `database.rules.json`. They limit each verified user to their own product IDs and quote references. Never put administrative credentials in the frontend. For the local account test, start the built app on 127.0.0.1:3202 and run `firebase emulators:exec --project demo-inkbyte --only auth,database "node tests/account.cjs"` with Firebase CLI and Java installed.
+
+Supabase/PostgreSQL, Razorpay, Cloudinary, Redis and a hosted search service are deferred until accounts are configured. The current site does not claim online payment acceptance, newsletter subscriptions or unconfirmed returns guarantees. Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
 
 ## Publishing
 

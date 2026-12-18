@@ -1,0 +1,36 @@
+.ib-user,.ib-kicker,.ib-email,.ib-primary,.ib-account li,.ib-options {display:flex;align-items:center;gap:8px}
+.ib-user {position:relative;min-height:40px;min-width:34px;justify-content:center;font-size:13px;font-weight:750;white-space:nowrap}
+.ib-user i {position:absolute;top:7px;left:15px;width:10px;height:10px;border-radius:50%;border:2px solid white;background:#df9a20}
+.ib-user i.connected {background:#198559}
+.ib-user:hover,.ib-account button:not(.ib-primary):hover {color:#215f99}
+body:has(.ib-account[open]) {overflow:hidden}
+.ib-account {position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 28px));max-height:92dvh;padding:0;border:0;border-radius:20px;box-shadow:0 20px 80px #061e3940;color:#142f49;background:white;white-space:normal;text-align:left;overscroll-behavior:contain;font:500 14px/1.55 Manrope,sans-serif}
+.ib-account::backdrop {background:#071b32a3;backdrop-filter:blur(4px)}
+.ib-body {position:relative;padding:clamp(21px,5vw,32px)}
+.ib-account button,.ib-user {cursor:pointer}
+.ib-account button:disabled {opacity:.55;cursor:wait}
+.ib-kicker {font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#285983}
+.ib-account h2 {font:800 clamp(24px,5.5vw,30px)/1.18 Manrope,sans-serif;letter-spacing:-.04em;margin:19px 0 8px}
+.ib-account h3 {font-size:17px;font-weight:800;margin:24px 0 6px}
+.ib-account p {font-size:14px;line-height:1.55;color:#506375;margin:0 0 14px;overflow-wrap:anywhere}
+.ib-account .ib-email svg {flex-shrink:0;color:#19714d}
+.ib-account label {display:block;margin:15px 0 6px;font-size:13px;font-weight:750}
+.ib-account input {width:100%;height:47px;border:1px solid #bfcbd6;border-radius:9px;padding:0 13px;font-size:16px;background:white;color:#132d43}
+.ib-account :focus-visible,.ib-user:focus-visible {outline:3px solid #376b9c;outline-offset:2px}
+.ib-password {position:relative}
+.ib-password input {padding-right:48px}
+.ib-password button,.ib-close,.ib-account li button {width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+.ib-password button,.ib-close {position:absolute;right:2px;top:2px}
+.ib-close {right:12px;top:12px;background:#f3f6f8}
+.ib-primary {margin-top:18px;justify-content:center;width:100%;min-height:47px;font-weight:800;background:#ffca40;color:#132f48;border-radius:10px}
+.ib-primary:hover {background:#ffc024}
+.ib-options {flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.ib-account .ib-link,.ib-options button,.ib-account li a {font-size:13px;font-weight:750;color:#245780}
+.ib-link {margin-top:9px}
+.ib-account li {justify-content:space-between;border-bottom:1px solid #e5eaf0}
+.ib-account ul {max-height:200px;overflow:auto;margin-bottom:10px}
+.ib-guest {display:block;width:100%;text-align:center;border-top:1px solid #e5eaf0;margin-top:18px;padding-top:15px;color:#536779;font-size:13px}
+.ib-account .ib-error,.ib-account .ib-notice,.ib-account .ib-note {padding:10px 12px;border-radius:8px;margin:14px 0 0;font-size:13px;background:#eff5fa;color:#204e73}
+.ib-account .ib-error {background:#fff0ee;color:#93271c}
+@media(max-width:1199px){.ib-user span{display:none}.ib-user i{left:21px}}
+@media(max-width:360px){.premium-header .header-main{column-gap:2px}.premium-header .brand-logo{width:110px}.premium-header .brand-logo img{width:137px;top:0}.premium-header .header-actions{gap:0}}

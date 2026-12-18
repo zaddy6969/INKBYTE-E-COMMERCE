@@ -6,6 +6,7 @@ import { House, LayoutGrid, ChevronLeft, ArrowUp, ArrowRight, ArrowUpRight, Chev
 import { catalogue, money, shop, productUrl, type Product } from '@/lib/catalogue';
 import business from '@/lib/business.json';
 import { runtime } from '@/generated/runtime.json';
+import Account from './account';
 
 declare global { interface Window { INKBYTE: typeof catalogue; INKBYTE_NEXT?: boolean; INKBYTE_ROUTE?: string; } }
 let runtimePromise: Promise<void> | undefined;
@@ -71,6 +72,7 @@ function Header({ path }: { path: string }) {
       <Logo /><SearchBox />
       <div className="header-actions">
         <a className="header-contact" href="/contact"><MessageCircle size={21} /><span>Need help?<b>Contact us</b></span></a>
+        <Account />
         <a className="icon-btn" href="#/saved" aria-label="Saved products"><Heart size={22} /><span className="counter saved-counter hidden" /></a>
         <a className="icon-btn" href="#/cart" aria-label="Shopping cart"><ShoppingBag size={22} /><span className="counter cart-counter hidden" /></a>
       </div>

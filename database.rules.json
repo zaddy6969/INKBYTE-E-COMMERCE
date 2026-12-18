@@ -1,0 +1,21 @@
+{
+  "rules": {
+    "customers": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+        "saved": {
+          "$id": {
+            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+            ".validate": "$id.matches(/^[a-zA-Z0-9_-]{1,128}$/) && newData.val() === true"
+          }
+        },
+        "quotes": {
+          "$ref": {
+            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
+            ".validate": "$ref.matches(/^IB-QUOTE-[A-Z0-9]{5,18}$/) && newData.val() === true"
+          }
+        }
+      }
+    }
+  }
+}

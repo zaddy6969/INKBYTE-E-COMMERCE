@@ -5,6 +5,7 @@ import { origin } from '@/lib/seo';
 import './globals.css';
 import './home.css';
 import './shopping.css';
+import './account.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
