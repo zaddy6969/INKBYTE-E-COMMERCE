@@ -21,7 +21,17 @@ const assert=require('node:assert/strict');
  try{
   const xml=await(await fetch(base+'/sitemap.xml')).text();
   const pages=[...xml.matchAll(/<loc>https:\/\/inkbyte.co(.*?)<\/loc>/g)].map(m=>m[1]);
-  assert.equal(new Set(pages).size,260);
+  const info = Object.keys(require('../lib/pages.json'));
+  assert.equal(new Set(pages).size,260 + info.length);
+  for (const name of info) {
+    await goto('/'+name);
+    assert.equal(await page.locator('h1').count(),1);
+    if (name==='contact'||name==='quote') {
+      await page.locator('#enquiry-form:not([inert]) input[name=name]').fill('Example');
+      assert.equal(await page.locator('#enquiry-form').getAttribute('data-kind'),name);
+    }
+    if (name==='about'||name==='contact') assert.match(await page.innerText('address'),/560058/);
+  }
   for(let i=0;i<pages.length;i+=8)await Promise.all(pages.slice(i,i+8).map(async path=>{
    const response=await fetch(base+path);
    assert(response.ok,path);
@@ -32,7 +42,7 @@ const assert=require('node:assert/strict');
     assert(html.includes(item.initialPrice?'"@type":"Product"':'"@type":"ItemPage"'),path);
    }
   }));
-  console.log('All 260 sitemap URLs and canonical links verified.');
+  console.log('Verified',pages.length,'sitemap URLs and canonical links.');
   await goto('/');
   assert.equal(await page.locator('.department-row a').count(),9);
   assert.equal(await page.locator('.campaign-art img').getAttribute('src'),'/assets/campaigns/gifting.webp');
