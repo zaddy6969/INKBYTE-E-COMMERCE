@@ -32,6 +32,8 @@ export async function authenticate(mode: 'signin' | 'register' | 'resend', email
   // Verification links are handled by Firebase. Require a fresh sign-in afterwards.
   try {
     if (mode !== 'signin') await sendEmailVerification(user, action);
+  } catch (err) {
+    throw {verificationFailed: true, code:(err as {code?:string})?.code};
   } finally {
     await logout();
   }

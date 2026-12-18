@@ -34,3 +34,8 @@ body:has(.ib-account[open]) {overflow:hidden}
 .ib-account .ib-error {background:#fff0ee;color:#93271c}
 @media(max-width:1199px){.ib-user span{display:none}.ib-user i{left:21px}}
 @media(max-width:360px){.premium-header .header-main{column-gap:2px}.premium-header .brand-logo{width:110px}.premium-header .brand-logo img{width:137px;top:0}.premium-header .header-actions{gap:0}}
+
+.ib-account .ib-verify .ib-notice {margin:14px 0;overflow-wrap:anywhere}
+.ib-account .ib-verify strong {font-weight:800}
+.ib-account .ib-mail-search {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750;color:#245780;text-decoration:underline;text-underline-offset:3px}
+.ib-account #ib-title:focus {outline:none}

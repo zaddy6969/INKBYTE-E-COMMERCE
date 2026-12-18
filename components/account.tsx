@@ -8,6 +8,8 @@ import { findProduct } from '@/lib/catalogue';
 
 type Mode = 'signin' | 'register' | 'resend' | 'reset';
 const labels = { signin: 'Sign in', register: 'Create account', reset: 'Send reset link', resend: 'Resend verification' };
+const mailDomain = 'inkbyte-store.firebaseapp.com';
+const gmailSearch = 'https://mail.google.com/mail/#search/' + encodeURIComponent('in:anywhere from:' + mailDomain);
 const marker = 'inkbyte-account-session';
 const empty = {saved: [] as string[], quotes: [] as string[]};
 const load = () => import('@/lib/customer');
@@ -37,10 +39,13 @@ export default function Account() {
   const [notice,setNotice] = useState('');
   const [error,setError] = useState('');
   const [retry,setRetry] = useState(0);
-  const [waiting,setWaiting] = useState(false);
+  const [verify,setVerify] = useState(false);
+  const [until,setUntil] = useState(0);
+  const [seconds,setSeconds] = useState(0);
+  const resendLabel = seconds ? 'Resend in ' + seconds + 's' : 'Resend verification';
 
   function switchMode(next: Mode, message = '') {
-    setMode(next); setShow(false); setError(''); setNotice(message);
+    setVerify(false); setMode(next); setShow(false); setError(''); setNotice(message);
     if (dialog.current) dialog.current.querySelector('form')?.reset();
   }
   function start() {
@@ -84,10 +89,17 @@ export default function Account() {
     return () => {live=false;};
   }, []);
   useEffect(() => {
-    if (!waiting) return;
-    const timer = setTimeout(() => setWaiting(false),60000);
-    return () => clearTimeout(timer);
-  }, [waiting]);
+    if (!until) return;
+    const timer = setInterval(() => {
+      const remaining = Math.max(0,Math.ceil((until-Date.now())/1000));
+      setSeconds(remaining);
+      if (!remaining) setUntil(0);
+    },1000);
+    return () => clearInterval(timer);
+  }, [until]);
+  useEffect(() => {
+    if (verify) dialog.current?.querySelector<HTMLElement>('#ib-title')?.focus();
+  }, [verify]);
 
   useEffect(() => {
     if (!user) return;
@@ -138,12 +150,19 @@ export default function Account() {
           enter(customer);
           switchMode('signin');
         } else {
-          if (mode!=='signin') setWaiting(true);
-          switchMode('signin', (mode==='signin'?'Verify your email first.':'Verification sent to '+email.trim()+'.')+' Open the link in your inbox, then sign in here.');
+          if (mode!=='signin') {
+            setSeconds(60);
+            setUntil(Date.now()+60000);
+          }
+          switchMode('signin',mode==='signin'?'Verify your email first.':'Verification email requested.');
+          setVerify(true);
         }
       }
     } catch (err) {
-      setError(errorMessage(err,mode));
+      if ((err as {verificationFailed?:boolean})?.verificationFailed) {
+        switchMode('resend');
+        setError('Your account exists, but we couldn’t send the link. '+errorMessage(err,mode));
+      } else setError(errorMessage(err,mode));
     } finally { setBusy(false); }
   }
   async function signOut() {
@@ -168,7 +187,7 @@ export default function Account() {
       <div className="ib-body">
         <button type="button" aria-label="Close account" disabled={busy} className="ib-close" onClick={()=>dialog.current?.close()}><X size={20}/></button>
         <div className="ib-kicker"><UserRound size={17}/> Inkbyte account</div>
-        <h2 id="ib-title">{user?'My account':mode==='signin'?'Welcome back':mode==='register'?'Create an account':mode==='reset'?'Reset password':'Verify your email'}</h2>
+        <h2 id="ib-title" tabIndex={-1}>{verify?'Check your email':user?'My account':mode==='signin'?'Welcome back':mode==='register'?'Create an account':mode==='reset'?'Reset password':'Verify your email'}</h2>
         {user ? <>
           <p className="ib-email"><MailCheck size={18}/>{user.email}</p>
           {(syncError || !online) && <p role="status">{syncError?'Sync failed. Check your connection or sign in again.':'Connecting… Changes may be lost if you leave before syncing.'}
@@ -183,7 +202,19 @@ export default function Account() {
           {online && !items.quotes.length && <p>No references saved yet.</p>}
           <p className="ib-note">Full quote drafts stay in this tab until you sign out. Download a PDF to keep a copy. Your cart stays on this device.</p>
           <button className="ib-link" disabled={busy} onClick={signOut}>Sign out</button>
-        </> : <>
+        </> : verify ? <div className="ib-verify">
+          <p role="status" className="ib-notice">{notice} Look for a message at <strong>{email.trim()}</strong>.</p>
+          <p>Open <strong>Verify your email for INKBYTE</strong>. Follow the newest link, then sign in with your password.</p>
+          <p>Can’t find it? Check <strong>Spam or Junk</strong> in the mailbox above. Search for <strong>{mailDomain}</strong>.</p>
+          {/@(gmail|googlemail)\.com$/i.test(email.trim()) &&
+            <a className="ib-mail-search" href={gmailSearch} target="_blank" rel="noopener noreferrer"><MailCheck size={18}/> Search Gmail including Spam</a>}
+          <button type="button" className="ib-primary" onClick={()=>switchMode('signin')}>I’ve verified my email <ArrowRight size={17}/></button>
+          <div className="ib-options">
+            <button disabled={seconds>0} onClick={()=>switchMode('resend')}>{resendLabel}</button>
+            <button onClick={()=>{setEmail('');switchMode('register');}}>Use another email</button>
+          </div>
+          <button className="ib-guest" onClick={()=>dialog.current?.close()}>Continue as guest</button>
+        </div> : <>
           <p>{mode==='reset'?'Enter your email to request a password reset link.':mode==='resend'?'Enter your email and password to request another verification link.':'Save favourites and quote references across devices. You can also shop as a guest.'}</p>
           {notice && <p role="status" className="ib-notice">{notice}</p>}
           <form method="post" onSubmit={submit}>
@@ -198,12 +229,12 @@ export default function Account() {
               </div>
             </>}
             {mode==='signin' && <button className="ib-link" disabled={busy} type="button" onClick={()=>switchMode('reset')}>Forgot password?</button>}
-            <button type="submit" className="ib-primary" disabled={busy || (mode==='resend' && waiting)}>{busy?'Please wait…':labels[mode]} <ArrowRight size={17}/></button>
+            <button type="submit" className="ib-primary" disabled={busy || (mode==='resend' && seconds>0)}>{busy?'Please wait…':labels[mode]} <ArrowRight size={17}/></button>
           </form>
           <div className="ib-options">
             {mode==='signin'?<>
               <button disabled={busy} onClick={()=>switchMode('register')}>Create account</button>
-              <button disabled={busy || waiting} onClick={()=>switchMode('resend')}>{waiting?'Resend in a minute':'Resend verification'}</button>
+              <button disabled={busy || seconds>0} onClick={()=>switchMode('resend')}>{resendLabel}</button>
             </>:<button disabled={busy} onClick={()=>switchMode('signin')}>Back to sign in</button>}
           </div>
           <button className="ib-guest" disabled={busy} onClick={()=>dialog.current?.close()}>Continue as guest</button>

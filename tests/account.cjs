@@ -6,7 +6,7 @@ const web = 'http://127.0.0.1:3202';
 const auth = 'http://127.0.0.1:9099';
 const db = 'http://127.0.0.1:9000';
 const namespace = 'demo-inkbyte-default-rtdb';
-const email = 'shopper@example.test';
+const email = 'inkbyte-local-emulator@gmail.com';
 const password = 'example-local-only';
 const api = async (method, data) => {
   const res = await fetch(auth+'/identitytoolkit.googleapis.com/v1/accounts:'+method+'?key=demo',{
@@ -60,9 +60,33 @@ async function code(type) {
     await page.screenshot({path:'/tmp/ib-mobile.png'});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     await credentials();
-    await visible('.ib-notice:has-text("Verification sent")');
+    await visible('.ib-notice:has-text("Verification email requested")');
+    assert.match(await page.innerText('.ib-verify'),/Spam or Junk/);
+    assert.match(await page.innerText('.ib-verify'),/Verify your email for INKBYTE/);
+    assert.equal(await page.locator('#ib-password').count(),0);
+    assert(await page.locator('.ib-verify .ib-options button').first().isDisabled());
+    const search = await page.locator('.ib-mail-search').getAttribute('href');
+    assert.equal(decodeURIComponent(search),'https://mail.google.com/mail/#search/in:anywhere from:inkbyte-store.firebaseapp.com');
+    await page.screenshot({path:'/tmp/ib-verify.png'});
+    await click('.ib-verify .ib-primary');
+    assert.equal(await page.inputValue('#ib-email'),email);
     await credentials();
     await visible('.ib-notice:has-text("Verify your email first")');
+    await click('.ib-verify .ib-primary');
+    await page.reload();
+    await click('.ib-user');
+    await click('.ib-options button:has-text("Resend verification")');
+    await page.route('**/accounts:sendOobCode?*',async route=>{
+      if (route.request().method()==='OPTIONS') return route.fallback();
+      await route.fulfill({status:400,headers:{'access-control-allow-origin':'*'},json:{error:{message:'TOO_MANY_ATTEMPTS_TRY_LATER'}}});
+    });
+    await credentials();
+    await visible('.ib-error:has-text("Your account exists")');
+    assert.equal(await page.locator('.ib-verify').count(),0);
+    await page.unroute('**/accounts:sendOobCode?*');
+    await credentials();
+    await visible('.ib-notice:has-text("Verification email requested")');
+    await click('.ib-verify .ib-primary');
     const login=()=>api('signInWithPassword',{email,password,returnSecureToken:true});
     const {localId,idToken}=await login();
     const customer=async(token,path='',value)=>fetch(db+'/customers/'+localId+path+'.json?ns='+namespace+(token?'&auth='+token:''),value===undefined?{}:{method:'PUT',body:JSON.stringify(value)});
@@ -115,7 +139,7 @@ async function code(type) {
     await click('.ib-account button:has-text("Sign out")');
     await visible('#ib-email');
     assert(await page.evaluate(()=>!Object.keys(sessionStorage).some(key=>key.startsWith('inkbyte-session-'))));
-    assert(await page.evaluate(()=>!JSON.stringify(localStorage).includes('shopper@example.test')));
+    assert(await page.evaluate(address=>!JSON.stringify(localStorage).includes(address),email));
     await click('.ib-account button:has-text("Forgot password")');
     await page.fill('#ib-email',email);
     await click('.ib-account [type=submit]');
