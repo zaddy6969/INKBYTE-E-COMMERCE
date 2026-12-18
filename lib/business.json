@@ -1,0 +1,14 @@
+{
+  "name": "Inkbyte",
+  "description": "Inkbyte offers custom printing, personalised merchandise and corporate gifts in Bengaluru.",
+  "phone": "+919606796764",
+  "email": "support@inkbyte.co",
+  "maps": "https://www.google.com/maps/search/?api=1&query=Inkbyte%2C%20Peenya%2C%20Bengaluru&query_place_id=ChIJyaKLguc9rjsRsdaKJg48nLc",
+  "address": {
+    "streetAddress": "78, Rajagopalnagar Main Rd, 2nd Stage, Peenya Industrial Area Phase IV, Peenya",
+    "addressLocality": "Bengaluru",
+    "addressRegion": "Karnataka",
+    "postalCode": "560058",
+    "addressCountry": "IN"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": {
+    "name": "About Inkbyte",
+    "type": "AboutPage",
+    "title": "About Inkbyte | Printing & Corporate Gifting in Bengaluru",
+    "description": "Meet Inkbyte in Bengaluru. Explore personalised stationery, business printing and corporate gifts and see how we prepare your custom quotation."
+  },
+  "contact": {
+    "name": "Contact Inkbyte",
+    "type": "ContactPage",
+    "title": "Contact Inkbyte in Bengaluru | Print & Gift Enquiries",
+    "description": "Call Inkbyte on +91 96067 96764, email support@inkbyte.co or send a WhatsApp enquiry about printing, personalised gifts or an existing order."
+  },
+  "quote": {
+    "name": "Bulk orders",
+    "type": "WebPage",
+    "title": "Bulk Printing & Corporate Gift Quotes in Bengaluru | Inkbyte",
+    "description": "Request a quote for branded merchandise, welcome kits or bulk printing. Share your quantity, budget, delivery PIN and preferred date with Inkbyte."
+  },
+  "help": {
+    "name": "Ordering help",
+    "type": "WebPage",
+    "title": "Ordering Help | Artwork, Pricing & Delivery | Inkbyte",
+    "description": "Find answers about print artwork, personalisation options, quantities and delivery. Learn how to review and send an Inkbyte quotation on WhatsApp."
+  }
+}

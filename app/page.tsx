@@ -1,3 +1,4 @@
+import business from '@/lib/business.json';
 import { Storefront } from '@/components/storefront';
 import { absolute, companyId, JsonLd, pageMetadata, siteId } from '@/lib/seo';
 
@@ -10,14 +11,19 @@ export const metadata = pageMetadata(
 export default function Page() {
   return <>
     <JsonLd data={{
-      '@type': 'Organization', '@id': companyId, name: 'Inkbyte', url: absolute('/'),
-      logo: absolute('/favicon.png'), email: 'support@inkbyte.co', telephone: '+919606796764',
-      address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressRegion: 'Karnataka', addressCountry: 'IN' },
+      '@type': 'LocalBusiness', '@id': companyId, name: business.name, url: absolute('/'),
+      description: business.description, logo: absolute('/favicon.png'),
+      image: absolute('/assets/campaigns/gifting.webp'),
+      email: business.email, telephone: business.phone,
+      address: { '@type': 'PostalAddress', ...business.address },
+      sameAs: [business.maps], hasMap: business.maps,
+      contactPoint: { '@type': 'ContactPoint', contactType: 'customer service',
+        url: absolute('/contact'), telephone: business.phone, email: business.email },
       areaServed: 'India'
     }} />
     <JsonLd data={{
       '@type': 'WebSite', '@id': siteId, name: 'Inkbyte', url: absolute('/'),
-      publisher: { '@id': companyId }, inLanguage: 'en-IN'
+      alternateName: 'Inkbyte.co', publisher: { '@id': companyId }, inLanguage: 'en-IN'
     }} />
     <Storefront />
   </>;

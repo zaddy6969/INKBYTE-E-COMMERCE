@@ -9,6 +9,8 @@ const html = await readFile('dist/index.html', 'utf8');
 const match = html.match(/window.INKBYTE=(.*);<\/script>/);
 if (!match) throw new Error('Build the catalogue with python build.py before preparing the storefront.');
 const data = JSON.parse(match[1]);
+data.business = JSON.parse(await readFile('lib/business.json', 'utf8'));
+const pages = JSON.parse(await readFile('lib/pages.json', 'utf8'));
 const guides = JSON.parse(await readFile('lib/collection-guides.json', 'utf8'));
 data.collectionIntros = Object.fromEntries(Object.entries(guides).map(([slug, [, intro]]) => [slug, intro]));
 for (const p of data.products) {
@@ -46,6 +48,9 @@ const source = (await Promise.all(['artwork.js', 'cards.js', 'app.js']
 const preview = runInNewContext(source + `
   for(const p of PRODUCTS) p.initialPrice = startingPrice(p);
   (route) => {
+    if (route === '/about') return aboutPage();
+    if (route === '/contact' || route === '/quote') return enquiryPage(route.slice(1));
+    if (route === '/help') return helpPage(new URLSearchParams());
     const params = new URLSearchParams(route.split('?')[1]);
     const view = shopView(params);
     if (!view.items.length) throw Error('Empty collection ' + route);
@@ -55,6 +60,8 @@ const preview = runInNewContext(source + `
     document: { addEventListener() {} }, URLSearchParams
   });
 await writeFile('generated/catalogue.json', JSON.stringify(data));
+const info = Object.fromEntries(Object.keys(pages).map(page => [page, preview('/' + page)]));
+await writeFile('generated/info.json', JSON.stringify(info));
 const routes = [
   ...data.categories.map(c => 'all&category=' + c.id),
   'all', 'corporate', 'printing', 'drinkware', 'writing', 'accessories', 'apparel', 'wedding', 'hampers'

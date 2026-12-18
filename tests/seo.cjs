@@ -2,9 +2,12 @@
 const {readFileSync, existsSync} = require('node:fs');
 const assert = require('node:assert/strict');
 const data = require('../generated/catalogue.json');
+const pages = require('../lib/pages.json');
 const read = path => readFileSync('.next/server/app/' + path, 'utf8');
 const xml = read('sitemap.xml.body');
 const paths = [...xml.matchAll(/<loc>https:\/\/inkbyte\.co(.*?)<\/loc>/g)].map(m => m[1]);
+assert.equal(paths.length, new Set(paths).size);
+for(const slug of Object.keys(pages)) assert(paths.includes('/' + slug), slug);
 const images = new Set([...xml.matchAll(/<image:loc>https:\/\/inkbyte\.co(.*?)<\/image:loc>/g)].map(m => m[1]));
 assert.equal(images.size, data.products.length);
 for (const image of images) assert(existsSync('public' + image), image);
@@ -21,7 +24,22 @@ for (const path of paths) {
   assert(!html.includes('noindex'), path);
   const schema = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const types = schema.map(s => s['@type']);
-  if (path === '/') assert(types.includes('Organization') && types.includes('WebSite'));
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(new URL(canonical).href, 'https://inkbyte.co' + path);
+  const info = pages[path.slice(1)];
+  if (info) assert(types.includes(info.type), path);
+  if (path === '/contact' || path === '/about') {
+    assert(html.includes(data.business.address.streetAddress));
+    assert(html.includes('query_place_id='));
+  }
+  if (path === '/contact' || path === '/quote') assert(html.includes('id="enquiry-form" inert'));
+  if (path === '/') {
+    const business = schema.find(s => s['@type'] === 'LocalBusiness');
+    assert.equal(business.telephone, data.business.phone);
+    assert.equal(business.address.postalCode, data.business.address.postalCode);
+    assert.equal(business.hasMap, data.business.maps);
+    assert.equal(schema.find(s => s['@type'] === 'WebSite').publisher['@id'], business['@id']);
+  }
   else {
     const crumbs = schema.find(s => s['@type'] === 'BreadcrumbList');
     assert.equal(crumbs.itemListElement.at(-1).item, 'https://inkbyte.co' + path);

@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { LazyMotion, domAnimation, m, MotionConfig } from 'framer-motion';
-import { House, LayoutGrid, ChevronLeft, ArrowUp, ArrowRight, ArrowUpRight, ChevronRight, Heart, Mail, Menu, MessageCircle, PackageCheck, Palette, Phone, Search, ShoppingBag, Sparkles, Gift, PenTool } from 'lucide-react';
+import { House, LayoutGrid, ChevronLeft, ArrowUp, ArrowRight, ArrowUpRight, ChevronRight, Heart, Mail, Menu, MessageCircle, MapPin, PackageCheck, Palette, Phone, Search, ShoppingBag, Sparkles, Gift, PenTool } from 'lucide-react';
 import { catalogue, money, shop, productUrl, type Product } from '@/lib/catalogue';
+import business from '@/lib/business.json';
 import { runtime } from '@/generated/runtime.json';
 
 declare global { interface Window { INKBYTE: typeof catalogue; INKBYTE_NEXT?: boolean; INKBYTE_ROUTE?: string; } }
@@ -69,11 +70,11 @@ function Header({ path }: { path: string }) {
       <button className="icon-btn mobile-menu-button" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><Menu size={23} /></button>
       <Logo /><SearchBox />
       <div className="header-actions">
-        <a className="header-contact" href="#/contact"><MessageCircle size={21} /><span>Need help?<b>Contact us</b></span></a>
+        <a className="header-contact" href="/contact"><MessageCircle size={21} /><span>Need help?<b>Contact us</b></span></a>
         <a className="icon-btn" href="#/saved" aria-label="Saved products"><Heart size={22} /><span className="counter saved-counter hidden" /></a>
         <a className="icon-btn" href="#/cart" aria-label="Shopping cart"><ShoppingBag size={22} /><span className="counter cart-counter hidden" /></a>
       </div>
-    </div><div className="nav-row"><nav className="wrap desktop-nav" aria-label="Main navigation">{navigation.map(([label, href]) => <a key={label} href={href} className={path === href ? 'active' : ''}>{label==='All products'&&<LayoutGrid size={16}/>}{label}</a>)}<a className="quote-link" href="#/quote">Bulk orders <ArrowUpRight size={16} /></a></nav></div></header>
+    </div><div className="nav-row"><nav className="wrap desktop-nav" aria-label="Main navigation">{navigation.map(([label, href]) => <a key={label} href={href} className={path === href ? 'active' : ''}>{label==='All products'&&<LayoutGrid size={16}/>}{label}</a>)}<a className="quote-link" href="/quote">Bulk orders <ArrowUpRight size={16} /></a></nav></div></header>
   </div>;
 }
 
@@ -127,7 +128,7 @@ function Hero(){
         <p>{slide.body}</p>
         <div className="campaign-actions">
           <a className="btn" href={slide.link}>{slide.cta}<ArrowRight size={18}/></a>
-          <a href="#/quote">Bulk quote <ArrowUpRight size={17}/></a>
+          <a href="/quote">Bulk quote <ArrowUpRight size={17}/></a>
         </div>
       </div>
       <a className="campaign-art" href={slide.link} aria-label={slide.cta}>
@@ -243,12 +244,12 @@ function Home() {
 
 const footerGroups = [
   { title: 'Shop categories', links: [['Mugs & drinkware', shop('', 'drinkware')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks', shop('notebooks')], ['Pens & keychains', shop('', 'accessories')], ['BAGS', shop('bags')], ['Visiting cards', shop('visiting-cards')], ['Flyers', shop('flyers')], ['Envelopes', shop('envelopes')], ['Explore all products', shop()]] },
-  { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '#/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '#/quote']] },
-  { title: 'Here to help', links: [['Contact us', '#/contact'], ['FAQs', '#/help'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved quotations', '#/history'], ['About INKBYTE', '#/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
+  { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '/quote']] },
+  { title: 'Here to help', links: [['Contact us', '/contact'], ['FAQs', '/help'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved quotations', '#/history'], ['About INKBYTE', '/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
 ];
 
 function Footer() {
-  return <footer className="premium-footer" id="footer"><div className="wrap"><div className="footer-gold-line" /><div className="premium-footer-grid"><div className="premium-footer-brand"><Logo /><p>Premium everyday essentials, thoughtfully chosen for individuals, teams and businesses.</p><div className="footer-project"><strong>Let’s make something yours.</strong><p>A product question or a big gifting idea?<br />We’re here to help.</p><a className="footer-mail-button" href="mailto:support@inkbyte.co"><Mail size={18} /><span>Email our team</span><ArrowRight size={18} /></a></div></div>{footerGroups.map(group => <div className="premium-footer-column" key={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}<div className="premium-footer-column footer-contact"><h2>Contact</h2><a className="footer-contact-item" href="tel:+919606796764"><span><Phone size={20} /></span><div><strong>+91 96067 96764</strong><small>Call our team</small></div></a><a className="footer-contact-item" href="mailto:support@inkbyte.co"><span><Mail size={20} /></span><div><strong>support@inkbyte.co</strong><small>Product & order enquiries</small></div></a><a className="footer-contact-item" href="https://wa.me/919606796764" target="_blank" rel="noopener noreferrer"><span><MessageCircle size={20} /></span><div><strong>Chat on WhatsApp</strong><small>Let’s talk about your idea <ArrowUpRight size={12} /></small></div></a></div></div><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>Bengaluru, India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
+  return <footer className="premium-footer" id="footer"><div className="wrap"><div className="footer-gold-line" /><div className="premium-footer-grid"><div className="premium-footer-brand"><Logo /><p>Custom printing and corporate gifts from Peenya, Bengaluru.</p><div className="footer-project"><strong>Let’s make something yours.</strong><p>A product question or a big gifting idea?<br />We’re here to help.</p><a className="footer-mail-button" href="mailto:support@inkbyte.co"><Mail size={18} /><span>Email our team</span><ArrowRight size={18} /></a></div></div>{footerGroups.map(group => <div className="premium-footer-column" key={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}<div className="premium-footer-column footer-contact"><h2>Contact</h2><a className="footer-contact-item" href={business.maps} target="_blank" rel="noopener noreferrer"><span><MapPin size={20} /></span><div><strong>Peenya, Bengaluru</strong><small>View on Google Maps <ArrowUpRight size={12} /></small></div></a><a className="footer-contact-item" href="tel:+919606796764"><span><Phone size={20} /></span><div><strong>+91 96067 96764</strong><small>Call our team</small></div></a><a className="footer-contact-item" href="mailto:support@inkbyte.co"><span><Mail size={20} /></span><div><strong>support@inkbyte.co</strong><small>Product & order enquiries</small></div></a><a className="footer-contact-item" href="https://wa.me/919606796764" target="_blank" rel="noopener noreferrer"><span><MessageCircle size={20} /></span><div><strong>Chat on WhatsApp</strong><small>Let’s talk about your idea <ArrowUpRight size={12} /></small></div></a></div></div><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>Bengaluru, India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
 }
 
 export function Storefront({ initialPath = '/', initialGrid, children }: { initialPath?: string; initialGrid?: string; children?:ReactNode }) {
