@@ -872,7 +872,7 @@ function productPage(id,weight){
  const initial=p.quantityOptions?flyerVariant(p,weight):p;
  const nameInput=fields.some(f=>f.values?.some(v=>v==='Name'||v==='Initials'));
  const intro=p.description||sectionDescription(p);
- const specs=[p.capacity,p.packSize?'Pack of '+p.packSize.toLocaleString('en-IN'):'',...(p.highlights||[]).filter(h=>/^(Material|Size|Finish): /.test(h))].filter(Boolean);
+ const specs=[p.productBrand,p.availability?.label,p.capacity,p.packSize?'Pack of '+p.packSize.toLocaleString('en-IN'):'',...(p.highlights||[]).filter(h=>/^(Material|Size|Finish): /.test(h))].filter(Boolean);
  return `<div class="wrap order-page">${crumb([[collectionData[coll].name,shopUrl(coll)],[category(p.category).name,shopUrl(coll,p.category)],[p.name,null]])}
  <div class="detail-grid order-layout">
  <div class="order-gallery">${productGallery(p)}</div>

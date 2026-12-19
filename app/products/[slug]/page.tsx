@@ -32,9 +32,11 @@ export default async function ProductPage(props: Props) {
   } : {
     '@type': 'Product', name: p.name, description: p.description, sku: p.productNumber,
     category: category.name, image, url,
+    ...(p.productBrand ? { brand: { '@type': 'Brand', name: p.productBrand } } : {}),
     ...(p.capacity ? { additionalProperty: { '@type': 'PropertyValue', name: 'Capacity', value: p.capacity } } : {}),
     offers: {
       '@type': 'Offer', priceCurrency: 'INR', price: p.initialPrice, url, seller: { '@id': companyId, '@type': 'Organization', name: 'Inkbyte' },
+      ...(p.availability ? { availability: 'https://schema.org/' + p.availability.status } : {}),
       eligibleQuantity: { '@type': 'QuantitativeValue', minValue: quantity, unitText: 'pieces' }
     }
   };
@@ -46,6 +48,7 @@ export default async function ProductPage(props: Props) {
         <img alt={p.name} src={'/' + catalogue.photoSheets[p.photo.sheet].src} width="420" height="420" fetchPriority="high" />
         <div>
           <p>{p.productNumber} {p.capacity}</p><h1>{p.name}</h1><p>{p.description}</p>
+          {(p.productBrand || p.availability) && <p>{[p.productBrand, p.availability?.label].filter(Boolean).join(' · ')}</p>}
           <b>{offer}</b>
           <p><a href={shop(category.id)}>Browse {category.name}</a></p>
         </div>

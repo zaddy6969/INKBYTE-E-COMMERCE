@@ -36,6 +36,8 @@ Build and regression checks must pass before publishing. Verify home, catalogue,
 
 ## Product discovery
 
+As confirmed on 19 December 2026, all priced products are Inkbyte branded and available to order. The catalogue preparation step supplies these facts to both product page renderers and the Google Product schema. This is a catalogue rule, not a live stock feed. Review it when adding brands or changing availability. Keep internal product numbers as SKUs. Only publish product reviews, ratings, shipping fees, delivery windows and returns after verification. Run `node tests/seo.cjs` after the production build to audit each page.
+
 Next.js generates the product and collection pages, canonical metadata and sitemap from the prepared catalogue. Keep shared names and group membership in sync between lib/catalogue.ts and the browser runtime. Missing descriptions are filled from scripts/product-copy.mjs by section code. The first 32 matching products render immediately and subsequent batches append on scroll.
 
 After a production build, run node tests/filters.cjs, node tests/orders.cjs and node tests/storefront.cjs. With Next listening on port 3202, run node tests/discovery.cjs to check sitemap URLs, direct product links, mobile search, quotation drafts and catalogue behaviour. These checks never send a message.

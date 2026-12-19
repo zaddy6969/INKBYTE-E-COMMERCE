@@ -59,6 +59,13 @@ const preview = runInNewContext(source + `
     window: { INKBYTE: data, INKBYTE_NEXT: true, INKBYTE_BUILD: true, addEventListener() {} },
     document: { addEventListener() {} }, URLSearchParams
   });
+// The store confirmed the current priced range is Inkbyte branded and orderable.
+// Use the same facts for the initial HTML, interactive product details and JSON-LD.
+for (const product of data.products) {
+  if (!(product.initialPrice > 0)) continue;
+  product.productBrand = data.business.name;
+  product.availability = {status: 'InStock', label: 'Available to order'};
+}
 await writeFile('generated/catalogue.json', JSON.stringify(data));
 const info = Object.fromEntries(Object.keys(pages).map(page => [page, preview('/' + page)]));
 await writeFile('generated/info.json', JSON.stringify(info));
