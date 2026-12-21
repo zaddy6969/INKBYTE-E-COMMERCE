@@ -22,7 +22,8 @@ const assert=require('node:assert/strict');
   const xml=await(await fetch(base+'/sitemap.xml')).text();
   const pages=[...xml.matchAll(/<loc>https:\/\/inkbyte.co(.*?)<\/loc>/g)].map(m=>m[1]);
   const info = Object.keys(require('../lib/pages.json'));
-  assert.equal(new Set(pages).size,260 + info.length);
+  assert(pages.includes("/review"));
+  assert.equal(new Set(pages).size,261 + info.length);
   for (const name of info) {
     await goto('/'+name);
     assert.equal(await page.locator('h1').count(),1);

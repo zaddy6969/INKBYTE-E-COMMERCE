@@ -1,3 +1,4 @@
+import { Breadcrumbs } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { ArrowUpRight, ScanLine } from 'lucide-react';
 import { rows, url } from './code.json';
@@ -22,6 +23,7 @@ const path = rows
 export default function Review() {
   return (
     <main className={styles.page}>
+      <Breadcrumbs trail={[['Leave a review', '/review']]} />
       <article className={styles.poster}>
         <a
           className={styles.logo}
