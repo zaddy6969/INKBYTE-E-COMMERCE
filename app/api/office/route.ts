@@ -195,6 +195,18 @@ export async function POST(req: Request) {
       return response({ ref: entry.ref });
     }
     if (!uid) throw new Invalid('Please sign in.', 401);
+    if (action === 'access') {
+      // This empty path inherits the owner-only read rule. No dashboard data
+      // or owner email needs to be downloaded to show a navigation link.
+      try {
+        await db('/access');
+        return response({ owner: true });
+      } catch (err) {
+        if (err instanceof Invalid && err.status === 403)
+          return response({ owner: false });
+        throw err;
+      }
+    }
     if (action === 'login') {
       await db('/people/' + uid, {
         email,

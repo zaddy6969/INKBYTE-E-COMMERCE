@@ -247,7 +247,7 @@ function Home() {
 const footerGroups = [
   { title: 'Shop categories', links: [['Mugs & drinkware', shop('', 'drinkware')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks', shop('notebooks')], ['Pens & keychains', shop('', 'accessories')], ['BAGS', shop('bags')], ['Visiting cards', shop('visiting-cards')], ['Flyers', shop('flyers')], ['Envelopes', shop('envelopes')], ['Explore all products', shop()]] },
   { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '/quote']] },
-  { title: 'Here to help', links: [['Contact us', '/contact'], ['FAQs', '/help'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved quotations', '#/history'], ['About INKBYTE', '/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
+  { title: 'Here to help', links: [['Contact us', '/contact'], ['FAQs', '/help'], ['Leave a review', '/review'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved quotations', '#/history'], ['About INKBYTE', '/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
 ];
 
 function Footer() {

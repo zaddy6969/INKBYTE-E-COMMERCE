@@ -114,6 +114,7 @@ async function code(type) {
     await visible('.badge-count:has-text("0")');
     await page.goto(web+'/products/a3-flyer');
     await visible('.ib-user i.connected');
+    assert.equal(await page.locator('a[href="/admin"]').count(), 0);
     await click('.save-btn[data-id=p16]');
     await click('.order-add');
     await click('.order-checkout');

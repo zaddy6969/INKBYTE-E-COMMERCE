@@ -39,3 +39,15 @@ body:has(.ib-account[open]) {overflow:hidden}
 .ib-account .ib-verify strong {font-weight:800}
 .ib-account .ib-mail-search {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:750;color:#245780;text-decoration:underline;text-underline-offset:3px}
 .ib-account #ib-title:focus {outline:none}
+
+.ib-admin-shortcut,.ib-account .ib-owner-link {
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:#15334c;color:white;font-weight:800
+}
+.ib-admin-shortcut {min-height:39px;padding:0 13px;border-radius:9px;font-size:13px}
+.ib-admin-shortcut svg,.ib-owner-link svg:first-child {color:#ffca40}
+.ib-admin-shortcut:hover,.ib-account .ib-owner-link:hover {background:#27577e;color:white}
+@media(max-width:640px){
+  .premium-header .header-main:has(.ib-admin-shortcut) {position:relative;padding-bottom:55px}
+  .ib-admin-shortcut {position:absolute;bottom:9px;left:0;right:0}
+}

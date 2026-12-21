@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowRight, Eye, EyeOff, Heart, UserRound, X, MailCheck } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Heart, LayoutDashboard, UserRound, X, MailCheck } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { office } from '@/lib/office/client';
 import business from '@/lib/business.json';
@@ -30,6 +30,7 @@ function errorMessage(error: unknown, mode: Mode) {
 export default function Account() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [user,setUser] = useState<User|null>(null);
+  const [isOwner,setIsOwner] = useState(false);
   const [items,setItems] = useState(empty);
   const [online,setOnline] = useState(false);
   const [syncError,setSyncError] = useState(false);
@@ -64,6 +65,7 @@ export default function Account() {
   },[user]);
   const [updates,setUpdates]=useState<{ref:string;stage:string}[]|null>([]);
   function enter(customer: User | null) {
+    setIsOwner(false);
     setUpdates([]);setItems(empty); setUser(customer); setEmail(''); setOnline(false); setSyncError(false);
     try {
       if (customer) sessionStorage.setItem(marker,customer.uid);
@@ -118,6 +120,9 @@ export default function Account() {
     let saved: string[] = [];
     const publish = () => window.dispatchEvent(new CustomEvent('inkbyte:customer', {detail:{uid:user.uid,saved}}));
     publish();
+    office<{owner:boolean}>('access',user).then(result=>{
+      if (active) setIsOwner(result.owner === true);
+    }).catch(()=>{if (active) setIsOwner(false);});
     office<{orders:{ref:string;stage:string}[]}>('login',user,{registered:Date.parse(user.metadata.creationTime||'')}).then(r=>{
       if(active)setUpdates(r.orders);
     }).catch(()=>{if(active)setUpdates(null);});
@@ -192,6 +197,7 @@ export default function Account() {
   }
 
   return <>
+    {user && isOwner && <a className="ib-admin-shortcut" href="/admin"><LayoutDashboard size={17}/> Dashboard</a>}
     <button className="ib-user" aria-haspopup="dialog" onClick={start} type="button"
       aria-label={user?'My account':'Sign in'} title={user?'My account':'Sign in'}>
       <UserRound size={22}/><span>{user?'Account':'Sign in'}</span>
@@ -207,6 +213,7 @@ export default function Account() {
           <p className="ib-email"><MailCheck size={18}/>{user.email}</p>
           {(syncError || !online) && <p role="status">{syncError?'Sync failed. Check your connection or sign in again.':'Connecting… Changes may be lost if you leave before syncing.'}
             {syncError && <button className="ib-link" onClick={()=>{setSyncError(false);setRetry(v=>v+1);}}>Retry</button>}</p>}
+          {isOwner && <a className="ib-primary ib-owner-link" href="/admin"><LayoutDashboard size={18}/> Open dashboard <ArrowRight size={17}/></a>}
           <a className="ib-primary" href="#/saved" onClick={()=>dialog.current?.close()}><Heart size={17}/> Saved products ({items.saved.length}) <ArrowRight size={17}/></a>
           {updates && updates.length>0 && <><h3>Submitted requests</h3>
             <ul>{updates.map(o=><li key={o.ref}><strong>{o.ref}</strong> {o.stage==='Enquiry'?'Received':o.stage}</li>)}</ul></>}

@@ -71,6 +71,9 @@ async function call(action, token, data = {}, status = 200) {
   assert(setup.ok);
   const a = await account(owner),
     b = await account(buyer);
+  assert.equal((await call('access', a)).owner, true);
+  assert.equal((await call('access', b)).owner, false);
+  await call('access', null, {}, 401);
   await call('dashboard', null, {}, 401);
   await call('dashboard', b, {}, 403);
   await call('stock', b, {}, 403);
@@ -181,9 +184,25 @@ async function call(action, token, data = {}, status = 200) {
     await page.goto(base + '/admin');
     await page.waitForSelector('.ib-gate');
     await shot('gate');
-    await page.fill('input[name=email]', owner);
-    await page.fill('input[name=password]', password);
-    await page.click('.ib-login .primary');
+    await page.goto(base + '/collections/all');
+    assert.equal(await page.locator('a[href="/admin"]').count(), 0);
+    await page.click('.ib-user');
+    await page.fill('#ib-email', owner);
+    await page.fill('#ib-password', password);
+    await page.click('.ib-account [type=submit]');
+    await page.waitForSelector('dialog[open] a[href="/admin"]');
+    await page.click('.ib-close');
+    await page.reload();
+    await page.waitForSelector('.ib-admin-shortcut');
+    await shot('ownerHeader');
+    for (const width of [320, 390, 768, 1024, 1200, 1360]) {
+      await page.setViewportSize({ width, height: 840 });
+      const link = page.locator('.ib-admin-shortcut');
+      await link.click({ trial: true });
+      assert(await page.evaluate(() => document.querySelector('.header-actions').getBoundingClientRect().right <= innerWidth));
+      if (width === 390) await shot('ownerMobile');
+    }
+    await page.click('.ib-admin-shortcut');
     await page.waitForSelector('.ib-stats');
     await shot('dashboard');
     await page.click('.ib-nav:has-text("Orders")');
