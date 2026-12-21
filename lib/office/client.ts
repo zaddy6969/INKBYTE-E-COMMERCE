@@ -10,9 +10,10 @@ export async function office<T>(
     cache: 'no-store',
     headers: {
       'Content-Type': 'application/json',
+      ...(action === 'listing' ? { 'x-inkbyte-listing': '1' } : {}),
       ...(token ? { Authorization: 'Bearer ' + token } : {}),
     },
-    signal: AbortSignal.timeout(16000),
+    signal: AbortSignal.timeout(action === 'listing' ? 40000 : 16000),
     body: JSON.stringify({ action, data }),
   });
   const result = await res.json();

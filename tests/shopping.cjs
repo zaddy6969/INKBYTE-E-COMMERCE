@@ -162,6 +162,8 @@ const assert=require('node:assert/strict');
    await p.click('[data-submit-request]');
    await p.waitForSelector('h1:has-text("Enquiry received")');
    assert.equal(await p.locator('.success-panel a[href*="wa.me"]').count(),0);
+   assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('inkbyte-v1-cart')).length),0);
+   assert.equal(await p.locator('.cart-counter:visible').count(),0);
    const joined=JSON.stringify(submissions[0]);
    for(const value of ['Please check volume pricing','Priya','ಉ'.repeat(1500)+'last word','560001'])assert(joined.includes(value),value.slice(0,15));
    assert.notEqual(submissions[0].source,'Order');

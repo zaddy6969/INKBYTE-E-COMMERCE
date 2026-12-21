@@ -50,7 +50,7 @@ async function call(action, token, data = {}, status = 200) {
     // Keep the API fixture traffic separate from the browser checkout quota.
     headers: {
       ...json,
-      'x-real-ip': '192.0.2.31',
+      'x-real-ip': action === 'listing' || action === 'dashboard' ? '192.0.2.32' : '192.0.2.31',
       ...(token && { authorization: 'Bearer ' + token }),
     },
     body: JSON.stringify({ action, data }),
@@ -159,7 +159,7 @@ async function call(action, token, data = {}, status = 200) {
       viewport: { width: 1360, height: 840 },
     });
     page.on('pageerror', (e) => errors.push(e.message));
-    page.setDefaultTimeout(6000);
+    page.setDefaultTimeout(18000);
     await page.route('**/*', async (route) => {
       const url = new URL(route.request().url());
       if (url.host === 'identitytoolkit.googleapis.com') {
@@ -415,10 +415,160 @@ async function call(action, token, data = {}, status = 200) {
     const status = await call('login', b, { registered: Date.now() - 1000 });
     assert.deepEqual(status.orders, [{ ref: row.ref, stage: paidOrder.stage }]);
     await call('restore', a, { ref: row.ref, version: deleted.version });
+    // Verify list editing against the same order submitted by the customer.
+    await page.selectOption('select[aria-label="Filter"]', 'Pending');
+    await guestRow.click();
+    await button('Edit items');
+    await page.fill('.ib-adjust [name=quantity]', '300');
+    await button('Add item');
+    await page
+      .locator('.ib-adjust select')
+      .last()
+      .selectOption('cobalt-and-chrome-pen');
+    await page.locator('.ib-adjust [name=quantity]').last().fill('5');
+    await button('Save items');
+    await page.waitForSelector('.ib-order-product:has-text("P-01")');
+    assert.match(await page.innerText('.ib-sheet'), /× 300/);
+    await button('Edit items');
+    await button('Remove item 1');
+    await button('Save items');
+    await page.waitForSelector('.ib-adjust', { state: 'detached' });
+    assert.equal(await page.locator('.ib-order-product').count(), 1);
+    await button('Close panel');
+    await page.click('[aria-label=Menu]');
+    await page.click('.ib-nav:has-text("Products")');
+    await button('Add product');
+    await page.fill('.ib-editor [name=name]', 'Sample blue pen');
+    await page.fill(
+      '.ib-editor [name=description]',
+      'Only in the local test catalogue.',
+    );
+    await page.fill('.ib-editor [name=price]', '55');
+    await page.setInputFiles('.ib-editor input[type=file]', 'dist/favicon.png');
+    await page.waitForSelector('.ib-photo-preview');
+    await shot('addProduct');
+    await button('Publish product');
+    const entry = page.locator('.ib-jump:has-text("Sample blue pen")');
+    await entry.waitFor({ timeout: 12000 });
+    await entry.click();
+    const link = await page
+      .getByRole('link', { name: 'View product' })
+      .getAttribute('href');
+    assert.match(link, /^\/products\/sku-p-/);
+    await page.waitForFunction(
+      () =>
+        document.querySelector('.ib-sheet .ib-order-thumb')?.naturalWidth > 0,
+    );
+    await shot('productEditor');
+    const productPage = await browser.newPage();
+    productPage.setDefaultTimeout(18000);
+    productPage.on('pageerror', (e) => console.log(e.message));
+    await productPage.goto(base + link);
+    await productPage.waitForSelector('#product-form', { timeout: 18000 });
+    assert.match(
+      await productPage.innerText('.detail-info'),
+      /Sample blue pen/,
+    );
+    assert.match(await productPage.innerText('.detail-price'), /55/);
+    await productPage.waitForFunction(
+      () => document.querySelector('.detail-artwork img')?.naturalWidth > 0,
+    );
+    const gridResponse = await productPage.goto(base + '/collections/pens');
+    const gridHtml = (await gridResponse.text()).split(
+      '<script>self.__next_f',
+    )[0];
+    assert.match(gridHtml, /class="product-card"/);
+    assert.match(gridHtml, /Sample blue pen/);
+    await productPage.waitForSelector('.product-card');
+    await productPage.waitForFunction(() => !!window.INKBYTE);
+    const found = await productPage.evaluate(() =>
+      window.INKBYTE.products.some((p) => p.name === 'Sample blue pen'),
+    );
+    assert.equal(found, true);
+    const saved = (await call('dashboard', a)).listings.find(
+      (x) => x.name === 'Sample blue pen',
+    );
+    const penOrder = {
+      ...req,
+      ref: 'IB-QUOTE-PENBUY1',
+      source: 'Order',
+      estimate: 6490,
+      items: [{ id: saved.id, qty: 1, revision: saved.revision }],
+    };
+    await call('submit', null, penOrder);
+    await page.fill('.ib-stock-edit [name=count]', '38');
+    await page.click('.ib-stock-edit .primary');
+    await entry.filter({ hasText: '38 remaining' }).click();
+    await page.selectOption('.ib-stock-edit select', 'remove');
+    await page.fill('.ib-stock-edit [name=count]', '8');
+    await page.click('.ib-stock-edit .primary');
+    await entry.filter({ hasText: '30 remaining' }).click();
+    await button('Remove from store');
+    await button('Confirm removal');
+    await entry.waitFor({ state: 'detached' });
+    await page.selectOption('select[aria-label="Filter"]', 'Removed');
+    await entry.click();
+    await productPage.goto(base + link);
+    assert.equal(await productPage.locator('#product-form').count(), 0);
+    await call('submit', null, { ...penOrder, ref: 'IB-QUOTE-OLDPEN1' }, 409);
+    await button('Restore to store');
+    await page.waitForSelector('.ib-sheet', { state: 'detached' });
+    await entry.waitFor();
+    await productPage.goto(base + link);
+    await productPage.waitForSelector('#product-form');
+    await entry.click();
+    await page.fill('.ib-editor [name=price]', '67.50');
+    await button('Save product');
+    await entry.filter({ hasText: '67.50' }).waitFor();
+    await productPage.reload();
+    await productPage.waitForSelector('#product-form');
+    assert.match(await productPage.innerText('.detail-price'), /67.50/);
+    await entry.click();
+    await button('Remove from store');
+    await button('Confirm removal');
+    await entry.waitFor({ state: 'detached' });
+    const change = {
+      mode: 'save',
+      id: saved.id,
+      revision: saved.revision + 4,
+      name: 'Revised test pen',
+      description: 'Updated description',
+      price: null,
+    };
+    const changed = await call('listing', a, change);
+    const original = changed.entries.find((x) => x.ref === penOrder.ref);
+    assert.equal(original.source, 'Order');
+    assert.equal(original.items[0].name, 'Sample blue pen');
+    await call('listing', a, change, 409);
+    const result = (await call('dashboard', a)).entries.find(
+      (x) => x.ref === penOrder.ref,
+    );
+    assert.equal(result.source, 'Order');
+    assert.equal(result.items[0].name, 'Sample blue pen');
+    await productPage.close();
+    await call('listing', b, { mode: 'archive', id: 'p16', revision: 0 }, 403);
+    await call(
+      'listing',
+      null,
+      { mode: 'archive', id: 'p16', revision: 0 },
+      401,
+    );
     assert.deepEqual(errors, []);
     console.log(
       'PASS private office, customer isolation, guest submission, deduplication, stock, order progression address editing, thumbnails, owner deletion, restoration and mobile session.',
     );
+  } catch (error) {
+    if (process.env.SHOT)
+      for (const [i, page] of browser
+        .contexts()
+        .flatMap((c) => c.pages())
+        .entries()) {
+        await page
+          .screenshot({ path: process.env.SHOT + 'error' + i + '.png' })
+          .catch(() => {});
+        console.log((await page.locator('body').innerText()).slice(-430));
+      }
+    throw error;
   } finally {
     await browser.close();
   }

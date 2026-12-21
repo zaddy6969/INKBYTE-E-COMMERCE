@@ -219,13 +219,13 @@ export default function Account() {
             <ul>{updates.map(o=><li key={o.ref}><strong>{o.ref}</strong> {o.stage==='Enquiry'?'Received':o.stage}</li>)}</ul></>}
           {!updates && <p role="status">Order updates are temporarily unavailable.</p>}
           <h3>Request references</h3>
-          <p>Tap a reference to ask for an update by email.</p>
+          <p>Select a reference to email us.</p>
           <ul>{items.quotes.map(id=><li key={id}>
             <a target="_blank" rel="noopener noreferrer" href={'mailto:'+business.email+'?subject='+encodeURIComponent('Update on '+id)}>{id} ↗</a>
             <button aria-label={'Remove '+id+' from account'} onClick={()=>window.dispatchEvent(new CustomEvent('inkbyte:change',{detail:{group:'quotes',id,add:false}}))}><X size={16}/></button>
           </li>)}</ul>
           {online && !items.quotes.length && <p>No references saved yet.</p>}
-          <p className="ib-note">Unsubmitted drafts stay in this tab until you sign out. Removing a reference leaves submitted requests intact. Download a PDF to keep a copy. Your cart stays on this device.</p>
+          <p className="ib-note">Removing a reference won’t cancel an order.</p>
           <button className="ib-link" disabled={busy} onClick={signOut}>Sign out</button>
         </> : verify ? <div className="ib-verify">
           <p role="status" className="ib-notice">{notice} Look for a message at <strong>{email.trim()}</strong>.</p>

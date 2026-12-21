@@ -7,12 +7,13 @@ import { catalogue, money, shop, productUrl, type Product } from '@/lib/catalogu
 import business from '@/lib/business.json';
 import { runtime } from '@/generated/runtime.json';
 import Account from './account';
+import {storeData,type Listing} from '@/lib/listings';
 
 declare global { interface Window { INKBYTE: typeof catalogue; INKBYTE_NEXT?: boolean; INKBYTE_ROUTE?: string; } }
 let runtimePromise: Promise<void> | undefined;
-function loadCommerce() {
+function loadCommerce(entries:Listing[]) {
   if (!runtimePromise) runtimePromise = (async () => {
-    window.INKBYTE = catalogue;
+    window.INKBYTE = storeData(entries);
     window.INKBYTE_NEXT = true;
     await new Promise<void>((resolve, reject) => {
       const script = document.createElement('script');
@@ -44,7 +45,7 @@ function Logo() {
 }
 
 function ProductPhoto({ product, full = false, eager = false }: { product: Product; full?: boolean; eager?: boolean }) {
-  const photo = product.photo, sheet = catalogue.photoSheets[photo.sheet];
+  const photo = product.photo, sheet = product.customImage ? {src:product.customImage,width:1200,height:1200,columns:1,rows:1} : catalogue.photoSheets[photo.sheet];
   if (photo.thumbnail && !full) return <img className="editor-photo" src={`/${photo.thumbnail}`}
     srcSet={sheet.width>(photo.thumbnailWidth||0)?`/${photo.thumbnail} ${photo.thumbnailWidth}w, /${sheet.src} ${sheet.width}w`:undefined}
     sizes="(max-width:640px) 46vw, 296px"
@@ -100,7 +101,10 @@ function ProductTile({ product }: { product: Product }) {
   </article>;
 }
 
-const productByCode = (code:string) => catalogue.products.find(item=>item.productNumber===code)!;
+function departmentProduct(items:Product[],code:string) {
+ const first=catalogue.products.find(p=>p.productNumber===code)!;
+ return items.find(p=>p.id===first.id)||items.find(p=>p.category===first.category)||first;
+}
 const departments = [
   ['Build a kit','GH-03','#/hamper'],
   ['Drinkware','T-05',shop('', 'drinkware')],
@@ -170,7 +174,7 @@ const shelves = [
   {name:'Drinkware',codes:['T-13','BT-03','T-01','T-02','BT-07','BT-02'],link:shop('', 'drinkware')},
   {name:'Under ₹100',codes:['K-03','P-02','B-07','K-04','P-05','P-03'],link:'#/shop?collection=all&max=99'}
 ];
-function ProductShelf(){
+function ProductShelf({items}:{items:Product[]}){
   const [selected,setSelected]=useState(0);
   const shelf=shelves[selected];
   useEffect(()=>{window.dispatchEvent(new Event('inkbyte:sync'))},[selected]);
@@ -183,21 +187,21 @@ function ProductShelf(){
       {shelves.map((s,i)=><button key={s.name} aria-pressed={selected===i} onClick={()=>setSelected(i)}>{s.name}</button>)}
     </div>
     <div key={shelf.name} className="shelf-items" aria-live="polite">
-      {shelf.codes.map(code=><ProductTile key={code} product={productByCode(code)}/>)}
+      {shelf.codes.map(code=>items.find(p=>p.productNumber===code)).filter((p):p is Product=>!!p).map(p=><ProductTile key={p.id} product={p}/>)}
     </div>
   </section>
 }
 
-function departmentRate(link:string) {
+function departmentRate(link:string,items:Product[]) {
   if (link==='#/hamper') return 'Custom kit';
   const group=link.split('/').pop();
-  const prices=catalogue.products.filter(p=>group==='drinkware'
+  const prices=items.filter(p=>group==='drinkware'
     ? ['bottles','tumblers','mugs'].includes(p.category) : p.category===group)
     .map(p=>p.initialPrice).filter((n):n is number=>typeof n==='number');
   return prices.length ? 'From '+money(Math.min(...prices))+(group==='visiting-cards'?' / 100':'') : 'Get a quote';
 }
 
-function Home() {
+function Home({items}:{items:Product[]}) {
   return <div className="premium-home flagship">
     <Hero/>
     <section className="wrap departments">
@@ -207,11 +211,11 @@ function Home() {
       </div>
       <div className="department-row">
         {departments.map(([name,code,link])=><a key={code} href={link}>
-          <span><ProductPhoto product={productByCode(code)}/></span>{name}<small className="dept-rate">{departmentRate(link)}</small>
+          <span><ProductPhoto product={departmentProduct(items,code)}/></span>{name}<small className="dept-rate">{departmentRate(link,items)}</small>
         </a>)}
       </div>
     </section>
-    <ProductShelf/>
+    <ProductShelf items={items}/>
     <section className="wrap ib-budgets">
       <h2>Shop by budget</h2>
       <div>{[100,250,500,1000].map(n=><a href={`#/shop?collection=all&max=${n-0.01}`} key={n}>Under {money(n)} <ArrowUpRight size={16}/></a>)}</div>
@@ -226,21 +230,7 @@ function Home() {
         <div><small>TEAM GIFTING</small><h2>Build a hamper</h2><span>Choose your gifts <ArrowRight size={16}/></span></div>
       </a>
     </section>
-    <section className="team-orders">
-      <div className="wrap">
-        <Reveal className="team-heading">
-          <small>CORPORATE ORDERS</small>
-          <h2>Gifting for a team?</h2>
-          <p>Send us your quantity, budget and delivery PIN for a personalised quotation.</p>
-          <a href="#/hamper" className="btn">Build a gift hamper <ArrowRight size={17}/></a>
-        </Reveal>
-        <ol>{[
-          ['Choose your products','Pick individual items or build a welcome kit.'],
-          ['Plan the branding','Select your colours, logo placement and quantities.'],
-          ['Submit online','Review your request and send it directly to our team.']
-        ].map(([title,details],i)=><li key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{details}</p></div></li>)}</ol>
-      </div>
-    </section>
+
   </div>;
 }
 
@@ -254,7 +244,7 @@ function Footer() {
   return <footer className="premium-footer" id="footer"><div className="wrap"><div className="footer-gold-line" /><div className="premium-footer-grid"><div className="premium-footer-brand"><Logo /><p>Custom printing and corporate gifts from Peenya, Bengaluru.</p><div className="footer-project"><strong>Let’s make something yours.</strong><p>A product question or a big gifting idea?<br />We’re here to help.</p><a className="footer-mail-button" href="mailto:support@inkbyte.co"><Mail size={18} /><span>Email our team</span><ArrowRight size={18} /></a></div></div>{footerGroups.map(group => <div className="premium-footer-column" key={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}<div className="premium-footer-column footer-contact"><h2>Contact</h2><a className="footer-contact-item" href={business.maps} target="_blank" rel="noopener noreferrer"><span><MapPin size={20} /></span><div><strong>Peenya, Bengaluru</strong><small>View on Google Maps <ArrowUpRight size={12} /></small></div></a><a className="footer-contact-item" href="tel:+919606796764"><span><Phone size={20} /></span><div><strong>+91 96067 96764</strong><small>Call our team</small></div></a><a className="footer-contact-item" href="mailto:support@inkbyte.co"><span><Mail size={20} /></span><div><strong>support@inkbyte.co</strong><small>Product & order enquiries</small></div></a><a className="footer-contact-item" href="https://wa.me/919606796764" target="_blank" rel="noopener noreferrer"><span><MessageCircle size={20} /></span><div><strong>Chat on WhatsApp</strong><small>Let’s talk about your idea <ArrowUpRight size={12} /></small></div></a></div></div><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>Bengaluru, India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
 }
 
-export function Storefront({ initialPath = '/', initialGrid, children }: { initialPath?: string; initialGrid?: string; children?:ReactNode }) {
+export function Storefront({ entries=[], initialPath = '/', initialGrid, children }: { entries?: Listing[]; initialPath?: string; initialGrid?: string; children?:ReactNode }) {
   // The runtime takes over this node once, then owns filters and scrolling.
   const [grid] = useState(() => initialGrid ? { __html: initialGrid } : undefined);
   const [path, setPath] = useState(initialPath);
@@ -266,12 +256,12 @@ export function Storefront({ initialPath = '/', initialGrid, children }: { initi
     const update = () => setPath(window.location.hash.slice(1) || initialPath);
     update(); window.addEventListener('hashchange', update);
     let active = true;
-    loadCommerce().then(() => { if (active) setReady(true); }).catch(() => { if (active) setFailed(true); });
+    loadCommerce(entries).then(() => { if (active) setReady(true); }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; window.removeEventListener('hashchange', update); };
   }, []);
   useEffect(() => { if (ready) window.dispatchEvent(new Event('inkbyte:sync')); }, [path, ready]);
   return <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><a href="#content" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to content</a><Header path={path} /><main id="content" tabIndex={-1} className="store-content">
-    {path === '/' && <Home />}
+    {path === '/' && <Home items={storeData(entries).products}/>}
     {failed && <div className="wrap shop-retry" role="alert">
       <span>Shopping tools couldn’t load. <a href="mailto:support@inkbyte.co">Email us for help</a></span>
       <button className="btn" onClick={() => window.location.reload()}>Try again</button>

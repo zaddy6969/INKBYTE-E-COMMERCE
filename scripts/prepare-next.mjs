@@ -46,6 +46,22 @@ for (const name of ['favicon.svg', 'favicon.png', 'favicon.ico', 'apple-touch-ic
 // and subsequent filtering. Only local build inputs are evaluated here.
 const source = (await Promise.all(['artwork.js', 'cards.js', 'app.js']
   .map(name => readFile('dist/' + name, 'utf8')))).join('\n;\n');
+// Compile the same renderer for regenerated pages after the owner edits a listing.
+// Product data stays separate from executable code.
+const serverRenderer = await transform(`
+ export function renderGrid(data, previewPath) {
+   const window = { INKBYTE:data, INKBYTE_NEXT:true, INKBYTE_BUILD:true, addEventListener(){} };
+   const document = { addEventListener(){} };
+   const localStorage = { getItem(){ return null; } };
+   ${source}
+   if (previewPath === '/about') return aboutPage();
+   if (previewPath === '/contact' || previewPath === '/quote') return enquiryPage(previewPath.slice(1));
+   if (previewPath === '/help') return helpPage(new URLSearchParams());
+   const params = new URLSearchParams(previewPath.split('?')[1]);
+   return shopPage(params, shopView(params));
+ }`, { format: 'esm', minify:true, target:'es2020' });
+await writeFile('generated/render-grid.js', serverRenderer.code);
+await writeFile('generated/render-grid.d.ts', 'export declare function renderGrid(data: unknown, route: string): string;');
 const preview = runInNewContext(source + `
   for(const p of PRODUCTS) p.initialPrice = startingPrice(p);
   (route) => {

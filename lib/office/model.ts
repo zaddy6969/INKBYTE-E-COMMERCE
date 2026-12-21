@@ -50,6 +50,7 @@ export type Stock = {
   version: number;
 };
 export type Dashboard = {
+  listings: import('../listings').Listing[];
   people: Person[];
   entries: Entry[];
   inventory: Stock[];

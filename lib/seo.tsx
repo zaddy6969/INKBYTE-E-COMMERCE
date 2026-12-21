@@ -5,7 +5,7 @@ export const origin = 'https://inkbyte.co';
 export const companyId = origin + '/#organization';
 export const siteId = origin + '/#website';
 export const absolute = (path: string) => new URL(path, origin).href;
-export const imageFor = (p: Product) => absolute('/' + catalogue.photoSheets[p.photo.sheet].src);
+export const imageFor = (p: Product) => absolute('/' + (p.customImage || catalogue.photoSheets[p.photo.sheet].src));
 
 export function pageMetadata(title: string, description: string, url: string, image: string, alt: string): Metadata {
   const images = [{ url: image, alt }];

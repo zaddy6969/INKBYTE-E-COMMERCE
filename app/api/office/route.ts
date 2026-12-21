@@ -1,4 +1,5 @@
-import { findProduct } from '@/lib/catalogue';
+import { snapshot, saveListing } from '@/lib/listing-store';
+import { mergeProducts, type Listing } from '@/lib/listings';
 import {
   createEntry,
   changeEntry,
@@ -111,7 +112,11 @@ type Raw = {
   >;
   stock?: Record<string, Stock>;
 };
-function dashboard(raw: Raw): Dashboard {
+function dashboard(
+  raw: Raw,
+  listings: Listing[],
+  lookup: (id: string) => Listing,
+): Dashboard {
   const entries: Entry[] = [];
   for (const [ref, r] of Object.entries(raw.inbox || {})) {
     try {
@@ -127,6 +132,20 @@ function dashboard(raw: Raw): Dashboard {
           r.uid === 'guest' ? '' : r.uid,
           r.created,
           false,
+          // Keep the name and order classification from checkout, including
+          // when the owner later renames a listing or switches to quoting.
+          (id) => {
+            const current = lookup(id);
+            if (!current) return current;
+            const line = body.items.find((x: Input) => x.id === id);
+            const name = str(line?.name, 110) || current.name;
+            return {
+              ...current,
+              name,
+              initialPrice:
+                body.source === 'Order' ? body.estimate : current.initialPrice,
+            };
+          },
         ),
       );
     } catch {
@@ -150,7 +169,12 @@ function dashboard(raw: Raw): Dashboard {
         logins,
       });
   }
-  return { entries, people, inventory: Object.values(raw.stock || {}) };
+  return {
+    entries,
+    people,
+    listings,
+    inventory: Object.values(raw.stock || {}),
+  };
 }
 export async function POST(req: Request) {
   try {
@@ -160,10 +184,12 @@ export async function POST(req: Request) {
     )
       throw new Invalid('Invalid request.', 403);
     limit(req);
-    if (Number(req.headers.get('content-length')) > 100000)
+    const large = req.headers.get('x-inkbyte-listing') === '1';
+    if (large) await connection(req).db('/access');
+    if (Number(req.headers.get('content-length')) > (large ? 3200000 : 100000))
       throw new Invalid('Request is too large.', 413);
     const text = await req.text();
-    check(text.length < 95000);
+    check(text.length < (large ? 3100000 : 95000));
     let payload;
     try {
       payload = JSON.parse(text);
@@ -181,13 +207,33 @@ export async function POST(req: Request) {
     const { uid, email, time, db } = connection(req);
     const now = Date.now();
     if (action === 'submit') {
-      const entry = createEntry(d, uid, now);
+      const products = mergeProducts((await snapshot()).entries);
+      if (Array.isArray(d.items))
+        for (const line of d.items) {
+          const item = products.find((p) => p.id === line?.id);
+          if (!item || (line?.revision ?? 0) !== (item.revision || 0))
+            throw new Invalid('Review the updated catalogue.', 409);
+          const range = item.quantityOptions;
+          if (range)
+            check(
+              line.qty >= range.min &&
+                line.qty <= (range.max ?? 10000) &&
+                (line.qty - range.min) % (range.step || 1) === 0,
+              'Check the flyer quantity.',
+            );
+        }
+      const entry = createEntry(d, uid, now, false, (id) =>
+        products.find((p) => p.id === id)!,
+      );
       const body = JSON.stringify({
         contact: entry.contact,
         source: entry.source,
         estimate: entry.estimate,
         items: entry.items.map((l) => ({
           id: l.id,
+          ...(products.find((p) => p.id === l.id)?.revision
+            ? { name: l.name }
+            : {}),
           qty: l.qty,
           batch: l.units / l.qty,
           details: l.details,
@@ -228,11 +274,22 @@ export async function POST(req: Request) {
         })),
       });
     }
-    const state = dashboard((await db('')) || {});
+    // Authorize through Firebase rules before any private listing read or write.
+    const raw = (await db('')) || {};
+    const current = await snapshot();
+    const products = mergeProducts(current.entries, true);
+    const lookup = (id: string) => products.find((p) => p.id === id)!;
+    const listed = (id: string) =>
+      products.find((p) => p.id === id && !p.archived)!;
+    const state = dashboard(raw, current.entries, lookup);
+    if (action === 'listing') {
+      state.listings = await saveListing(d, current);
+      return response(state);
+    }
     if (action === 'dashboard') return response(state);
     if (action === 'stock') {
       const id = str(d.id);
-      check(findProduct(id));
+      check(lookup(id));
       const record = {
         id,
         count: num(d.count),
@@ -248,7 +305,37 @@ export async function POST(req: Request) {
       let next: Entry;
       if (action === 'manual') {
         check(!old);
-        next = createEntry(d, '', now, true);
+        next = createEntry(d, '', now, true, listed);
+      } else if (action === 'revise') {
+        check(
+          old && !old.deletedAt && !old.confirmed && old.stage === 'Enquiry',
+          'Only pending requests can be edited.',
+        );
+        if (old.version !== d.version)
+          throw new Invalid('Refresh this order before editing.', 409);
+        const updated = createEntry(
+          { ref, contact: old.contact, items: d.items },
+          old.uid,
+          now,
+          true,
+          (id) =>
+            old.items.some((line) => line.id === id) ? lookup(id) : listed(id),
+        );
+        check(updated.items.length, 'Keep at least one item.');
+        const before = old.items.map((x) => x.code + ' × ' + x.qty).join(', ');
+        const after = updated.items
+          .map((x) => x.code + ' × ' + x.qty)
+          .join(', ');
+        next = {
+          ...old,
+          items: updated.items,
+          estimate: undefined,
+          version: old.version + 1,
+          history: [
+            ...old.history,
+            { at: now, event: 'Items edited · ' + before + ' → ' + after },
+          ],
+        };
       } else {
         check(
           old &&

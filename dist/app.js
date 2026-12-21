@@ -7,7 +7,7 @@ const money=amount=>'₹'+(Number.isInteger(amount)?wholeRupees:rupeesWithPaise)
 const category=id=>CATEGORIES.find(c=>c.id===id);
 const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>p.quoteLabel||'Request price';
-const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:Math.round(unitPrice(item)*100)*(item.quantityOptions?.min||1)/100;
+const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:Math.round(unitPrice(item,null,item.quantityOptions?.min||1)*100)*(item.quantityOptions?.min||1)/100;
 const unitPrice=(p,size,quantity=1)=>{
  const rate=p.sizePrices?.[size]??p.price;
  if(rate==null||!['flyers','envelopes'].includes(p.category))return rate;
@@ -137,8 +137,9 @@ function photoAspect(photo) {
  const s = PHOTO_SHEETS[photo.sheet];
  return (s.width * s.rows) / (s.height * s.columns);
 }
-const asset=url=>window.INKBYTE_NEXT && url.startsWith('assets/')?'/'+url:url;
-function productImage(item, { eager = false, photo = item.photo, full = false, small = false } = {}) {
+const asset=url=>window.INKBYTE_NEXT && (url.startsWith('assets/')||url.startsWith('api/photo/'))?'/'+url:url;
+function productImage(item, { eager = false, photo = item?.photo, full = false, small = false } = {}) {
+ if(!item||!photo)return '';
  if(photo.small && window.INKBYTE_NEXT){
   const sheet=PHOTO_SHEETS[photo.sheet], original=asset(sheet.src);
   const thumb=small ? photo.small : full ? null : photo.thumbnail;
@@ -177,7 +178,7 @@ function productGallery(p) {
    ${multiple?`<button class="gallery-arrow gallery-previous" type="button" data-action="gallery-previous" aria-label="Previous product image">${icon('chevron')}</button><button class="gallery-arrow gallery-next" type="button" data-action="gallery-next" aria-label="Next product image">${icon('chevron')}</button>`:''}
   </div>
   ${multiple?`<div class="gallery-summary" aria-live="polite" aria-atomic="true"><span class="gallery-label">${esc(views[0].label)}</span><span class="gallery-count">1 / ${views.length}</span></div><div class="gallery-thumbnails" role="group" aria-label="Choose product image">${views.map((photo,i)=>`<button class="gallery-thumbnail ${i===0?'active':''}" type="button" data-action="gallery-select" data-index="${i}" aria-label="Show ${esc(photo.label)}, image ${i+1} of ${views.length}" aria-pressed="${i===0}"><span class="gallery-thumbnail-image" aria-hidden="true">${productImage(p,{photo,small:true})}</span><span>${esc(photo.label)}</span></button>`).join('')}</div>`:''}
-  <p class="detail-caption">${p.cardType?'Illustrative card design with sample details.':'Studio illustration · colours and finishes may vary.'}</p>
+  <p class="detail-caption">${p.customImage?'':p.cardType?'Illustrative card design with sample details.':'Studio illustration · colours and finishes may vary.'}</p>
  </section>`;
 }
 function selectGalleryImage(gallery, requestedIndex) {
@@ -254,7 +255,7 @@ function setupZoom(dialog,view){
  box.onclick=change;
  let loading=false;
  function loadZoom(){
-  if(loading||image.src.endsWith('/zoom/'+view.sheet))return;
+  if(loading||view.sheet.length===32||image.src.endsWith('/zoom/'+view.sheet))return;
   loading=true;
   const large=new Image();
   large.decoding='async';
@@ -510,7 +511,7 @@ function shopView(params){
  const base=collectionProducts(collection),query=(params.get('q')||'').trim();
  let searched=searchProducts(base,query);
  const categories=CATEGORIES.filter(c=>base.some(p=>p.category===c.id));
- const selected=categories.find(c=>c.id===params.get('category'));
+ const selected=(collection==='all'?CATEGORIES:categories).find(c=>c.id===params.get('category'));
  const gsm=selected?.id==='flyers'&&Object.hasOwn(FLYER_RATES,params.get('gsm'))?params.get('gsm'):'';
  if(gsm)searched=searched.map(p=>p.quantityOptions?flyerVariant(p,gsm):p);
  const matching=inCategory(searched,selected?.id);
@@ -773,6 +774,7 @@ function orderFields(p){
   case 'wedding-cards':return [text('Couple’s names','Names as they should appear'),text('Wedding date','Day, month and year'),p.id==='p14'?choice('Digital format','Image','PDF','Both'):choice('Invitation set','Card only','With envelope','With inserts')];
   case 'flyers':return [choice('Artwork','Print ready','Need design help')];
   case 'catalogues':return [format,text('Page count','Including covers'),paper,layout];
+  case 'visiting-cards':return [sides('Print sides'),paper,layout];
   case 'letterheads':return [format,choice('Printing','Full colour','Black only'),text('Paper weight','Preferred GSM')];
   case 'envelopes':return [...(p.packSize?[]:[text('Envelope size','Dimensions or paper size')]),choice('Envelope artwork','Logo','Return address','Full design')];
   case 'stickers':return [text('Sticker size','Width × height in mm'),choice('Cut shape','Round','Square','Rectangle','Custom'),choice('Finish','To confirm','Matte','Gloss')];
@@ -891,7 +893,7 @@ function productPage(id,weight){
  ${printSteps(p)}
  <div class="order-submit">${p.quantityOptions?'':orderQuantity(p)}<button type="submit" class="btn order-add">${icon('bag')}<span id="order-action">${p.price==null?'Add to quote':'Add to cart'}</span><span id="order-sum">${initial.price==null?'':money(Math.round(unitPrice(initial,null,qty)*100)*qty/100)}</span></button></div>
  <button type="submit" class="order-checkout" name="next" value="checkout">Continue to checkout ${icon('arrow')}</button>
- <small class="order-hint">Submit directly to Inkbyte at checkout. Customisation and delivery are quoted separately.</small>
+
  </form>
  <div class="details-list"><details><summary>Product details</summary><p>${esc(intro)}</p>${p.highlights?.length?`<ul>${p.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}</details>
  ${careNotes(p)}<details><summary>Delivery & customisation</summary><p>Share your PIN code, preferred date and artwork with your request. We’ll confirm the available options, minimum order and delivery cost before production.</p></details></div>
@@ -986,12 +988,9 @@ function summary(action=true){
  const sellingTotal=prices.subtotal?`<div class="summary-row"><span>Subtotal before GST</span><span>${money(prices.subtotal)}</span></div>`:'';
  const guideTotal=!prices.subtotal?'<div class="summary-row"><span>Subtotal before GST</span><span>To be quoted</span></div>':'';
  const partialNote=prices.partial?(prices.subtotal?'Some items need a separate quote.':'We’ll confirm the price after reviewing your selection.'):'';
- const note=prices.subtotal?'Estimated product total. Customisation and delivery are quoted separately.':'Confirm final pricing, specifications and delivery in your quote.';
+ const note=prices.subtotal?'Customisation and delivery are extra.':'We’ll confirm the total before production.';
  return `<aside class="summary-card"><h3>Your selection</h3>${action?'':checkoutItems()}
  <div class="summary-row"><span>Products</span><span>${cart.length}</span></div>
- <div class="summary-row"><span>Requested units / batches</span><span>${cart.reduce((s,x)=>s+x.qty,0)}</span></div>
- <div class="summary-row"><span>Personalisation</span><span>${cart.every(x=>!x.brand&&!x.artworkName&&/\bPlain\b/.test(x.personalisation))?'Plain':'To be quoted'}</span></div>
- <div class="summary-row"><span>Delivery</span><span>To be confirmed</span></div>
  ${cart.some(x=>x.card)?`<div class="summary-row"><span>Visiting cards</span><span>${cart.reduce((n,x)=>n+(x.card?normaliseCard(x.card,product(x.id).cardType).quantity*x.qty:0),0)}</span></div>`:''}${sellingTotal}${guideTotal}<div class="summary-row"><span>GST (18%)</span><span>${prices.subtotal?money(prices.gst):'Calculated after quote'}</span></div>${prices.subtotal?`<div class="summary-row total"><span>${prices.partial?'Priced items estimate':'Estimated total'} including GST</span><span>${money(prices.total)}</span></div>`:''}
  ${partialNote?`<p class="summary-note">${partialNote}</p>`:''}
  ${action?`<a class="btn full" href="#/checkout">Continue to checkout ${icon('arrow')}</a><button type="button" class="link share-selection" data-share-cart>Share cart</button>`:''}
@@ -1003,7 +1002,12 @@ function cartLinePrice(p,quantity,size){
  if(price)return pricePair(price.grossPaise*quantity/100)+'<small> incl. GST</small>';
  return linePrice(sizedProduct(p,size),quantity);
 }
-function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Review your selection</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review your quantities and prices. Inkbyte confirms final charges before production.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
+function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><h1>Your cart</h1></div>${!cart.length?empty('Your cart is empty','Choose a product to get started.'): `<div class="cart-layout"><div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Add products ${icon('arrow')}</a> <button class="link ib-empty-cart" type="button" data-clear-bag>Clear cart</button></div>${summary()}</div>`}</div>`}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-clear-bag]')&&confirm('Remove all items from your cart?')){
+  cart=[];checkoutDraft=null;persistCart();render();
+ }
+});
 function inputField(id,label,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input type="${type}" id="${id}" name="${id}" value="${esc(value)}" ${extra}></div>`}
 function deliveryDay(){
  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -1046,7 +1050,7 @@ function checkoutPage(){
  if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;
  const d=checkoutDraft||{};
  return `<div class="wrap">${crumb([['Your cart','/cart'],['Checkout',null]])}
- <div class="page-heading"><div class="eyebrow">Checkout</div><h1>Contact & delivery</h1><p>Review your selection on the next screen. No payment is due now.</p></div>
+ <div class="page-heading"><h1>Contact & delivery</h1></div>
  <div class="checkout-steps"><span class="current">01 · Your details</span>${icon('chevron')}<span>02 · Review & submit</span></div>
  <div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields">
  <div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div>
@@ -1054,7 +1058,7 @@ function checkoutPage(){
  ${deliveryForm(d)}
  ${inputField('requiredDate','Preferred delivery date (optional)','date',d.requiredDate,'min="'+deliveryDay()+'"')}
  <div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}
- <label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand Inkbyte will confirm the final amount and delivery before production.</span></label>
+ <label class="check-line"><input type="checkbox" name="acknowledge" required><span>I agree to receive a final quote before production.</span></label>
  <button class="btn full" type="submit">Review & continue ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`;
 }
 document.addEventListener('click',e=>{
@@ -1080,12 +1084,12 @@ function requestPage(){
  }).join('');
  return `<div class="wrap">${crumb([[sent?'Receipt':'Review',null]])}<section class="success-panel ib-receipt">
  <div class="reference-code">${esc(r.reference)}</div><h1>${title}</h1>
- <p role="status" data-submit-status>${sent?'Inkbyte received your details. Keep this reference for updates. We’ll contact you to confirm the final price and delivery. No payment has been taken.':'Check the details below before submitting directly to Inkbyte. No payment is due now.'}</p>
- <details class="ib-review" ${sent?'':'open'}><summary>Request details</summary>
+ <p role="status" data-submit-status>${sent?'We’ll confirm the total and delivery. No payment taken.':'Review your details. No payment due now.'}</p>
+ <details class="ib-review" ${sent?'':'open'}><summary>Items & delivery</summary>
  ${lines?'<ul>'+lines+'</ul>':''}
  ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${money(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
  <dl>${details}</dl>
- ${!sent&&r.items?.length&&r.cartSnapshot===selectionKey(cart)?'<a class="link" data-edit-checkout href="#/checkout">Edit address & contact details</a>':''}</details>
+ ${!sent&&r.items?.length&&r.cartSnapshot===selectionKey(cart)?'<a class="link" data-edit-checkout href="#/checkout">Edit address & contact details</a> <a class="link" href="#/cart">Edit cart</a>':''}</details>
  <div class="hero-actions">
  ${sent?'':`<button class="btn full" type="button" data-submit-request>${order?'Submit order':'Submit enquiry'} ${icon('arrow')}</button>
  `}
@@ -1099,7 +1103,7 @@ function businessLocation(){
  const a=business.address;
  return `<address class="ib-location">${esc(a.streetAddress)}<br>${esc(a.addressLocality)}, ${esc(a.addressRegion)} ${esc(a.postalCode)}, India<br><a href="${esc(business.maps)}" target="_blank" rel="noopener noreferrer">View Inkbyte on Google Maps ${icon('arrow')}</a></address>`;
 }
-function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">${crumb([[quote?'Bulk & custom orders':'Contact us',null]])}<section class="split-content section" style="padding-top:18px"><div class="quote-copy"><div class="eyebrow">${quote?'Inkbyte · Bengaluru':'Peenya · Bengaluru'}</div><h1>${quote?'Bulk print & gift quotes':'Contact Inkbyte'}</h1><p>${quote?'Tell us what you need printed or personalised. Include your team size, budget per person and preferred delivery date for a tailored quote.':'Have a question about a product, personalisation or a project? Send your enquiry below.'}</p><p class="contact-email"><a href="mailto:support@inkbyte.co">${icon('mail')} support@inkbyte.co</a><a href="tel:+919606796764">${icon('chat')} +91 96067 96764</a></p>${quote?'':businessLocation()}<div class="quote-highlights"><span>${icon('check')} Gifts, print & everything in between</span><span>${icon('check')} Your branding, colours & personal touches</span><span>${icon('check')} A request tailored to your requirements</span></div><div class="art-panel">${productImage(product(quote?'blue-notebook-card-holder-four-piece-gift-set':'dw-white-flip-spout-travel-tumbler'))}</div></div><form id="enquiry-form" ${window.INKBYTE_BUILD?'inert':''} class="form-panel" data-kind="${kind}"><h2>${quote?'Tell us about your project.':'How can we help?'}</h2><div class="preview-notice">Review your details on the next screen, then submit directly to Inkbyte.</div><div class="form-fields"><div class="form-row">${inputField('name','Your name *','text','','required maxlength="100" autocomplete="name"')}${inputField('company','Company / organisation','text','','maxlength="150" autocomplete="organization"')}</div><div class="form-row">${inputField('email','Email address (optional)','email','',' maxlength="150" autocomplete="email"')}${inputField('phone','Phone number *','tel','','required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div><div class="form-row"><div class="field"><label for="interest">I’m interested in</label><select id="interest" name="interest">${['Corporate gifts','Print & stationery','Clothing & bags','Wedding invitations','Gift hampers',...(quote?[]:['Order status','Product feedback']),'Something else'].map(x=>`<option>${x}</option>`).join('')}</select></div>${inputField('quantity','Approximate quantity','number','','min="1" max="100000" step="1" placeholder="e.g. 100"')}</div>${quote?`<div class="form-row">${inputField('postcode','Delivery PIN (optional)','text','','pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date','','min="'+deliveryDay()+'"')}</div>${quoteOptions()}`:''}<div class="field"><label for="message">Tell us a little more *</label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Your products, budget, occasion and any personal touches you have in mind…"></textarea></div><label class="check-line"><input type="checkbox" required><span>Inkbyte may contact me about this enquiry.</span></label><button class="btn full" type="submit">Review enquiry ${icon('arrow')}</button></div></form></section></div>`}
+function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">${crumb([[quote?'Bulk & custom orders':'Contact us',null]])}<section class="split-content section" style="padding-top:18px"><div class="quote-copy"><div class="eyebrow">${quote?'Inkbyte · Bengaluru':'Peenya · Bengaluru'}</div><h1>${quote?'Bulk print & gift quotes':'Contact Inkbyte'}</h1><p>${quote?'Include your quantity, budget and preferred delivery date.':'Have a question about a product, personalisation or a project? Send your enquiry below.'}</p><p class="contact-email"><a href="mailto:support@inkbyte.co">${icon('mail')} support@inkbyte.co</a><a href="tel:+919606796764">${icon('chat')} +91 96067 96764</a></p>${quote?'':businessLocation()}<div class="art-panel">${productImage(product(quote?'blue-notebook-card-holder-four-piece-gift-set':'dw-white-flip-spout-travel-tumbler'))}</div></div><form id="enquiry-form" ${window.INKBYTE_BUILD?'inert':''} class="form-panel" data-kind="${kind}"><h2>${quote?'Tell us about your project.':'How can we help?'}</h2><div class="preview-notice">Review, then submit directly to Inkbyte.</div><div class="form-fields"><div class="form-row">${inputField('name','Your name *','text','','required maxlength="100" autocomplete="name"')}${inputField('company','Company / organisation','text','','maxlength="150" autocomplete="organization"')}</div><div class="form-row">${inputField('email','Email address (optional)','email','',' maxlength="150" autocomplete="email"')}${inputField('phone','Phone number *','tel','','required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div><div class="form-row"><div class="field"><label for="interest">I’m interested in</label><select id="interest" name="interest">${['Corporate gifts','Print & stationery','Clothing & bags','Wedding invitations','Gift hampers',...(quote?[]:['Order status','Product feedback']),'Something else'].map(x=>`<option>${x}</option>`).join('')}</select></div>${inputField('quantity','Approximate quantity','number','','min="1" max="100000" step="1" placeholder="e.g. 100"')}</div>${quote?`<div class="form-row">${inputField('postcode','Delivery PIN (optional)','text','','pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date','','min="'+deliveryDay()+'"')}</div>${quoteOptions()}`:''}<div class="field"><label for="message">Tell us a little more *</label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Your products, budget, occasion and any personal touches you have in mind…"></textarea></div><label class="check-line"><input type="checkbox" required><span>Inkbyte may contact me about this enquiry.</span></label><button class="btn full" type="submit">Review enquiry ${icon('arrow')}</button></div></form></section></div>`}
 function shoppingGuide(privacy){
  const topics=privacy?[
   ['Using your information','Your cart, saved products, recent searches, viewed items, design drafts and up to eight recent quotation drafts including contact information can be stored in this browser. Clear site data in your browser to remove them. Signed-in drafts are cleared on sign-out. Firebase handles email sign-in and stores only your account favourites and quote references for syncing. Remove these with the heart and account controls. Clearing browser data does not delete your account. For account deletion, contact support@inkbyte.co.'],
@@ -1173,7 +1177,30 @@ function refreshArt() {
  });
  preview.hidden = false;
 }
-function persistCart(){trackShop('Cart updated',{items:cart.length});writeStore('cart',cart);updateCounters()}
+let cartStored=true;
+function persistCart(){
+ for(const row of cart)if(!row.bagLine)row.bagLine=makeReference();
+ cartStored=writeStore('cart',cart);
+ if(!cartStored&&!cart.length)try{localStorage.removeItem('inkbyte-v1-cart')}catch{}
+ updateCounters();
+ trackShop('Cart updated',{items:cart.length});
+}
+function finishBag(r){
+ if(!r.cartSnapshot||!r.items?.length)return;
+ const latest=cartStored?readCart():cart;
+ const submitted=new Map(r.items.map(item=>[item.bagLine||item.key,item]));
+ cart=latest.flatMap(row=>{
+  const match=submitted.get(row.bagLine||row.key);
+  if(!match||row.key!==match.key||String(row.artworkName||'')!==String(match.artworkName||'')||String(row.notes||'')!==String(match.notes||''))return [row];
+  if(row.qty===match.qty)return [];
+  if(row.qty<match.qty)return [row];
+  const qty=row.qty-match.qty;
+  return [{...row,qty:productQuantity(product(row.id),qty),bagLine:makeReference()}];
+ });
+ checkoutDraft=null;
+ persistCart();
+ if(route().path==='/cart'||route().path==='/checkout')render();
+}
 function makeReference(){
  if(typeof crypto!=='undefined'&&crypto.getRandomValues)
   return 'IB-QUOTE-'+Array.from(crypto.getRandomValues(new Uint8Array(9)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
@@ -1250,7 +1277,7 @@ function cartQuote(){
  const items=cart.map(item=>{
   const p=cartProduct(item);
   const pricing=p.price==null?{marketGuide:guide(p)}:{price:unitPrice(p,item.size,item.qty)};
-  return {...item,productNumber:p.productNumber,name:p.name,pricingUnit:p.unit,...pricing};
+  return {...item,revision:p.revision||0,productNumber:p.productNumber,name:p.name,pricingUnit:p.unit,...pricing};
  });
  return {
   reference:makeReference(),type:'Product quotation request',createdAt:new Date().toISOString(),
@@ -1260,6 +1287,7 @@ function cartQuote(){
  };
 }
 function saveCheckoutRequest(){
+ if(cart.some(row=>!row.bagLine))persistCart();
  trackShop('Quote prepared',{items:cart.length});
  saveRequest({...cartQuote(),cartSnapshot:selectionKey(cart),contact:checkoutDraft||{}});
 }
@@ -1455,10 +1483,10 @@ function enhancePage(r){
  }
  if(r.path==='/request'&&request?.items?.length){
   const actions=$('.success-panel .hero-actions');
-  if(actions)actions.insertAdjacentHTML('beforeend','<button class="btn light" type="button" data-repeat>Reuse this selection</button>');
+  if(actions&&(request.sent||request.cartSnapshot!==selectionKey(cart)))actions.insertAdjacentHTML('beforeend','<button class="btn light" type="button" data-repeat>Reuse this selection</button>');
   const panel=$('.success-panel');
   const artwork=request.items.flatMap(item=>item.artworkName?[item.artworkName]:[]);
-  if(panel&&request.sent){
+  if(panel&&request.sent&&artwork.length){
    panel.insertAdjacentHTML('beforeend',`<div class="ib-follow"><strong>Artwork & updates</strong>
     <p>${artwork.length?'Your files stayed on your device. Attach '+esc(artwork.join(', '))+' to your email. ':''}Include your reference when contacting Inkbyte.</p>
     <a href="mailto:support@inkbyte.co?subject=${encodeURIComponent('Artwork for '+request.reference)}">Email artwork ↗</a>
@@ -1477,7 +1505,7 @@ document.addEventListener('click',e=>{
   for(const item of request.items){
    const p=product(item.id);
    if(!p||cart.some(x=>x.key===item.key))continue;
-   const {price,marketGuide,productNumber,name,pricingUnit,...line}=item;
+   const {price,marketGuide,productNumber,name,pricingUnit,bagLine,...line}=item;
    cart.push({...line,qty:productQuantity(p,item.qty)});added++;
   }
   persistCart();go('/cart');toast(added?'Selection restored. Review current prices and reattach artwork.':'Available items are already in your cart.');
@@ -1515,7 +1543,7 @@ window.addEventListener('inkbyte:customer',e=>{
 window.addEventListener('inkbyte:sync-error',()=>toast('Could not sync your account. Open Account to retry.'));
 function refreshStoredItems(key){
  if(!customerId)saved=readSaved();
- cart=readCart();
+ if(cartStored)cart=readCart();
  syncSaved();
  const path=route().path;
  if(path==='/saved'||path==='/cart'||(path==='/checkout/review'&&key!=='inkbyte-v1-saved'))render();
@@ -1643,6 +1671,7 @@ function variants(p){
  if(!group)return '';
  return `<div class="product-shades">Explore colours ${group.map(([code,shade])=>{
   const alt=PRODUCTS.find(item=>item.productNumber===code);
+  if(!alt)return '';
   return `<a href="${productHref(alt)}" aria-label="${esc(alt.name)} ${money(alt.price)}" title="${esc(alt.name)} · ${money(alt.price)}" aria-current="${p===alt?'true':'false'}" style="--tone:${colourGroups.find(c=>c[0]===shade)[1]}"></a>`;
  }).join('')}</div>`;
 }
@@ -1756,7 +1785,7 @@ const submitting=new Set();
 function requestPayload(r){
  return {ref:r.reference,source:isOrder(r)?'Order':r.type==='Custom order preview'?'Bulk':'Contact',contact:r.contact,
   estimate:Math.round((r.totalIncludingGst||0)*100),
-  items:(r.items||[]).map(x=>({id:x.id,qty:x.qty,batch:x.card?.quantity,
+  items:(r.items||[]).map(x=>({id:x.id,revision:x.revision||0,qty:x.qty,batch:x.card?.quantity,
    details:[x.size,orderOptions(x),x.brand,x.notes,x.artworkName&&'Artwork filename: '+x.artworkName].filter(Boolean).join(' · ')}))};
 }
 document.addEventListener('click',async e=>{
@@ -1773,6 +1802,7 @@ document.addEventListener('click',async e=>{
     resolve:result=>{clearTimeout(timeout);resolve(result)},reject:err=>{clearTimeout(timeout);reject(err)}}}));
   });
   if(response?.ref!==ref)throw Error();
+  finishBag(r);
   if(customerId!==uid)return;
   r.receivedAs=response.source;
   r.sent=true;
@@ -1783,13 +1813,16 @@ document.addEventListener('click',async e=>{
    r.persisted=writeStore('request',r);
   }
   if(uid)accountChange('quotes',ref,true);
-  // Leave other carts and changes made while a request was in flight untouched.
-  if(r.items.length && r.cartSnapshot && r.cartSnapshot===selectionKey(cart) && r.cartSnapshot===selectionKey(readCart())){
-   cart=[];persistCart();checkoutDraft=null;
-  }
   if(route().path==='/request'&&request?.reference===ref)render();
   else toast('Inkbyte received '+ref);
  }catch(err){
+  if(err?.status===409){
+   status.textContent='This selection changed. Reload your cart to review current products and prices.';
+   btn.textContent='Reload cart';
+   btn.disabled=false;btn.removeAttribute('data-submit-request');
+   btn.onclick=()=>location.replace('/?refresh='+Date.now()+'#/cart');
+   return;
+  }
   status.textContent=err?.status===429?'Please wait one minute, then retry with this reference.':
    err?.status===413?'This request is too large. Split the selection into smaller requests.':
    err?.status===400?err.message+' Check your details or contact support@inkbyte.co.':

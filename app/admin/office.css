@@ -705,3 +705,17 @@
 .ib-delete-tools p {margin-bottom:12px;font-size:13px}
 .ib-office .ib-btn.ib-danger {border:1px solid #efc5bf;color:#a32b24;background:#fff}
 .ib-office .ib-btn.ib-danger:hover,.ib-office [role=group] .ib-btn.ib-danger {background:#a32b24;color:white}
+.ib-editor,.ib-adjust,.ib-stock-edit{margin-block:16px}
+.ib-editor .ib-form,.ib-stock-edit,.ib-adjust{padding-block:18px;border-block:1px solid #e1e8ef}
+.ib-stock-pair{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.ib-editor input,.ib-stock-pair input,.ib-stock-pair select,.ib-adjust select{min-width:0;width:100%;max-width:100%}
+.ib-editor input[type=file]{padding:10px;height:auto}
+.ib-editor input::file-selector-button{padding:7px 10px;border:none;border-radius:6px;background:#edf3f9;color:#163451;margin-right:10px}
+.ib-photo-preview{width:100px;height:100px;object-fit:contain;border-radius:10px;background:#f4f6f8}
+.ib-office .ib-item a{color:#205682;text-decoration:underline;text-underline-offset:3px}
+.ib-office .ib-item a:hover{color:#162e47}
+@media print{.ib-editor,.ib-stock-edit,.ib-adjust{display:none}}
+.ib-editor .ib-range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;min-width:0;border:0}
+.ib-range legend{margin-bottom:8px;font-weight:700}
+.ib-range input{padding-inline:8px}
+.ib-tools select{max-width:100%}

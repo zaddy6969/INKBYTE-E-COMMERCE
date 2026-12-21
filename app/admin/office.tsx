@@ -1,6 +1,8 @@
 'use client';
 import {
   useState,
+  createContext,
+  useContext,
   useEffect,
   useRef,
   type FormEvent,
@@ -35,7 +37,9 @@ import {
   Minus,
 } from 'lucide-react';
 import deliveryStates from '@/lib/india-states.json';
-import { catalogue, findProduct } from '@/lib/catalogue';
+import { catalogue, productUrl } from '@/lib/catalogue';
+import { mergeProducts, type Listing } from '@/lib/listings';
+import { ListingForm, Inventory, EditLines } from './catalogue-tools';
 import {
   active,
   statusLabel,
@@ -98,8 +102,9 @@ function exportRows(title: string, rows: (string | number)[][]) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
+const Items = createContext<Listing[]>(catalogue.products);
 function ProductThumb({ id }: { id?: string }) {
-  const photo = id && findProduct(id)?.photo;
+  const photo = useContext(Items).find((p) => p.id === id)?.photo;
   if (!photo) return null;
   return (
     <img
@@ -278,6 +283,7 @@ function Trend({ rows }: { rows: Entry[] }) {
 }
 type Save = (action: string, data: unknown) => Promise<void>;
 function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
+  const items = useContext(Items);
   const [stage, setStage] = useState(r.stage);
   const [confirming, confirmDelete] = useState(false);
   const label = inOrders(r) ? 'order' : 'enquiry';
@@ -307,7 +313,12 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
         </div>
         <h3>{c.name}</h3>
         <a href={'tel:' + c.phone}>{c.phone}</a>{' '}
-        {c.email && <span> · {c.email}</span>}
+        {c.email && (
+          <span>
+            {' '}
+            · <a href={'mailto:' + c.email}>{c.email}</a>
+          </span>
+        )}
         {c.company && <p>{c.company}</p>}
         {deliveryAddress(c) && (
           <div className="ib-destination">
@@ -341,7 +352,18 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
             <ProductThumb id={item.id} />
             <div>
               <b>
-                {item.code} · {item.name} × {item.qty}
+                {items.some((p) => p.id === item.id && !p.archived) ? (
+                  <a
+                    target="_blank"
+                    rel="noopener"
+                    href={productUrl(items.find((p) => p.id === item.id)!)}
+                  >
+                    {item.code} · {item.name}
+                  </a>
+                ) : (
+                  item.code + ' · ' + item.name
+                )}{' '}
+                × {item.qty}
               </b>
               {item.units !== item.qty && <span> ({item.units} pieces)</span>}
               {item.details && <p>{item.details}</p>}
@@ -384,9 +406,12 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
           <Printer /> Print / PDF
         </button>
       </div>
+      {!r.deletedAt && r.stage === 'Enquiry' && !r.confirmed && (
+        <EditLines items={items} save={save} busy={busy} order={r} />
+      )}
       {!r.deletedAt && (
         <form className="ib-form" onSubmit={submit}>
-          <h3>Manage request</h3>
+          <h3>Order updates</h3>
           <label>
             Order status
             <select
@@ -544,6 +569,7 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
   );
 }
 function Manual({ save, busy }: { save: Save; busy: boolean }) {
+  const available = useContext(Items).filter((x) => !x.archived);
   const [lines, setLines] = useState([0]);
   const [ref] = useState(
     () =>
@@ -645,7 +671,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
           </div>
           <select name={'id' + i} aria-label="Product">
             <option value="">Custom request</option>
-            {catalogue.products.map((p) => (
+            {available.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.productNumber} · {p.name}
               </option>
@@ -699,6 +725,7 @@ export default function Office() {
     [person, inspect] = useState<Person | null>(null);
   const [product, stock] = useState(''),
     [manual, create] = useState(false);
+  const [categoryFilter, setCategoryFilter] = useState('');
   const [updated, refresh] = useState(0);
   const [incoming, notify] = useState(false);
   useEffect(() => {
@@ -731,6 +758,7 @@ export default function Office() {
   function go(s: typeof section) {
     close();
     setSection(s);
+    setCategoryFilter('');
     setMenu(false);
     query('');
     select('');
@@ -760,6 +788,17 @@ export default function Office() {
       refresh(Date.now());
       close();
       if (action === 'manual') go('Enquiries');
+      if (
+        action === 'listing' &&
+        (payload as { mode: string }).mode !== 'archive'
+      )
+        go('Products');
+      if (action === 'revise')
+        view(
+          result.entries.find(
+            (x) => x.ref === (payload as { ref: string }).ref,
+          ) || null,
+        );
     } catch (err) {
       if (n !== session.current) return;
       const message = err instanceof Error ? err.message : 'Please retry.';
@@ -902,7 +941,8 @@ export default function Office() {
   const awaiting = incomingRows.filter(inOrders);
   const today = istDay(updated);
   const people = [...data.people].sort((a, b) => b.logins[0] - a.logins[0]);
-  const productRows = catalogue.products
+  const items = mergeProducts(data.listings, true);
+  const productRows = items
     .map((p) => {
       const s = data.inventory.find((x) => x.id === p.id);
       const remaining = s ? s.count - units(orders, p.id, s.at) : null;
@@ -955,8 +995,11 @@ export default function Office() {
     );
   const products = productRows.filter(
     (x) =>
+      (!categoryFilter || x.p.category === categoryFilter) &&
       matches(q, x.p.name, x.p.productNumber, x.p.category) &&
-      (!filter || x.low),
+      (filter === 'Removed'
+        ? x.p.archived
+        : !x.p.archived && (!filter || x.low)),
   );
   const stats = [
     ['New enquiries', pending.length, Inbox, 'Enquiries'],
@@ -1030,422 +1073,432 @@ export default function Office() {
       ]),
     ]);
   }
-  const drawer = detail || person || manual || selection;
+  const adding = product === 'new-listing';
+  const drawer = detail || person || manual || selection || adding;
   return (
-    <div className="ib-office ib-work">
-      <aside className={menu ? 'open' : ''}>
-        <div className="ib-row">
-          {logo}
-          <button
-            className="ib-mobile-only"
-            onClick={() => setMenu(false)}
-            aria-label="Close menu"
-          >
-            <X />
-          </button>
-        </div>
-        <div className="ib-caption">Store management</div>
-        {sections.map((s, i) => {
-          const Icon = icons[i];
-          return (
+    <Items.Provider value={items}>
+      <div className="ib-office ib-work">
+        <aside className={menu ? 'open' : ''}>
+          <div className="ib-row">
+            {logo}
             <button
-              key={s}
-              className={'ib-nav ' + (s === section ? 'chosen' : '')}
-              onClick={() => go(s)}
+              className="ib-mobile-only"
+              onClick={() => setMenu(false)}
+              aria-label="Close menu"
             >
-              <Icon />
-              {s}
-              {s === 'Orders' && awaiting.length > 0 && (
-                <b>{awaiting.length}</b>
-              )}
-              {s === 'Enquiries' && pending.length > 0 && (
-                <b>{pending.length}</b>
-              )}
+              <X />
             </button>
-          );
-        })}
-        <div className="ib-owner">
-          <small>Signed in as owner</small>
-          {user.email}
-          <button className="ib-nav" onClick={leave}>
-            <LogOut />
-            Sign out
-          </button>
-        </div>
-      </aside>
-      <div className="ib-body">
-        <div className="ib-row ib-topbar">
-          <button
-            className="ib-mobile-only"
-            aria-label="Menu"
-            onClick={() => setMenu(true)}
-          >
-            <Menu />
-          </button>
-          <h1>{section}</h1>
-          <button
-            className="ib-refresh"
-            aria-label="Refresh dashboard"
-            disabled={busy}
-            onClick={() => load(user)}
-          >
-            <RefreshCw size={16} />
-            <small>{busy ? 'Updating…' : when(updated) + ' IST'}</small>
-          </button>
-          <a className="ib-store" href="/" target="_blank" rel="noopener">
-            View store <ArrowUpRight size={16} />
-          </a>
-          <button className="ib-btn primary" onClick={() => create(true)}>
-            <Plus /> New enquiry
-          </button>
-        </div>
-        {!drawer && warning}
-        {incoming && (
-          <button role="status" className="ib-btn" onClick={() => load(user)}>
-            New request received · Refresh dashboard <RefreshCw />
-          </button>
-        )}
-        {section === 'Overview' ? (
-          <>
-            <div className="ib-stats">
-              {stats.map(([label, value, Icon, target]) => (
-                <button key={label} onClick={() => go(target)}>
-                  <span>
-                    <Icon />
-                    {label}
-                  </span>
-                  <strong className="ib-value">{value}</strong>
-                </button>
-              ))}
-            </div>
-            <div className="ib-grid">
-              <Trend rows={orders} />
-              <section className="ib-block">
-                <h2>At a glance</h2>
-                {(
-                  [
-                    [
-                      'Outstanding balance',
-                      rupees(sum(orders, 'total') - sum(orders, 'paid')),
-                      'Orders',
-                      'Balance due',
-                    ],
-                    [
-                      'In production',
-                      orders.filter((r) => r.stage === 'Printing').length,
-                      'Orders',
-                      'Printing',
-                    ],
-                    [
-                      'Low stock',
-                      productRows.filter((p) => p.low).length,
-                      'Products',
-                      'Low stock',
-                    ],
-                    [
-                      'Signed in today',
-                      people.filter((p) => istDay(p.logins[0]) === today)
-                        .length,
-                      'Customers',
-                      'Signed in today',
-                    ],
-                  ] as const
-                ).map(([label, v, s, f]) => (
-                  <button
-                    key={label}
-                    className="ib-jump"
-                    onClick={() => {
-                      go(s);
-                      select(f);
-                    }}
-                  >
-                    {label}
-                    <b>{v}</b>
-                    <ChevronRight />
+          </div>
+          <div className="ib-caption">Store management</div>
+          {sections.map((s, i) => {
+            const Icon = icons[i];
+            return (
+              <button
+                key={s}
+                className={'ib-nav ' + (s === section ? 'chosen' : '')}
+                onClick={() => go(s)}
+              >
+                <Icon />
+                {s}
+                {s === 'Orders' && awaiting.length > 0 && (
+                  <b>{awaiting.length}</b>
+                )}
+                {s === 'Enquiries' && pending.length > 0 && (
+                  <b>{pending.length}</b>
+                )}
+              </button>
+            );
+          })}
+          <div className="ib-owner">
+            <small>Signed in as owner</small>
+            {user.email}
+            <button className="ib-nav" onClick={leave}>
+              <LogOut />
+              Sign out
+            </button>
+          </div>
+        </aside>
+        <div className="ib-body">
+          <div className="ib-row ib-topbar">
+            <button
+              className="ib-mobile-only"
+              aria-label="Menu"
+              onClick={() => setMenu(true)}
+            >
+              <Menu />
+            </button>
+            <h1>{section}</h1>
+            <button
+              className="ib-refresh"
+              aria-label="Refresh dashboard"
+              disabled={busy}
+              onClick={() => load(user)}
+            >
+              <RefreshCw size={16} />
+              <small>{busy ? 'Updating…' : when(updated) + ' IST'}</small>
+            </button>
+            <a className="ib-store" href="/" target="_blank" rel="noopener">
+              View store <ArrowUpRight size={16} />
+            </a>
+            {section === 'Products' ? (
+              <button
+                className="ib-btn primary"
+                onClick={() => stock('new-listing')}
+              >
+                <Plus />
+                Add product
+              </button>
+            ) : (
+              <button className="ib-btn primary" onClick={() => create(true)}>
+                <Plus />
+                New enquiry
+              </button>
+            )}
+          </div>
+          {!drawer && warning}
+          {incoming && (
+            <button role="status" className="ib-btn" onClick={() => load(user)}>
+              New request received · Refresh dashboard <RefreshCw />
+            </button>
+          )}
+          {section === 'Overview' ? (
+            <>
+              <div className="ib-stats">
+                {stats.map(([label, value, Icon, target]) => (
+                  <button key={label} onClick={() => go(target)}>
+                    <span>
+                      <Icon />
+                      {label}
+                    </span>
+                    <strong className="ib-value">{value}</strong>
                   </button>
                 ))}
-              </section>
-            </div>
-            {awaiting.length > 0 && (
+              </div>
+              <div className="ib-grid">
+                <Trend rows={orders} />
+                <section className="ib-block">
+                  <h2>At a glance</h2>
+                  {(
+                    [
+                      [
+                        'Outstanding balance',
+                        rupees(sum(orders, 'total') - sum(orders, 'paid')),
+                        'Orders',
+                        'Balance due',
+                      ],
+                      [
+                        'In production',
+                        orders.filter((r) => r.stage === 'Printing').length,
+                        'Orders',
+                        'Printing',
+                      ],
+                      [
+                        'Low stock',
+                        productRows.filter((p) => p.low).length,
+                        'Products',
+                        'Low stock',
+                      ],
+                      [
+                        'Signed in today',
+                        people.filter((p) => istDay(p.logins[0]) === today)
+                          .length,
+                        'Customers',
+                        'Signed in today',
+                      ],
+                    ] as const
+                  ).map(([label, v, s, f]) => (
+                    <button
+                      key={label}
+                      className="ib-jump"
+                      onClick={() => {
+                        go(s);
+                        select(f);
+                      }}
+                    >
+                      {label}
+                      <b>{v}</b>
+                      <ChevronRight />
+                    </button>
+                  ))}
+                </section>
+              </div>
+              {awaiting.length > 0 && (
+                <section className="ib-block">
+                  <div className="ib-row">
+                    <h2>Orders awaiting confirmation ({awaiting.length})</h2>
+                    <button
+                      onClick={() => {
+                        go('Orders');
+                        select('Pending');
+                      }}
+                    >
+                      View pending →
+                    </button>
+                  </div>
+                  <RecordList rows={awaiting.slice(0, 5)} open={view} />
+                </section>
+              )}
               <section className="ib-block">
                 <div className="ib-row">
-                  <h2>Orders awaiting confirmation ({awaiting.length})</h2>
-                  <button
-                    onClick={() => {
-                      go('Orders');
-                      select('Pending');
-                    }}
-                  >
-                    View pending →
-                  </button>
+                  <h2>Latest enquiries</h2>
+                  <button onClick={() => go('Enquiries')}>View all →</button>
                 </div>
-                <RecordList rows={awaiting.slice(0, 5)} open={view} />
+                <RecordList rows={pending.slice(0, 5)} open={view} />
               </section>
-            )}
-            <section className="ib-block">
-              <div className="ib-row">
-                <h2>Latest enquiries</h2>
-                <button onClick={() => go('Enquiries')}>View all →</button>
-              </div>
-              <RecordList rows={pending.slice(0, 5)} open={view} />
-            </section>
-            <section className="ib-block">
-              <div className="ib-row">
-                <h2>Top products by pieces ordered</h2>
-                <button onClick={() => go('Products')}>Products →</button>
-              </div>
-              {productRows
-                .filter((x) => x.sold)
-                .slice(0, 5)
-                .map((x) => (
-                  <button
-                    key={x.p.id}
-                    className="ib-jump"
-                    onClick={() => stock(x.p.id)}
-                  >
-                    {x.p.name}
-                    <b>{x.sold}</b>
-                    <ChevronRight />
-                  </button>
-                ))}
-              {!productRows[0]?.sold && (
-                <div className="ib-blank">
-                  Confirmed orders will appear here.
+              <section className="ib-block">
+                <div className="ib-row">
+                  <h2>Top products by pieces ordered</h2>
+                  <button onClick={() => go('Products')}>Products →</button>
                 </div>
+                {productRows
+                  .filter((x) => x.sold)
+                  .slice(0, 5)
+                  .map((x) => (
+                    <button
+                      key={x.p.id}
+                      className="ib-jump"
+                      onClick={() => stock(x.p.id)}
+                    >
+                      {x.p.name}
+                      <b>{x.sold}</b>
+                      <ChevronRight />
+                    </button>
+                  ))}
+                {!productRows[0]?.sold && (
+                  <div className="ib-blank">
+                    Confirmed orders will appear here.
+                  </div>
+                )}
+              </section>
+            </>
+          ) : (
+            <section className="ib-block">
+              <div className="ib-actions ib-tools">
+                <label>
+                  <Search />
+                  <input
+                    type="search"
+                    placeholder={'Search ' + section.toLowerCase()}
+                    aria-label="Search"
+                    value={q}
+                    onChange={(e) => query(e.target.value)}
+                  />
+                </label>
+                {section === 'Products' && (
+                  <select
+                    aria-label="Product category"
+                    value={categoryFilter}
+                    onChange={(e) => setCategoryFilter(e.target.value)}
+                  >
+                    <option value="">All categories</option>
+                    {catalogue.categories.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                {
+                  <select
+                    aria-label="Filter"
+                    value={filter}
+                    onChange={(e) => select(e.target.value)}
+                  >
+                    <option value="">All {section.toLowerCase()}</option>
+                    {(section === 'Customers'
+                      ? ['Signed in today']
+                      : section === 'Products'
+                        ? ['Low stock', 'Removed']
+                        : section === 'Orders'
+                          ? [
+                              'Pending',
+                              ...stages.slice(1),
+                              'Balance due',
+                              'Deleted',
+                            ]
+                          : ['Enquiry', 'Cancelled', 'Deleted']
+                    ).map((x) => (
+                      <option key={x}>{x}</option>
+                    ))}
+                  </select>
+                }
+                <button className="ib-btn" onClick={download}>
+                  <Download /> Export CSV
+                </button>
+              </div>
+              {(section === 'Enquiries' || section === 'Orders') && (
+                <RecordList rows={results} open={view} />
+              )}
+              {section === 'Customers' && (
+                <>
+                  <p>
+                    Verified store sign-ins since tracking began. Guests appear
+                    under their enquiries.
+                  </p>
+                  {!customers.length && (
+                    <div className="ib-blank">No matching customers</div>
+                  )}
+                  {customers.map(({ p, buyer, bought }) => (
+                    <button
+                      className="ib-jump"
+                      key={p.uid}
+                      onClick={() => inspect(p)}
+                    >
+                      <span>
+                        {buyer?.name || p.email}
+                        {buyer && <small>{p.email}</small>}
+                        <small>Last sign-in · {when(p.logins[0])}</small>
+                      </span>
+                      <b>
+                        {bought.length} orders
+                        <small>{rupees(sum(bought, 'paid'))} received</small>
+                      </b>
+                      <ChevronRight />
+                    </button>
+                  ))}
+                </>
+              )}
+              {section === 'Products' && (
+                <>
+                  {!products.length && (
+                    <div className="ib-blank">No matching products</div>
+                  )}
+                  {products.map(({ p, sold, remaining, low }) => (
+                    <button
+                      key={p.id}
+                      className="ib-jump"
+                      onClick={() => stock(p.id)}
+                    >
+                      <img
+                        loading="lazy"
+                        alt=""
+                        src={'/' + p.photo.thumbnail}
+                      />
+                      <span>
+                        {p.name}
+                        <small>
+                          {p.productNumber} ·{' '}
+                          {p.initialPrice
+                            ? rupees(Math.round(p.initialPrice * 100))
+                            : 'Request price'}
+                        </small>
+                      </span>
+                      <b>
+                        {p.archived ? 'Removed' : sold + ' ordered'}
+                        <small className={low ? 'low' : ''}>
+                          {remaining === null
+                            ? 'Stock unset'
+                            : remaining + ' remaining'}
+                        </small>
+                      </b>
+                      <ChevronRight />
+                    </button>
+                  ))}
+                </>
               )}
             </section>
-          </>
-        ) : (
-          <section className="ib-block">
-            <div className="ib-actions ib-tools">
-              <label>
-                <Search />
-                <input
-                  type="search"
-                  placeholder={'Search ' + section.toLowerCase()}
-                  aria-label="Search"
-                  value={q}
-                  onChange={(e) => query(e.target.value)}
+          )}
+        </div>
+        {drawer && (
+          <Sheet
+            title={
+              manual
+                ? 'New enquiry'
+                : detail
+                  ? inOrders(detail)
+                    ? 'Order details'
+                    : 'Enquiry details'
+                  : person
+                    ? 'Customer details'
+                    : adding
+                      ? 'Add product'
+                      : 'Product details'
+            }
+            close={() => {
+              if (!busy) close();
+            }}
+          >
+            {warning}
+            {adding && <ListingForm save={save} items={items} busy={busy} />}
+            {manual && <Manual save={save} busy={busy} />}
+            {detail && (
+              <>
+                <small>
+                  {detail.ref} ·{' '}
+                  {detail.uid
+                    ? people.find((p) => p.uid === detail.uid)?.email ||
+                      'Signed in'
+                    : detail.source === 'Manual'
+                      ? 'Manual entry'
+                      : 'Guest'}
+                </small>
+                <Detail
+                  key={detail.ref + detail.version}
+                  r={detail}
+                  save={save}
+                  busy={busy}
                 />
-              </label>
-              {
-                <select
-                  aria-label="Filter"
-                  value={filter}
-                  onChange={(e) => select(e.target.value)}
-                >
-                  <option value="">All {section.toLowerCase()}</option>
-                  {(section === 'Customers'
-                    ? ['Signed in today']
-                    : section === 'Products'
-                      ? ['Low stock']
-                      : section === 'Orders'
-                        ? [
-                            'Pending',
-                            ...stages.slice(1),
-                            'Balance due',
-                            'Deleted',
-                          ]
-                        : ['Enquiry', 'Cancelled', 'Deleted']
-                  ).map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
-              }
-              <button className="ib-btn" onClick={download}>
-                <Download /> Export CSV
-              </button>
-            </div>
-            {(section === 'Enquiries' || section === 'Orders') && (
-              <RecordList rows={results} open={view} />
+              </>
             )}
-            {section === 'Customers' && (
+            {person && (
               <>
-                <p>
-                  Verified store sign-ins since tracking began. Guests appear
-                  under their enquiries.
-                </p>
-                {!customers.length && (
-                  <div className="ib-blank">No matching customers</div>
-                )}
-                {customers.map(({ p, buyer, bought }) => (
-                  <button
-                    className="ib-jump"
-                    key={p.uid}
-                    onClick={() => inspect(p)}
-                  >
-                    <span>
-                      {buyer?.name || p.email}
-                      {buyer && <small>{p.email}</small>}
-                      <small>Last sign-in · {when(p.logins[0])}</small>
-                    </span>
-                    <b>
-                      {bought.length} orders
-                      <small>{rupees(sum(bought, 'paid'))} received</small>
-                    </b>
-                    <ChevronRight />
-                  </button>
+                <h3>{person.email}</h3>
+                <p>Registered {when(person.registered)}</p>
+                <h3>Requests & orders</h3>
+                <RecordList
+                  rows={rows.filter((r) => r.uid === person.uid)}
+                  open={(r) => {
+                    inspect(null);
+                    view(r);
+                  }}
+                />
+                <h3>Recent sign-ins · IST</h3>
+                {person.logins.map((t) => (
+                  <div key={t} className="ib-actions">
+                    <Clock3 />
+                    {when(t)}
+                  </div>
                 ))}
               </>
             )}
-            {section === 'Products' && (
+            {selection && (
               <>
+                <ProductThumb id={selection.p.id} />
+                <h3>
+                  {selection.p.productNumber} · {selection.p.name}
+                </h3>
                 <p>
-                  Inventory is internal. Count individual pieces, including
-                  cards and envelopes. Click a product to review orders or
-                  update stock.
+                  {selection.sold} ordered · {selection.remaining ?? '—'}{' '}
+                  remaining
                 </p>
-                {!products.length && (
-                  <div className="ib-blank">No matching products</div>
-                )}
-                {products.map(({ p, sold, remaining, low }) => (
-                  <button
-                    key={p.id}
-                    className="ib-jump"
-                    onClick={() => stock(p.id)}
-                  >
-                    <img loading="lazy" alt="" src={'/' + p.photo.thumbnail} />
-                    <span>
-                      {p.name}
-                      <small>
-                        {p.productNumber} ·{' '}
-                        {p.initialPrice
-                          ? rupees(Math.round(p.initialPrice * 100))
-                          : 'Request price'}
-                      </small>
-                    </span>
-                    <b>
-                      {sold} ordered
-                      <small className={low ? 'low' : ''}>
-                        {remaining === null
-                          ? 'Stock unset'
-                          : remaining + ' remaining'}
-                      </small>
-                    </b>
-                    <ChevronRight />
-                  </button>
-                ))}
+                <ListingForm
+                  product={selection.p}
+                  save={save}
+                  busy={busy}
+                  items={items}
+                />
+                <Inventory
+                  save={save}
+                  busy={busy}
+                  id={product}
+                  record={selection.s}
+                  remaining={selection.remaining}
+                />
+                <h3>Requests & orders</h3>
+                <RecordList
+                  rows={rows.filter((r) =>
+                    r.items.some((x) => x.id === product),
+                  )}
+                  open={(r) => {
+                    stock('');
+                    view(r);
+                  }}
+                />
               </>
             )}
-          </section>
+          </Sheet>
         )}
       </div>
-      {drawer && (
-        <Sheet
-          title={
-            manual
-              ? 'New enquiry'
-              : detail
-                ? inOrders(detail)
-                  ? 'Order details'
-                  : 'Enquiry details'
-                : person
-                  ? 'Customer details'
-                  : 'Product details'
-          }
-          close={() => {
-            if (!busy) close();
-          }}
-        >
-          {warning}
-          {manual && <Manual save={save} busy={busy} />}
-          {detail && (
-            <>
-              <small>
-                {detail.ref} ·{' '}
-                {detail.uid
-                  ? people.find((p) => p.uid === detail.uid)?.email ||
-                    'Signed in'
-                  : detail.source === 'Manual'
-                    ? 'Manual entry'
-                    : 'Guest'}
-              </small>
-              <Detail key={detail.ref} r={detail} save={save} busy={busy} />
-            </>
-          )}
-          {person && (
-            <>
-              <h3>{person.email}</h3>
-              <p>Registered {when(person.registered)}</p>
-              <h3>Requests & orders</h3>
-              <RecordList
-                rows={rows.filter((r) => r.uid === person.uid)}
-                open={(r) => {
-                  inspect(null);
-                  view(r);
-                }}
-              />
-              <h3>Recent sign-ins · IST</h3>
-              {person.logins.map((t) => (
-                <div key={t} className="ib-actions">
-                  <Clock3 />
-                  {when(t)}
-                </div>
-              ))}
-            </>
-          )}
-          {selection && (
-            <>
-              <h3>
-                {selection.p.productNumber} · {selection.p.name}
-              </h3>
-              <p>
-                {selection.sold} ordered · {selection.remaining ?? '—'}{' '}
-                remaining
-              </p>
-              <form
-                className="ib-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const d = new FormData(e.currentTarget);
-                  void save('stock', {
-                    id: product,
-                    version: selection.s?.version || 0,
-                    count: Number(d.get('count')),
-                    threshold: Number(d.get('threshold')),
-                  });
-                }}
-              >
-                <label>
-                  Available pieces now
-                  <input
-                    name="count"
-                    type="number"
-                    required
-                    min={0}
-                    defaultValue={Math.max(0, selection.remaining || 0)}
-                  />
-                </label>
-                <label>
-                  Low stock alert at
-                  <input
-                    name="threshold"
-                    type="number"
-                    required
-                    min={0}
-                    defaultValue={selection.s?.threshold ?? 5}
-                  />
-                </label>
-                <p>
-                  New confirmations will reduce this count. Storefront
-                  availability is managed separately.
-                </p>
-                <button className="ib-btn primary" disabled={busy}>
-                  Update stock
-                </button>
-              </form>
-              <h3>Requests & orders</h3>
-              <RecordList
-                rows={rows.filter((r) => r.items.some((x) => x.id === product))}
-                open={(r) => {
-                  stock('');
-                  view(r);
-                }}
-              />
-            </>
-          )}
-        </Sheet>
-      )}
-    </div>
+    </Items.Provider>
   );
 }

@@ -1,3 +1,7 @@
+import {listings} from '@/lib/listing-store';
+import {mergeProducts, storeData} from '@/lib/listings';
+import {renderGrid} from '@/generated/render-grid';
+import {buildCollections} from '@/lib/catalogue';
 import { Storefront } from '@/components/storefront';
 import grids from '@/generated/collections.json';
 import { collections, productUrl, shop } from '@/lib/catalogue';
@@ -11,19 +15,20 @@ export const generateStaticParams = () => collections.map(({slug}) => ({slug}));
 
 async function lookup({params}: Props) {
   const { slug } = await params;
-  return collections.find(c => c.slug === slug) ?? notFound();
+  return buildCollections(mergeProducts(await listings())).find(c => c.slug === slug) ?? notFound();
 }
 
 export async function generateMetadata(props: Props) {
   const c = await lookup(props);
   const [title, description] = guides[c.slug as keyof typeof guides];
   const first = c.items[0];
-  return pageMetadata(title + ' | Inkbyte', description, shop(c.slug), imageFor(first), first.name);
+  return pageMetadata(title + ' | Inkbyte', description, shop(c.slug), first?imageFor(first):"/assets/campaigns/printing.webp", first?.name||title);
 }
 
 export default async function CollectionPage(props: Props) {
   const c = await lookup(props);
-  const grid = (grids as Record<string, string>)[c.route];
+  const entries = await listings();
+  const grid = entries.length ? renderGrid(storeData(entries), c.route) : (grids as Record<string, string>)[c.route];
   if (!grid) throw Error('Missing collection grid for ' + c.slug);
   const trail: [string, string][] = [];
   if (c.route.includes('&category=')) trail.push(['All products', shop()]);
@@ -39,6 +44,6 @@ export default async function CollectionPage(props: Props) {
       }
     }} />
     <Breadcrumbs trail={trail} />
-    <Storefront initialPath={c.route} initialGrid={grid} />
+    <Storefront entries={entries} initialPath={c.route} initialGrid={grid} />
   </>;
 }

@@ -1,3 +1,6 @@
+import {renderGrid} from '@/generated/render-grid';
+import {storeData} from '@/lib/listings';
+import {listings} from '@/lib/listing-store';
 import { notFound } from 'next/navigation';
 import { Storefront } from '@/components/storefront';
 import pages from '@/lib/pages.json';
@@ -22,12 +25,13 @@ export async function generateMetadata(props: Props) {
 
 export default async function InfoPage(props: Props) {
   const page = await lookup(props);
+  const entries = await listings();
   return <>
     <JsonLd data={{
       '@type': page.type, name: page.name, url: absolute(page.path),
       description: page.description, isPartOf: { '@id': siteId }, about: { '@id': companyId }
     }} />
     <Breadcrumbs trail={[[page.name, page.path]]} />
-    <Storefront initialPath={page.path} initialGrid={page.markup} />
+    <Storefront entries={entries} initialPath={page.path} initialGrid={entries.length ? renderGrid(storeData(entries),page.path) : page.markup} />
   </>;
 }

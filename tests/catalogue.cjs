@@ -94,3 +94,28 @@ assert.equal(vm.runInContext('cartPrices().total',ctx),252.52);
 assert(vm.runInContext('checkoutItems()',ctx).includes('₹148.80'));
 assert(!vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
 console.log('PASS: B-07, stored comparison prices, variant isolation and mixed cart totals.');
+
+// A second tab may change the bag while the server is accepting an order.
+const result=vm.runInContext(`
+(()=>{
+ const line={id:'cobalt-and-chrome-pen',key:'blue',qty:2,bagLine:'original'};
+ const order={items:[line],cartSnapshot:selectionKey([line])};
+ const other={...line,key:'new',qty:1,bagLine:'added'};
+ const latest=[{...line,qty:5},other];
+ localStorage.getItem=()=>JSON.stringify(latest);
+ localStorage.setItem=()=>{};
+ document.querySelectorAll=()=>[];
+ route=()=>({path:'/request'});
+ finishBag(order);
+ const kept=cart.map(x=>x.qty);
+ cartStored=false;
+ cart=[{...line,bagLine:'replaced'}];
+ finishBag(order);
+ const replaced=cart.length;
+ cartStored=false;
+ cart=[line];
+ finishBag(order);
+ return [kept,replaced,cart.length]
+})()`,ctx);
+assert.deepEqual(result,[[3,1],1,0]);
+console.log('PASS: checkout preserves concurrent additions and replacement lines and clears session-only bags.');

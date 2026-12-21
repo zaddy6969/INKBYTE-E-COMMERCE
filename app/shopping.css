@@ -208,3 +208,5 @@
  .ib-review-line {gap:10px}
  .ib-review-line .product-photo {width:48px;height:48px}
 }
+.ib-empty-cart {float:right;margin-top:20px;color:#963626}
+.ib-review a.link {display:inline-flex;align-items:center;min-height:44px;margin:8px 18px 0 0}

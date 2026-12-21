@@ -1,0 +1,223 @@
+import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { cache } from 'react';
+import { unstable_cache, revalidateTag, revalidatePath } from 'next/cache';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { catalogue } from './catalogue';
+import { mergeProducts, nextCode, simpleRate, type Listing } from './listings';
+import { check, Invalid, str, num, type Input } from './office/records';
+
+const sandbox = process.env.INKBYTE_EMULATOR === '1' && !process.env.VERCEL;
+const prefix = process.env.VERCEL_ENV === 'production' ? 'shop/' : 'test/';
+const dir = tmpdir() + '/inkbyte-listings-' + process.pid + '/';
+async function read(key: string) {
+  if (sandbox) {
+    try {
+      return { body: new Uint8Array(await readFile(dir + key)), etag: '' };
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code === 'ENOENT') return null;
+      throw e;
+    }
+  }
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.VERCEL) return null;
+  const found = await get(prefix + key, { access: 'private', useCache: false });
+  if (!found || found.statusCode !== 200) return null;
+  return {
+    body: new Uint8Array(await new Response(found.stream).arrayBuffer()),
+    etag: found.blob.etag,
+  };
+}
+async function write(key: string, body: Buffer, etag?: string) {
+  if (sandbox) {
+    await mkdir(dir, { recursive: true });
+    await writeFile(dir + key, body);
+    return;
+  }
+  try {
+    await put(prefix + key, body, {
+      access: 'private',
+      addRandomSuffix: false,
+      contentType: key.endsWith('webp') ? 'image/webp' : 'application/json',
+      allowOverwrite: !!etag,
+      ifMatch: etag || undefined,
+    });
+  } catch (e) {
+    if (e instanceof BlobPreconditionFailedError)
+      throw new Invalid('Catalogue changed. Refresh before saving.', 409);
+    throw e;
+  }
+}
+export async function snapshot() {
+  const result = await read('listings.json');
+  const entries: Listing[] = result
+    ? JSON.parse(new TextDecoder().decode(result.body))
+    : [];
+  return { entries, etag: result?.etag };
+}
+const cached = unstable_cache(
+  async () => (await snapshot()).entries,
+  ['shop-listings-v1'],
+  { tags: ['shop-listings'], revalidate: 300 },
+);
+export const listings = cache(async function listings() {
+  const entries = sandbox ? (await snapshot()).entries : await cached();
+  // A removed listing only needs an ID to hide its bundled version.
+  return entries.map((p) =>
+    p.archived ? ({ id: p.id, archived: true } as Listing) : p,
+  );
+});
+export async function photo(key: string) {
+  if (!/^[a-f0-9]{32}(-small)?\.webp$/.test(key)) return null;
+  return (await read(key))?.body;
+}
+async function upload(image: string) {
+  check(
+    /^data:image\/(?:webp|jpeg|png);base64,/.test(image),
+    'Upload a JPG, PNG or WebP photo.',
+  );
+  const raw = Buffer.from(image.split(',')[1], 'base64');
+  const sharp = (await import('sharp')).default;
+  const source = sharp(raw, { limitInputPixels: 36000000 }).rotate();
+  const meta = await source.metadata().catch(() => null);
+  check(
+    meta && ['jpeg', 'png', 'webp'].includes(meta.format),
+    'Invalid product image.',
+  );
+  const id = crypto.randomUUID().replaceAll('-', '');
+  for (const size of [1200, 360]) {
+    const out = await source
+      .clone()
+      .resize(size, size, { fit: 'contain', background: '#f1e7da' })
+      .webp({ quality: 88 })
+      .toBuffer();
+    await write(id + (size === 360 ? '-small' : '') + '.webp', out);
+  }
+  const url = 'api/photo/' + id;
+  const photo = {
+    sheet: id,
+    index: 0,
+    label: 'Overview',
+    small: url + '-small.webp',
+    thumbnail: url + '-small.webp',
+    thumbnailWidth: 360,
+    thumbnailHeight: 360,
+  };
+  return { photo, gallery: [photo], customImage: url + '.webp' };
+}
+export async function saveListing(
+  d: Input,
+  state: Awaited<ReturnType<typeof snapshot>>,
+) {
+  const { entries, etag } = state;
+  const all = mergeProducts(entries, true);
+  const id = str(d.id);
+  const existing = all.find((p) => p.id === id);
+  check(!id || existing);
+  if ((existing?.revision || 0) !== d.revision)
+    throw new Invalid('This listing changed. Refresh and try again.', 409);
+  let item: Listing;
+  if (d.mode === 'archive' || d.mode === 'restore') {
+    check(existing);
+    item = { ...existing, archived: d.mode === 'archive' };
+  } else {
+    check(d.mode === 'save');
+    const name = str(d.name, 110),
+      description = str(d.description, 900),
+      category = existing?.category || str(d.category);
+    const base = catalogue.products.find((p) => p.category === category);
+    check(
+      base && name && description && !/[<>]/.test(name + description),
+      'Check the product name, category and description.',
+    );
+    const productNumber = existing?.productNumber || nextCode(category, all);
+    const key = 'sku-' + productNumber.toLowerCase();
+    check(
+      existing ||
+        !all.some(
+          (p) =>
+            p.id === key || p.slug === key || p.productNumber === productNumber,
+        ),
+      'Refresh and try again.',
+    );
+    item = existing
+      ? { ...existing, name, description }
+      : {
+          id: key,
+          slug: key,
+          name,
+          description,
+          category,
+          productNumber,
+          unit: category === 'envelopes' ? 'pack of 100' : 'item',
+          division: base.division,
+          art: base.art,
+          keywords: [],
+          colour: '#255079',
+          gstExtra: true,
+          isNew: true,
+          photo: base.photo,
+          gallery: [],
+          ...(category === 'flyers'
+            ? { quantityOptions: { min: 100, max: 1000, step: 100 } }
+            : {}),
+          ...(category === 'envelopes' ? { packSize: 100 } : {}),
+        };
+    if (category === 'flyers' && d.min !== undefined) {
+      const min = num(d.min, 10000),
+        max = num(d.max, 10000),
+        step = num(d.step, 10000);
+      check(
+        min > 0 &&
+          max >= min &&
+          step > 0 &&
+          (max - min) % step === 0 &&
+          (max - min) / step < 200,
+        'Choose a positive step that reaches the maximum in 200 options or fewer.',
+      );
+      item.quantityOptions = { min, max, step };
+    }
+    if (simpleRate(item)) {
+      const rate = d.price === null ? 0 : num(d.price, 100000000);
+      if (rate && ['flyers', 'envelopes'].includes(category))
+        check(
+          rate > 40 * (item.packSize || 1),
+          'Price must cover the volume discount.',
+        );
+      const price = rate / 100;
+      const minimum = item.quantityOptions?.min || 1;
+      const discount =
+        category === 'flyers'
+          ? 10 * Math.max(0, Math.min(4, Math.floor(minimum / 100) - 1))
+          : 0;
+      Object.assign(item, {
+        price: price || null,
+        regularPrice: Math.round(rate * 1.2) / 100 || null,
+        initialPrice: rate ? ((rate - discount) * minimum) / 100 : null,
+        productBrand: rate ? 'Inkbyte' : undefined,
+        availability: rate
+          ? { status: 'InStock', label: 'Available to order' }
+          : undefined,
+      });
+    }
+    const image = str(d.image, 3000000);
+    check(existing || image, 'Add a product photo.');
+    if (image) {
+      const uploaded = await upload(image);
+      Object.assign(item, uploaded, {
+        gallery: [uploaded.photo, ...item.gallery.slice(1)],
+      });
+    }
+  }
+  item.revision = (existing?.revision || 0) + 1;
+  const next = [item, ...entries.filter((x) => x.id !== item.id)];
+  const bytes = Buffer.from(JSON.stringify(next));
+  check(
+    bytes.length < 1800000,
+    'Catalogue storage limit reached. Contact support.',
+  );
+  await write('listings.json', bytes, etag);
+  revalidateTag('shop-listings', { expire: 0 });
+  revalidatePath('/', 'layout');
+  revalidatePath('/sitemap.xml');
+  return next;
+}

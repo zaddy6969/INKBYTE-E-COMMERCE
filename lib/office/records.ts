@@ -44,6 +44,7 @@ export function createEntry(
   uid: string,
   at: number,
   manual = false,
+  lookup = findProduct,
 ): Entry {
   const ref = reference(data.ref);
   const raw = data.contact;
@@ -112,7 +113,7 @@ export function createEntry(
   check(Array.isArray(data.items) && data.items.length <= 100);
   const items: Line[] = data.items.map((x: unknown) => {
     object(x);
-    const p = findProduct(str(x.id));
+    const p = lookup(str(x.id));
     check(
       p,
       'This selection includes an unavailable product. Please check your cart.',
@@ -146,7 +147,7 @@ export function createEntry(
     !!estimate &&
     !contact.bulkPricing &&
     !!contact.postcode &&
-    items.every((line) => (findProduct(line.id).initialPrice || 0) > 0);
+    items.every((line) => (lookup(line.id).initialPrice || 0) > 0);
   return {
     ref,
     ...(estimate ? { estimate } : {}),

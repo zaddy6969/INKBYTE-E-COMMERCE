@@ -129,6 +129,8 @@ async function code(type) {
     await visible('.success-panel');
     await click('[data-submit-request]');
     await visible('h1:has-text("Order received")');
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('inkbyte-v1-cart')).length),0);
+    assert.equal(await page.locator('.cart-counter:visible').count(),0);
     assert.equal(await page.locator('.success-panel a[href*="wa.me"]').count(),0);
     await click('.ib-user');
     await visible('.ib-account a[href^="mailto:"]');

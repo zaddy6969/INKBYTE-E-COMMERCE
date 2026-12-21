@@ -30,6 +30,14 @@ The public Firebase web config lives in `lib/customer.ts`. Keep the deployed dat
 
 Supabase/PostgreSQL, Razorpay, Cloudinary, Redis and a hosted search service are deferred until accounts are configured. The current site does not claim online payment acceptance, newsletter subscriptions or unconfirmed returns guarantees. Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
 
+## Catalogue management
+
+In Products, use Add product to publish a standard listing with a category code, photo, description and optional rate. Prices are entered in INR before GST. Leave the price blank for a quotation. Existing size and card pricing tables remain in the catalogue code. Use Remove from store to hide a listing and the Removed filter to restore it. Use the category filter to narrow the list. Flyer listings support minimum, maximum and quantity steps. Stock counts remain private and separate from visibility. Count in individual pieces.
+
+The server checks Firebase owner permissions before editing the private Vercel Blob catalogue. Keep BLOB_READ_WRITE_TOKEN server-side. Production uses the shop/ prefix. Previews use test/. The local Firebase emulator uses a separate temporary directory. Only upload product photos intended for public viewing. The public photo route serves processed WebP images by ID. Archive preserves existing images and product history.
+
+Successful submissions clear the purchased lines. Unconfirmed submissions retain the bag and the original reference for retry. Edit items on a pending order to correct products, quantities or specifications. Confirm a new amount after editing. Confirmed orders lock the item list.
+
 ## Owner dashboard
 
 Use `/admin` with the verified password account identified by the private Realtime Database string `/officeOwner`. Only a Firebase project administrator can set that key. Remove the key to revoke dashboard access. An absent value denies access. The session signs out after 15 minutes of inactivity. The database requires a fresh sign-in within eight hours.
