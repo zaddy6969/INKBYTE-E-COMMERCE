@@ -11,7 +11,6 @@ import {
 } from '@/lib/office/records';
 import type { Entry, Person, Stock, Dashboard } from '@/lib/office/model';
 
-export const preferredRegion = 'sin1';
 const local = process.env.INKBYTE_EMULATOR === '1' && !process.env.VERCEL;
 const root = local
   ? 'http://127.0.0.1:9000'
