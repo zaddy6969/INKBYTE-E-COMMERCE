@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff, Heart, UserRound, X, MailCheck } from 'lucide-react';
 import type { User } from 'firebase/auth';
+import { office } from '@/lib/office/client';
 import business from '@/lib/business.json';
 import { findProduct } from '@/lib/catalogue';
 
@@ -52,8 +53,18 @@ export default function Account() {
     dialog.current?.showModal();
     dialog.current?.querySelector('input')?.focus();
   }
+  useEffect(()=>{
+    function submitRequest(event:Event){
+      const {data,resolve,reject,uid}=(event as CustomEvent).detail;
+      if((user?.uid||null)!==uid){reject();return;}
+      office('submit',user,data).then(resolve,reject);
+    }
+    window.addEventListener('inkbyte:submit',submitRequest);
+    return ()=>window.removeEventListener('inkbyte:submit',submitRequest);
+  },[user]);
+  const [updates,setUpdates]=useState<{ref:string;stage:string}[]|null>([]);
   function enter(customer: User | null) {
-    setItems(empty); setUser(customer); setEmail(''); setOnline(false); setSyncError(false);
+    setUpdates([]);setItems(empty); setUser(customer); setEmail(''); setOnline(false); setSyncError(false);
     try {
       if (customer) sessionStorage.setItem(marker,customer.uid);
       else sessionStorage.removeItem(marker);
@@ -103,10 +114,13 @@ export default function Account() {
 
   useEffect(() => {
     if (!user) return;
-    let active = true, stop: (()=>void) | undefined;
+    let active = true, stop: (()=>void) | undefined, stopUpdates: (()=>void) | undefined;
     let saved: string[] = [];
     const publish = () => window.dispatchEvent(new CustomEvent('inkbyte:customer', {detail:{uid:user.uid,saved}}));
     publish();
+    office<{orders:{ref:string;stage:string}[]}>('login',user,{registered:Date.parse(user.metadata.creationTime||'')}).then(r=>{
+      if(active)setUpdates(r.orders);
+    }).catch(()=>{if(active)setUpdates(null);});
     window.addEventListener('inkbyte:sync',publish);
     const failed = () => {
       if (!active) return;
@@ -115,6 +129,7 @@ export default function Account() {
     };
     load().then(api => {
       if (!active) return;
+      stopUpdates=api.watchUpdates(user.uid,orders=>{if(active)setUpdates(orders)});
       stop = api.connect(user.uid,(ids,quotes) => {
         if (!active) return;
         saved = ids.filter(id => findProduct(id));
@@ -128,7 +143,7 @@ export default function Account() {
       });
     }).catch(failed);
     return () => {
-      active=false; stop?.();
+      active=false; stop?.();stopUpdates?.();
       window.removeEventListener('inkbyte:sync',publish);
     };
   }, [user,retry]);
@@ -193,6 +208,9 @@ export default function Account() {
           {(syncError || !online) && <p role="status">{syncError?'Sync failed. Check your connection or sign in again.':'Connecting… Changes may be lost if you leave before syncing.'}
             {syncError && <button className="ib-link" onClick={()=>{setSyncError(false);setRetry(v=>v+1);}}>Retry</button>}</p>}
           <a className="ib-primary" href="#/saved" onClick={()=>dialog.current?.close()}><Heart size={17}/> Saved products ({items.saved.length}) <ArrowRight size={17}/></a>
+          {updates && updates.length>0 && <><h3>Submitted requests</h3>
+            <ul>{updates.map(o=><li key={o.ref}><strong>{o.ref}</strong> {o.stage==='Enquiry'?'Received':o.stage}</li>)}</ul></>}
+          {!updates && <p role="status">Order updates are temporarily unavailable.</p>}
           <h3>Quote references</h3>
           <p>For quotes you’ve already sent, tap a reference to follow up on WhatsApp.</p>
           <ul>{items.quotes.map(id=><li key={id}>
@@ -200,7 +218,7 @@ export default function Account() {
             <button aria-label={'Remove '+id+' from account'} onClick={()=>window.dispatchEvent(new CustomEvent('inkbyte:change',{detail:{group:'quotes',id,add:false}}))}><X size={16}/></button>
           </li>)}</ul>
           {online && !items.quotes.length && <p>No references saved yet.</p>}
-          <p className="ib-note">Full quote drafts stay in this tab until you sign out. Download a PDF to keep a copy. Your cart stays on this device.</p>
+          <p className="ib-note">Unsubmitted drafts stay in this tab until you sign out. Removing a reference leaves submitted requests intact. Download a PDF to keep a copy. Your cart stays on this device.</p>
           <button className="ib-link" disabled={busy} onClick={signOut}>Sign out</button>
         </> : verify ? <div className="ib-verify">
           <p role="status" className="ib-notice">{notice} Look for a message at <strong>{email.trim()}</strong>.</p>
@@ -215,7 +233,7 @@ export default function Account() {
           </div>
           <button className="ib-guest" onClick={()=>dialog.current?.close()}>Continue as guest</button>
         </div> : <>
-          <p>{mode==='reset'?'Enter your email to request a password reset link.':mode==='resend'?'Enter your email and password to request another verification link.':'Save favourites and quote references across devices. You can also shop as a guest.'}</p>
+          <p>{mode==='reset'?'Enter your email to request a password reset link.':mode==='resend'?'Enter your email and password to request another verification link.':'Save favourites and quote references across devices. Inkbyte records verified sign-ins and submitted enquiries. You can also shop as a guest.'}</p>
           {notice && <p role="status" className="ib-notice">{notice}</p>}
           <form method="post" onSubmit={submit}>
             <label htmlFor="ib-email">Email address</label>

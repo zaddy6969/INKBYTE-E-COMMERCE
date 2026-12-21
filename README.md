@@ -26,9 +26,19 @@ Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use thes
 
 Firebase Authentication handles email and password sign-in, verification and password resets. The account button loads Firebase on demand. After verification, sign in again to start a tab session. Signed-in favourites and quote reference numbers sync to the Singapore Realtime Database. Full signed-in drafts stay in session storage until sign-out. Guests and customers use separate lists.
 
-The public Firebase web config lives in `lib/customer.ts`. Keep the deployed database rules aligned with `database.rules.json`. They limit each verified user to their own product IDs and quote references. Never put administrative credentials in the frontend. For the local account test, start the built app on 127.0.0.1:3202 and run `firebase emulators:exec --project demo-inkbyte --only auth,database "node tests/account.cjs"` with Firebase CLI and Java installed.
+The public Firebase web config lives in `lib/customer.ts`. Keep the deployed database rules aligned with `database.rules.json`. Store account data remains private to each verified user. Office data has separate permissions. Never put administrative credentials in the frontend. For the local account test, start the built app on 127.0.0.1:3202 and run `firebase emulators:exec --project demo-inkbyte --only auth,database "node tests/account.cjs"` with Firebase CLI and Java installed.
 
 Supabase/PostgreSQL, Razorpay, Cloudinary, Redis and a hosted search service are deferred until accounts are configured. The current site does not claim online payment acceptance, newsletter subscriptions or unconfirmed returns guarantees. Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
+
+## Owner dashboard
+
+Use `/admin` with the verified password account identified by the private Realtime Database string `/officeOwner`. Only a Firebase project administrator can set that key. Remove the key to revoke dashboard access. An absent value denies access. The session signs out after 15 minutes of inactivity. The database requires a fresh sign-in within eight hours.
+
+`/api/office` uses the caller's Firebase ID token and database rules. Do not log request bodies, bearer tokens or database URLs with query strings. A guest can submit a bounded enquiry with no read access. Treat enquiries as untrusted and check customer details and quantities before confirming. A local draft, PDF or direct WhatsApp message is not a submitted request. The owner can enter phone or WhatsApp enquiries manually. No historic drafts are imported. Verified storefront login timestamps are recorded by account, with the latest 60 shown. The owner can search requests, record the agreed amount inclusive of extras and tax, track received payments, print summaries, advance production and export CSV. This does not process payments or issue tax invoices. Internal stock counts deduct new confirmed orders after the last count and do not change the public catalogue.
+
+The office reads its full dataset per refresh. Monitor usage and archive old records as the dataset grows. Apply rate limits at the edge and monitor the write-only inbox for spam. No private notes or payment data are returned to shoppers. When a customer requests erasure, review the office records separately from authentication and saved references.
+
+Run `npm run build`, start `INKBYTE_EMULATOR=1 npx next start -H 127.0.0.1 -p 3202`, and use `firebase emulators:exec --project demo-inkbyte --only auth,database "INKBYTE_EMULATOR=1 node tests/office.cjs"`. The test resets demo users and office records only on loopback. Never enable emulator mode for deployed builds.
 
 ## Publishing
 

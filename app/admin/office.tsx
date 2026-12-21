@@ -1,0 +1,1249 @@
+'use client';
+import {
+  useState,
+  useEffect,
+  useRef,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
+import type { User } from 'firebase/auth';
+import {
+  LayoutDashboard,
+  Inbox,
+  ShoppingBag,
+  Users,
+  Boxes,
+  LogOut,
+  ArrowRight,
+  Plus,
+  Download,
+  Search,
+  RefreshCw,
+  ChevronRight,
+  X,
+  IndianRupee,
+  Clock3,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Printer,
+  ArrowUpRight,
+  Menu,
+  PackageOpen,
+  Minus,
+} from 'lucide-react';
+import { catalogue, findProduct } from '@/lib/catalogue';
+import {
+  active,
+  stages,
+  rupees,
+  units,
+  when,
+  istDay,
+  orderId,
+  type Entry,
+  type Dashboard,
+  type Person,
+} from '@/lib/office/model';
+import { office } from '@/lib/office/client';
+
+const sections = [
+  'Overview',
+  'Enquiries',
+  'Orders',
+  'Customers',
+  'Products',
+] as const;
+const icons = [LayoutDashboard, Inbox, ShoppingBag, Users, Boxes];
+const logo = (
+  <img className="ib-logo" src="/assets/inkbyte-logo.png" alt="Inkbyte" />
+);
+const dateLabel = (day: string) =>
+  new Date(day + 'T12:00:00Z').toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+  });
+const sum = (rows: Entry[], field: 'paid' | 'total') =>
+  rows.reduce((t, row) => t + row[field], 0);
+const matches = (q: string, ...fields: (string | undefined)[]) =>
+  fields.join(' ').toLowerCase().includes(q.trim().toLowerCase());
+const recent = (a: Entry, b: Entry) => b.created - a.created;
+const money = (v: FormDataEntryValue | null) => Math.round(Number(v) * 100);
+function exportRows(title: string, rows: (string | number)[][]) {
+  const csv = rows
+    .map((row) =>
+      row
+        .map((cell) => {
+          const s = String(cell);
+          return (
+            '"' +
+            (/^[\s\u0000-\u001f]*[=+@-]/.test(s) ? "'" : '') +
+            s.replaceAll('"', '""') +
+            '"'
+          );
+        })
+        .join(','),
+    )
+    .join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(
+    new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }),
+  );
+  a.download = 'Inkbyte-' + title + '-' + istDay(Date.now()) + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+function StageBadge({ r }: { r: Entry }) {
+  return (
+    <span className={'ib-status stage-' + r.stage}>
+      {r.stage === 'Enquiry' ? 'New' : r.stage}
+    </span>
+  );
+}
+function Sheet({
+  title,
+  close,
+  children,
+}: {
+  title: string;
+  close: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current!;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  return (
+    <dialog
+      className="ib-sheet"
+      aria-label={title}
+      ref={ref}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+    >
+      <div className="ib-row">
+        <h2>{title}</h2>
+        <button aria-label="Close panel" type="button" onClick={close}>
+          <X />
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
+}
+function RecordList({
+  rows,
+  open,
+}: {
+  rows: Entry[];
+  open: (r: Entry) => void;
+}) {
+  if (!rows.length)
+    return (
+      <div className="ib-blank">
+        <PackageOpen />
+        No matching requests
+      </div>
+    );
+  return (
+    <div className="ib-records">
+      {rows.map((r) => (
+        <button className="ib-line" key={r.ref} onClick={() => open(r)}>
+          <span>
+            <b>{r.contact.name}</b>
+            <small>{r.confirmed ? orderId(r) : r.ref}</small>
+          </span>
+          <span>
+            {r.items[0]?.name || r.contact.interest || r.source}
+            {r.items.length > 1 ? ' +' + (r.items.length - 1) : ''}
+            <small>{when(r.created)}</small>
+          </span>
+          <StageBadge r={r} />
+          <span>
+            {r.confirmed ? rupees(r.total) : 'Quote'}
+            <small>
+              {r.stage === 'Cancelled'
+                ? 'Closed'
+                : r.confirmed
+                  ? r.paid === r.total
+                    ? 'Paid'
+                    : rupees(r.total - r.paid) + ' due'
+                  : r.source}
+            </small>
+          </span>
+          <ChevronRight size={16} />
+        </button>
+      ))}
+    </div>
+  );
+}
+function Trend({ rows }: { rows: Entry[] }) {
+  const [period, setPeriod] = useState(7);
+  const days = Array.from({ length: period }, (_, i) =>
+    istDay(Date.now() - (period - 1 - i) * 86400000),
+  );
+  const values = days.map((day) =>
+    sum(
+      rows.filter((x) => istDay(x.confirmed) === day),
+      'total',
+    ),
+  );
+  const max = Math.max(1, ...values);
+  return (
+    <section className="ib-block">
+      <div className="ib-row">
+        <h2>Order value</h2>
+        <select
+          aria-label="Chart period"
+          value={period}
+          onChange={(e) => setPeriod(+e.target.value)}
+        >
+          {[7, 14, 30].map((n) => (
+            <option key={n} value={n}>
+              Last {n} days
+            </option>
+          ))}
+        </select>
+      </div>
+      <strong className="ib-value">
+        {rupees(values.reduce((a, b) => a + b, 0))}
+      </strong>
+      <div className="ib-chart">
+        {days.map((day, i) => (
+          <div
+            key={day}
+            tabIndex={0}
+            aria-label={dateLabel(day) + ' ' + rupees(values[i])}
+            data-tip={rupees(values[i])}
+          >
+            <i style={{ height: (values[i] / max) * 100 + '%' }} />
+            <small>
+              {i % Math.ceil(period / 7) === 0 ? dateLabel(day) : ''}
+            </small>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+type Save = (action: string, data: unknown) => Promise<void>;
+function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
+  const [stage, setStage] = useState(r.stage);
+  const index = stages.indexOf(r.stage),
+    c = r.contact;
+  const agreed = r.confirmed || stage === 'Confirmed';
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    void save('update', {
+      ref: r.ref,
+      version: r.version,
+      stage,
+      total: money(d.get('total')),
+      paid: money(d.get('paid')),
+      tracking: d.get('tracking'),
+      notes: d.get('notes'),
+    });
+  }
+  return (
+    <>
+      <div className="ib-paper">
+        <div className="ib-row">
+          <StageBadge r={r} />
+          <time>{when(r.created)}</time>
+        </div>
+        <h3>{c.name}</h3>
+        <a href={'tel:' + c.phone}>{c.phone}</a>{' '}
+        {c.email && <span> · {c.email}</span>}
+        <p>
+          {[c.company, c.address, c.city, c.state, c.postcode]
+            .filter(Boolean)
+            .join(', ')}
+        </p>
+        {c.requiredDate && <p>Requested by {c.requiredDate}</p>}
+        <p>
+          {[
+            c.interest,
+            c.quantity && 'Quantity ' + c.quantity,
+            c.message,
+            c.notes,
+            c.bulkPricing,
+          ]
+            .filter(Boolean)
+            .join('\n')}
+        </p>
+        <h3>Selection</h3>
+        {r.items.map((item, i) => (
+          <div className="ib-item" key={i}>
+            <b>
+              {item.code} · {item.name} × {item.qty}
+            </b>
+            {item.units !== item.qty && <span> ({item.units} pieces)</span>}
+            <p>{item.details}</p>
+          </div>
+        ))}
+        {!r.items.length && (
+          <p>Custom request · see project description above.</p>
+        )}
+        {r.confirmed > 0 && (
+          <>
+            <h3>{orderId(r)}</h3>
+            <p>
+              Agreed total {rupees(r.total)} · Received {rupees(r.paid)}
+              {active(r) && ' · Due ' + rupees(r.total - r.paid)}
+            </p>
+            <p>{r.tracking}</p>
+            <small>Inkbyte · {r.ref} · Order summary only</small>
+          </>
+        )}
+      </div>
+      <div className="ib-actions">
+        <a
+          className="ib-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          href={
+            'https://wa.me/' +
+            (c.phone.replace(/\D/g, '').length === 10 ? '91' : '') +
+            c.phone.replace(/\D/g, '') +
+            '?text=' +
+            encodeURIComponent(
+              'Hello ' + c.name + ', regarding your Inkbyte request ' + r.ref,
+            )
+          }
+        >
+          WhatsApp <ArrowUpRight />
+        </a>
+        <button className="ib-btn" onClick={() => window.print()}>
+          <Printer /> Print / PDF
+        </button>
+      </div>
+      <form className="ib-form" onSubmit={submit}>
+        <h3>Manage request</h3>
+        <label>
+          Order status
+          <select
+            value={stage}
+            onChange={(e) => setStage(e.target.value as Entry['stage'])}
+          >
+            {stages
+              .filter(
+                (s, i) =>
+                  s === r.stage ||
+                  (index < 5 && (i === index + 1 || s === 'Cancelled')),
+              )
+              .map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+          </select>
+        </label>
+        {stage === 'Confirmed' && !r.confirmed && (
+          <p>
+            Confirm only after the customer agrees. Include tax, delivery and
+            extras. The final total locks on confirmation.
+          </p>
+        )}
+        {stage === 'Cancelled' && (
+          <p>
+            Reconcile payments before cancelling. This closes the request
+            permanently.
+          </p>
+        )}
+        {!!agreed && (
+          <div className="ib-pair">
+            <label>
+              Final total (₹)
+              <input
+                name="total"
+                type="number"
+                min=".01"
+                max="10000000"
+                step=".01"
+                required
+                readOnly={!!r.confirmed}
+                defaultValue={r.total ? r.total / 100 : ''}
+              />
+            </label>
+            <label>
+              Received to date (₹)
+              <input
+                name="paid"
+                type="number"
+                min="0"
+                step=".01"
+                required
+                defaultValue={r.paid / 100}
+              />
+            </label>
+          </div>
+        )}
+        <label>
+          Courier / tracking reference
+          <input name="tracking" maxLength={200} defaultValue={r.tracking} />
+        </label>
+        <label>
+          Private notes
+          <textarea
+            name="notes"
+            rows={3}
+            defaultValue={r.notes}
+            maxLength={3000}
+          />
+        </label>
+        <button className="ib-btn primary" disabled={busy}>
+          {busy
+            ? 'Saving…'
+            : stage !== r.stage
+              ? 'Save as ' + stage
+              : 'Save changes'}
+        </button>
+      </form>
+      <h3>Activity · IST</h3>
+      {r.history
+        .slice()
+        .reverse()
+        .map((h, i) => (
+          <div className="ib-item" key={i}>
+            {h.event}
+            <small>{when(h.at)}</small>
+          </div>
+        ))}
+    </>
+  );
+}
+function Manual({ save, busy }: { save: Save; busy: boolean }) {
+  const [lines, setLines] = useState([0]);
+  const [ref] = useState(
+    () =>
+      'IB-QUOTE-' +
+      crypto.randomUUID().replaceAll('-', '').slice(0, 18).toUpperCase(),
+  );
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    const contact = Object.fromEntries(
+      ['name', 'phone', 'email', 'message', 'address'].map((k) => [
+        k,
+        d.get(k),
+      ]),
+    );
+    const items = lines
+      .map((i) => ({
+        id: d.get('id' + i),
+        qty: Number(d.get('qty' + i)),
+        details: d.get('details' + i),
+        batch: 1,
+      }))
+      .filter((x) => x.id);
+    void save('manual', { ref, contact, items });
+  }
+  return (
+    <form className="ib-form" onSubmit={submit}>
+      <p>
+        Record a phone, WhatsApp or walk-in enquiry. Confirm it after checking
+        the final price.
+      </p>
+      <label>
+        Name
+        <input name="name" maxLength={100} required />
+      </label>
+      <label>
+        Phone
+        <input name="phone" type="tel" required maxLength={20} />
+      </label>
+      <label>
+        Email
+        <input name="email" type="email" maxLength={150} />
+      </label>
+      <label>
+        Delivery address
+        <input name="address" maxLength={300} />
+      </label>
+      {lines.map((i) => (
+        <fieldset key={i}>
+          <div className="ib-row">
+            <b>Product</b>
+            {lines.length > 1 && (
+              <button
+                type="button"
+                aria-label="Remove item"
+                onClick={() => setLines(lines.filter((x) => x !== i))}
+              >
+                <Minus />
+              </button>
+            )}
+          </div>
+          <select name={'id' + i} aria-label="Product">
+            <option value="">Custom request</option>
+            {catalogue.products.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.productNumber} · {p.name}
+              </option>
+            ))}
+          </select>
+          <label>
+            Quantity (envelopes in packs, cards in pieces)
+            <input
+              type="number"
+              name={'qty' + i}
+              defaultValue={1}
+              required
+              min={1}
+              max={100000}
+            />
+          </label>
+          <label>
+            Specifications
+            <input name={'details' + i} maxLength={1000} />
+          </label>
+        </fieldset>
+      ))}
+      <button
+        type="button"
+        className="ib-btn"
+        onClick={() => setLines([...lines, lines[lines.length - 1] + 1])}
+      >
+        <Plus /> Add product
+      </button>
+      <label>
+        Project description
+        <textarea rows={3} name="message" maxLength={4000} />
+      </label>
+      <button className="ib-btn primary" disabled={busy}>
+        Save enquiry
+      </button>
+    </form>
+  );
+}
+export default function Office() {
+  const [user, setUser] = useState<User | null>(null);
+  const [data, setData] = useState<Dashboard | null>(null);
+  const [section, setSection] = useState<(typeof sections)[number]>('Overview');
+  const [menu, setMenu] = useState(false),
+    [q, query] = useState(''),
+    [filter, select] = useState('');
+  const [busy, setBusy] = useState(false),
+    [error, alert] = useState(''),
+    [show, reveal] = useState(false);
+  const [detail, view] = useState<Entry | null>(null),
+    [person, inspect] = useState<Person | null>(null);
+  const [product, stock] = useState(''),
+    [manual, create] = useState(false);
+  const [updated, refresh] = useState(0);
+  const [incoming, notify] = useState(false);
+  useEffect(() => {
+    if (!user || !updated) return;
+    let live = true,
+      stop: (() => void) | undefined;
+    import('@/lib/customer').then((api) => {
+      if (live)
+        stop = api.newRequests(
+          updated,
+          () => notify(true),
+          () => {
+            if (live) clear();
+          },
+        );
+    });
+    return () => {
+      live = false;
+      stop?.();
+    };
+  }, [user, updated]);
+  const session = useRef(0);
+  function close() {
+    view(null);
+    inspect(null);
+    stock('');
+    create(false);
+    alert('');
+  }
+  function go(s: typeof section) {
+    close();
+    setSection(s);
+    setMenu(false);
+    query('');
+    select('');
+  }
+  function clear() {
+    session.current++;
+    setData(null);
+    setUser(null);
+    setBusy(false);
+    go('Overview');
+  }
+  async function leave() {
+    clear();
+    sessionStorage.removeItem('inkbyte-account-session');
+    await (await import('@/lib/customer')).logout();
+  }
+  async function load(u: User, action = 'dashboard', payload: unknown = {}) {
+    const n = ++session.current;
+    setBusy(true);
+    alert('');
+    try {
+      const result = await office<Dashboard>(action, u, payload);
+      if (n !== session.current) return;
+      setUser(u);
+      setData(result);
+      notify(false);
+      refresh(Date.now());
+      close();
+      if (action === 'manual') go('Enquiries');
+    } catch (err) {
+      if (n !== session.current) return;
+      const message = err instanceof Error ? err.message : 'Please retry.';
+      if (!data || message.includes('sign in') || message.includes('access')) {
+        clear();
+        if (message.includes('sign in') || message.includes('access'))
+          await leave();
+      }
+      alert(message);
+    } finally {
+      if (n === session.current) setBusy(false);
+    }
+  }
+  useEffect(() => {
+    let sub: (() => void) | undefined,
+      live = true;
+    (async () => {
+      const { auth } = await import('@/lib/customer');
+      if (!live) return;
+      sub = auth.onAuthStateChanged((u) => {
+        if (!live) return;
+        if (!u) {
+          clear();
+          return;
+        }
+        if (u.emailVerified) void load(u);
+      });
+    })();
+    const back = (event: PageTransitionEvent) => {
+      if (event.persisted) location.reload();
+    };
+    window.addEventListener('pageshow', back);
+    return () => {
+      live = false;
+      sub?.();
+      session.current++;
+      window.removeEventListener('pageshow', back);
+    };
+  }, []);
+  useEffect(() => {
+    if (!user) return;
+    let t: ReturnType<typeof setTimeout>;
+    const reset = () => {
+      clearTimeout(t);
+      t = setTimeout(() => void leave(), 15 * 60000);
+    };
+    reset();
+    window.addEventListener('pointerdown', reset);
+    window.addEventListener('keydown', reset);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('pointerdown', reset);
+      window.removeEventListener('keydown', reset);
+    };
+  }, [user]);
+  async function login(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const d = new FormData(e.currentTarget);
+    setBusy(true);
+    alert('');
+    try {
+      const api = await import('@/lib/customer');
+      const u = await api.authenticate(
+        'signin',
+        String(d.get('email')).trim(),
+        String(d.get('password')),
+      );
+      if (!u) {
+        setBusy(false);
+        alert('Verify your store email first, then sign in.');
+      } else sessionStorage.setItem('inkbyte-account-session', u.uid);
+    } catch {
+      alert('Sign-in failed. Check your email and password.');
+      setBusy(false);
+    }
+  }
+  const warning = error && (
+    <p role="alert" className="ib-warning">
+      {error}
+    </p>
+  );
+  if (!user || !data)
+    return (
+      <div className="ib-office ib-gate">
+        <div className="ib-login">
+          <a href="/">{logo}</a>
+          <form className="ib-form" onSubmit={login} method="post">
+            <div className="ib-caption">
+              <LockKeyhole size={15} /> Owner access
+            </div>
+            <h1>Store dashboard</h1>
+            <p>Sign in with your verified Inkbyte owner account.</p>
+            <label>
+              Email address
+              <input
+                type="email"
+                autoComplete="username"
+                name="email"
+                placeholder="you@company.com"
+                required
+              />
+            </label>
+            <label>
+              Password
+              <span className="ib-secret">
+                <input
+                  autoComplete="current-password"
+                  name="password"
+                  placeholder="Enter your password"
+                  type={show ? 'text' : 'password'}
+                  required
+                />
+                <button
+                  aria-label={show ? 'Hide password' : 'Show password'}
+                  type="button"
+                  onClick={() => reveal(!show)}
+                >
+                  {show ? <EyeOff /> : <Eye />}
+                </button>
+              </span>
+            </label>
+            {warning}
+            <button className="ib-btn primary" disabled={busy}>
+              {busy ? 'Checking access…' : 'Sign in'} <ArrowRight />
+            </button>
+            <a href="/?account=signin">Forgot your password?</a>
+          </form>
+          <a href="/">← Back to Inkbyte</a>
+        </div>
+        <div className="ib-scene" aria-hidden="true" />
+      </div>
+    );
+  const save: Save = (action, payload) => load(user, action, payload);
+  const rows = [...data.entries].sort(recent),
+    orders = rows.filter(active);
+  const pending = rows.filter((x) => x.stage === 'Enquiry');
+  const today = istDay(updated);
+  const people = [...data.people].sort((a, b) => b.logins[0] - a.logins[0]);
+  const productRows = catalogue.products
+    .map((p) => {
+      const s = data.inventory.find((x) => x.id === p.id);
+      const remaining = s ? s.count - units(orders, p.id, s.at) : null;
+      return {
+        p,
+        s,
+        remaining,
+        sold: units(orders, p.id),
+        low: s && remaining !== null && remaining <= s.threshold,
+      };
+    })
+    .sort((a, b) => b.sold - a.sold);
+  const selection = productRows.find((x) => x.p.id === product);
+  const results = rows.filter(
+    (r) =>
+      (section === 'Orders' ? !!r.confirmed : !r.confirmed) &&
+      (!filter ||
+        (filter === 'Balance due'
+          ? active(r) && r.total > r.paid
+          : r.stage === filter)) &&
+      matches(
+        q,
+        r.ref,
+        orderId(r),
+        r.contact.name,
+        r.contact.phone,
+        r.contact.email,
+        r.tracking,
+        ...r.items.map((i) => i.name + ' ' + i.code),
+      ),
+  );
+  const customers = people
+    .map((p) => {
+      const history = rows.filter((r) => r.uid === p.uid);
+      return {
+        p,
+        history,
+        buyer: history[0]?.contact,
+        bought: history.filter(active),
+      };
+    })
+    .filter(
+      (x) =>
+        matches(q, x.p.email, x.buyer?.name, x.buyer?.phone) &&
+        (!filter || istDay(x.p.logins[0]) === today),
+    );
+  const products = productRows.filter(
+    (x) =>
+      matches(q, x.p.name, x.p.productNumber, x.p.category) &&
+      (!filter || x.low),
+  );
+  const stats = [
+    ['New enquiries', pending.length, Inbox, 'Enquiries'],
+    ['Confirmed orders', orders.length, ShoppingBag, 'Orders'],
+    ['Payments received', rupees(sum(orders, 'paid')), IndianRupee, 'Orders'],
+    ['Customers', people.length, Users, 'Customers'],
+  ] as const;
+  function download() {
+    if (section === 'Products')
+      return exportRows(section, [
+        ['Product code', 'Product', 'Units ordered', 'Remaining', 'Reorder at'],
+        ...products.map((x) => [
+          x.p.productNumber,
+          x.p.name,
+          x.sold,
+          x.remaining ?? '',
+          x.s?.threshold ?? '',
+        ]),
+      ]);
+    if (section === 'Customers')
+      return exportRows(section, [
+        [
+          'Account',
+          'Name',
+          'Phone',
+          'Registered IST',
+          'Last login IST',
+          'Orders',
+          'Paid INR',
+        ],
+        ...customers.map(({ p, buyer, bought }) => [
+          p.email,
+          buyer?.name || '',
+          buyer?.phone || '',
+          when(p.registered),
+          when(p.logins[0]),
+          bought.length,
+          sum(bought, 'paid') / 100,
+        ]),
+      ]);
+    exportRows(section, [
+      [
+        'Reference',
+        'Order',
+        'Created IST',
+        'Name',
+        'Phone',
+        'Account',
+        'Status',
+        'Items',
+        'Total INR',
+        'Received INR',
+        'Outstanding INR',
+      ],
+      ...results.map((r) => [
+        r.ref,
+        r.confirmed ? orderId(r) : '',
+        when(r.created),
+        r.contact.name,
+        r.contact.phone,
+        people.find((p) => p.uid === r.uid)?.email || '',
+        r.stage,
+        r.items.map((x) => x.code + ' ' + x.name + ' × ' + x.units).join(' | '),
+        r.total / 100,
+        r.paid / 100,
+        active(r) ? (r.total - r.paid) / 100 : 0,
+      ]),
+    ]);
+  }
+  const drawer = detail || person || manual || selection;
+  return (
+    <div className="ib-office ib-work">
+      <aside className={menu ? 'open' : ''}>
+        <div className="ib-row">
+          {logo}
+          <button
+            className="ib-mobile-only"
+            onClick={() => setMenu(false)}
+            aria-label="Close menu"
+          >
+            <X />
+          </button>
+        </div>
+        <div className="ib-caption">Store management</div>
+        {sections.map((s, i) => {
+          const Icon = icons[i];
+          return (
+            <button
+              key={s}
+              className={'ib-nav ' + (s === section ? 'chosen' : '')}
+              onClick={() => go(s)}
+            >
+              <Icon />
+              {s}
+              {s === 'Enquiries' && pending.length > 0 && (
+                <b>{pending.length}</b>
+              )}
+            </button>
+          );
+        })}
+        <div className="ib-owner">
+          <small>Signed in as owner</small>
+          {user.email}
+          <button className="ib-nav" onClick={leave}>
+            <LogOut />
+            Sign out
+          </button>
+        </div>
+      </aside>
+      <div className="ib-body">
+        <div className="ib-row ib-topbar">
+          <button
+            className="ib-mobile-only"
+            aria-label="Menu"
+            onClick={() => setMenu(true)}
+          >
+            <Menu />
+          </button>
+          <h1>{section}</h1>
+          <button
+            className="ib-refresh"
+            aria-label="Refresh dashboard"
+            disabled={busy}
+            onClick={() => load(user)}
+          >
+            <RefreshCw size={16} />
+            <small>{busy ? 'Updating…' : when(updated) + ' IST'}</small>
+          </button>
+          <a className="ib-store" href="/" target="_blank" rel="noopener">
+            View store <ArrowUpRight size={16} />
+          </a>
+          <button className="ib-btn primary" onClick={() => create(true)}>
+            <Plus /> New enquiry
+          </button>
+        </div>
+        {!drawer && warning}
+        {incoming && (
+          <button role="status" className="ib-btn" onClick={() => load(user)}>
+            New enquiry received · Refresh dashboard <RefreshCw />
+          </button>
+        )}
+        {section === 'Overview' ? (
+          <>
+            <div className="ib-stats">
+              {stats.map(([label, value, Icon, target]) => (
+                <button key={label} onClick={() => go(target)}>
+                  <span>
+                    <Icon />
+                    {label}
+                  </span>
+                  <strong className="ib-value">{value}</strong>
+                </button>
+              ))}
+            </div>
+            <div className="ib-grid">
+              <Trend rows={orders} />
+              <section className="ib-block">
+                <h2>At a glance</h2>
+                {(
+                  [
+                    [
+                      'Outstanding balance',
+                      rupees(sum(orders, 'total') - sum(orders, 'paid')),
+                      'Orders',
+                      'Balance due',
+                    ],
+                    [
+                      'In production',
+                      orders.filter((r) => r.stage === 'Printing').length,
+                      'Orders',
+                      'Printing',
+                    ],
+                    [
+                      'Low stock',
+                      productRows.filter((p) => p.low).length,
+                      'Products',
+                      'Low stock',
+                    ],
+                    [
+                      'Signed in today',
+                      people.filter((p) => istDay(p.logins[0]) === today)
+                        .length,
+                      'Customers',
+                      'Signed in today',
+                    ],
+                  ] as const
+                ).map(([label, v, s, f]) => (
+                  <button
+                    key={label}
+                    className="ib-jump"
+                    onClick={() => {
+                      go(s);
+                      select(f);
+                    }}
+                  >
+                    {label}
+                    <b>{v}</b>
+                    <ChevronRight />
+                  </button>
+                ))}
+              </section>
+            </div>
+            <section className="ib-block">
+              <div className="ib-row">
+                <h2>Latest enquiries</h2>
+                <button onClick={() => go('Enquiries')}>View all →</button>
+              </div>
+              <RecordList rows={pending.slice(0, 5)} open={view} />
+            </section>
+            <section className="ib-block">
+              <div className="ib-row">
+                <h2>Top products by pieces ordered</h2>
+                <button onClick={() => go('Products')}>Products →</button>
+              </div>
+              {productRows
+                .filter((x) => x.sold)
+                .slice(0, 5)
+                .map((x) => (
+                  <button
+                    key={x.p.id}
+                    className="ib-jump"
+                    onClick={() => stock(x.p.id)}
+                  >
+                    {x.p.name}
+                    <b>{x.sold}</b>
+                    <ChevronRight />
+                  </button>
+                ))}
+              {!productRows[0]?.sold && (
+                <div className="ib-blank">
+                  Confirmed orders will appear here.
+                </div>
+              )}
+            </section>
+          </>
+        ) : (
+          <section className="ib-block">
+            <div className="ib-actions ib-tools">
+              <label>
+                <Search />
+                <input
+                  type="search"
+                  placeholder={'Search ' + section.toLowerCase()}
+                  aria-label="Search"
+                  value={q}
+                  onChange={(e) => query(e.target.value)}
+                />
+              </label>
+              {
+                <select
+                  aria-label="Filter"
+                  value={filter}
+                  onChange={(e) => select(e.target.value)}
+                >
+                  <option value="">All {section.toLowerCase()}</option>
+                  {(section === 'Customers'
+                    ? ['Signed in today']
+                    : section === 'Products'
+                      ? ['Low stock']
+                      : section === 'Orders'
+                        ? [...stages.slice(1), 'Balance due']
+                        : ['Enquiry', 'Cancelled']
+                  ).map((x) => (
+                    <option key={x}>{x}</option>
+                  ))}
+                </select>
+              }
+              <button className="ib-btn" onClick={download}>
+                <Download /> Export CSV
+              </button>
+            </div>
+            {(section === 'Enquiries' || section === 'Orders') && (
+              <RecordList rows={results} open={view} />
+            )}
+            {section === 'Customers' && (
+              <>
+                <p>
+                  Verified store sign-ins since tracking began. Guests appear
+                  under their enquiries.
+                </p>
+                {!customers.length && (
+                  <div className="ib-blank">No matching customers</div>
+                )}
+                {customers.map(({ p, buyer, bought }) => (
+                  <button
+                    className="ib-jump"
+                    key={p.uid}
+                    onClick={() => inspect(p)}
+                  >
+                    <span>
+                      {buyer?.name || p.email}
+                      {buyer && <small>{p.email}</small>}
+                      <small>Last sign-in · {when(p.logins[0])}</small>
+                    </span>
+                    <b>
+                      {bought.length} orders
+                      <small>{rupees(sum(bought, 'paid'))} received</small>
+                    </b>
+                    <ChevronRight />
+                  </button>
+                ))}
+              </>
+            )}
+            {section === 'Products' && (
+              <>
+                <p>
+                  Inventory is internal. Count individual pieces, including
+                  cards and envelopes. Click a product to review orders or
+                  update stock.
+                </p>
+                {!products.length && (
+                  <div className="ib-blank">No matching products</div>
+                )}
+                {products.map(({ p, sold, remaining, low }) => (
+                  <button
+                    key={p.id}
+                    className="ib-jump"
+                    onClick={() => stock(p.id)}
+                  >
+                    <img loading="lazy" alt="" src={'/' + p.photo.thumbnail} />
+                    <span>
+                      {p.name}
+                      <small>
+                        {p.productNumber} ·{' '}
+                        {p.initialPrice
+                          ? rupees(Math.round(p.initialPrice * 100))
+                          : 'Request price'}
+                      </small>
+                    </span>
+                    <b>
+                      {sold} ordered
+                      <small className={low ? 'low' : ''}>
+                        {remaining === null
+                          ? 'Stock unset'
+                          : remaining + ' remaining'}
+                      </small>
+                    </b>
+                    <ChevronRight />
+                  </button>
+                ))}
+              </>
+            )}
+          </section>
+        )}
+      </div>
+      {drawer && (
+        <Sheet
+          title={
+            manual
+              ? 'New enquiry'
+              : detail
+                ? detail.confirmed
+                  ? 'Order details'
+                  : 'Enquiry details'
+                : person
+                  ? 'Customer details'
+                  : 'Product details'
+          }
+          close={() => {
+            if (!busy) close();
+          }}
+        >
+          {warning}
+          {manual && <Manual save={save} busy={busy} />}
+          {detail && (
+            <>
+              <small>
+                {detail.ref} ·{' '}
+                {detail.uid
+                  ? people.find((p) => p.uid === detail.uid)?.email ||
+                    'Signed in'
+                  : detail.source === 'Manual'
+                    ? 'Manual entry'
+                    : 'Guest'}
+              </small>
+              <Detail r={detail} save={save} busy={busy} />
+            </>
+          )}
+          {person && (
+            <>
+              <h3>{person.email}</h3>
+              <p>Registered {when(person.registered)}</p>
+              <h3>Requests & orders</h3>
+              <RecordList
+                rows={rows.filter((r) => r.uid === person.uid)}
+                open={(r) => {
+                  inspect(null);
+                  view(r);
+                }}
+              />
+              <h3>Recent sign-ins · IST</h3>
+              {person.logins.map((t) => (
+                <div key={t} className="ib-actions">
+                  <Clock3 />
+                  {when(t)}
+                </div>
+              ))}
+            </>
+          )}
+          {selection && (
+            <>
+              <h3>
+                {selection.p.productNumber} · {selection.p.name}
+              </h3>
+              <p>
+                {selection.sold} ordered · {selection.remaining ?? '—'}{' '}
+                remaining
+              </p>
+              <form
+                className="ib-form"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const d = new FormData(e.currentTarget);
+                  void save('stock', {
+                    id: product,
+                    version: selection.s?.version || 0,
+                    count: Number(d.get('count')),
+                    threshold: Number(d.get('threshold')),
+                  });
+                }}
+              >
+                <label>
+                  Available pieces now
+                  <input
+                    name="count"
+                    type="number"
+                    required
+                    min={0}
+                    defaultValue={Math.max(0, selection.remaining || 0)}
+                  />
+                </label>
+                <label>
+                  Low stock alert at
+                  <input
+                    name="threshold"
+                    type="number"
+                    required
+                    min={0}
+                    defaultValue={selection.s?.threshold ?? 5}
+                  />
+                </label>
+                <p>
+                  New confirmations will reduce this count. Storefront
+                  availability is managed separately.
+                </p>
+                <button className="ib-btn primary" disabled={busy}>
+                  Update stock
+                </button>
+              </form>
+              <h3>Requests & orders</h3>
+              <RecordList
+                rows={rows.filter((r) => r.items.some((x) => x.id === product))}
+                open={(r) => {
+                  stock('');
+                  view(r);
+                }}
+              />
+            </>
+          )}
+        </Sheet>
+      )}
+    </div>
+  );
+}

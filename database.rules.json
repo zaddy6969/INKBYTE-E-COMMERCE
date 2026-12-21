@@ -16,6 +16,62 @@
           }
         }
       }
+    },
+    "office": {
+      ".read": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email === root.child('officeOwner').val() && auth.token.firebase.sign_in_provider === 'password' && auth.token.auth_time * 1000 > now - 28800000",
+      "people": {
+        "$uid": {
+          "email": {
+            ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && newData.val() === auth.token.email"
+          },
+          "registered": {
+            ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && newData.isNumber() && newData.val() > 0 && newData.val() <= now"
+          },
+          "logins": {
+            "$time": {
+              ".write": "auth != null && auth.token.email_verified === true && auth.uid === $uid && newData.val() === auth.token.auth_time && $time === ('' + auth.token.auth_time)"
+            }
+          }
+        }
+      },
+      "inbox": {
+        "$ref": {
+          ".write": "$ref.matches(/^IB-QUOTE-[A-Z0-9]{5,18}$/) && newData.hasChildren(['uid','payload','created']) && ((auth == null && newData.child('uid').val() === 'guest') || (auth != null && auth.token.email_verified === true && newData.child('uid').val() === auth.uid)) && (!data.exists() || (data.child('uid').val() === newData.child('uid').val() && data.child('payload').val() === newData.child('payload').val()))",
+          "uid": {
+            ".validate": "newData.isString()"
+          },
+          "created": {
+            ".validate": "newData.val() === now"
+          },
+          "payload": {
+            ".validate": "newData.isString() && newData.val().length <= 60000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        ".indexOn": [
+          "created"
+        ]
+      },
+      "changes": {
+        "$ref": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email === root.child('officeOwner').val() && auth.token.firebase.sign_in_provider === 'password' && auth.token.auth_time * 1000 > now - 28800000 && newData.child('version').val() === (data.exists() ? data.child('version').val() + 1 : (root.child('office/inbox').child($ref).exists() ? 2 : 1))"
+        }
+      },
+      "stock": {
+        "$id": {
+          ".write": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email === root.child('officeOwner').val() && auth.token.firebase.sign_in_provider === 'password' && auth.token.auth_time * 1000 > now - 28800000 && newData.child('version').val() === (data.exists() ? data.child('version').val() + 1 : 1)"
+        }
+      },
+      "status": {
+        "$uid": {
+          ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid",
+          "$ref": {
+            ".write": "auth != null && auth.token.email_verified === true && auth.token.email != null && auth.token.email === root.child('officeOwner').val() && auth.token.firebase.sign_in_provider === 'password' && auth.token.auth_time * 1000 > now - 28800000"
+          }
+        }
+      }
     }
   }
 }

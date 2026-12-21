@@ -1,0 +1,238 @@
+// Only against the isolated demo-inkbyte Firebase emulators and a local Next server.
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const base = 'http://127.0.0.1:3202';
+const auth = 'http://127.0.0.1:9099';
+const db = 'http://127.0.0.1:9000';
+const ns = 'demo-inkbyte-default-rtdb';
+const password = 'Local-only-test-3792';
+const owner = 'owner@example.com',
+  buyer = 'buyer@example.com';
+const json = { 'content-type': 'application/json' };
+async function account(email) {
+  const operation = async (action, data) => {
+    const r = await fetch(
+      auth +
+        '/identitytoolkit.googleapis.com/v1/accounts:' +
+        action +
+        '?key=demo',
+      { method: 'POST', headers: json, body: JSON.stringify(data) },
+    );
+    const body = await r.json();
+    assert(r.ok, body.error?.message);
+    return body;
+  };
+  const user = await operation('signUp', {
+    email,
+    password,
+    returnSecureToken: true,
+  });
+  await operation('sendOobCode', {
+    idToken: user.idToken,
+    requestType: 'VERIFY_EMAIL',
+  });
+  const codes = await (
+    await fetch(auth + '/emulator/v1/projects/demo-inkbyte/oobCodes')
+  ).json();
+  await operation('update', {
+    oobCode: codes.oobCodes.find((c) => c.email === email).oobCode,
+  });
+  const result = await operation('signInWithPassword', {
+    email,
+    password,
+    returnSecureToken: true,
+  });
+  return result.idToken;
+}
+async function call(action, token, data = {}, status = 200) {
+  const r = await fetch(base + '/api/office', {
+    method: 'POST',
+    headers: { ...json, ...(token && { authorization: 'Bearer ' + token }) },
+    body: JSON.stringify({ action, data }),
+  });
+  const result = await r.json();
+  assert.equal(
+    r.status,
+    status,
+    action + ' ' + r.status + ' ' + (result.error || ''),
+  );
+  return result;
+}
+(async () => {
+  assert(process.env.INKBYTE_EMULATOR === '1');
+  await fetch(auth + '/emulator/v1/projects/demo-inkbyte/accounts', {
+    method: 'DELETE',
+  });
+  const setup = await fetch(db + '/.json?ns=' + ns, {
+    method: 'PATCH',
+    headers: { ...json, authorization: 'Bearer owner' },
+    body: JSON.stringify({ office: null, officeOwner: owner }),
+  });
+  assert(setup.ok);
+  const a = await account(owner),
+    b = await account(buyer);
+  await call('dashboard', null, {}, 401);
+  await call('dashboard', b, {}, 403);
+  await call('stock', b, {}, 403);
+  await call('login', b, { registered: Date.now() - 1000 });
+  const req = {
+    ref: 'IB-QUOTE-12345ZZZZ',
+    contact: { name: 'Local Buyer', phone: '9999999999', postcode: '560001' },
+    items: [{ id: 'p16', qty: 100, details: '200 GSM' }],
+    paid: 90000,
+    stage: 'Delivered',
+  };
+  await call('submit', b, req);
+  await call('submit', b, req);
+  await call('submit', null, req, 403);
+  await call('submit', null, { ...req, ref: 'IB-QUOTE-987654321' });
+  await call(
+    'submit',
+    null,
+    { ...req, ref: 'IB-QUOTE-A12345', items: [{ id: 'p16', qty: -1 }] },
+    400,
+  );
+  const state = await call('dashboard', a);
+  assert.equal(state.entries.length, 2);
+  assert.equal(state.people[0].email, buyer);
+  const row = state.entries.find((x) => x.uid);
+  assert.equal(row.stage, 'Enquiry');
+  assert.equal(row.paid, 0);
+  assert.equal(row.items[0].code, 'F-01');
+  const change = {
+    ref: row.ref,
+    version: 1,
+    stage: 'Confirmed',
+    paid: 50000,
+    total: 120000,
+    notes: 'Internal only',
+  };
+  await call('update', b, change, 403);
+  await call('update', a, { ...change, stage: 'Shipped' }, 400);
+  await call('update', a, { ...change, paid: 140000 }, 400);
+  await call('update', a, change);
+  await call('update', a, change, 409);
+  const own = await call('login', b, { registered: Date.now() - 1000 });
+  assert.deepEqual(own.orders, [{ ref: row.ref, stage: 'Confirmed' }]);
+  for (const path of [
+    'office',
+    'office/changes',
+    'office/inbox/' + row.ref,
+    'officeOwner',
+  ]) {
+    const r = await fetch(db + '/' + path + '.json?ns=' + ns + '&auth=' + b);
+    assert(!r.ok, path);
+  }
+  await call('manual', a, {
+    ...req,
+    ref: 'IB-QUOTE-MANUAL1',
+    contact: { name: 'Manual', phone: '9999999999' },
+  });
+  await call('stock', a, { id: 'p16', version: 0, count: 1000, threshold: 10 });
+  const bin = process.env.INKBYTE_CHROMIUM_MODULE
+    ? require(process.env.INKBYTE_CHROMIUM_MODULE).default
+    : null;
+  const browser = await chromium.launch(
+    bin ? { executablePath: await bin.executablePath(), args: bin.args } : {},
+  );
+  const errors = [];
+  try {
+    const page = await browser.newPage({
+      viewport: { width: 1360, height: 840 },
+    });
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.setDefaultTimeout(6000);
+    await page.route('**/*', async (route) => {
+      const url = new URL(route.request().url());
+      if (url.host === 'identitytoolkit.googleapis.com') {
+        if (route.request().method() === 'OPTIONS')
+          return route.fulfill({
+            headers: {
+              'access-control-allow-origin': '*',
+              'access-control-allow-methods': 'POST, GET, OPTIONS',
+              'access-control-allow-headers': '*',
+            },
+          });
+        const r = await route.fetch({
+          url: auth + '/' + url.host + url.pathname + '?key=demo',
+        });
+        return route.fulfill({
+          response: r,
+          headers: { ...r.headers(), 'access-control-allow-origin': '*' },
+        });
+      }
+      if (url.origin === base && url.pathname.endsWith('.js')) {
+        const r = await route.fetch();
+        return route.fulfill({
+          response: r,
+          body: (await r.text()).replaceAll(
+            'https://inkbyte-store-default-rtdb.asia-southeast1.firebasedatabase.app',
+            db + '?ns=' + ns,
+          ),
+        });
+      }
+      if (url.origin !== base && url.origin !== db) return route.abort();
+      await route.continue();
+    });
+    const shot = async (name) => {
+      if (process.env.SHOT)
+        await page.screenshot({ path: process.env.SHOT + name + '.png' });
+    };
+    await page.goto(base + '/admin');
+    await page.waitForSelector('.ib-gate');
+    await shot('gate');
+    await page.fill('input[name=email]', owner);
+    await page.fill('input[name=password]', password);
+    await page.click('.ib-login .primary');
+    await page.waitForSelector('.ib-stats');
+    await shot('dashboard');
+    await page.click('.ib-nav:has-text("Orders")');
+    await page.click('.ib-line');
+    await page.selectOption('.ib-sheet select', 'Printing');
+    await page.click('.ib-sheet .primary');
+    await page.waitForSelector('.stage-Printing');
+    await page.setViewportSize({ width: 375, height: 820 });
+    await page.click('[aria-label=Menu]');
+    await page.click('.ib-nav:has-text("Customers")');
+    await page.click('.ib-jump');
+    await page.waitForSelector('.ib-sheet');
+    await shot('customer');
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+    );
+    await page.keyboard.press('Escape');
+    await page.click('[aria-label=Menu]');
+    await page.click('button:has-text("Sign out")');
+    await page.waitForSelector('.ib-gate');
+    await page.goto(base + '/quote');
+    await page.waitForSelector('#enquiry-form:not([inert])');
+    for (const [key, value] of Object.entries({
+      name: 'Custom test',
+      phone: '9999999999',
+      message: 'Test quotation only',
+    }))
+      await page.fill('#enquiry-form [name=' + key + ']', value);
+    await page.check('#enquiry-form input[required][type=checkbox]');
+    await page.click('#enquiry-form [type=submit]');
+    await page.waitForSelector('[data-submit-request]');
+    assert.equal(
+      await page.locator('[data-request-links] a').first().isVisible(),
+      false,
+    );
+    await page.click('[data-submit-request]');
+    await page.waitForSelector('h1:has-text("Enquiry received")');
+    assert.equal((await call('dashboard', a)).entries.length, 4);
+    assert.deepEqual(errors, []);
+    console.log(
+      'PASS private office, customer isolation, guest submission, deduplication, stock, order progression and mobile session.',
+    );
+  } finally {
+    await browser.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

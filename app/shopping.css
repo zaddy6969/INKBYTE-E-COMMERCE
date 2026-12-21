@@ -168,3 +168,8 @@
 .ib-location { font-style:normal; font-size:15px; line-height:1.65; margin:18px 0; max-width:44ch; }
 .ib-location a { display:inline-flex; align-items:center; gap:8px; font-weight:700; text-decoration:underline; text-underline-offset:4px; margin-top:5px; }
 .ib-location svg { width:16px; height:16px; }
+
+.success-panel [hidden] {display:none!important}
+.success-panel [data-request-links]:not([hidden]) {display:contents}
+.success-panel [data-submit-status]:empty {display:none}
+.success-panel [data-submit-status] {font-weight:700;color:var(--ink)}

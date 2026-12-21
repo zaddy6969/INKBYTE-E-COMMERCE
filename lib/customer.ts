@@ -3,7 +3,7 @@ import {
   initializeAuth, onAuthStateChanged, browserSessionPersistence, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut,
 } from 'firebase/auth';
-import { getDatabase, ref, onValue, set } from 'firebase/database';
+import { getDatabase, ref, onValue, set, query, orderByChild, limitToLast } from 'firebase/database';
 
 // Public web app identifiers. Access is enforced by database.rules.json.
 const app = initializeApp({
@@ -13,7 +13,7 @@ const app = initializeApp({
   apiKey: 'AIzaSyDRxg-twWCENywjljI2RwTvmbjp1FAHN5Q',
   databaseURL: 'https://inkbyte-store-default-rtdb.asia-southeast1.firebasedatabase.app',
 });
-const auth = initializeAuth(app, { persistence: browserSessionPersistence });
+export const auth = initializeAuth(app, { persistence: browserSessionPersistence });
 const action = { url: 'https://inkbyte.co/?account=signin' };
 export const logout = () => signOut(auth);
 
@@ -69,4 +69,15 @@ export function connect(uid: string, update: (saved: string[], quotes: string[])
     watch();
     online();
   };
+}
+
+// Only owner sessions can subscribe to the latest submission.
+export function newRequests(after:number,received:()=>void,denied:()=>void){
+ const latest=query(ref(getDatabase(app),'office/inbox'),orderByChild('created'),limitToLast(1));
+ return onValue(latest,s=>{s.forEach(row=>{if(row.child('created').val()>after)received()})},denied);
+}
+export function watchUpdates(uid:string,update:(orders:{ref:string;stage:string}[])=>void){
+ return onValue(ref(getDatabase(app),'office/status/'+uid),s=>{
+   update(Object.entries(s.val()||{}).map(([ref,stage])=>({ref,stage:String(stage)})));
+ },()=>{});
 }

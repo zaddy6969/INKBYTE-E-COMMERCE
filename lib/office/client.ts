@@ -1,0 +1,21 @@
+import type { User } from 'firebase/auth';
+export async function office<T>(
+  action: string,
+  user: User | null,
+  data: unknown = {},
+): Promise<T> {
+  const token = user && (await user.getIdToken());
+  const res = await fetch('/api/office', {
+    method: 'POST',
+    cache: 'no-store',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: 'Bearer ' + token } : {}),
+    },
+    signal: AbortSignal.timeout(16000),
+    body: JSON.stringify({ action, data }),
+  });
+  const result = await res.json();
+  if (!res.ok) throw new Error(result.error || 'Please try again.');
+  return result;
+}

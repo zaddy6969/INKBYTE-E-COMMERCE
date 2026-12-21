@@ -1013,7 +1013,7 @@ function quoteOptions(d={}){
 }
 function checkoutPage(){if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;const d=checkoutDraft||{};return `<div class="wrap">${crumb([['Your cart','/cart'],['Quote request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Contact & delivery</h1><p>Prepare your request for a final, personalised quote.</p></div><div class="checkout-steps"><span class="current">01 · Review & details</span>${icon('chevron')}<span>02 · Send enquiry</span></div><div class="preview-notice">${icon('info')} Review your selection and enter your name, phone and PIN. You’ll send the draft in WhatsApp. No payment is collected here.</div><div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields"><div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" title="Enter 7–20 characters using digits, +, spaces, brackets or hyphens." maxlength="20" autocomplete="tel"')}</div><div class="form-row">${inputField('postcode','Indian PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a valid six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date',d.requiredDate,'min="'+deliveryDay()+'"')}</div><details class="ib-optional" ${d.email||d.address||d.company||d.city||d.state?'open':''}><summary>Company, email & address (optional)</summary><div class="form-row">${inputField('company','Company / organisation','text',d.company,'maxlength="150" autocomplete="organization"')}${inputField('email','Email address (optional)','email',d.email,' maxlength="150" autocomplete="email"')}</div>${inputField('address','Delivery address (optional)','text',d.address,' maxlength="300" autocomplete="street-address"')}<div class="form-row">${inputField('city','City (optional)','text',d.city,' maxlength="100" autocomplete="address-level2"')}${inputField('state','State (optional)','text',d.state,' maxlength="100" autocomplete="address-level1"')}</div></details><div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Your occasion, packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}<label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand my selection needs confirmation from INKBYTE before an order is placed.</span></label><button class="btn full" type="submit">Prepare WhatsApp draft ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`}
 function checkoutReview(){if(!checkoutDraft||!cart.length)return checkoutPage();const d=checkoutDraft;return `<div class="wrap">${crumb([['Your cart','/cart'],['Review request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Review your request</h1><p>Review your selection before preparing your quotation.</p></div><div class="checkout-steps"><span>01 · Review & details</span>${icon('chevron')}<span class="current">02 · Send enquiry</span></div><div class="cart-layout"><div class="form-panel"><h2>Your request</h2><div class="review-detail"><h3>Contact</h3><p>${esc(d.name)}${d.company?' · '+esc(d.company):''}\n${esc(d.email)}\n${esc(d.phone)}</p></div><div class="review-detail"><h3>Delivery</h3><p>${esc([d.address,d.city,d.state,d.postcode].filter(Boolean).join(', '))}${d.requiredDate?'\nPreferred date: '+esc(d.requiredDate):''}</p></div><div class="review-detail"><h3>Your products</h3><p>${cart.map(i=>`${esc(product(i.id).productNumber)} · ${esc(product(i.id).name)} × ${i.qty}${i.card?' batches of '+normaliseCard(i.card,product(i.id).cardType).quantity+' cards':product(i.id).packSize?' packs of '+product(i.id).packSize+' envelopes':product(i.id).unit==='pack of 100'?' packs of 100':''}${orderOptions(i)?' · '+esc(orderOptions(i)):''}${i.brand?' · '+esc(i.brand):''}${i.size?' · '+esc(i.size):''}`).join('\n')}</p></div>${d.notes?`<div class="review-detail"><h3>Your notes</h3><p>${esc(d.notes)}</p></div>`:''}<div class="preview-notice" style="margin-top:22px">Prepare your quotation, then send it to INKBYTE on WhatsApp for confirmation.</div><div class="form-actions"><a class="btn light" href="#/checkout">Edit details</a><button class="btn" data-action="save-checkout">Prepare quotation ${icon('check')}</button></div></div>${summary(false)}</div></div>`}
-function requestPage(){if(!request||typeof request!=='object'||!request.reference)return `<div class="wrap">${crumb([['Your request',null]])}${empty('Your next idea starts here.','Build a selection or tell us about your project to prepare a request.','Plan a custom order','/quote','mail')}</div>`;return `<div class="wrap">${crumb([['Your quotation',null]])}<section class="success-panel"><div class="success-icon">${icon('mail')}</div><div class="reference-code">${esc(request.reference)}</div><h1>Draft ready to send</h1><p>${request.persisted===false?'Your request is ready for download. Browser storage is unavailable, so it will only remain here while this page stays open.':customerId?'This draft stays in this tab until sign-out. Only its reference syncs.':'Your quotation is saved on this device.'} Save a PDF copy to share when you are ready. <a class="link" href="#/history">Saved quotations</a></p><p><strong>Your enquiry hasn’t been sent yet.</strong><br>Open WhatsApp and press Send to request confirmation. Attach any artwork separately in the chat.</p><div class="hero-actions">${shareQuote(request)}<button class="btn light" data-action="download-request">Save quotation as PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div></section></div>`}
+function requestPage(){if(!request||typeof request!=='object'||!request.reference)return `<div class="wrap">${crumb([['Your request',null]])}${empty('Your next idea starts here.','Build a selection or tell us about your project to prepare a request.','Plan a custom order','/quote','mail')}</div>`;return `<div class="wrap">${crumb([['Your quotation',null]])}<section class="success-panel"><div class="success-icon">${icon('mail')}</div><div class="reference-code">${esc(request.reference)}</div><h1>Draft ready to send</h1><p role="status" data-submit-status></p><p>${request.persisted===false?'Your request is ready for download. Browser storage is unavailable, so it will only remain here while this page stays open.':customerId?'This draft stays in this tab until sign-out. Only its reference syncs.':'Your quotation is saved on this device.'} Save a PDF copy to share when you are ready. <a class="link" href="#/history">Saved quotations</a></p><p data-review-request><strong>Review before submitting</strong><br>Submit to share your contact details and selection with Inkbyte, then open WhatsApp to discuss your quote. This does not place an order. Attach artwork separately.</p><div class="hero-actions"><button class="btn" type="button" data-submit-request>Submit enquiry ${icon('arrow')}</button><div data-request-links hidden>${shareQuote(request)}</div><button class="btn light" data-action="download-request">Save quotation as PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div></section></div>`}
 function businessLocation(){
  const business=window.INKBYTE.business;
  if(!business)return '';
@@ -1024,7 +1024,7 @@ function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">
 function shoppingGuide(privacy){
  const topics=privacy?[
   ['Using your information','Your cart, saved products, recent searches, viewed items, design drafts and up to eight recent quotation drafts including contact information can be stored in this browser. Clear site data in your browser to remove them. Signed-in drafts are cleared on sign-out. Firebase handles email sign-in and stores only your account favourites and quote references for syncing. Remove these with the heart and account controls. Clearing browser data does not delete your account. For account deletion, contact support@inkbyte.co.'],
-  ['Sharing an enquiry','The WhatsApp link prepares a message with your contact details and selection. Review it before sending. Artwork chosen for preview stays on your device until you share it separately. Avoid including sensitive details in artwork or notes.'],
+  ['Sharing an enquiry','When you sign in, Inkbyte records your account email and sign-in time for customer support. Submitting an enquiry stores your contact details, product choices and notes with Inkbyte for follow-up and order management. Deleting a draft does not delete a submitted enquiry. Contact support@inkbyte.co to request removal. The WhatsApp link prepares a message with your contact details and selection. Review it before sending. Artwork chosen for preview stays on your device until you share it separately. Avoid including sensitive details in artwork or notes.'],
   ['Analytics and external services','This store uses Vercel Analytics for site usage statistics. Opening a WhatsApp link shares the prepared link with WhatsApp. WhatsApp handles messages under its own privacy terms. You can also contact us directly by email.'],
   ['Prices and artwork','Prices apply to the displayed quantity and options. Check GST, branding, delivery and availability in the final quote. Only share artwork you have permission to use. Review names, dimensions, colours and spelling before approval.']
  ]:[
@@ -1048,7 +1048,7 @@ function aboutPage(){
   <div class="cta-band"><div><h2>Inkbyte in Peenya</h2>${businessLocation()}</div><a class="btn" href="/contact">Contact Inkbyte ${icon('arrow')}</a></div></div>`;
 }
 const FAQ=[['Ordering & enquiries',[
-['How do I request a quote?','Add products and quantities to your cart, enter your contact details and review your quotation. Select Send on WhatsApp, then press Send in WhatsApp to deliver it to INKBYTE at +91 96067 96764.'],
+['How do I request a quote?','Add products and quantities to your cart, enter your contact details and review your quotation. Select Submit enquiry. You can then open WhatsApp and press Send to discuss it with INKBYTE at +91 96067 96764.'],
 ['Is my order confirmed at checkout?','No payment is collected on this site. INKBYTE will confirm availability, personalisation, final charges and delivery with you before you place an order.']]],['Artwork & personalisation',[
 ['How do I supply my artwork?','Add your requirements on the product page. The artwork preview stays on your device. Attach the original artwork separately in WhatsApp. Approve the final artwork before production.'],
 ['Are the images actual product photos?','Product galleries use AI-enhanced studio illustrations. Confirm the final colour, finish, dimensions and contents with INKBYTE.']]],['Pricing & delivery',[
@@ -1095,7 +1095,11 @@ function refreshArt() {
  preview.hidden = false;
 }
 function persistCart(){trackShop('Cart updated',{items:cart.length});writeStore('cart',cart);updateCounters()}
-function makeReference(){return 'IB-QUOTE-'+Date.now().toString(36).toUpperCase()}
+function makeReference(){
+ if(typeof crypto!=='undefined'&&crypto.getRandomValues)
+  return 'IB-QUOTE-'+Array.from(crypto.getRandomValues(new Uint8Array(9)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+ return 'IB-QUOTE-'+Date.now().toString(36).toUpperCase()
+}
 function saveRequest(value){if(customerId)accountChange('quotes',value.reference,true);value.persisted=true;const recent=draftRows();request=value;const ok=writeStore('request',request);if(ok)writeStore('history',[value,...recent].slice(0,8));if(!ok){request.persisted=false;toast('Browser storage is unavailable. Download your request to keep a copy.')}go('/request')}
 function openDrawer(search=false){drawerOpener=document.activeElement;$('#drawer-backdrop').classList.add('open');document.body.classList.add('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','true'));setTimeout(()=>{const target=search?$('#mobile-drawer input'):$('#mobile-drawer [data-action="close-menu"]');target?.focus({preventScroll:true})},20)}
 function closeDrawer(){const el=$('#drawer-backdrop');if(!el?.classList.contains('open'))return;el.classList.remove('open');document.body.classList.remove('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','false'));drawerOpener?.focus({preventScroll:true})}
@@ -1678,6 +1682,34 @@ function whatsappChunks(r){
 function whatsappRequestUrl(r,index=0){
  return 'https://wa.me/919606796764?text='+encodeURIComponent(whatsappChunks(r)[index]);
 }
+// Only a deliberate submission transfers the draft. A PDF or a shared cart stays local.
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-submit-request]');
+ if(!btn||btn.disabled||!request)return;
+ const panel=btn.closest('.success-panel'),r=request;
+ const status=panel.querySelector('[data-submit-status]');
+ const links=panel.querySelector('[data-request-links]');
+ btn.disabled=true;
+ status.textContent='Submitting…';
+ try{
+  const data={ref:r.reference,source:r.type==='Custom order preview'?'Bulk':'Contact',contact:r.contact,
+   items:(r.items||[]).map(x=>({id:x.id,qty:x.qty,batch:x.card?.quantity,
+    details:[x.size,orderOptions(x),x.brand,x.notes].filter(Boolean).join(' · ')}))};
+  await new Promise((resolve,reject)=>{
+   const timeout=setTimeout(reject,22000);
+   window.dispatchEvent(new CustomEvent('inkbyte:submit',{detail:{uid:customerId,data,
+    resolve:()=>{clearTimeout(timeout);resolve()},reject:()=>{clearTimeout(timeout);reject()}}}));
+  });
+  btn.hidden=true;
+  panel.querySelector('h1').textContent='Enquiry received';
+  panel.querySelector('[data-review-request]').hidden=true;
+  status.textContent='Inkbyte has your request. Open WhatsApp to discuss pricing or attach artwork. Your order still needs confirmation.';
+ }catch{
+  status.textContent='We couldn’t confirm the submission. Retry with this reference or send your request directly on WhatsApp.';
+  btn.disabled=false;btn.textContent='Retry submission';
+ }
+ links.hidden=false;
+});
 function shareQuote(r){
  const parts=whatsappChunks(r);
  if(parts.length===1)return '<a class="btn" href="'+esc(whatsappRequestUrl(r))+'" target="_blank" rel="noopener">Open WhatsApp '+icon('arrow')+'</a>';
