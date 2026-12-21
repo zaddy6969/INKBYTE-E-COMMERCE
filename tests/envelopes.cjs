@@ -22,7 +22,7 @@ for(const row of audit){
   assert(run('cartPage()').includes(`${(p.packSize*qty).toLocaleString('en-IN')} envelopes total`));
  }
  const html=run(`productPage(${JSON.stringify(p.id)})`);assert(html.includes(`one pack of ${p.packSize.toLocaleString('en-IN')} envelopes`));assert(!/Printo|reference price/i.test(html));
- ctx.req={items:[{name:p.name,qty:2,price:p.price,pricingUnit:p.unit}]};assert(run('quotationHtml(req)').includes(p.unit));assert(decodeURIComponent(run('whatsappRequestUrl(req)')).includes(p.unit));
+ ctx.req={items:[{name:p.name,qty:2,price:p.price,pricingUnit:p.unit}]};assert(run('quotationHtml(req)').includes(p.unit));assert(run('quotationText(req)').includes(p.unit));
 }
 assert(!/Printo|reference price/i.test(fs.readFileSync('dist/cards.js','utf8')));
 assert.equal(data.products.filter(p=>p.category==='envelopes').length,9);

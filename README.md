@@ -22,7 +22,7 @@ Run `npm run test:catalogue` for catalogue, drinkware, search, visiting-card pri
 
 ## Enquiries and account scope
 
-Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Requests are prepared in the browser, reviewed by the customer, and can be shared through WhatsApp or downloaded as a PDF. Preparing a request does not submit an order or take payment. Guests keep their saved products and cart in the browser. Sign-in is optional and the cart stays local.
+Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Customers review their selection and explicitly submit directly to Inkbyte. Priced carts enter Orders as Pending. Bulk pricing, custom enquiries and carts with unpriced items enter Enquiries. Customers can save a PDF and email artwork separately with the reference. Preparing a request does not submit an order or take payment. Guests keep their saved products and cart in the browser. Sign-in is optional and the cart stays local.
 
 Firebase Authentication handles email and password sign-in, verification and password resets. The account button loads Firebase on demand. After verification, sign in again to start a tab session. Signed-in favourites and quote reference numbers sync to the Singapore Realtime Database. Full signed-in drafts stay in session storage until sign-out. Guests and customers use separate lists.
 
@@ -66,7 +66,7 @@ The enlarged viewer shows that view immediately and requests a cached 3840-pixel
 
 F-05 is retired and redirects to F-01. Product codes are reserved. Only the regular prices explicitly stored on products are displayed. Quote-only items, branding, shipping and hamper packaging require confirmation.
 
-The hamper builder shares quantities across components in a set. Customers can compare three products and keep eight recent drafts per browser. Large WhatsApp requests split into numbered messages by encoded length. Customers send each part or attach a downloaded PDF. Vercel events measure the handoff, without recording search strings or personal details in the event payload.
+The hamper builder shares quantities across components in a set. Customers can compare three products and keep eight recent drafts per browser. Receipts are shown after the store acknowledges the same reference. Retrying a submission reuses that reference. Treat the displayed customer estimate as unverified and agree the final total before confirming the order.
 
 With the production build on port 3202, run `node tests/shopping.cjs` to check the retired link, comparison, cart editing, logo mockups, hamper quantities, multilingual messages, history and PDF download.
 

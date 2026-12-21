@@ -26,6 +26,7 @@ async function code(type) {
   page.setDefaultTimeout(8000);
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
+  page.on("response",r=>{if(r.url().endsWith("/api/office")&&!r.ok())console.log("Office error",r.status())});
   const click=selector=>page.locator(selector).first().click();
   const visible=selector=>page.locator(selector).first().waitFor();
   const credentials=async (pw=password)=>{
@@ -126,12 +127,15 @@ async function code(type) {
     await page.check('[name="acknowledge"]');
     await click('#checkout-form button[type="submit"]');
     await visible('.success-panel');
+    await click('[data-submit-request]');
+    await visible('h1:has-text("Order received")');
+    assert.equal(await page.locator('.success-panel a[href*="wa.me"]').count(),0);
     await click('.ib-user');
-    await visible('.ib-account a[href*="wa.me"]');
+    await visible('.ib-account a[href^="mailto:"]');
     await page.reload();
     await visible('.ib-user i.connected');
     await click('.ib-user');
-    await visible('.ib-account a[href*="wa.me"]');
+    await visible('.ib-account a[href^="mailto:"]');
     const doc=await (await customer(owner)).json();
     assert.deepEqual(doc.saved,{p16:true});
     assert.deepEqual(Object.keys(doc).sort(),['quotes','saved']);

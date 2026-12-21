@@ -44,8 +44,9 @@ const { spawn } = require('node:child_process');
     await page.check('[name="acknowledge"]');
     await click('#checkout-form button[type="submit"]');
     await page.waitForSelector('.success-panel');
-    const url=await page.locator('.success-panel a[href*="wa.me"]').first().getAttribute('href');
-    for(const pattern of [/300 GSM/,/200 GSM/,/3,988.40/,/state: Karnataka/])assert.match(decodeURIComponent(url),pattern);
+    const review=await page.innerText('.success-panel');
+    for(const pattern of [/300 GSM/,/200 GSM/,/3,988.40/,/Karnataka/,/Submit order/])assert.match(review,pattern);
+    assert.equal(await page.locator('.success-panel a[href*="wa.me"]').count(),0);
     await go('/cart');await page.waitForSelector('.cart-layout');await page.reload();await page.waitForSelector('.cart-layout');
     assert.equal(await page.locator('.cart-item').count(),2);
     await check('.summary-row.total',/3,988.40/);
@@ -85,6 +86,6 @@ const { spawn } = require('node:child_process');
      }
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS: 19 sections on three screen sizes, selected paper weight to checkout, mixed cart, WhatsApp draft, pen, bag and visiting card options.');
+    console.log('PASS: 19 sections on three screen sizes, selected paper weight to checkout, mixed cart, direct order review, pen, bag and visiting card options.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

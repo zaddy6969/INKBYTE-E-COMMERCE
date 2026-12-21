@@ -47,7 +47,12 @@ async function account(email) {
 async function call(action, token, data = {}, status = 200) {
   const r = await fetch(base + '/api/office', {
     method: 'POST',
-    headers: { ...json, ...(token && { authorization: 'Bearer ' + token }) },
+    // Keep the API fixture traffic separate from the browser checkout quota.
+    headers: {
+      ...json,
+      'x-real-ip': '192.0.2.31',
+      ...(token && { authorization: 'Bearer ' + token }),
+    },
     body: JSON.stringify({ action, data }),
   });
   const result = await r.json();
@@ -199,7 +204,13 @@ async function call(action, token, data = {}, status = 200) {
       await page.setViewportSize({ width, height: 840 });
       const link = page.locator('.ib-admin-shortcut');
       await link.click({ trial: true });
-      assert(await page.evaluate(() => document.querySelector('.header-actions').getBoundingClientRect().right <= innerWidth));
+      assert(
+        await page.evaluate(
+          () =>
+            document.querySelector('.header-actions').getBoundingClientRect()
+              .right <= innerWidth,
+        ),
+      );
       if (width === 390) await shot('ownerMobile');
     }
     await page.click('.ib-admin-shortcut');
@@ -238,12 +249,79 @@ async function call(action, token, data = {}, status = 200) {
     await page.click('#enquiry-form [type=submit]');
     await page.waitForSelector('[data-submit-request]');
     assert.equal(
-      await page.locator('[data-request-links] a').first().isVisible(),
+      await page.locator('.success-panel a[href*="wa.me"]').first().isVisible(),
       false,
     );
     await page.click('[data-submit-request]');
     await page.waitForSelector('h1:has-text("Enquiry received")');
     assert.equal((await call('dashboard', a)).entries.length, 4);
+    // Real guest checkout. Simulate losing the first receipt after a successful write.
+    await page.goto(base + '/products/a3-flyer');
+    await page.selectOption('#product-gsm', '200');
+    await page.click('.order-checkout');
+    for (const [key, value] of Object.entries({
+      name: 'Guest Sale',
+      phone: '9999999999',
+      postcode: '560001',
+    }))
+      await page.fill('#checkout-form [name=' + key + ']', value);
+    await page.check('[name=acknowledge]');
+    await page.click('#checkout-form button[type=submit]');
+    await page.waitForSelector('[data-submit-request]');
+    await shot('orderReview');
+    const id = await page.innerText('.reference-code');
+    assert.equal((await call('dashboard', a)).entries.length, 4);
+    await page.route(
+      '**/api/office',
+      async (route) => {
+        const result = await route.fetch();
+        assert.equal(result.status(), 200);
+        await route.fulfill({
+          status: 503,
+          json: { error: 'Simulated interruption' },
+        });
+      },
+      { times: 1 },
+    );
+    await page.click('[data-submit-request]');
+    await page.waitForSelector('button:has-text("Retry submission")');
+    assert.equal(
+      await page.evaluate(
+        () => JSON.parse(localStorage.getItem('inkbyte-v1-cart')).length,
+      ),
+      1,
+    );
+    await page.click('[data-submit-request]');
+    await page.waitForSelector('h1:has-text("Order received")');
+    assert.equal(
+      await page.evaluate(
+        () => JSON.parse(localStorage.getItem('inkbyte-v1-cart')).length,
+      ),
+      0,
+    );
+    assert.equal(
+      await page.locator('.success-panel a[href*="wa.me"]').count(),
+      0,
+    );
+    await shot('orderResult');
+    const after = await call('dashboard', a);
+    assert.equal(after.entries.length, 5);
+    const sale = after.entries.find((e) => e.ref === id);
+    assert.equal(sale.source, 'Order');
+    assert.equal(sale.estimate, 120360);
+    assert.match(sale.items[0].details, /200 GSM/);
+    assert.equal(sale.confirmed, 0);
+    assert.equal(sale.paid, 0);
+    await page.goto(base + '/admin');
+    await page.fill('input[name=email]', owner);
+    await page.fill('input[name=password]', password);
+    await page.click('.ib-login .primary');
+    await page.waitForSelector('h2:has-text("Orders awaiting confirmation")');
+    await page.click('button:has-text("View pending")');
+    await page.waitForSelector('.ib-line:has-text("Guest Sale")');
+    await shot('pendingOrders');
+    await page.click('.ib-line:has-text("Guest Sale")');
+    assert.match(await page.innerText('.ib-sheet'), /200 GSM/);
     assert.deepEqual(errors, []);
     console.log(
       'PASS private office, customer isolation, guest submission, deduplication, stock, order progression and mobile session.',

@@ -119,7 +119,7 @@ function renderShell(){
  $('#header').innerHTML=`<div class="top-strip"><div class="wrap"><span>${icon('spark')} Your ideas. Printed, personalised & thoughtfully packed.</span><span class="top-right">A little detail. A lasting impression.</span></div></div><header class="site-header"><div class="wrap header-main"><button class="icon-btn mobile-menu-button" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">${icon('menu')}</button>${brand()}${searchForm()}<div class="header-actions"><a class="contact-short" href="/contact">${icon('chat')} Let’s talk</a><button class="icon-btn mobile-menu-button" data-action="search-menu" aria-label="Open product search">${icon('search')}</button><a class="icon-btn" href="#/saved" aria-label="Saved products">${icon('heart')}<span class="counter saved-counter hidden"></span></a><a class="icon-btn" href="#/cart" aria-label="Shopping cart">${icon('bag')}<span class="counter cart-counter hidden"></span></a></div></div><div class="nav-row"><nav class="wrap desktop-nav" aria-label="Main navigation">${navLinks().map(([name,url])=>`<a href="#${url}">${name}</a>`).join('')}<a class="quote-link" href="/quote">Bulk order? Get a quote ${icon('up')}</a></nav></div></header>`;
  $('#footer').innerHTML=`<footer class="site-footer"><div class="wrap"><div class="footer-main"><div class="footer-brand">${brand()}<p>Thoughtful products for the names, brands and moments that matter.</p><a class="link" href="/about">A little about us ${icon('arrow')}</a></div><div class="footer-column"><strong>Find your thing</strong><a href="#${shopUrl('corporate')}">Corporate gifts</a><a href="#${shopUrl('printing')}">Print & stationery</a><a href="#${shopUrl('apparel')}">Clothing & bags</a><a href="#${shopUrl('wedding')}">Wedding invitations</a><a href="#${shopUrl('hampers')}">Gift hampers</a></div><div class="footer-column"><strong>Here to help</strong><a href="#/help">Frequently asked questions</a><a href="#/help?topic=artwork">Artwork & personalisation</a><a href="#/help?topic=delivery">Delivery & pricing</a><a href="/contact">Contact us</a><a href="#/saved">Your saved products</a></div><div class="footer-column"><strong>Talk to INKBYTE</strong><a href="https://wa.me/919606796764" target="_blank" rel="noopener">WhatsApp +91 96067 96764</a><a href="tel:+919606796764">Call +91 96067 96764</a><a href="mailto:support@inkbyte.co">support@inkbyte.co</a><a href="/quote">Plan a bulk order ${icon('up')}</a><a href="/contact">Start a conversation ${icon('up')}</a><a href="#/request">Your saved quotation</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} INKBYTE. Made for your ideas.</span><div class="footer-meta"><span>INR ₹</span><span>Illustrative product imagery</span><span class="preview-chip"><i></i> Personalised gifts & print</span></div></div></div></footer>`;
  }
- $('#drawer-backdrop').innerHTML=`<aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation" tabindex="-1"><div class="drawer-head">${brand()}<button class="icon-btn" data-action="close-menu" aria-label="Close menu">${icon('close')}</button></div>${searchForm()}<nav aria-label="Mobile navigation">${navLinks().map(([name,url])=>`<a href="#${url}">${name}${icon('chevron')}</a>`).join('')}<a href="#/hamper">Build a gift hamper ${icon('chevron')}</a><a href="#/history">Saved quotations ${icon('chevron')}</a><a href="/quote">Get a bulk quote ${icon('up')}</a><a href="/about">Our story ${icon('chevron')}</a><a href="/contact">Contact us ${icon('chevron')}</a></nav><p class="muted">Print. Personalise. Gift. Make it yours.</p></aside>`;
+ $('#drawer-backdrop').innerHTML=`<aside id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation" tabindex="-1"><div class="drawer-head">${brand()}<button class="icon-btn" data-action="close-menu" aria-label="Close menu">${icon('close')}</button></div>${searchForm()}<nav aria-label="Mobile navigation">${navLinks().map(([name,url])=>`<a href="#${url}">${name}${icon('chevron')}</a>`).join('')}<a href="#/hamper">Build a gift hamper ${icon('chevron')}</a><a href="#/history">Saved requests ${icon('chevron')}</a><a href="/quote">Get a bulk quote ${icon('up')}</a><a href="/about">Our story ${icon('chevron')}</a><a href="/contact">Contact us ${icon('chevron')}</a></nav><p class="muted">Print. Personalise. Gift. Make it yours.</p></aside>`;
  updateCounters();
 }
 function updateCounters(){const count=cart.reduce((s,c)=>s+c.qty,0);for(const [selector,val] of [['.saved-counter',saved.length],['.cart-counter',count]]){$$(selector).forEach(el=>{el.textContent=val>99?'99+':val;el.classList.toggle('hidden',!val)})}}
@@ -819,7 +819,7 @@ function artworkOptions(p){
  return `<details class="order-extra"><summary>${icon('upload')} Artwork & notes <span>Optional</span></summary>
  <div class="order-extra-body"><label class="upload-box">${icon('upload')}<span>Choose artwork<small>PNG, JPG or WebP up to 3 MB</small></span><input type="file" id="artwork" name="artwork" accept="image/png,image/jpeg,image/webp" aria-label="Choose artwork for local preview"></label>
  <div id="file-status" class="file-status" aria-live="polite"></div>
- <small>Files stay on your device. Attach them in WhatsApp when you send your request.</small>
+ <small>Files stay on your device. Email artwork with your reference after submitting.</small>
  <div class="field"><label for="product-notes">Order notes</label><textarea id="product-notes" name="notes" rows="2" maxlength="2000" placeholder="${esc(example)}"></textarea></div></div></details>`;
 }
 function orderSummary(p,quantity){
@@ -890,8 +890,8 @@ function productPage(id,weight){
  ${p.packSize?`<small>Each unit is one pack of ${p.packSize.toLocaleString('en-IN')} envelopes.</small>`:''}
  ${printSteps(p)}
  <div class="order-submit">${p.quantityOptions?'':orderQuantity(p)}<button type="submit" class="btn order-add">${icon('bag')}<span id="order-action">${p.price==null?'Add to quote':'Add to cart'}</span><span id="order-sum">${initial.price==null?'':money(Math.round(unitPrice(initial,null,qty)*100)*qty/100)}</span></button></div>
- <button type="submit" class="order-checkout" name="next" value="checkout">Request quote on WhatsApp ${icon('arrow')}</button>
- <small class="order-hint">Review your cart and confirm pricing on WhatsApp. Customisation and delivery are quoted separately.</small>
+ <button type="submit" class="order-checkout" name="next" value="checkout">Continue to checkout ${icon('arrow')}</button>
+ <small class="order-hint">Submit directly to Inkbyte at checkout. Customisation and delivery are quoted separately.</small>
  </form>
  <div class="details-list"><details><summary>Product details</summary><p>${esc(intro)}</p>${p.highlights?.length?`<ul>${p.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul>`:''}</details>
  ${careNotes(p)}<details><summary>Delivery & customisation</summary><p>Share your PIN code, preferred date and artwork with your request. We’ll confirm the available options, minimum order and delivery cost before production.</p></details></div>
@@ -994,7 +994,7 @@ function summary(action=true){
  <div class="summary-row"><span>Delivery</span><span>To be confirmed</span></div>
  ${cart.some(x=>x.card)?`<div class="summary-row"><span>Visiting cards</span><span>${cart.reduce((n,x)=>n+(x.card?normaliseCard(x.card,product(x.id).cardType).quantity*x.qty:0),0)}</span></div>`:''}${sellingTotal}${guideTotal}<div class="summary-row"><span>GST (18%)</span><span>${prices.subtotal?money(prices.gst):'Calculated after quote'}</span></div>${prices.subtotal?`<div class="summary-row total"><span>${prices.partial?'Priced items estimate':'Estimated total'} including GST</span><span>${money(prices.total)}</span></div>`:''}
  ${partialNote?`<p class="summary-note">${partialNote}</p>`:''}
- ${action?`<a class="btn full" href="#/checkout">Request quote on WhatsApp ${icon('arrow')}</a><button type="button" class="link share-selection" data-share-cart>Share cart</button>`:''}
+ ${action?`<a class="btn full" href="#/checkout">Continue to checkout ${icon('arrow')}</a><button type="button" class="link share-selection" data-share-cart>Share cart</button>`:''}
  <p class="summary-note">${note}</p></aside>`;
 }
 function cartLinePrice(p,quantity,size){
@@ -1003,7 +1003,7 @@ function cartLinePrice(p,quantity,size){
  if(price)return pricePair(price.grossPaise*quantity/100)+'<small> incl. GST</small>';
  return linePrice(sizedProduct(p,size),quantity);
 }
-function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Review your selection</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review quantities and pricing. Send your request on WhatsApp for a final quote.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
+function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><div class="eyebrow">Review your selection</div><h1>Your cart</h1></div>${!cart.length?empty('Room for a little inspiration.','Explore the collection and add something that feels like you.'): `<div class="cart-layout"><div><div class="cart-intro-note">${icon('info')} Review your quantities and prices. Inkbyte confirms final charges before production.</div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>${summary()}</div>`}</div>`}
 function inputField(id,label,type='text',value='',extra=''){return `<div class="field"><label for="${id}">${label}</label><input type="${type}" id="${id}" name="${id}" value="${esc(value)}" ${extra}></div>`}
 function deliveryDay(){
  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -1011,20 +1011,44 @@ function deliveryDay(){
 function quoteOptions(d={}){
  return `<label class="check-line quote-volume"><input type="checkbox" name="bulkPricing" value="Please check volume pricing for these quantities." ${d.bulkPricing?'checked':''}><span>Ask about bulk pricing for my quantities</span></label>`;
 }
-function checkoutPage(){if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;const d=checkoutDraft||{};return `<div class="wrap">${crumb([['Your cart','/cart'],['Quote request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Contact & delivery</h1><p>Prepare your request for a final, personalised quote.</p></div><div class="checkout-steps"><span class="current">01 · Review & details</span>${icon('chevron')}<span>02 · Send enquiry</span></div><div class="preview-notice">${icon('info')} Review your selection and enter your name, phone and PIN. You’ll send the draft in WhatsApp. No payment is collected here.</div><div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields"><div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" title="Enter 7–20 characters using digits, +, spaces, brackets or hyphens." maxlength="20" autocomplete="tel"')}</div><div class="form-row">${inputField('postcode','Indian PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a valid six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date',d.requiredDate,'min="'+deliveryDay()+'"')}</div><details class="ib-optional" ${d.email||d.address||d.company||d.city||d.state?'open':''}><summary>Company, email & address (optional)</summary><div class="form-row">${inputField('company','Company / organisation','text',d.company,'maxlength="150" autocomplete="organization"')}${inputField('email','Email address (optional)','email',d.email,' maxlength="150" autocomplete="email"')}</div>${inputField('address','Delivery address (optional)','text',d.address,' maxlength="300" autocomplete="street-address"')}<div class="form-row">${inputField('city','City (optional)','text',d.city,' maxlength="100" autocomplete="address-level2"')}${inputField('state','State (optional)','text',d.state,' maxlength="100" autocomplete="address-level1"')}</div></details><div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Your occasion, packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}<label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand my selection needs confirmation from INKBYTE before an order is placed.</span></label><button class="btn full" type="submit">Prepare WhatsApp draft ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`}
-function checkoutReview(){if(!checkoutDraft||!cart.length)return checkoutPage();const d=checkoutDraft;return `<div class="wrap">${crumb([['Your cart','/cart'],['Review request',null]])}<div class="page-heading"><div class="eyebrow">WhatsApp enquiry</div><h1>Review your request</h1><p>Review your selection before preparing your quotation.</p></div><div class="checkout-steps"><span>01 · Review & details</span>${icon('chevron')}<span class="current">02 · Send enquiry</span></div><div class="cart-layout"><div class="form-panel"><h2>Your request</h2><div class="review-detail"><h3>Contact</h3><p>${esc(d.name)}${d.company?' · '+esc(d.company):''}\n${esc(d.email)}\n${esc(d.phone)}</p></div><div class="review-detail"><h3>Delivery</h3><p>${esc([d.address,d.city,d.state,d.postcode].filter(Boolean).join(', '))}${d.requiredDate?'\nPreferred date: '+esc(d.requiredDate):''}</p></div><div class="review-detail"><h3>Your products</h3><p>${cart.map(i=>`${esc(product(i.id).productNumber)} · ${esc(product(i.id).name)} × ${i.qty}${i.card?' batches of '+normaliseCard(i.card,product(i.id).cardType).quantity+' cards':product(i.id).packSize?' packs of '+product(i.id).packSize+' envelopes':product(i.id).unit==='pack of 100'?' packs of 100':''}${orderOptions(i)?' · '+esc(orderOptions(i)):''}${i.brand?' · '+esc(i.brand):''}${i.size?' · '+esc(i.size):''}`).join('\n')}</p></div>${d.notes?`<div class="review-detail"><h3>Your notes</h3><p>${esc(d.notes)}</p></div>`:''}<div class="preview-notice" style="margin-top:22px">Prepare your quotation, then send it to INKBYTE on WhatsApp for confirmation.</div><div class="form-actions"><a class="btn light" href="#/checkout">Edit details</a><button class="btn" data-action="save-checkout">Prepare quotation ${icon('check')}</button></div></div>${summary(false)}</div></div>`}
-function requestPage(){if(!request||typeof request!=='object'||!request.reference)return `<div class="wrap">${crumb([['Your request',null]])}${empty('Your next idea starts here.','Build a selection or tell us about your project to prepare a request.','Plan a custom order','/quote','mail')}</div>`;return `<div class="wrap">${crumb([['Your quotation',null]])}<section class="success-panel"><div class="success-icon">${icon('mail')}</div><div class="reference-code">${esc(request.reference)}</div><h1>Draft ready to send</h1><p role="status" data-submit-status></p><p>${request.persisted===false?'Your request is ready for download. Browser storage is unavailable, so it will only remain here while this page stays open.':customerId?'This draft stays in this tab until sign-out. Only its reference syncs.':'Your quotation is saved on this device.'} Save a PDF copy to share when you are ready. <a class="link" href="#/history">Saved quotations</a></p><p data-review-request><strong>Review before submitting</strong><br>Submit to share your contact details and selection with Inkbyte, then open WhatsApp to discuss your quote. This does not place an order. Attach artwork separately.</p><div class="hero-actions"><button class="btn" type="button" data-submit-request>Submit enquiry ${icon('arrow')}</button><div data-request-links hidden>${shareQuote(request)}</div><button class="btn light" data-action="download-request">Save quotation as PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div></section></div>`}
+function checkoutPage(){if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;const d=checkoutDraft||{};return `<div class="wrap">${crumb([['Your cart','/cart'],['Checkout',null]])}<div class="page-heading"><div class="eyebrow">Checkout</div><h1>Contact & delivery</h1><p>Enter your contact details to review and submit your selection.</p></div><div class="checkout-steps"><span class="current">01 · Review & details</span>${icon('chevron')}<span>02 · Review & submit</span></div><div class="preview-notice">${icon('info')} Your request goes directly to Inkbyte after review. No payment is collected here.</div><div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields"><div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" title="Enter 7–20 characters using digits, +, spaces, brackets or hyphens." maxlength="20" autocomplete="tel"')}</div><div class="form-row">${inputField('postcode','Indian PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a valid six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date',d.requiredDate,'min="'+deliveryDay()+'"')}</div><details class="ib-optional" ${d.email||d.address||d.company||d.city||d.state?'open':''}><summary>Company, email & address (optional)</summary><div class="form-row">${inputField('company','Company / organisation','text',d.company,'maxlength="150" autocomplete="organization"')}${inputField('email','Email address (optional)','email',d.email,' maxlength="150" autocomplete="email"')}</div>${inputField('address','Delivery address (optional)','text',d.address,' maxlength="300" autocomplete="street-address"')}<div class="form-row">${inputField('city','City (optional)','text',d.city,' maxlength="100" autocomplete="address-level2"')}${inputField('state','State (optional)','text',d.state,' maxlength="100" autocomplete="address-level1"')}</div></details><div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Your occasion, packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}<label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand Inkbyte will confirm the final amount and delivery before production.</span></label><button class="btn full" type="submit">Review & continue ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`}
+function checkoutReview(){return checkoutPage()}
+function isOrder(r){
+ if(r.sent&&r.receivedAs)return r.receivedAs==='Order';
+ return !!(r.items?.length && r.totalIncludingGst>0 && !r.partialTotal && !r.contact?.bulkPricing);
+}
+function requestPage(){
+ const r=request;
+ if(!r?.reference)return `<div class="wrap">${crumb([['Your request',null]])}${empty('Your next idea starts here.','Build a selection or tell us about your project.','Plan a custom order','/quote','mail')}</div>`;
+ const order=isOrder(r),sent=r.sent===true;
+ const title=sent?(order?'Order received':'Enquiry received'):(order?'Review your order':'Review your enquiry');
+ const details=Object.entries(r.contact||{}).filter(([k,v])=>v&&k!=='acknowledge').map(([k,v])=>`<div><dt>${esc(k.replace(/([A-Z])/g,' $1'))}</dt><dd>${esc(v)}</dd></div>`).join('');
+ const lines=(r.items||[]).map(x=>`<li><strong>${esc(x.productNumber)} · ${esc(x.name)} × ${esc(x.qty)}</strong><small>${esc([x.pricingUnit, x.size,orderOptions(x),x.brand,x.notes,x.artworkName].filter(Boolean).join(' · '))}</small></li>`).join('');
+ return `<div class="wrap">${crumb([[sent?'Receipt':'Review',null]])}<section class="success-panel ib-receipt">
+ <div class="reference-code">${esc(r.reference)}</div><h1>${title}</h1>
+ <p role="status" data-submit-status>${sent?'Inkbyte received your details. Keep this reference for updates. We’ll contact you to confirm the final price and delivery. No payment has been taken.':'Check the details below before submitting directly to Inkbyte. No payment is due now.'}</p>
+ <details class="ib-review" ${sent?'':'open'}><summary>Request details</summary>
+ ${lines?'<ul>'+lines+'</ul>':''}
+ ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${money(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
+ <dl>${details}</dl></details>
+ <div class="hero-actions">
+ ${sent?'':`<button class="btn full" type="button" data-submit-request>${order?'Submit order':'Submit enquiry'} ${icon('arrow')}</button>
+ ${r.items?.length?'<a class="link" href="#/checkout">Edit checkout details</a>':''}`}
+ <button class="btn light" data-action="download-request">Save PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>
+ <p>${r.persisted===false?'Save a PDF before leaving this page.':'<a class="link" href="#/history">Saved requests</a>'}</p>
+ </section></div>`;
+}
 function businessLocation(){
  const business=window.INKBYTE.business;
  if(!business)return '';
  const a=business.address;
  return `<address class="ib-location">${esc(a.streetAddress)}<br>${esc(a.addressLocality)}, ${esc(a.addressRegion)} ${esc(a.postalCode)}, India<br><a href="${esc(business.maps)}" target="_blank" rel="noopener noreferrer">View Inkbyte on Google Maps ${icon('arrow')}</a></address>`;
 }
-function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">${crumb([[quote?'Bulk & custom orders':'Contact us',null]])}<section class="split-content section" style="padding-top:18px"><div class="quote-copy"><div class="eyebrow">${quote?'Inkbyte · Bengaluru':'Peenya · Bengaluru'}</div><h1>${quote?'Bulk print & gift quotes':'Contact Inkbyte'}</h1><p>${quote?'Tell us what you need printed or personalised. Include your team size, budget per person and preferred delivery date for a tailored quote.':'Have a question about a product, personalisation or a project? Chat with us on WhatsApp or prepare your enquiry below.'}</p><p><a class="btn" href="https://wa.me/919606796764" target="_blank" rel="noopener">Chat on WhatsApp ${icon('arrow')}</a></p><p class="contact-email"><a href="mailto:support@inkbyte.co">${icon('mail')} support@inkbyte.co</a><a href="tel:+919606796764">${icon('chat')} +91 96067 96764</a></p>${quote?'':businessLocation()}<div class="quote-highlights"><span>${icon('check')} Gifts, print & everything in between</span><span>${icon('check')} Your branding, colours & personal touches</span><span>${icon('check')} A request tailored to your requirements</span></div><div class="art-panel">${productImage(product(quote?'blue-notebook-card-holder-four-piece-gift-set':'dw-white-flip-spout-travel-tumbler'))}</div></div><form id="enquiry-form" ${window.INKBYTE_BUILD?'inert':''} class="form-panel" data-kind="${kind}"><h2>${quote?'Tell us about your project.':'How can we help?'}</h2><div class="preview-notice">Prepare your enquiry, then review and send it to INKBYTE on WhatsApp.</div><div class="form-fields"><div class="form-row">${inputField('name','Your name *','text','','required maxlength="100" autocomplete="name"')}${inputField('company','Company / organisation','text','','maxlength="150" autocomplete="organization"')}</div><div class="form-row">${inputField('email','Email address (optional)','email','',' maxlength="150" autocomplete="email"')}${inputField('phone','Phone number *','tel','','required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div><div class="form-row"><div class="field"><label for="interest">I’m interested in</label><select id="interest" name="interest">${['Corporate gifts','Print & stationery','Clothing & bags','Wedding invitations','Gift hampers',...(quote?[]:['Order status','Product feedback']),'Something else'].map(x=>`<option>${x}</option>`).join('')}</select></div>${inputField('quantity','Approximate quantity','number','','min="1" max="100000" step="1" placeholder="e.g. 100"')}</div>${quote?`<div class="form-row">${inputField('postcode','Delivery PIN (optional)','text','','pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date','','min="'+deliveryDay()+'"')}</div>${quoteOptions()}`:''}<div class="field"><label for="message">Tell us a little more *</label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Your products, budget, occasion and any personal touches you have in mind…"></textarea></div><label class="check-line"><input type="checkbox" required><span>I understand I will review and send this enquiry on WhatsApp.</span></label><button class="btn full" type="submit">Review enquiry ${icon('arrow')}</button></div></form></section></div>`}
+function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">${crumb([[quote?'Bulk & custom orders':'Contact us',null]])}<section class="split-content section" style="padding-top:18px"><div class="quote-copy"><div class="eyebrow">${quote?'Inkbyte · Bengaluru':'Peenya · Bengaluru'}</div><h1>${quote?'Bulk print & gift quotes':'Contact Inkbyte'}</h1><p>${quote?'Tell us what you need printed or personalised. Include your team size, budget per person and preferred delivery date for a tailored quote.':'Have a question about a product, personalisation or a project? Send your enquiry below.'}</p><p class="contact-email"><a href="mailto:support@inkbyte.co">${icon('mail')} support@inkbyte.co</a><a href="tel:+919606796764">${icon('chat')} +91 96067 96764</a></p>${quote?'':businessLocation()}<div class="quote-highlights"><span>${icon('check')} Gifts, print & everything in between</span><span>${icon('check')} Your branding, colours & personal touches</span><span>${icon('check')} A request tailored to your requirements</span></div><div class="art-panel">${productImage(product(quote?'blue-notebook-card-holder-four-piece-gift-set':'dw-white-flip-spout-travel-tumbler'))}</div></div><form id="enquiry-form" ${window.INKBYTE_BUILD?'inert':''} class="form-panel" data-kind="${kind}"><h2>${quote?'Tell us about your project.':'How can we help?'}</h2><div class="preview-notice">Review your details on the next screen, then submit directly to Inkbyte.</div><div class="form-fields"><div class="form-row">${inputField('name','Your name *','text','','required maxlength="100" autocomplete="name"')}${inputField('company','Company / organisation','text','','maxlength="150" autocomplete="organization"')}</div><div class="form-row">${inputField('email','Email address (optional)','email','',' maxlength="150" autocomplete="email"')}${inputField('phone','Phone number *','tel','','required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div><div class="form-row"><div class="field"><label for="interest">I’m interested in</label><select id="interest" name="interest">${['Corporate gifts','Print & stationery','Clothing & bags','Wedding invitations','Gift hampers',...(quote?[]:['Order status','Product feedback']),'Something else'].map(x=>`<option>${x}</option>`).join('')}</select></div>${inputField('quantity','Approximate quantity','number','','min="1" max="100000" step="1" placeholder="e.g. 100"')}</div>${quote?`<div class="form-row">${inputField('postcode','Delivery PIN (optional)','text','','pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date','','min="'+deliveryDay()+'"')}</div>${quoteOptions()}`:''}<div class="field"><label for="message">Tell us a little more *</label><textarea id="message" name="message" required minlength="10" maxlength="4000" placeholder="Your products, budget, occasion and any personal touches you have in mind…"></textarea></div><label class="check-line"><input type="checkbox" required><span>Inkbyte may contact me about this enquiry.</span></label><button class="btn full" type="submit">Review enquiry ${icon('arrow')}</button></div></form></section></div>`}
 function shoppingGuide(privacy){
  const topics=privacy?[
   ['Using your information','Your cart, saved products, recent searches, viewed items, design drafts and up to eight recent quotation drafts including contact information can be stored in this browser. Clear site data in your browser to remove them. Signed-in drafts are cleared on sign-out. Firebase handles email sign-in and stores only your account favourites and quote references for syncing. Remove these with the heart and account controls. Clearing browser data does not delete your account. For account deletion, contact support@inkbyte.co.'],
-  ['Sharing an enquiry','When you sign in, Inkbyte records your account email and sign-in time for customer support. Submitting an enquiry stores your contact details, product choices and notes with Inkbyte for follow-up and order management. Deleting a draft does not delete a submitted enquiry. Contact support@inkbyte.co to request removal. The WhatsApp link prepares a message with your contact details and selection. Review it before sending. Artwork chosen for preview stays on your device until you share it separately. Avoid including sensitive details in artwork or notes.'],
+  ['Sharing an enquiry','When you sign in, Inkbyte records your account email and sign-in time for customer support. Submitting an enquiry stores your contact details, product choices and notes with Inkbyte for follow-up and order management. Deleting a draft does not delete a submitted enquiry. Contact support@inkbyte.co to request removal. Inkbyte receives your details when you submit on the website. Artwork chosen for preview stays on your device until you share it separately. Avoid including sensitive details in artwork or notes.'],
   ['Analytics and external services','This store uses Vercel Analytics for site usage statistics. Opening a WhatsApp link shares the prepared link with WhatsApp. WhatsApp handles messages under its own privacy terms. You can also contact us directly by email.'],
   ['Prices and artwork','Prices apply to the displayed quantity and options. Check GST, branding, delivery and availability in the final quote. Only share artwork you have permission to use. Review names, dimensions, colours and spelling before approval.']
  ]:[
@@ -1043,23 +1067,23 @@ function aboutPage(){
   <div class="about-art">${productImage(product('grey-notebook-bottle-and-pen-gift-set'))}</div></div></section>
   <div class="wrap"><div class="editorial-text"><h2>From artwork to quotation</h2>
   <p>For <a class="link" href="/collections/printing">custom printing</a>, choose your format, quantity and finish. For <a class="link" href="/collections/corporate">corporate gifts</a>, start with your budget per person and the items you want to brand.</p>
-  <p>Review your selection and send it on WhatsApp with your artwork. Our team will confirm the branding, final cost and delivery details before you order.</p>
+  <p>Review your selection and submit it here. Our team will confirm the branding, final cost and delivery details before you order.</p>
   <a class="link" href="/quote">Request a bulk quote ${icon('arrow')}</a></div>
   <div class="cta-band"><div><h2>Inkbyte in Peenya</h2>${businessLocation()}</div><a class="btn" href="/contact">Contact Inkbyte ${icon('arrow')}</a></div></div>`;
 }
 const FAQ=[['Ordering & enquiries',[
-['How do I request a quote?','Add products and quantities to your cart, enter your contact details and review your quotation. Select Submit enquiry. You can then open WhatsApp and press Send to discuss it with INKBYTE at +91 96067 96764.'],
+['How do I request a quote?','Add products and quantities to your cart, enter your contact details and review your quotation. Select Submit enquiry or Submit order. Keep the reference shown after Inkbyte receives it.'],
 ['Is my order confirmed at checkout?','No payment is collected on this site. INKBYTE will confirm availability, personalisation, final charges and delivery with you before you place an order.']]],['Artwork & personalisation',[
-['How do I supply my artwork?','Add your requirements on the product page. The artwork preview stays on your device. Attach the original artwork separately in WhatsApp. Approve the final artwork before production.'],
+['How do I supply my artwork?','Add your requirements on the product page. The artwork preview stays on your device. Email your original artwork to support@inkbyte.co with your reference. Approve the final artwork before production.'],
 ['Are the images actual product photos?','Product galleries use AI-enhanced studio illustrations. Confirm the final colour, finish, dimensions and contents with INKBYTE.']]],['Pricing & delivery',[
 ['How are prices and GST calculated?','Confirmed product prices are shown in INR. Products without a confirmed price show Request price. Your bill adds quantities first, then 18% GST to the priced subtotal. Unpriced items are excluded until quoted. Personalisation and delivery charges require confirmation.'],
 ['How does visiting card quantity work?','For products labelled pack of 100, one quantity means one pack of 100 cards.'],
 ['When will my order arrive?','Share your destination and required date. INKBYTE must confirm the production time, delivery estimate and shipping charge before your order is final.'],
-['What are the return and cancellation terms?','Contact INKBYTE on WhatsApp for the terms applicable to your selection before confirming an order. Published return and cancellation terms are not yet available.']]],['Your saved information',[
-['Can I download my quotation?','Yes. Use Save quotation as PDF on the request page for a branded draft containing your selection, quantities, confirmed prices and GST. It is not a tax invoice or an order confirmation.'],
+['What are the return and cancellation terms?','Contact INKBYTE for the terms applicable to your selection before confirming an order. Published return and cancellation terms are not yet available.']]],['Your saved information',[
+['Can I download my quotation?','Yes. Use Save PDF on the request page for a copy of your selection, quantities and estimated charges. It is not a tax invoice or an order confirmation.'],
 ['Are my details saved across devices?','With a verified account, favourites and quote reference numbers sync across devices. The cart and full drafts stay in your browser. Guest favourites are kept separate.'],
 ['How do I remove saved information?','Use Clear my saved data below to remove your cart, favourites and quotation drafts from this browser.']]]];
-function helpPage(params){const topic=params.get('topic');return `<div class="wrap help-layout">${crumb([['A little help',null]])}<div class="page-heading"><div class="eyebrow">The details, explained</div><h1>Ordering from Inkbyte</h1><p>Answers about products, customisation, pricing and delivery.</p></div>${FAQ.map(([title,qs],gi)=>`<section class="faq-group"><h2>${title}</h2>${qs.map(([q,a],i)=>`<details ${(topic==='artwork'&&gi===1&&i===0)||(topic==='delivery'&&gi===2&&i===0)?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`).join('')}<button class="btn light" data-action="clear-local">Clear my saved data ${icon('close')}</button><section style="margin-top:35px"><div class="cta-band"><div><h2>Still a little curious?</h2><p>Talk to our team on WhatsApp.</p></div><a class="btn" href="/contact">Let’s talk ${icon('arrow')}</a></div></section></div>`}
+function helpPage(params){const topic=params.get('topic');return `<div class="wrap help-layout">${crumb([['A little help',null]])}<div class="page-heading"><div class="eyebrow">The details, explained</div><h1>Ordering from Inkbyte</h1><p>Answers about products, customisation, pricing and delivery.</p></div>${FAQ.map(([title,qs],gi)=>`<section class="faq-group"><h2>${title}</h2>${qs.map(([q,a],i)=>`<details ${(topic==='artwork'&&gi===1&&i===0)||(topic==='delivery'&&gi===2&&i===0)?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`).join('')}<button class="btn light" data-action="clear-local">Clear my saved data ${icon('close')}</button><section style="margin-top:35px"><div class="cta-band"><div><h2>Still a little curious?</h2><p>Contact our team online.</p></div><a class="btn" href="/contact">Let’s talk ${icon('arrow')}</a></div></section></div>`}
 function notFound(){return `<div class="wrap section">${empty('That page has moved on.','There are plenty more good things to discover.','Back to the collection',shopUrl(),'search')}</div>`}
 const initialPageTitle=window.INKBYTE_NEXT?document.title:'';
 function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();closeDrawer();currentProduct=null;const r=route();
@@ -1074,7 +1098,7 @@ function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();c
  if(reuse)visibleItems=view.items;
  else html=shopPage(r.params,view);
  title=(view.query?'Search':view.selected?.name||collectionData[view.collection].name)+' | INKBYTE';
-}else if(r.path.startsWith('/product/')){const id=r.path.split('/')[2];html=productPage(id,r.params.get('gsm'));title=(product(id)?.name||'Product')+' | INKBYTE'}else if(r.path==='/saved'){html=savedPage();title='Your saved products | INKBYTE'}else if(r.path==='/cart'){html=cartPage();title='Your cart | INKBYTE'}else if(r.path==='/checkout'){html=checkoutPage();title='Quote request | INKBYTE'}else if(r.path==='/checkout/review'){html=checkoutReview();title='Review your request | INKBYTE'}else if(r.path==='/quote'||r.path==='/contact'){html=enquiryPage(r.path.slice(1));title=(r.path==='/quote'?'Plan a custom order':'Contact')+' | INKBYTE'}else if(['/privacy','/guidance'].includes(r.path)){html=shoppingGuide(r.path==='/privacy');title='Shopping guide | INKBYTE'}else if(r.path==='/about'){html=aboutPage();title='Our story | INKBYTE'}else if(r.path==='/help'){html=helpPage(r.params);title='A little help | INKBYTE'}else if(r.path==='/hamper'){html=hamperPage();title='Build a gift hamper | INKBYTE'}else if(r.path==='/history'){html=historyPage();title='Saved quotations | INKBYTE'}else if(r.path==='/request'){html=requestPage();title='Your quotation | INKBYTE'}else html=notFound();main.removeAttribute('data-initial-grid');
+}else if(r.path.startsWith('/product/')){const id=r.path.split('/')[2];html=productPage(id,r.params.get('gsm'));title=(product(id)?.name||'Product')+' | INKBYTE'}else if(r.path==='/saved'){html=savedPage();title='Your saved products | INKBYTE'}else if(r.path==='/cart'){html=cartPage();title='Your cart | INKBYTE'}else if(r.path==='/checkout'){html=checkoutPage();title='Quote request | INKBYTE'}else if(r.path==='/checkout/review'){html=checkoutReview();title='Review your request | INKBYTE'}else if(r.path==='/quote'||r.path==='/contact'){html=enquiryPage(r.path.slice(1));title=(r.path==='/quote'?'Plan a custom order':'Contact')+' | INKBYTE'}else if(['/privacy','/guidance'].includes(r.path)){html=shoppingGuide(r.path==='/privacy');title='Shopping guide | INKBYTE'}else if(r.path==='/about'){html=aboutPage();title='Our story | INKBYTE'}else if(r.path==='/help'){html=helpPage(r.params);title='A little help | INKBYTE'}else if(r.path==='/hamper'){html=hamperPage();title='Build a gift hamper | INKBYTE'}else if(r.path==='/history'){html=historyPage();title='Saved requests | INKBYTE'}else if(r.path==='/request'){html=requestPage();title='Your quotation | INKBYTE'}else html=notFound();main.removeAttribute('data-initial-grid');
  if(!reuse)main.innerHTML=html;
  else for(const img of main.querySelectorAll('img[data-product-image]')){
   if(img.complete&&!img.naturalWidth)recoverImage(img);
@@ -1100,7 +1124,7 @@ function makeReference(){
   return 'IB-QUOTE-'+Array.from(crypto.getRandomValues(new Uint8Array(9)),v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
  return 'IB-QUOTE-'+Date.now().toString(36).toUpperCase()
 }
-function saveRequest(value){if(customerId)accountChange('quotes',value.reference,true);value.persisted=true;const recent=draftRows();request=value;const ok=writeStore('request',request);if(ok)writeStore('history',[value,...recent].slice(0,8));if(!ok){request.persisted=false;toast('Browser storage is unavailable. Download your request to keep a copy.')}go('/request')}
+function saveRequest(value){value.persisted=true;const recent=draftRows();request=value;const ok=writeStore('request',request);if(ok)writeStore('history',[value,...recent].slice(0,8));if(!ok){request.persisted=false;toast('Browser storage is unavailable. Download your request to keep a copy.')}go('/request')}
 function openDrawer(search=false){drawerOpener=document.activeElement;$('#drawer-backdrop').classList.add('open');document.body.classList.add('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','true'));setTimeout(()=>{const target=search?$('#mobile-drawer input'):$('#mobile-drawer [data-action="close-menu"]');target?.focus({preventScroll:true})},20)}
 function closeDrawer(){const el=$('#drawer-backdrop');if(!el?.classList.contains('open'))return;el.classList.remove('open');document.body.classList.remove('no-scroll');$$('[data-action="menu"]').forEach(x=>x.setAttribute('aria-expanded','false'));drawerOpener?.focus({preventScroll:true})}
 document.addEventListener('click',e=>{const anchor=e.target.closest('#mobile-drawer a');if(anchor)closeDrawer();if(e.target.id==='drawer-backdrop')closeDrawer();const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action,id=b.dataset.id,index=Number(b.dataset.index);if(action==='quick-add')addPlainProduct(b);else if(action==='image-enlarge'){openImageViewer(b.closest('[data-gallery]'),b)}else if(action==='image-close'){closeImageViewer()}else if(action.startsWith('gallery-')){const gallery=b.closest('[data-gallery]');const current=Number(gallery?.dataset.galleryIndex||0);selectGalleryImage(gallery,action==='gallery-select'?index:current+(action==='gallery-next'?1:-1))}else if(action==='menu')openDrawer();else if(action==='search-menu')openDrawer(true);else if(action==='close-menu')closeDrawer();else if(action==='save'){const selected=saved.includes(id);saved=selected?saved.filter(x=>x!==id):[...saved,id];if(customerId)accountChange('saved',id,!selected);else writeStore('saved',saved);updateCounters();$$(`.save-btn[data-id="${id}"]`).forEach(x=>{x.classList.toggle('selected',!selected);x.setAttribute('aria-pressed',String(!selected));x.setAttribute('aria-label',`${selected?'Save':'Unsave'} ${product(id).name}`)});if(route().path==='/saved')render();toast(selected?'Removed from your favourites.':'Saved a little inspiration.','/saved','View saved')}else if(action==='filters')openShopFilters();else if(action==='colour'){selectedColor=b.dataset.color;$$('.swatch').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',String(selected))});refreshArt()}else if(action==='product-plus'||action==='product-minus'){const q=$('#product-quantity');q.value=cleanQuantity(Number(q.value)+(action.endsWith('plus')?1:-1));updateProductQuantityPrice()}else if(['cart-plus','cart-minus','remove'].includes(action)){if(!cart[index])return;if(action==='remove'){
@@ -1150,7 +1174,22 @@ document.addEventListener('change',async e=>{const el=e.target;if(el.dataset.fly
   updateProductQuantityPrice();
  }
  if(el.name==='sort')updateFilter('sort',el.value);if(el.dataset.cartQuantity!==undefined){const i=Number(el.dataset.cartQuantity);if(cart[i]){updateLineQuantity(i,el.value);persistCart();render()}}if(el.id==='artwork'){const f=el.files[0],status=$('#file-status');currentArtwork=null;status.textContent='';if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>3*1024*1024){status.textContent='Choose a PNG, JPG or WebP image no larger than 3 MB.';el.value='';return}const img=document.createElement('img');const url=URL.createObjectURL(f);img.src=url;img.className='upload-preview';img.alt='Your chosen artwork, visible only on this device';img.onload=()=>URL.revokeObjectURL(url);img.onerror=()=>{URL.revokeObjectURL(url);currentArtwork=null;status.textContent='This image could not be opened. Choose a different image.';el.value=''};currentArtwork=f.name;status.textContent=f.name+' · local preview only';status.append(img);logoMockup(currentProduct,f,status)}});
-document.addEventListener('submit',e=>{const f=e.target;if(f.matches('.search-form')){e.preventDefault();const q=new FormData(f).get('q').trim();rememberSearch(q);closeSearch();closeDrawer();go(searchDestination(q));return}if(f.id==='product-form'){e.preventDefault();submitProduct(f,e.submitter?.value==='checkout');return}if(f.id==='checkout-form'){e.preventDefault();checkoutDraft=Object.fromEntries(new FormData(f).entries());saveCheckoutRequest();return}if(f.id==='enquiry-form'){e.preventDefault();saveRequest({reference:makeReference(),type:f.dataset.kind==='quote'?'Custom order preview':'Enquiry preview',createdAt:new Date().toISOString(),contact:Object.fromEntries(new FormData(f).entries()),items:[],sent:false});return}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.matches('.search-form')){e.preventDefault();const q=new FormData(f).get('q').trim();rememberSearch(q);closeSearch();closeDrawer();go(searchDestination(q));return}if(f.id==='product-form'){e.preventDefault();submitProduct(f,e.submitter?.value==='checkout');return}if(f.id==='checkout-form'||f.id==='enquiry-form'){
+ e.preventDefault();
+ const fields=f.elements;
+ for(const [input,valid,message] of [
+  [fields.namedItem('name'),v=>!!v.trim(),'Enter your name.'],
+  [fields.namedItem('phone'),v=>v.replace(/\D/g,'').length>=7,'Enter at least seven digits.'],
+  [fields.namedItem('message'),v=>v.trim().length>=10,'Enter at least 10 characters.']
+ ]){
+  if(input&&!valid(input.value)){
+   input.setCustomValidity(message);input.reportValidity();
+   input.addEventListener('input',()=>input.setCustomValidity(''),{once:true});
+   return;
+  }
+ }
+}
+if(f.id==='checkout-form'){e.preventDefault();checkoutDraft=Object.fromEntries(new FormData(f).entries());saveCheckoutRequest();return}if(f.id==='enquiry-form'){e.preventDefault();saveRequest({reference:makeReference(),type:f.dataset.kind==='quote'?'Custom order preview':'Enquiry preview',createdAt:new Date().toISOString(),contact:Object.fromEntries(new FormData(f).entries()),items:[],sent:false});return}});
 function cartQuote(){
  const prices=cartPrices();
  const items=cart.map(item=>{
@@ -1167,7 +1206,7 @@ function cartQuote(){
 }
 function saveCheckoutRequest(){
  trackShop('Quote prepared',{items:cart.length});
- saveRequest({...cartQuote(),contact:checkoutDraft||{}});
+ saveRequest({...cartQuote(),cartSnapshot:selectionKey(cart),contact:checkoutDraft||{}});
 }
 function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.price!=null?`Selling price per ${x.pricingUnit}: ${money(x.price)}\nLine subtotal (${x.qty} × ${money(x.price)}): ${money(Math.round(x.price*100)*x.qty/100)}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){closeSearch();closeDrawer()};if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
@@ -1296,17 +1335,14 @@ function mountDeliveryEnquiry(p){
   const info=$('.detail-info');
   const enquiry=document.createElement('div');
   enquiry.className='ib-pin';
-  enquiry.innerHTML=`<label>Delivery PIN <input inputmode="numeric" placeholder="6 digits" maxlength="6" aria-label="Delivery PIN"></label><button type="button">Ask about delivery ↗</button><span role="status"></span>`;
+  enquiry.innerHTML=`<label>Delivery PIN <input inputmode="numeric" placeholder="6 digits" maxlength="6" aria-label="Delivery PIN"></label><button type="button">Use this PIN</button><span role="status"></span>`;
   const pin=enquiry.querySelector('input');
   pin.value=checkoutDraft?.postcode||'';
   enquiry.querySelector('button').onclick=()=>{
    if(!/^[1-9]\d{5}$/.test(pin.value)){enquiry.querySelector('span').textContent='Enter a valid six-digit Indian PIN.';pin.focus();return}
    enquiry.querySelector('span').textContent='';
    checkoutDraft={...checkoutDraft,postcode:pin.value};
-   const selection=new FormData($('#product-form'));
-   const qty=productQuantity(p,selection.get('quantity'));
-   const paper=p.quantityOptions?' · '+paperWeight(selection.get('gsm'))+' GSM':'';
-   window.open('https://wa.me/919606796764?text='+encodeURIComponent(`Can you confirm delivery time and charges for ${p.productNumber} ${p.name} (${p.packSize?qty*p.packSize+' envelopes':'quantity '+qty+paper}) to PIN ${pin.value}?`),'_blank','noopener');
+   enquiry.querySelector('span').textContent='PIN saved for checkout. We’ll confirm delivery charges after submission.';
   };
   info.append(enquiry);
 }
@@ -1344,7 +1380,7 @@ function enhancePage(r){
   if(window.IntersectionObserver){
   const bar=document.createElement('div');
   bar.className='ib-buy';
-  bar.innerHTML='<button type="button" class="sticky-add"></button><button type="button">WhatsApp quote</button>';
+  bar.innerHTML='<button type="button" class="sticky-add"></button><button type="button">Checkout</button>';
   bar.firstChild.onclick=()=>add.click();
   bar.lastChild.onclick=()=>$('.order-form .order-checkout').click();
   bar.lastChild.hidden=!!editing(p);
@@ -1367,11 +1403,11 @@ function enhancePage(r){
   if(actions)actions.insertAdjacentHTML('beforeend','<button class="btn light" type="button" data-repeat>Reuse this selection</button>');
   const panel=$('.success-panel');
   const artwork=request.items.flatMap(item=>item.artworkName?[item.artworkName]:[]);
-  if(panel){
+  if(panel&&request.sent){
    panel.insertAdjacentHTML('beforeend',`<div class="ib-follow"><strong>Artwork & updates</strong>
-    <p>${artwork.length?'Attach '+esc(artwork.join(', '))+' in the WhatsApp chat. ':''}You can also email your artwork with this reference. Attach your files before sending.</p>
+    <p>${artwork.length?'Your files stayed on your device. Attach '+esc(artwork.join(', '))+' to your email. ':''}Include your reference when contacting Inkbyte.</p>
     <a href="mailto:support@inkbyte.co?subject=${encodeURIComponent('Artwork for '+request.reference)}">Email artwork ↗</a>
-    <a target="_blank" rel="noopener" href="https://wa.me/919606796764?text=${encodeURIComponent('Please share an update on my enquiry '+request.reference)}">Ask for an update ↗</a></div>`);
+    ${followUp(request)}</div>`);
   }
  }
 }
@@ -1483,7 +1519,7 @@ function hamperPage(){
  </div><aside class="summary-card"><h3>Your hamper</h3>
  <div class="field"><label for="kit-count">Number of hampers</label><input id="kit-count" type="number" name="qty" value="1" required min="1" max="10000"></div>
  <div class="field"><label for="kit-notes">Branding & packaging</label><textarea name="brief" id="kit-notes" maxlength="300" placeholder="Company logo, gift wrap or a personal message"></textarea></div>
- <div id="kit-total" aria-live="polite"></div><p class="summary-note">GST, packaging, branding and delivery are extra. We’ll confirm fit and availability on WhatsApp.</p>
+ <div id="kit-total" aria-live="polite"></div><p class="summary-note">GST, packaging, branding and delivery are extra. We’ll confirm fit and availability after reviewing your request.</p>
  <button class="btn full" disabled>Add hamper to cart</button></aside></form></section>`;
 }
 function kitProducts(f){return Array.from(f.querySelectorAll('select'),s=>product(s.value)).filter(Boolean)}
@@ -1531,7 +1567,7 @@ document.addEventListener('click',e=>{
   const r=cartQuote();
   const text=quotationText(r);
   const dialog=panel('Share cart',`<p>Review your selection and notes before sharing. Attach artwork separately.</p>
-  <textarea readonly aria-label="Cart details" rows="9">${esc(text)}</textarea><div class="hero-actions">${shareQuote(r)}<button class="btn light" data-copy>Copy cart</button></div>`);
+  <textarea readonly aria-label="Cart details" rows="9">${esc(text)}</textarea><div class="hero-actions"><button class="btn light" data-copy>Copy cart</button></div>`);
   dialog.querySelector('[data-copy]').onclick=async ev=>{
    const button=ev.currentTarget;
    try{await navigator.clipboard.writeText(text);button.textContent='Copied'}
@@ -1599,7 +1635,7 @@ function restoreOptions(p){
   if(old.size)set('size',old.size);
   set('split',opts.split||old.personalisation?.split('Size breakdown: ')[1]);
   currentArtwork=old.artworkName||null;
-  if(old.artworkName)$('#file-status').textContent=old.artworkName+' · reattach on WhatsApp';
+  if(old.artworkName)$('#file-status').textContent=old.artworkName+' · email separately after submitting';
   updateProductQuantityPrice();
   if(old.brand&&$('#brand-name'))refreshArt();
  }
@@ -1660,61 +1696,54 @@ function quotationText(r){
  const message=lines.join('\n');
  return message.toWellFormed?.()??message;
 }
-function whatsappChunks(r){
- const body=quotationText(r);
- // Split long requests by encoded size, preserving Unicode and every field.
- if(encodeURIComponent(body).length<=4500)return [body];
- const chunks=[];
- let part='',length=0;
- for(const line of body.split('\n')){
-  if(length&&length+encodeURIComponent(line).length>3600){
-   chunks.push(part);part='';length=0;
-  }
-  for(const char of line+'\n'){
-   const size=encodeURIComponent(char).length;
-   if(length+size>3600){chunks.push(part);part='';length=0}
-   part+=char;length+=size;
-  }
- }
- if(part)chunks.push(part);
- return chunks.map((body,i)=>r.reference+' · '+(i+1)+'/'+chunks.length+'\n'+body);
+// Submission is explicit. A saved draft, shared cart or PDF never contacts the store.
+const submitting=new Set();
+function requestPayload(r){
+ return {ref:r.reference,source:isOrder(r)?'Order':r.type==='Custom order preview'?'Bulk':'Contact',contact:r.contact,
+  estimate:Math.round((r.totalIncludingGst||0)*100),
+  items:(r.items||[]).map(x=>({id:x.id,qty:x.qty,batch:x.card?.quantity,
+   details:[x.size,orderOptions(x),x.brand,x.notes,x.artworkName&&'Artwork filename: '+x.artworkName].filter(Boolean).join(' · ')}))};
 }
-function whatsappRequestUrl(r,index=0){
- return 'https://wa.me/919606796764?text='+encodeURIComponent(whatsappChunks(r)[index]);
-}
-// Only a deliberate submission transfers the draft. A PDF or a shared cart stays local.
 document.addEventListener('click',async e=>{
  const btn=e.target.closest('[data-submit-request]');
- if(!btn||btn.disabled||!request)return;
- const panel=btn.closest('.success-panel'),r=request;
- const status=panel.querySelector('[data-submit-status]');
- const links=panel.querySelector('[data-request-links]');
+ if(!btn||btn.disabled||!request||request.sent||submitting.has(request.reference))return;
+ const r=request,uid=customerId,ref=r.reference,status=btn.closest('.success-panel').querySelector('[data-submit-status]');
+ submitting.add(ref);
  btn.disabled=true;
  status.textContent='Submitting…';
  try{
-  const data={ref:r.reference,source:r.type==='Custom order preview'?'Bulk':'Contact',contact:r.contact,
-   items:(r.items||[]).map(x=>({id:x.id,qty:x.qty,batch:x.card?.quantity,
-    details:[x.size,orderOptions(x),x.brand,x.notes].filter(Boolean).join(' · ')}))};
-  await new Promise((resolve,reject)=>{
+  const response=await new Promise((resolve,reject)=>{
    const timeout=setTimeout(reject,22000);
-   window.dispatchEvent(new CustomEvent('inkbyte:submit',{detail:{uid:customerId,data,
-    resolve:()=>{clearTimeout(timeout);resolve()},reject:()=>{clearTimeout(timeout);reject()}}}));
+   window.dispatchEvent(new CustomEvent('inkbyte:submit',{detail:{uid,data:requestPayload(r),
+    resolve:result=>{clearTimeout(timeout);resolve(result)},reject:err=>{clearTimeout(timeout);reject(err)}}}));
   });
-  btn.hidden=true;
-  panel.querySelector('h1').textContent='Enquiry received';
-  panel.querySelector('[data-review-request]').hidden=true;
-  status.textContent='Inkbyte has your request. Open WhatsApp to discuss pricing or attach artwork. Your order still needs confirmation.';
- }catch{
-  status.textContent='We couldn’t confirm the submission. Retry with this reference or send your request directly on WhatsApp.';
+  if(response?.ref!==ref)throw Error();
+  if(customerId!==uid)return;
+  r.receivedAs=response.source;
+  r.sent=true;
+  const rows=draftRows().map(x=>x.reference===ref?r:x);
+  writeStore('history',rows);
+  if(request?.reference===ref){
+   request=r;
+   r.persisted=writeStore('request',r);
+  }
+  if(uid)accountChange('quotes',ref,true);
+  // Leave other carts and changes made while a request was in flight untouched.
+  if(r.items.length && r.cartSnapshot && r.cartSnapshot===selectionKey(cart) && r.cartSnapshot===selectionKey(readCart())){
+   cart=[];persistCart();checkoutDraft=null;
+  }
+  if(route().path==='/request'&&request?.reference===ref)render();
+  else toast('Inkbyte received '+ref);
+ }catch(err){
+  status.textContent=err?.status===429?'Please wait one minute, then retry with this reference.':
+   err?.status===413?'This request is too large. Split the selection into smaller requests.':
+   err?.status===400?err.message+' Check your details or contact support@inkbyte.co.':
+   'Submission unconfirmed. Check your connection and retry using this reference. Your details are still saved here.';
   btn.disabled=false;btn.textContent='Retry submission';
- }
- links.hidden=false;
+ }finally{submitting.delete(ref)}
 });
-function shareQuote(r){
- const parts=whatsappChunks(r);
- if(parts.length===1)return '<a class="btn" href="'+esc(whatsappRequestUrl(r))+'" target="_blank" rel="noopener">Open WhatsApp '+icon('arrow')+'</a>';
- return '<div class="quote-parts"><b>Send all '+parts.length+' parts in order, or attach the complete PDF in WhatsApp.</b><div>'+
- parts.map((part,i)=>'<a class="btn" target="_blank" rel="noopener" href="https://wa.me/919606796764?text='+encodeURIComponent(part)+'">Send part '+(i+1)+'</a>').join('')+'</div></div>';
+function selectionKey(items){
+ return JSON.stringify(items.map(x=>[x.key,x.qty,x.notes||'',x.artworkName||'']));
 }
 function draftRows(){
  const stored=readStore('history',[]);
@@ -1723,13 +1752,12 @@ function draftRows(){
  return rows;
 }
 function followUp(r){
- const text='Hello INKBYTE, could you check the status of my enquiry '+r.reference+'?';
- return '<a class="link" href="https://wa.me/919606796764?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">Ask for an update ↗</a>';
+ return r.sent?'<a class="link" href="mailto:support@inkbyte.co?subject='+encodeURIComponent('Update on '+r.reference)+'">Ask for an update ↗</a>':'';
 }
 function historyPage(){
  const rows=draftRows();
- return '<section class="wrap section draft-list"><h1>Saved quotations</h1><p>Up to eight drafts '+(customerId?'in this tab until sign-out':'on this device')+'. If you’ve already sent one, ask for an update on WhatsApp.</p>'+
- (rows.length?rows.map((r,i)=>'<article><div><strong>'+esc(r.reference)+'</strong><p>'+esc(String(r.createdAt||'').slice(0,10))+' · '+(r.items?.length||0)+' products'+(r.totalIncludingGst?' · '+money(r.totalIncludingGst)+' estimated':'')+'</p></div><button class="btn light" data-open-draft="'+i+'">View & share</button>'+followUp(r)+'<button class="link" data-delete-draft="'+i+'">Delete</button></article>').join(''):'<p>No saved quotations yet.</p>')+'<a class="link" href="#/cart">Your cart →</a></section>';
+ return '<section class="wrap section draft-list"><h1>Saved requests</h1><p>Up to eight recent requests '+(customerId?'in this tab until sign-out':'on this device')+'. Deleting a local copy does not cancel a submission.</p>'+
+ (rows.length?rows.map((r,i)=>'<article><div><strong>'+esc(r.reference)+'</strong><p>'+esc(String(r.createdAt||'').slice(0,10))+' · '+(r.items?.length||0)+' products · '+(r.sent?'Received':'Draft')+(r.totalIncludingGst?' · '+money(r.totalIncludingGst)+' estimated':'')+'</p></div><button class="btn light" data-open-draft="'+i+'">View details</button>'+followUp(r)+'<button class="link" data-delete-draft="'+i+'">Delete</button></article>').join(''):'<p>No saved quotations yet.</p>')+'<a class="link" href="#/cart">Your cart →</a></section>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-open-draft],button[data-delete-draft]');
@@ -1764,8 +1792,8 @@ async function downloadQuotationPdf(){
  const moneyPdf=n=>'INR '+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
  const text=(value,x,top,size=10,bold=false,color='#142b45')=>{ctx.fillStyle=color;ctx.font=`${bold?'bold ':''}${size}px Arial, sans-serif`;ctx.fillText(String(value),x,top);};
  const wrap=(value,width=505,size=10)=>{ctx.font=`${size}px Arial, sans-serif`;const rows=[];for(const paragraph of String(value).split('\n')){let row='';for(const char of paragraph){if(ctx.measureText(row+char).width>width){rows.push(row);row='';}row+=char;}rows.push(row);}return rows;};
- const begin=()=>{pageNumber++;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,595,842);ctx.fillStyle='#142b45';ctx.fillRect(0,0,595,100);text('INKBYTE',40,46,27,true,'#ffffff');text('Personalised gifts & custom print',40,68,10,false,'#ffffff');text('+91 96067 96764  |  support@inkbyte.co',40,85,10,false,'#ffffff');ctx.fillStyle='#ffc83d';ctx.fillRect(0,100,595,5);text('QUOTATION DRAFT',40,130,13,true);text(r.reference,40,148);text(new Date(r.createdAt).toLocaleDateString('en-IN'),440,148);y=173;};
- const flush=async()=>{text('Draft only — not a tax invoice or confirmed order.',40,806,9);text('Page '+pageNumber,505,806,9);const png=await pdf.embedPng(canvas.toDataURL('image/png'));pdf.addPage([595,842]).drawImage(png,{x:0,y:0,width:595,height:842});};
+ const begin=()=>{pageNumber++;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,595,842);ctx.fillStyle='#142b45';ctx.fillRect(0,0,595,100);text('INKBYTE',40,46,27,true,'#ffffff');text('Personalised gifts & custom print',40,68,10,false,'#ffffff');text('+91 96067 96764  |  support@inkbyte.co',40,85,10,false,'#ffffff');ctx.fillStyle='#ffc83d';ctx.fillRect(0,100,595,5);text(r.sent?'REQUEST RECEIVED':'QUOTATION DRAFT',40,130,13,true);text(r.reference,40,148);text(new Date(r.createdAt).toLocaleDateString('en-IN'),440,148);y=173;};
+ const flush=async()=>{text(r.sent?'Submitted for confirmation. No payment collected.':'Draft only — not a tax invoice or confirmed order.',40,806,9);text('Page '+pageNumber,505,806,9);const png=await pdf.embedPng(canvas.toDataURL('image/png'));pdf.addPage([595,842]).drawImage(png,{x:0,y:0,width:595,height:842});};
  const line=async(value,{bold=false,size=10,indent=0}={})=>{for(const row of wrap(value,505-indent,size)){if(y>755){await flush();begin();}text(row,40+indent,y,size,bold);y+=size+6;}};
  begin();
  for(const [key,value]of Object.entries(r.contact||{}))if(value&&key!=='acknowledge')await line(key.replace(/([A-Z])/g,' $1')+': '+value);
@@ -1785,7 +1813,7 @@ async function downloadQuotationPdf(){
  else await line('Prices and GST will be confirmed with your quote.');
  y+=12;
  await line('Estimate only. Unpriced items are excluded. Customisation and delivery are extra. Confirm availability and specifications before ordering.',{size:9});
- await line('Send your request on WhatsApp to +91 96067 96764. Attach artwork separately. Downloading this document does not send an enquiry.',{size:9});
+ await line('Email artwork separately to support@inkbyte.co with your reference. Downloading a PDF does not submit a request.',{size:9});
  await flush();
  const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=r.reference+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Your quotation PDF has been downloaded.');
  }catch(error){toast('Could not create the PDF. Please try again.');console.error(error);}

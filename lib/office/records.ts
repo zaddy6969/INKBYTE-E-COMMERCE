@@ -111,26 +111,51 @@ export function createEntry(
     items.length || contact.message,
     'Add a product or project description.',
   );
+  // This is a request for an order. The owner still agrees the binding
+  // amount with the customer before confirmation, stock or revenue changes.
+  const estimate =
+    !manual && items.length && data.estimate
+      ? num(data.estimate, Number.MAX_SAFE_INTEGER)
+      : 0;
+  const order =
+    !manual &&
+    data.source === 'Order' &&
+    !!estimate &&
+    !contact.bulkPricing &&
+    !!contact.postcode &&
+    items.every((line) => (findProduct(line.id).initialPrice || 0) > 0);
   return {
     ref,
+    ...(estimate ? { estimate } : {}),
     created: at,
     uid,
     contact,
     items,
     source: manual
       ? 'Manual'
-      : items.length
-        ? 'Store'
-        : data.source === 'Bulk'
-          ? 'Bulk'
-          : 'Contact',
+      : order
+        ? 'Order'
+        : items.length
+          ? 'Store'
+          : data.source === 'Bulk'
+            ? 'Bulk'
+            : 'Contact',
     stage: 'Enquiry',
     confirmed: 0,
     total: 0,
     paid: 0,
     tracking: '',
     notes: '',
-    history: [{ at, event: manual ? 'Entered by owner' : 'Enquiry submitted' }],
+    history: [
+      {
+        at,
+        event: manual
+          ? 'Entered by owner'
+          : order
+            ? 'Order submitted for confirmation'
+            : 'Enquiry submitted',
+      },
+    ],
     version: 1,
   };
 }

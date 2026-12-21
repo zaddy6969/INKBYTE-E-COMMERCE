@@ -63,7 +63,7 @@ const assert=require('node:assert/strict');
   await page.check('[name=acknowledge]');
   await page.click('#checkout-form button[type=submit]');
   await page.waitForSelector('[data-repeat]');
-  const draft=new URL(await page.getAttribute('.success-panel a[href*="wa.me"]','href')).searchParams.get('text');
+  const draft=await page.innerText('.success-panel');
   assert.match(draft,/T-13/);assert.match(draft,/560001/);assert.doesNotMatch(draft,/undefined/);
   await page.click('[data-repeat]');await page.waitForSelector('.cart-item');
   assert.equal(await page.locator('.cart-item').count(),1);
@@ -104,6 +104,6 @@ const assert=require('node:assert/strict');
   await page.click('a[aria-label="Shopping cart"]');
   await page.waitForSelector('.cart-item:has-text("K-03")');
   assert.deepEqual(errors,[]);
-  console.log('PASS: search to product, PIN-only delivery details, WhatsApp draft, reuse, quick view, infinite scroll, material & GSM filters, GST, recently viewed.');
+  console.log('PASS: search to product, PIN-only delivery details, direct review, reuse, quick view, infinite scroll, material & GSM filters, GST, recently viewed.');
  }finally{if(errors.length)console.log(errors.slice(0,5));await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

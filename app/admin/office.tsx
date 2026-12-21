@@ -35,6 +35,8 @@ import {
 import { catalogue, findProduct } from '@/lib/catalogue';
 import {
   active,
+  statusLabel,
+  inOrders,
   stages,
   rupees,
   units,
@@ -96,7 +98,7 @@ function exportRows(title: string, rows: (string | number)[][]) {
 function StageBadge({ r }: { r: Entry }) {
   return (
     <span className={'ib-status stage-' + r.stage}>
-      {r.stage === 'Enquiry' ? 'New' : r.stage}
+      {statusLabel(r) === 'Enquiry' ? 'New' : statusLabel(r)}
     </span>
   );
 }
@@ -164,7 +166,11 @@ function RecordList({
           </span>
           <StageBadge r={r} />
           <span>
-            {r.confirmed ? rupees(r.total) : 'Quote'}
+            {r.confirmed
+              ? rupees(r.total)
+              : r.estimate
+                ? rupees(r.estimate)
+                : 'Quote'}
             <small>
               {r.stage === 'Cancelled'
                 ? 'Closed'
@@ -172,7 +178,9 @@ function RecordList({
                   ? r.paid === r.total
                     ? 'Paid'
                     : rupees(r.total - r.paid) + ' due'
-                  : r.source}
+                  : r.estimate
+                    ? 'Estimate'
+                    : r.source}
             </small>
           </span>
           <ChevronRight size={16} />
@@ -276,6 +284,14 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
             .filter(Boolean)
             .join('\n')}
         </p>
+        {!!r.estimate && (
+          <p>
+            Customer estimate incl. GST · {rupees(r.estimate)}
+            <br />
+            Check product prices, any unpriced items and extras before
+            confirming.
+          </p>
+        )}
         <h3>Selection</h3>
         {r.items.map((item, i) => (
           <div className="ib-item" key={i}>
@@ -337,7 +353,9 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
                   (index < 5 && (i === index + 1 || s === 'Cancelled')),
               )
               .map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>
+                  {s === 'Enquiry' ? statusLabel(r) : s}
+                </option>
               ))}
           </select>
         </label>
@@ -729,7 +747,9 @@ export default function Office() {
   const save: Save = (action, payload) => load(user, action, payload);
   const rows = [...data.entries].sort(recent),
     orders = rows.filter(active);
-  const pending = rows.filter((x) => x.stage === 'Enquiry');
+  const incomingRows = rows.filter((x) => x.stage === 'Enquiry');
+  const pending = incomingRows.filter((r) => !inOrders(r));
+  const awaiting = incomingRows.filter(inOrders);
   const today = istDay(updated);
   const people = [...data.people].sort((a, b) => b.logins[0] - a.logins[0]);
   const productRows = catalogue.products
@@ -748,11 +768,11 @@ export default function Office() {
   const selection = productRows.find((x) => x.p.id === product);
   const results = rows.filter(
     (r) =>
-      (section === 'Orders' ? !!r.confirmed : !r.confirmed) &&
+      (section === 'Orders' ? inOrders(r) : !inOrders(r)) &&
       (!filter ||
         (filter === 'Balance due'
           ? active(r) && r.total > r.paid
-          : r.stage === filter)) &&
+          : statusLabel(r) === filter)) &&
       matches(
         q,
         r.ref,
@@ -833,6 +853,7 @@ export default function Office() {
         'Account',
         'Status',
         'Items',
+        'Customer estimate INR',
         'Total INR',
         'Received INR',
         'Outstanding INR',
@@ -844,8 +865,9 @@ export default function Office() {
         r.contact.name,
         r.contact.phone,
         people.find((p) => p.uid === r.uid)?.email || '',
-        r.stage,
+        statusLabel(r),
         r.items.map((x) => x.code + ' ' + x.name + ' × ' + x.units).join(' | '),
+        r.estimate ? r.estimate / 100 : '',
         r.total / 100,
         r.paid / 100,
         active(r) ? (r.total - r.paid) / 100 : 0,
@@ -877,6 +899,9 @@ export default function Office() {
             >
               <Icon />
               {s}
+              {s === 'Orders' && awaiting.length > 0 && (
+                <b>{awaiting.length}</b>
+              )}
               {s === 'Enquiries' && pending.length > 0 && (
                 <b>{pending.length}</b>
               )}
@@ -921,7 +946,7 @@ export default function Office() {
         {!drawer && warning}
         {incoming && (
           <button role="status" className="ib-btn" onClick={() => load(user)}>
-            New enquiry received · Refresh dashboard <RefreshCw />
+            New request received · Refresh dashboard <RefreshCw />
           </button>
         )}
         {section === 'Overview' ? (
@@ -985,6 +1010,22 @@ export default function Office() {
                 ))}
               </section>
             </div>
+            {awaiting.length > 0 && (
+              <section className="ib-block">
+                <div className="ib-row">
+                  <h2>Orders awaiting confirmation ({awaiting.length})</h2>
+                  <button
+                    onClick={() => {
+                      go('Orders');
+                      select('Pending');
+                    }}
+                  >
+                    View pending →
+                  </button>
+                </div>
+                <RecordList rows={awaiting.slice(0, 5)} open={view} />
+              </section>
+            )}
             <section className="ib-block">
               <div className="ib-row">
                 <h2>Latest enquiries</h2>
@@ -1043,7 +1084,7 @@ export default function Office() {
                     : section === 'Products'
                       ? ['Low stock']
                       : section === 'Orders'
-                        ? [...stages.slice(1), 'Balance due']
+                        ? ['Pending', ...stages.slice(1), 'Balance due']
                         : ['Enquiry', 'Cancelled']
                   ).map((x) => (
                     <option key={x}>{x}</option>
@@ -1134,7 +1175,7 @@ export default function Office() {
             manual
               ? 'New enquiry'
               : detail
-                ? detail.confirmed
+                ? inOrders(detail)
                   ? 'Order details'
                   : 'Enquiry details'
                 : person

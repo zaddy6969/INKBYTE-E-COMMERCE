@@ -9,7 +9,13 @@ import {
   Invalid,
   type Input,
 } from '@/lib/office/records';
-import type { Entry, Person, Stock, Dashboard } from '@/lib/office/model';
+import {
+  statusLabel,
+  type Entry,
+  type Person,
+  type Stock,
+  type Dashboard,
+} from '@/lib/office/model';
 
 const local = process.env.INKBYTE_EMULATOR === '1' && !process.env.VERCEL;
 const root = local
@@ -179,6 +185,7 @@ export async function POST(req: Request) {
       const body = JSON.stringify({
         contact: entry.contact,
         source: entry.source,
+        estimate: entry.estimate,
         items: entry.items.map((l) => ({
           id: l.id,
           qty: l.qty,
@@ -192,7 +199,7 @@ export async function POST(req: Request) {
         { uid: uid || 'guest', created: { '.sv': 'timestamp' }, payload: body },
         'PUT',
       );
-      return response({ ref: entry.ref });
+      return response({ ref: entry.ref, source: entry.source });
     }
     if (!uid) throw new Invalid('Please sign in.', 401);
     if (action === 'access') {
@@ -252,7 +259,7 @@ export async function POST(req: Request) {
           entry: JSON.stringify(next),
         },
       };
-      if (next.uid) patch['status/' + next.uid + '/' + ref] = next.stage;
+      if (next.uid) patch['status/' + next.uid + '/' + ref] = statusLabel(next);
       await db('', patch);
       state.entries = [next, ...state.entries.filter((r) => r.ref !== ref)];
     }

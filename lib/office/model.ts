@@ -29,7 +29,9 @@ export type Entry = {
   uid: string;
   contact: Contact;
   items: Line[];
-  source: 'Store' | 'Bulk' | 'Contact' | 'Manual';
+  // Customer estimates never contribute to booked sales or payments.
+  estimate?: number;
+  source: 'Order' | 'Store' | 'Bulk' | 'Contact' | 'Manual';
   stage: Stage;
   confirmed: number;
   total: number;
@@ -52,6 +54,9 @@ export type Dashboard = {
   inventory: Stock[];
 };
 export const orderId = (r: Entry) => r.ref.replace('IB-QUOTE-', 'IB-');
+export const inOrders = (r: Entry) => r.source === 'Order' || !!r.confirmed;
+export const statusLabel = (r: Entry) =>
+  r.source === 'Order' && r.stage === 'Enquiry' ? 'Pending' : r.stage;
 export const active = (r: Entry) => !!r.confirmed && r.stage !== 'Cancelled';
 export const units = (rows: Entry[], id: string, since = 0) =>
   rows.reduce(

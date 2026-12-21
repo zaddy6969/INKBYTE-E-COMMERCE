@@ -36,7 +36,7 @@ const submit=qty=>events.submit.forEach(fn=>fn({preventDefault(){},target:{id:'p
 submit(100);assert.equal(run('cart[0].qty'),100);submit(200);assert.equal(run('cart[0].qty'),300);submit(1000);assert.equal(run('cart[0].qty'),1000);
 events.change.forEach(fn=>fn({target:{dataset:{cartQuantity:'0'},value:'200'}}));assert.equal(run('cart[0].qty'),200);assert.equal(run('cartPrices().subtotal'),1680);
 run('saveRequest=r=>{request=r};saveCheckoutRequest()');assert.equal(run('request.items[0].productNumber'),'F-01');assert.equal(run('request.items[0].price'),8.4);assert.equal(run('request.items[0].qty'),200);assert.equal(run('request.pricedSubtotal'),1680);
-assert(run('quotationHtml(request)').includes('1,680'));assert(decodeURIComponent(run('whatsappRequestUrl(request)')).includes('200'));
+assert(run('quotationHtml(request)').includes('1,680'));assert(run('quotationText(request)').includes('200'));
 console.log('PASS: flyer unit rates, quantity limits/defaults, old carts, removal, repeated additions, live cart edits, mixed totals/GST and quote quantities without double multiplication.');
 
 for(const p of data.products.filter(p=>p.category==='flyers')){
@@ -56,7 +56,7 @@ for(const p of data.products.filter(p=>p.category==='flyers')){
    if(price!=null)assert.equal(run('request.items[0].price'),adjusted/100);
    assert.equal(run('cartPrices().partial'),price==null);
    assert(run('quotationHtml(request)').includes(gsm+' GSM'));
-   assert(decodeURIComponent(run('whatsappRequestUrl(request)')).includes(gsm+' GSM'));
+   assert(run('quotationText(request)').includes(gsm+' GSM'));
   }
  }
 }

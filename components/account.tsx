@@ -218,10 +218,10 @@ export default function Account() {
           {updates && updates.length>0 && <><h3>Submitted requests</h3>
             <ul>{updates.map(o=><li key={o.ref}><strong>{o.ref}</strong> {o.stage==='Enquiry'?'Received':o.stage}</li>)}</ul></>}
           {!updates && <p role="status">Order updates are temporarily unavailable.</p>}
-          <h3>Quote references</h3>
-          <p>For quotes you’ve already sent, tap a reference to follow up on WhatsApp.</p>
+          <h3>Request references</h3>
+          <p>Tap a reference to ask for an update by email.</p>
           <ul>{items.quotes.map(id=><li key={id}>
-            <a target="_blank" rel="noopener noreferrer" href={'https://wa.me/'+business.phone.slice(1)+'?text='+encodeURIComponent('Hello Inkbyte, could you check my enquiry '+id+'?')}>{id} ↗</a>
+            <a target="_blank" rel="noopener noreferrer" href={'mailto:'+business.email+'?subject='+encodeURIComponent('Update on '+id)}>{id} ↗</a>
             <button aria-label={'Remove '+id+' from account'} onClick={()=>window.dispatchEvent(new CustomEvent('inkbyte:change',{detail:{group:'quotes',id,add:false}}))}><X size={16}/></button>
           </li>)}</ul>
           {online && !items.quotes.length && <p>No references saved yet.</p>}
@@ -240,7 +240,7 @@ export default function Account() {
           </div>
           <button className="ib-guest" onClick={()=>dialog.current?.close()}>Continue as guest</button>
         </div> : <>
-          <p>{mode==='reset'?'Enter your email to request a password reset link.':mode==='resend'?'Enter your email and password to request another verification link.':'Save favourites and quote references across devices. Inkbyte records verified sign-ins and submitted enquiries. You can also shop as a guest.'}</p>
+          <p>{mode==='reset'?'Enter your email to request a password reset link.':mode==='resend'?'Enter your email and password to request another verification link.':'Save favourites and request references across devices. Inkbyte records verified sign-ins, orders and enquiries. You can also shop as a guest.'}</p>
           {notice && <p role="status" className="ib-notice">{notice}</p>}
           <form method="post" onSubmit={submit}>
             <label htmlFor="ib-email">Email address</label>

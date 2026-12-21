@@ -16,6 +16,9 @@ export async function office<T>(
     body: JSON.stringify({ action, data }),
   });
   const result = await res.json();
-  if (!res.ok) throw new Error(result.error || 'Please try again.');
+  if (!res.ok)
+    throw Object.assign(new Error(result.error || 'Please try again.'), {
+      status: res.status,
+    });
   return result;
 }

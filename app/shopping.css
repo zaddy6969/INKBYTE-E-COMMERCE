@@ -65,7 +65,6 @@
 .logo-mock input{width:62%}
 #file-status:has(.logo-mock){display:block}
 #file-status:has(.logo-mock)>.upload-preview{display:none}
-.quote-parts>div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
 .order-form [hidden],.ib-buy [hidden]{display:none!important}
 @media(max-width:1000px){
  .flagship .campaign-art{max-width:54%;mask-image:linear-gradient(to right,transparent,#000 25%)}
@@ -170,6 +169,19 @@
 .ib-location svg { width:16px; height:16px; }
 
 .success-panel [hidden] {display:none!important}
-.success-panel [data-request-links]:not([hidden]) {display:contents}
 .success-panel [data-submit-status]:empty {display:none}
 .success-panel [data-submit-status] {font-weight:700;color:var(--ink)}
+.success-panel.ib-receipt{background:#fff;border:1px solid #dde5eb;border-radius:18px;box-shadow:0 10px 32px #17334c0a;padding:clamp(18px,4vw,38px);overflow-wrap:anywhere}
+.ib-receipt h1{font:800 clamp(25px,4vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-.045em}
+.ib-receipt .reference-code{font:750 12px/1.6 Manrope,sans-serif;letter-spacing:.055em;color:#225578;margin-bottom:12px}
+.ib-receipt p{font-size:14px;color:#425970}
+.ib-receipt .hero-actions{flex-wrap:wrap;gap:12px;margin:20px 0}
+.ib-review{margin:20px 0;text-align:left;padding:16px 20px;background:#f5f8fa;border-radius:12px;font-size:14px}
+.ib-review summary{font-size:16px;font-weight:800;cursor:pointer}
+.ib-review li,.ib-review dl{padding:12px 0;border-top:1px solid #dae4eb;margin-top:10px}
+.ib-review small{display:block;color:#496177;font-size:13px;white-space:pre-line}
+.ib-review dl>div{display:grid;gap:10px;grid-template-columns:28% 1fr;margin-top:4px}
+.ib-review dt{color:#52667a;text-transform:capitalize}
+.ib-review dd{white-space:pre-wrap;overflow-wrap:anywhere}
+.ib-receipt .hero-actions .btn{font-size:14px}
+.ib-receipt button[disabled]{opacity:.6;cursor:wait}

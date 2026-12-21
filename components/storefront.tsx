@@ -237,7 +237,7 @@ function Home() {
         <ol>{[
           ['Choose your products','Pick individual items or build a welcome kit.'],
           ['Plan the branding','Select your colours, logo placement and quantities.'],
-          ['Confirm on WhatsApp','Send your request and attach your artwork for a final quote.']
+          ['Submit online','Review your request and send it directly to our team.']
         ].map(([title,details],i)=><li key={title}><span>0{i+1}</span><div><h3>{title}</h3><p>{details}</p></div></li>)}</ol>
       </div>
     </section>
@@ -247,7 +247,7 @@ function Home() {
 const footerGroups = [
   { title: 'Shop categories', links: [['Mugs & drinkware', shop('', 'drinkware')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks', shop('notebooks')], ['Pens & keychains', shop('', 'accessories')], ['BAGS', shop('bags')], ['Visiting cards', shop('visiting-cards')], ['Flyers', shop('flyers')], ['Envelopes', shop('envelopes')], ['Explore all products', shop()]] },
   { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '/quote']] },
-  { title: 'Here to help', links: [['Contact us', '/contact'], ['FAQs', '/help'], ['Leave a review', '/review'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved quotations', '#/history'], ['About INKBYTE', '/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
+  { title: 'Here to help', links: [['Contact us', '/contact'], ['FAQs', '/help'], ['Leave a review', '/review'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved requests', '#/history'], ['About INKBYTE', '/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
 ];
 
 function Footer() {
