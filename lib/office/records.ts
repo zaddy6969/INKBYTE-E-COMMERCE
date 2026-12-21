@@ -1,3 +1,4 @@
+import deliveryStates from '../india-states.json';
 import { findProduct } from '../catalogue';
 import {
   stages,
@@ -53,7 +54,10 @@ export function createEntry(
     'phone',
     'email',
     'company',
+    'deliveryMode',
     'address',
+    'locality',
+    'landmark',
     'city',
     'state',
     'postcode',
@@ -86,6 +90,25 @@ export function createEntry(
     !contact.postcode || /^[1-9]\d{5}$/.test(contact.postcode),
     'Check the PIN code.',
   );
+  // Older records predate structured addresses. Keep those readable.
+  if (contact.deliveryMode) {
+    check(
+      contact.postcode && ['address', 'later'].includes(contact.deliveryMode),
+      'Check the delivery option and PIN.',
+    );
+    if (contact.deliveryMode === 'address') {
+      check(
+        contact.address &&
+          contact.locality &&
+          contact.city &&
+          deliveryStates.includes(contact.state),
+        'Enter a complete delivery address and choose a state or union territory.',
+      );
+    } else {
+      for (const field of ['address', 'locality', 'landmark', 'city', 'state'])
+        delete contact[field];
+    }
+  }
   check(Array.isArray(data.items) && data.items.length <= 100);
   const items: Line[] = data.items.map((x: unknown) => {
     object(x);
@@ -159,9 +182,31 @@ export function createEntry(
     version: 1,
   };
 }
-export function changeEntry(old: Entry, d: Input, at: number): Entry {
+export function changeEntry(
+  old: Entry,
+  d: Input,
+  at: number,
+  action: 'update' | 'delete' | 'restore' = 'update',
+): Entry {
   if (old.version !== d.version)
     throw new Invalid('This order changed. Refresh and try again.', 409);
+  if (action !== 'update') {
+    const deleting = action === 'delete';
+    check(
+      deleting !== Boolean(old.deletedAt),
+      'Refresh to see the current order.',
+    );
+    return {
+      ...old,
+      deletedAt: deleting ? at : undefined,
+      version: old.version + 1,
+      history: [
+        ...old.history,
+        { at, event: deleting ? 'Moved to Deleted' : 'Restored from Deleted' },
+      ],
+    };
+  }
+  check(!old.deletedAt, 'Restore this record before editing it.');
   const stage = d.stage as Stage;
   const current = stages.indexOf(old.stage);
   check(

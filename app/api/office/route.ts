@@ -250,8 +250,13 @@ export async function POST(req: Request) {
         check(!old);
         next = createEntry(d, '', now, true);
       } else {
-        check(action === 'update' && old);
-        next = changeEntry(old, d, now);
+        check(
+          old &&
+            (action === 'update' ||
+              action === 'delete' ||
+              action === 'restore'),
+        );
+        next = changeEntry(old, d, now, action);
       }
       const patch: Input = {
         ['changes/' + ref]: {
@@ -259,7 +264,8 @@ export async function POST(req: Request) {
           entry: JSON.stringify(next),
         },
       };
-      if (next.uid) patch['status/' + next.uid + '/' + ref] = statusLabel(next);
+      if (next.uid && action === 'update')
+        patch['status/' + next.uid + '/' + ref] = statusLabel(next);
       await db('', patch);
       state.entries = [next, ...state.entries.filter((r) => r.ref !== ref)];
     }

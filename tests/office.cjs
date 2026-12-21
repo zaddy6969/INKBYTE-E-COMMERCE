@@ -100,6 +100,16 @@ async function call(action, token, data = {}, status = 200) {
     { ...req, ref: 'IB-QUOTE-A12345', items: [{ id: 'p16', qty: -1 }] },
     400,
   );
+  await call(
+    'submit',
+    null,
+    {
+      ...req,
+      ref: 'IB-QUOTE-12345TEST',
+      contact: { ...req.contact, deliveryMode: 'address' },
+    },
+    400,
+  );
   const state = await call('dashboard', a);
   assert.equal(state.entries.length, 2);
   assert.equal(state.people[0].email, buyer);
@@ -261,14 +271,41 @@ async function call(action, token, data = {}, status = 200) {
     await page.click('.order-checkout');
     for (const [key, value] of Object.entries({
       name: 'Guest Sale',
+      address: '204, Rose Apartments',
+      locality: '5th Main, Peenya',
+      landmark: 'Near city park',
+      city: 'Bengaluru',
       phone: '9999999999',
       postcode: '560001',
     }))
       await page.fill('#checkout-form [name=' + key + ']', value);
+    assert.equal(
+      await page.locator('#state').evaluate((el) => el.checkValidity()),
+      false,
+    );
+    await page.selectOption('#checkout-form [name=state]', 'Karnataka');
+    if (process.env.SHOT)
+      await page
+        .locator('.ib-delivery')
+        .screenshot({ path: process.env.SHOT + 'delivery.png' });
     await page.check('[name=acknowledge]');
     await page.click('#checkout-form button[type=submit]');
     await page.waitForSelector('[data-submit-request]');
+    await page.waitForFunction(
+      () => document.querySelector('.ib-review-line img')?.naturalWidth > 0,
+    );
+    assert.match(await page.innerText('.success-panel'), /5th Main, Peenya/);
     await shot('orderReview');
+    await page.click('[data-edit-checkout]');
+    await page.waitForSelector('#checkout-form');
+    assert.equal(
+      await page.inputValue('#checkout-form [name=locality]'),
+      '5th Main, Peenya',
+    );
+    await page.fill('#checkout-form [name=landmark]', 'Opposite City Park');
+    await page.check('[name=acknowledge]');
+    await page.click('#checkout-form button[type=submit]');
+    await page.waitForSelector('[data-submit-request]');
     const id = await page.innerText('.reference-code');
     assert.equal((await call('dashboard', a)).entries.length, 4);
     await page.route(
@@ -307,6 +344,11 @@ async function call(action, token, data = {}, status = 200) {
     const after = await call('dashboard', a);
     assert.equal(after.entries.length, 5);
     const sale = after.entries.find((e) => e.ref === id);
+    assert.equal(sale.contact.locality, '5th Main, Peenya');
+    assert.equal(sale.contact.landmark, 'Opposite City Park');
+    await call('delete', b, { ref: id, version: 1 }, 403);
+    await call('delete', null, { ref: id, version: 1 }, 401);
+    await call('delete', a, { ref: id, version: 42 }, 409);
     assert.equal(sale.source, 'Order');
     assert.equal(sale.estimate, 120360);
     assert.match(sale.items[0].details, /200 GSM/);
@@ -322,9 +364,60 @@ async function call(action, token, data = {}, status = 200) {
     await shot('pendingOrders');
     await page.click('.ib-line:has-text("Guest Sale")');
     assert.match(await page.innerText('.ib-sheet'), /200 GSM/);
+    assert.match(
+      await page.innerText('.ib-destination address'),
+      /Opposite City Park/,
+    );
+    await page.waitForFunction(
+      () => document.querySelector('.ib-order-product img')?.naturalWidth > 0,
+    );
+    await shot('addressDetail');
+    const button = (name) =>
+      page.getByRole('button', { name, exact: true }).click();
+    await button('Delete order');
+    await button('Keep order');
+    await button('Delete order');
+    await button('Confirm deletion');
+    await page.waitForSelector('.ib-sheet', { state: 'detached' });
+    const guestRow = page.locator('.ib-line:has-text("Guest Sale")');
+    await guestRow.waitFor({ state: 'hidden' });
+    await page.selectOption('select[aria-label="Filter"]', 'Deleted');
+    await guestRow.waitFor();
+    assert.ok(
+      await guestRow
+        .locator('img')
+        .first()
+        .evaluate(async (img) => {
+          await img.decode();
+          return img.naturalWidth > 0;
+        }),
+    );
+    await guestRow.click();
+    await button('Restore order');
+    await page.waitForSelector('.ib-sheet', { state: 'detached' });
+    await guestRow.waitFor({ state: 'hidden' });
+    const restored = (await call('dashboard', a)).entries.find(
+      (e) => e.ref === id,
+    );
+    assert.equal(restored.version, 3);
+    assert.equal(restored.stage, sale.stage);
+    assert.ok(!restored.deletedAt);
+    const paidOrder = after.entries.find((e) => e.ref === row.ref);
+    const hidden = await call('delete', a, {
+      ref: row.ref,
+      version: paidOrder.version,
+    });
+    const deleted = hidden.entries.find((e) => e.ref === row.ref);
+    assert.ok(deleted.deletedAt);
+    for (const key of ['paid', 'total', 'confirmed', 'items', 'stage'])
+      assert.deepEqual(deleted[key], paidOrder[key]);
+    assert.deepEqual(hidden.inventory, after.inventory);
+    const status = await call('login', b, { registered: Date.now() - 1000 });
+    assert.deepEqual(status.orders, [{ ref: row.ref, stage: paidOrder.stage }]);
+    await call('restore', a, { ref: row.ref, version: deleted.version });
     assert.deepEqual(errors, []);
     console.log(
-      'PASS private office, customer isolation, guest submission, deduplication, stock, order progression and mobile session.',
+      'PASS private office, customer isolation, guest submission, deduplication, stock, order progression address editing, thumbnails, owner deletion, restoration and mobile session.',
     );
   } finally {
     await browser.close();

@@ -37,10 +37,10 @@ const { spawn } = require('node:child_process');
     await check('.checkout-items',/200 GSM/);
     await check('.checkout-items',/300 GSM/);
     await check('.summary-row.total',/3,988.40/);
-    await click('.ib-optional summary');
-    for(const [name,value] of Object.entries({name:'Sample',email:'test@example.com',phone:'9999999999',address:'Test address',city:'Bengaluru',postcode:'560001',state:'Karnataka'})){
+    for(const [name,value] of Object.entries({name:'Sample',email:'test@example.com',phone:'9999999999',address:'Test address',city:'Bengaluru',postcode:'560001',locality:'Peenya Main Road',landmark:'Near park'})){
      await page.locator('#checkout-form [name="'+name+'"]').fill(value);
     }
+    await page.selectOption('#checkout-form [name=state]','Karnataka');
     await page.check('[name="acknowledge"]');
     await click('#checkout-form button[type="submit"]');
     await page.waitForSelector('.success-panel');

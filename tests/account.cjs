@@ -120,10 +120,10 @@ async function code(type) {
     await click('.order-add');
     await click('.order-checkout');
     await visible('#checkout-form');
-    await click('.ib-optional summary');
-    for(const [name,value] of Object.entries({name:'Sample',email,phone:'9999999999',address:'Test address',city:'Bengaluru',postcode:'560001',state:'Karnataka'})){
+    for(const [name,value] of Object.entries({name:'Sample',email,phone:'9999999999',address:'Test address',city:'Bengaluru',postcode:'560001',locality:'Peenya Main Road',landmark:'Near park'})){
       await page.locator('#checkout-form [name="'+name+'"]').fill(value);
     }
+    await page.selectOption('#checkout-form [name=state]','Karnataka');
     await page.check('[name="acknowledge"]');
     await click('#checkout-form button[type="submit"]');
     await visible('.success-panel');

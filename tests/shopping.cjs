@@ -146,6 +146,7 @@ const assert=require('node:assert/strict');
    assert.match(await p.innerText('.cart-items'),/Priya/);
    await p.click('[href="#/checkout"]');
    await p.waitForSelector('#checkout-form');
+   await p.check('[name=deliveryMode][value=later]');
    for(const [key,value] of Object.entries({name:'Example',phone:'9999999999',postcode:'560001',notes:'ಉ'.repeat(1500)+'last word'}))await p.fill('#checkout-form [name="'+key+'"]',value);
    await p.check('[name=bulkPricing]');
    assert(await p.getAttribute('[name=requiredDate]','min'));

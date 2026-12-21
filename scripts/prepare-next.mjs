@@ -10,6 +10,7 @@ const match = html.match(/window.INKBYTE=(.*);<\/script>/);
 if (!match) throw new Error('Build the catalogue with python build.py before preparing the storefront.');
 const data = JSON.parse(match[1]);
 data.business = JSON.parse(await readFile('lib/business.json', 'utf8'));
+data.deliveryStates = JSON.parse(await readFile('lib/india-states.json', 'utf8'));
 const pages = JSON.parse(await readFile('lib/pages.json', 'utf8'));
 const guides = JSON.parse(await readFile('lib/collection-guides.json', 'utf8'));
 data.collectionIntros = Object.fromEntries(Object.entries(guides).map(([slug, [, intro]]) => [slug, intro]));

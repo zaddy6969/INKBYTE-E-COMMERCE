@@ -8,6 +8,8 @@ import {
 } from 'react';
 import type { User } from 'firebase/auth';
 import {
+  Trash2,
+  RotateCcw,
   LayoutDashboard,
   Inbox,
   ShoppingBag,
@@ -32,6 +34,7 @@ import {
   PackageOpen,
   Minus,
 } from 'lucide-react';
+import deliveryStates from '@/lib/india-states.json';
 import { catalogue, findProduct } from '@/lib/catalogue';
 import {
   active,
@@ -95,7 +98,39 @@ function exportRows(title: string, rows: (string | number)[][]) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3000);
 }
+function ProductThumb({ id }: { id?: string }) {
+  const photo = id && findProduct(id)?.photo;
+  if (!photo) return null;
+  return (
+    <img
+      className="ib-order-thumb"
+      alt=""
+      loading="lazy"
+      width={56}
+      height={56}
+      src={
+        '/' +
+        (photo.small ||
+          photo.thumbnail ||
+          catalogue.photoSheets[photo.sheet].src)
+      }
+    />
+  );
+}
+function deliveryAddress(c: Entry['contact']) {
+  return [
+    c.address,
+    c.locality,
+    c.landmark && 'Landmark · ' + c.landmark,
+    [c.city, c.state].filter(Boolean).join(', '),
+    c.postcode && c.postcode + ' · India',
+    c.deliveryMode === 'later' && 'Full address to follow',
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
 function StageBadge({ r }: { r: Entry }) {
+  if (r.deletedAt) return <span className="ib-status">Deleted</span>;
   return (
     <span className={'ib-status stage-' + r.stage}>
       {statusLabel(r) === 'Enquiry' ? 'New' : statusLabel(r)}
@@ -159,10 +194,13 @@ function RecordList({
             <b>{r.contact.name}</b>
             <small>{r.confirmed ? orderId(r) : r.ref}</small>
           </span>
-          <span>
-            {r.items[0]?.name || r.contact.interest || r.source}
-            {r.items.length > 1 ? ' +' + (r.items.length - 1) : ''}
-            <small>{when(r.created)}</small>
+          <span className="ib-order-preview">
+            <ProductThumb id={r.items[0]?.id} />
+            <span>
+              {r.items[0]?.name || r.contact.interest || r.source}
+              {r.items.length > 1 ? ' +' + (r.items.length - 1) : ''}
+              <small>{when(r.created)}</small>
+            </span>
           </span>
           <StageBadge r={r} />
           <span>
@@ -241,6 +279,9 @@ function Trend({ rows }: { rows: Entry[] }) {
 type Save = (action: string, data: unknown) => Promise<void>;
 function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
   const [stage, setStage] = useState(r.stage);
+  const [confirming, confirmDelete] = useState(false);
+  const label = inOrders(r) ? 'order' : 'enquiry';
+  const identity = { ref: r.ref, version: r.version };
   const index = stages.indexOf(r.stage),
     c = r.contact;
   const agreed = r.confirmed || stage === 'Confirmed';
@@ -267,11 +308,13 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
         <h3>{c.name}</h3>
         <a href={'tel:' + c.phone}>{c.phone}</a>{' '}
         {c.email && <span> · {c.email}</span>}
-        <p>
-          {[c.company, c.address, c.city, c.state, c.postcode]
-            .filter(Boolean)
-            .join(', ')}
-        </p>
+        {c.company && <p>{c.company}</p>}
+        {deliveryAddress(c) && (
+          <div className="ib-destination">
+            <b>Delivery address</b>
+            <address>{deliveryAddress(c)}</address>
+          </div>
+        )}
         {c.requiredDate && <p>Requested by {c.requiredDate}</p>}
         <p>
           {[
@@ -294,12 +337,15 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
         )}
         <h3>Selection</h3>
         {r.items.map((item, i) => (
-          <div className="ib-item" key={i}>
-            <b>
-              {item.code} · {item.name} × {item.qty}
-            </b>
-            {item.units !== item.qty && <span> ({item.units} pieces)</span>}
-            <p>{item.details}</p>
+          <div className="ib-item ib-order-product" key={i}>
+            <ProductThumb id={item.id} />
+            <div>
+              <b>
+                {item.code} · {item.name} × {item.qty}
+              </b>
+              {item.units !== item.qty && <span> ({item.units} pieces)</span>}
+              {item.details && <p>{item.details}</p>}
+            </div>
           </div>
         ))}
         {!r.items.length && (
@@ -338,88 +384,152 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
           <Printer /> Print / PDF
         </button>
       </div>
-      <form className="ib-form" onSubmit={submit}>
-        <h3>Manage request</h3>
-        <label>
-          Order status
-          <select
-            value={stage}
-            onChange={(e) => setStage(e.target.value as Entry['stage'])}
-          >
-            {stages
-              .filter(
-                (s, i) =>
-                  s === r.stage ||
-                  (index < 5 && (i === index + 1 || s === 'Cancelled')),
-              )
-              .map((s) => (
-                <option key={s} value={s}>
-                  {s === 'Enquiry' ? statusLabel(r) : s}
-                </option>
-              ))}
-          </select>
-        </label>
-        {stage === 'Confirmed' && !r.confirmed && (
-          <p>
-            Confirm only after the customer agrees. Include tax, delivery and
-            extras. The final total locks on confirmation.
-          </p>
-        )}
-        {stage === 'Cancelled' && (
-          <p>
-            Reconcile payments before cancelling. This closes the request
-            permanently.
-          </p>
-        )}
-        {!!agreed && (
-          <div className="ib-pair">
-            <label>
-              Final total (₹)
-              <input
-                name="total"
-                type="number"
-                min=".01"
-                max="10000000"
-                step=".01"
-                required
-                readOnly={!!r.confirmed}
-                defaultValue={r.total ? r.total / 100 : ''}
-              />
-            </label>
-            <label>
-              Received to date (₹)
-              <input
-                name="paid"
-                type="number"
-                min="0"
-                step=".01"
-                required
-                defaultValue={r.paid / 100}
-              />
-            </label>
+      {!r.deletedAt && (
+        <form className="ib-form" onSubmit={submit}>
+          <h3>Manage request</h3>
+          <label>
+            Order status
+            <select
+              value={stage}
+              onChange={(e) => setStage(e.target.value as Entry['stage'])}
+            >
+              {stages
+                .filter(
+                  (s, i) =>
+                    s === r.stage ||
+                    (index < 5 && (i === index + 1 || s === 'Cancelled')),
+                )
+                .map((s) => (
+                  <option key={s} value={s}>
+                    {s === 'Enquiry' ? statusLabel(r) : s}
+                  </option>
+                ))}
+            </select>
+          </label>
+          {stage === 'Confirmed' && !r.confirmed && (
+            <p>
+              Confirm only after the customer agrees. Include tax, delivery and
+              extras. The final total locks on confirmation.
+            </p>
+          )}
+          {stage === 'Cancelled' && (
+            <p>
+              Reconcile payments before cancelling. This closes the request
+              permanently.
+            </p>
+          )}
+          {!!agreed && (
+            <div className="ib-pair">
+              <label>
+                Final total (₹)
+                <input
+                  name="total"
+                  type="number"
+                  min=".01"
+                  max="10000000"
+                  step=".01"
+                  required
+                  readOnly={!!r.confirmed}
+                  defaultValue={r.total ? r.total / 100 : ''}
+                />
+              </label>
+              <label>
+                Received to date (₹)
+                <input
+                  name="paid"
+                  type="number"
+                  min="0"
+                  step=".01"
+                  required
+                  defaultValue={r.paid / 100}
+                />
+              </label>
+            </div>
+          )}
+          <label>
+            Courier / tracking reference
+            <input name="tracking" maxLength={200} defaultValue={r.tracking} />
+          </label>
+          <label>
+            Private notes
+            <textarea
+              name="notes"
+              rows={3}
+              defaultValue={r.notes}
+              maxLength={3000}
+            />
+          </label>
+          <button className="ib-btn primary" disabled={busy}>
+            {busy
+              ? 'Saving…'
+              : stage !== r.stage
+                ? 'Save as ' + stage
+                : 'Save changes'}
+          </button>
+        </form>
+      )}
+      <div className="ib-delete-tools">
+        {r.deletedAt ? (
+          <>
+            <p>
+              Deleted {when(r.deletedAt)} IST · Previous status {statusLabel(r)}
+            </p>
+            <button
+              className="ib-btn"
+              type="button"
+              disabled={busy}
+              onClick={() => void save('restore', identity)}
+            >
+              <RotateCcw />
+              Restore {label}
+            </button>
+          </>
+        ) : confirming ? (
+          <div role="group" aria-label="Confirm deletion">
+            <b>
+              Delete this {label} for {r.contact.name}?
+            </b>
+            <p>
+              {r.ref} will move to the Deleted filter. You can restore it there.
+              This does not cancel an order, issue a refund or notify the
+              customer.
+            </p>
+            {active(r) && (
+              <p>
+                Confirmed sales, payments and stock counts will stay on record.
+              </p>
+            )}
+            <div className="ib-actions">
+              <button
+                type="button"
+                className="ib-btn"
+                disabled={busy}
+                onClick={() => confirmDelete(false)}
+              >
+                Keep {label}
+              </button>
+              <button
+                type="button"
+                className="ib-btn ib-danger"
+                disabled={busy}
+                onClick={() => void save('delete', identity)}
+              >
+                Confirm deletion
+              </button>
+            </div>
           </div>
+        ) : (
+          <button
+            className="ib-btn ib-danger"
+            type="button"
+            disabled={busy}
+            onClick={() => confirmDelete(true)}
+          >
+            <Trash2 />
+            Delete {label}
+          </button>
         )}
-        <label>
-          Courier / tracking reference
-          <input name="tracking" maxLength={200} defaultValue={r.tracking} />
-        </label>
-        <label>
-          Private notes
-          <textarea
-            name="notes"
-            rows={3}
-            defaultValue={r.notes}
-            maxLength={3000}
-          />
-        </label>
-        <button className="ib-btn primary" disabled={busy}>
-          {busy
-            ? 'Saving…'
-            : stage !== r.stage
-              ? 'Save as ' + stage
-              : 'Save changes'}
-        </button>
-      </form>
+      </div>
       <h3>Activity · IST</h3>
       {r.history
         .slice()
@@ -444,10 +554,18 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const contact = Object.fromEntries(
-      ['name', 'phone', 'email', 'message', 'address'].map((k) => [
-        k,
-        d.get(k),
-      ]),
+      [
+        'name',
+        'phone',
+        'email',
+        'message',
+        'address',
+        'locality',
+        'landmark',
+        'city',
+        'state',
+        'postcode',
+      ].map((k) => [k, d.get(k)]),
     );
     const items = lines
       .map((i) => ({
@@ -478,8 +596,38 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
         <input name="email" type="email" maxLength={150} />
       </label>
       <label>
-        Delivery address
+        House number or building
         <input name="address" maxLength={300} />
+      </label>
+      <label>
+        Street or locality
+        <input name="locality" maxLength={180} />
+      </label>
+      <label>
+        Landmark
+        <input name="landmark" maxLength={180} />
+      </label>
+      <label>
+        City or town
+        <input name="city" maxLength={100} />
+      </label>
+      <label>
+        State or union territory
+        <select name="state">
+          <option value="">Select state or UT</option>
+          {deliveryStates.map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        PIN code
+        <input
+          name="postcode"
+          inputMode="numeric"
+          pattern="[1-9][0-9]{5}"
+          maxLength={6}
+        />
       </label>
       {lines.map((i) => (
         <fieldset key={i}>
@@ -745,8 +893,10 @@ export default function Office() {
       </div>
     );
   const save: Save = (action, payload) => load(user, action, payload);
-  const rows = [...data.entries].sort(recent),
-    orders = rows.filter(active);
+  // Deleting hides a record without reversing a real sale, payment or stock use.
+  const allRows = [...data.entries].sort(recent);
+  const rows = allRows.filter((r) => !r.deletedAt);
+  const orders = allRows.filter(active);
   const incomingRows = rows.filter((x) => x.stage === 'Enquiry');
   const pending = incomingRows.filter((r) => !inOrders(r));
   const awaiting = incomingRows.filter(inOrders);
@@ -766,10 +916,13 @@ export default function Office() {
     })
     .sort((a, b) => b.sold - a.sold);
   const selection = productRows.find((x) => x.p.id === product);
-  const results = rows.filter(
+  const results = (
+    filter === 'Deleted' ? allRows.filter((r) => r.deletedAt) : rows
+  ).filter(
     (r) =>
       (section === 'Orders' ? inOrders(r) : !inOrders(r)) &&
       (!filter ||
+        filter === 'Deleted' ||
         (filter === 'Balance due'
           ? active(r) && r.total > r.paid
           : statusLabel(r) === filter)) &&
@@ -780,13 +933,14 @@ export default function Office() {
         r.contact.name,
         r.contact.phone,
         r.contact.email,
+        deliveryAddress(r.contact),
         r.tracking,
         ...r.items.map((i) => i.name + ' ' + i.code),
       ),
   );
   const customers = people
     .map((p) => {
-      const history = rows.filter((r) => r.uid === p.uid);
+      const history = allRows.filter((r) => r.uid === p.uid);
       return {
         p,
         history,
@@ -851,6 +1005,7 @@ export default function Office() {
         'Name',
         'Phone',
         'Account',
+        'Delivery address',
         'Status',
         'Items',
         'Customer estimate INR',
@@ -865,7 +1020,8 @@ export default function Office() {
         r.contact.name,
         r.contact.phone,
         people.find((p) => p.uid === r.uid)?.email || '',
-        statusLabel(r),
+        deliveryAddress(r.contact).replaceAll('\n', ', '),
+        r.deletedAt ? 'Deleted' : statusLabel(r),
         r.items.map((x) => x.code + ' ' + x.name + ' × ' + x.units).join(' | '),
         r.estimate ? r.estimate / 100 : '',
         r.total / 100,
@@ -1084,8 +1240,13 @@ export default function Office() {
                     : section === 'Products'
                       ? ['Low stock']
                       : section === 'Orders'
-                        ? ['Pending', ...stages.slice(1), 'Balance due']
-                        : ['Enquiry', 'Cancelled']
+                        ? [
+                            'Pending',
+                            ...stages.slice(1),
+                            'Balance due',
+                            'Deleted',
+                          ]
+                        : ['Enquiry', 'Cancelled', 'Deleted']
                   ).map((x) => (
                     <option key={x}>{x}</option>
                   ))}
@@ -1199,7 +1360,7 @@ export default function Office() {
                     ? 'Manual entry'
                     : 'Guest'}
               </small>
-              <Detail r={detail} save={save} busy={busy} />
+              <Detail key={detail.ref} r={detail} save={save} busy={busy} />
             </>
           )}
           {person && (

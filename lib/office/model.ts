@@ -33,6 +33,7 @@ export type Entry = {
   estimate?: number;
   source: 'Order' | 'Store' | 'Bulk' | 'Contact' | 'Manual';
   stage: Stage;
+  deletedAt?: number;
   confirmed: number;
   total: number;
   paid: number;

@@ -1,6 +1,6 @@
 import raw from '@/generated/catalogue.json';
 
-export type Photo = { sheet: string; index: number; label?: string; thumbnail?: string; thumbnailWidth?: number; thumbnailHeight?: number };
+export type Photo = { sheet: string; index: number; label?: string; small?: string; thumbnail?: string; thumbnailWidth?: number; thumbnailHeight?: number };
 export type Product = {
   productBrand?: string;
   availability?: { status: string; label: string };

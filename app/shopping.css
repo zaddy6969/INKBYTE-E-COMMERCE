@@ -185,3 +185,26 @@
 .ib-review dd{white-space:pre-wrap;overflow-wrap:anywhere}
 .ib-receipt .hero-actions .btn{font-size:14px}
 .ib-receipt button[disabled]{opacity:.6;cursor:wait}
+
+#checkout-form .ib-delivery {display:grid;gap:16px;min-width:0;padding:24px 0 20px;border-block:1px solid var(--line)}
+#checkout-form .ib-delivery h2 {margin:0;font-size:21px}
+#checkout-form .ib-delivery-options {display:flex;gap:10px;flex-wrap:wrap}
+.ib-delivery-options label {display:flex;gap:8px;align-items:center;flex:1 1 165px;padding:12px 14px;border-radius:10px;border:1px solid #dce3ea;font-size:13px;font-weight:700;cursor:pointer}
+.ib-delivery-options label:has(input:checked) {background:#eff6fc;border-color:#285983}
+.ib-delivery-options input {accent-color:#20577c;width:16px;height:16px}
+#delivery-fields:not([hidden]) {display:grid;gap:16px;min-width:0;border:0;padding:0}
+.ib-delivery [hidden] {display:none}
+.ib-delivery small,.ib-delivery p {color:#496177;font-size:13px}
+#checkout-form :is(.form-fields,.form-row,.field,.ib-delivery select) {min-width:0;max-width:100%}
+#checkout-form .field label {font-size:13px;line-height:1.45}
+#checkout-form .field :is(input,select,textarea) {width:100%;border-radius:9px;font-size:15px;padding:12px}
+.ib-review-line {display:flex;align-items:center;gap:14px;overflow-wrap:anywhere}
+.ib-review-line .product-photo {flex:none;width:62px;height:62px;border-radius:9px;overflow:hidden}
+.ib-review-line>div {min-width:0}
+.ib-review-line .product-photo img {object-fit:contain}
+@media(max-width:640px) {
+ #checkout-form .form-row {grid-template-columns:minmax(0,1fr)}
+ #checkout-form .field :is(input,select,textarea) {font-size:16px}
+ .ib-review-line {gap:10px}
+ .ib-review-line .product-photo {width:48px;height:48px}
+}

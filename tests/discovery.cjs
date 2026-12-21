@@ -60,6 +60,7 @@ const assert=require('node:assert/strict');
   await shot('white');
   await page.click('.order-checkout');
   await page.waitForSelector('#checkout-form');
+   await page.check('[name=deliveryMode][value=later]');
   for(const [key,value] of Object.entries({name:'Example',phone:'9999999999',postcode:'560001'}))await page.fill('#checkout-form [name="'+key+'"]',value);
   await page.check('[name=acknowledge]');
   await page.click('#checkout-form button[type=submit]');

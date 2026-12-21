@@ -1011,7 +1011,55 @@ function deliveryDay(){
 function quoteOptions(d={}){
  return `<label class="check-line quote-volume"><input type="checkbox" name="bulkPricing" value="Please check volume pricing for these quantities." ${d.bulkPricing?'checked':''}><span>Ask about bulk pricing for my quantities</span></label>`;
 }
-function checkoutPage(){if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;const d=checkoutDraft||{};return `<div class="wrap">${crumb([['Your cart','/cart'],['Checkout',null]])}<div class="page-heading"><div class="eyebrow">Checkout</div><h1>Contact & delivery</h1><p>Enter your contact details to review and submit your selection.</p></div><div class="checkout-steps"><span class="current">01 · Review & details</span>${icon('chevron')}<span>02 · Review & submit</span></div><div class="preview-notice">${icon('info')} Your request goes directly to Inkbyte after review. No payment is collected here.</div><div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields"><div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" title="Enter 7–20 characters using digits, +, spaces, brackets or hyphens." maxlength="20" autocomplete="tel"')}</div><div class="form-row">${inputField('postcode','Indian PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="postal-code" title="Enter a valid six-digit Indian PIN code."')}${inputField('requiredDate','Preferred date','date',d.requiredDate,'min="'+deliveryDay()+'"')}</div><details class="ib-optional" ${d.email||d.address||d.company||d.city||d.state?'open':''}><summary>Company, email & address (optional)</summary><div class="form-row">${inputField('company','Company / organisation','text',d.company,'maxlength="150" autocomplete="organization"')}${inputField('email','Email address (optional)','email',d.email,' maxlength="150" autocomplete="email"')}</div>${inputField('address','Delivery address (optional)','text',d.address,' maxlength="300" autocomplete="street-address"')}<div class="form-row">${inputField('city','City (optional)','text',d.city,' maxlength="100" autocomplete="address-level2"')}${inputField('state','State (optional)','text',d.state,' maxlength="100" autocomplete="address-level1"')}</div></details><div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Your occasion, packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}<label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand Inkbyte will confirm the final amount and delivery before production.</span></label><button class="btn full" type="submit">Review & continue ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`}
+function deliveryForm(d){
+ const later=d.deliveryMode==='later';
+ const states=window.INKBYTE.deliveryStates||[];
+ return `<section class="ib-delivery" aria-labelledby="delivery-heading">
+ <h2 id="delivery-heading">Delivery address</h2>
+ <div class="ib-delivery-options">
+ <label><input type="radio" name="deliveryMode" value="address" ${later?'':'checked'}> Add full address</label>
+ <label><input type="radio" name="deliveryMode" value="later" ${later?'checked':''}> Share address later</label>
+ </div>
+ ${inputField('postcode','PIN code *','text',d.postcode,'required pattern="[1-9][0-9]{5}" inputmode="numeric" maxlength="6" autocomplete="shipping postal-code" placeholder="6-digit Indian PIN" title="Enter a valid six-digit Indian PIN code."')}
+ <fieldset id="delivery-fields" ${later?'hidden disabled':''}>
+ ${inputField('address','Flat, house number or building *','text',d.address,'required pattern=".*\\S.*" maxlength="300" autocomplete="shipping address-line1" placeholder="e.g. Flat 204, Lake View Apartments"')}
+ ${inputField('locality','Street, area or locality *','text',d.locality,'required pattern=".*\\S.*" maxlength="180" autocomplete="shipping address-line2" placeholder="e.g. 5th Main Road, Peenya"')}
+ ${inputField('landmark','Landmark (optional)','text',d.landmark,'maxlength="180" placeholder="Nearby shop, school or junction"')}
+ <div class="form-row">
+ ${inputField('city','City or town *','text',d.city,'required pattern=".*\\S.*" maxlength="100" autocomplete="shipping address-level2"')}
+ <div class="field"><label for="state">State or union territory *</label><select id="state" name="state" autocomplete="shipping address-level1" required>
+ <option value="">Select state or UT</option>${states.map(name=>`<option ${d.state===name?'selected':''}>${esc(name)}</option>`).join('')}</select></div>
+ </div>
+ <small>Country · India</small>
+ </fieldset>
+ <p id="delivery-later" ${later?'':'hidden'}>We’ll use your PIN for the estimate and ask for the full address before dispatch.</p>
+ </section>`;
+}
+document.addEventListener('change',e=>{
+ if(e.target.name!=='deliveryMode'||e.target.form?.id!=='checkout-form')return;
+ const later=e.target.value==='later';
+ const fields=$('#delivery-fields');
+ fields.hidden=fields.disabled=later;
+ $('#delivery-later').hidden=!later;
+});
+function checkoutPage(){
+ if(!cart.length)return `<div class="wrap">${crumb([['Checkout',null]])}${empty('Your cart is waiting.','Choose your products before requesting a quote.')}</div>`;
+ const d=checkoutDraft||{};
+ return `<div class="wrap">${crumb([['Your cart','/cart'],['Checkout',null]])}
+ <div class="page-heading"><div class="eyebrow">Checkout</div><h1>Contact & delivery</h1><p>Review your selection on the next screen. No payment is due now.</p></div>
+ <div class="checkout-steps"><span class="current">01 · Your details</span>${icon('chevron')}<span>02 · Review & submit</span></div>
+ <div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields">
+ <div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div>
+ <div class="form-row">${inputField('email','Email (optional)','email',d.email,'maxlength="150" autocomplete="email"')}${inputField('company','Company (optional)','text',d.company,'maxlength="150" autocomplete="organization"')}</div>
+ ${deliveryForm(d)}
+ ${inputField('requiredDate','Preferred delivery date (optional)','date',d.requiredDate,'min="'+deliveryDay()+'"')}
+ <div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}
+ <label class="check-line"><input type="checkbox" name="acknowledge" required><span>I understand Inkbyte will confirm the final amount and delivery before production.</span></label>
+ <button class="btn full" type="submit">Review & continue ${icon('arrow')}</button></div></form>${summary(false)}</div></div>`;
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-edit-checkout]')&&request&&!request.sent)checkoutDraft={...request.contact};
+});
 function checkoutReview(){return checkoutPage()}
 function isOrder(r){
  if(r.sent&&r.receivedAs)return r.receivedAs==='Order';
@@ -1022,18 +1070,25 @@ function requestPage(){
  if(!r?.reference)return `<div class="wrap">${crumb([['Your request',null]])}${empty('Your next idea starts here.','Build a selection or tell us about your project.','Plan a custom order','/quote','mail')}</div>`;
  const order=isOrder(r),sent=r.sent===true;
  const title=sent?(order?'Order received':'Enquiry received'):(order?'Review your order':'Review your enquiry');
- const details=Object.entries(r.contact||{}).filter(([k,v])=>v&&k!=='acknowledge').map(([k,v])=>`<div><dt>${esc(k.replace(/([A-Z])/g,' $1'))}</dt><dd>${esc(v)}</dd></div>`).join('');
- const lines=(r.items||[]).map(x=>`<li><strong>${esc(x.productNumber)} · ${esc(x.name)} × ${esc(x.qty)}</strong><small>${esc([x.pricingUnit, x.size,orderOptions(x),x.brand,x.notes,x.artworkName].filter(Boolean).join(' · '))}</small></li>`).join('');
+ const c=r.contact||{};
+ const address=[c.address,c.locality,c.landmark&&'Landmark · '+c.landmark,[c.city,c.state].filter(Boolean).join(', '),c.postcode&&c.postcode+' · India',c.deliveryMode==='later'&&'Full address to follow'].filter(Boolean).join('\n');
+ const details=Object.entries({name:c.name,phone:c.phone,email:c.email,company:c.company,delivery:address,preferredDate:c.requiredDate,interest:c.interest,quantity:c.quantity,message:c.message,notes:c.notes,bulkPricing:c.bulkPricing})
+  .filter(([,v])=>v).map(([k,v])=>`<div><dt>${esc(k.replace(/([A-Z])/g,' $1'))}</dt><dd>${esc(v)}</dd></div>`).join('');
+ const lines=(r.items||[]).map(x=>{
+  const p=product(x.id);
+  return `<li class="ib-review-line">${p?productImage(p,{small:true}):''}<div><strong>${esc(x.productNumber)} · ${esc(x.name)} × ${esc(x.qty)}</strong><small>${esc([x.pricingUnit,x.size,orderOptions(x),x.brand,x.notes,x.artworkName].filter(Boolean).join(' · '))}</small></div></li>`;
+ }).join('');
  return `<div class="wrap">${crumb([[sent?'Receipt':'Review',null]])}<section class="success-panel ib-receipt">
  <div class="reference-code">${esc(r.reference)}</div><h1>${title}</h1>
  <p role="status" data-submit-status>${sent?'Inkbyte received your details. Keep this reference for updates. We’ll contact you to confirm the final price and delivery. No payment has been taken.':'Check the details below before submitting directly to Inkbyte. No payment is due now.'}</p>
  <details class="ib-review" ${sent?'':'open'}><summary>Request details</summary>
  ${lines?'<ul>'+lines+'</ul>':''}
  ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${money(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
- <dl>${details}</dl></details>
+ <dl>${details}</dl>
+ ${!sent&&r.items?.length&&r.cartSnapshot===selectionKey(cart)?'<a class="link" data-edit-checkout href="#/checkout">Edit address & contact details</a>':''}</details>
  <div class="hero-actions">
  ${sent?'':`<button class="btn full" type="button" data-submit-request>${order?'Submit order':'Submit enquiry'} ${icon('arrow')}</button>
- ${r.items?.length?'<a class="link" href="#/checkout">Edit checkout details</a>':''}`}
+ `}
  <button class="btn light" data-action="download-request">Save PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>
  <p>${r.persisted===false?'Save a PDF before leaving this page.':'<a class="link" href="#/history">Saved requests</a>'}</p>
  </section></div>`;
