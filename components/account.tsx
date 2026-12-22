@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff, Heart, LayoutDashboard, UserRound, X, MailCheck } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import { office } from '@/lib/office/client';
+import {Centre} from './order-centre';
 import business from '@/lib/business.json';
 import { findProduct } from '@/lib/catalogue';
 
@@ -137,7 +138,7 @@ export default function Account() {
       stopUpdates=api.watchUpdates(user.uid,orders=>{if(active)setUpdates(orders)});
       stop = api.connect(user.uid,(ids,quotes) => {
         if (!active) return;
-        saved = ids.filter(id => findProduct(id));
+        saved = ids.filter(id => findProduct(id)||id.startsWith("sku-"));
         setItems({saved,quotes});
         publish();
       },connected => {if(active) setOnline(connected);},failed,()=>{
@@ -197,6 +198,7 @@ export default function Account() {
   }
 
   return <>
+    <Centre user={user} updates={updates} dialog={dialog}/>
     {user && isOwner && <a className="ib-admin-shortcut" href="/admin"><LayoutDashboard size={17}/> Dashboard</a>}
     <button className="ib-user" aria-haspopup="dialog" onClick={start} type="button"
       aria-label={user?'My account':'Sign in'} title={user?'My account':'Sign in'}>
@@ -215,17 +217,14 @@ export default function Account() {
             {syncError && <button className="ib-link" onClick={()=>{setSyncError(false);setRetry(v=>v+1);}}>Retry</button>}</p>}
           {isOwner && <a className="ib-primary ib-owner-link" href="/admin"><LayoutDashboard size={18}/> Open dashboard <ArrowRight size={17}/></a>}
           <a className="ib-primary" href="#/saved" onClick={()=>dialog.current?.close()}><Heart size={17}/> Saved products ({items.saved.length}) <ArrowRight size={17}/></a>
-          {updates && updates.length>0 && <><h3>Submitted requests</h3>
-            <ul>{updates.map(o=><li key={o.ref}><strong>{o.ref}</strong> {o.stage==='Enquiry'?'Received':o.stage}</li>)}</ul></>}
+          <div id="ib-account-orders"/>
           {!updates && <p role="status">Order updates are temporarily unavailable.</p>}
-          <h3>Request references</h3>
-          <p>Select a reference to email us.</p>
+          {items.quotes.length>0&&<details><summary>Saved references ({items.quotes.length})</summary>
           <ul>{items.quotes.map(id=><li key={id}>
             <a target="_blank" rel="noopener noreferrer" href={'mailto:'+business.email+'?subject='+encodeURIComponent('Update on '+id)}>{id} ↗</a>
             <button aria-label={'Remove '+id+' from account'} onClick={()=>window.dispatchEvent(new CustomEvent('inkbyte:change',{detail:{group:'quotes',id,add:false}}))}><X size={16}/></button>
           </li>)}</ul>
-          {online && !items.quotes.length && <p>No references saved yet.</p>}
-          <p className="ib-note">Removing a reference won’t cancel an order.</p>
+          <p className="ib-note">Removing a reference won’t cancel an order.</p></details>}
           <button className="ib-link" disabled={busy} onClick={signOut}>Sign out</button>
         </> : verify ? <div className="ib-verify">
           <p role="status" className="ib-notice">{notice} Look for a message at <strong>{email.trim()}</strong>.</p>

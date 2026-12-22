@@ -10,7 +10,7 @@ import { check, Invalid, str, num, type Input } from './office/records';
 const sandbox = process.env.INKBYTE_EMULATOR === '1' && !process.env.VERCEL;
 const prefix = process.env.VERCEL_ENV === 'production' ? 'shop/' : 'test/';
 const dir = tmpdir() + '/inkbyte-listings-' + process.pid + '/';
-async function read(key: string) {
+export async function read(key: string) {
   if (sandbox) {
     try {
       return { body: new Uint8Array(await readFile(dir + key)), etag: '' };
@@ -27,7 +27,7 @@ async function read(key: string) {
     etag: found.blob.etag,
   };
 }
-async function write(key: string, body: Buffer, etag?: string) {
+export async function write(key: string, body: Buffer, etag?: string) {
   if (sandbox) {
     await mkdir(dir, { recursive: true });
     await writeFile(dir + key, body);
@@ -37,7 +37,7 @@ async function write(key: string, body: Buffer, etag?: string) {
     await put(prefix + key, body, {
       access: 'private',
       addRandomSuffix: false,
-      contentType: key.endsWith('webp') ? 'image/webp' : 'application/json',
+      contentType: key.endsWith('webp') ? 'image/webp' : key.endsWith('.bin') ? 'application/octet-stream' : 'application/json',
       allowOverwrite: !!etag,
       ifMatch: etag || undefined,
     });
@@ -59,8 +59,22 @@ const cached = unstable_cache(
   ['shop-listings-v1'],
   { tags: ['shop-listings'], revalidate: 300 },
 );
+async function unavailable(){
+  const data=await read('availability.json');
+  if(!data)return [] as string[];
+  const counts=JSON.parse(new TextDecoder().decode(data.body)).counts as Record<string,number>;
+  return Object.keys(counts).filter(id=>counts[id]===0);
+}
+const cachedUnavailable=unstable_cache(unavailable,['shop-unavailable-v1'],{tags:['shop-stock'],revalidate:60});
 export const listings = cache(async function listings() {
-  const entries = sandbox ? (await snapshot()).entries : await cached();
+  const [changes,out]=await Promise.all([sandbox?snapshot().then(x=>x.entries):cached(),sandbox?unavailable():cachedUnavailable()]);
+  const entries=changes.slice();
+  for(const id of out){
+    const i=entries.findIndex(p=>p.id===id);
+    const item=i>=0?entries[i]:catalogue.products.find(p=>p.id===id);
+    if(!item||item.archived)continue;
+    entries[i>=0?i:entries.length]={...item,availability:{status:'OutOfStock',label:'Out of stock'}};
+  }
   // A removed listing only needs an ID to hide its bundled version.
   return entries.map((p) =>
     p.archived ? ({ id: p.id, archived: true } as Listing) : p,

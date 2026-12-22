@@ -95,6 +95,8 @@ function readCart(){
  return rows.filter(x=>x&&product(x.id)&&typeof x.key==='string').map(x=>({...x,qty:productQuantity(product(x.id),x.qty),gsm:product(x.id).quantityOptions?paperWeight(x.gsm):null,brand:String(x.brand||'').slice(0,30),size:String(x.size||''),color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#2c5d87',artworkName:String(x.artworkName||''),notes:String(x.notes||'').slice(0,2000)}));
 }
 let saved=readSaved(),cart=readCart();
+const pendingFiles=new Map();
+let offer=null, availability=null;
 let checkoutDraft=null,request=readStore('request',null),toastTimer,currentProduct=null,selectedColor='#2c5d87',currentArtwork=null,drawerOpener=null;
 const combinedGroups={
  drinkware:['bottles','mugs','tumblers'],writing:['notebooks','pens'],accessories:['pens','keychains']
@@ -821,7 +823,7 @@ function artworkOptions(p){
  return `<details class="order-extra"><summary>${icon('upload')} Artwork & notes <span>Optional</span></summary>
  <div class="order-extra-body"><label class="upload-box">${icon('upload')}<span>Choose artwork<small>PNG, JPG or WebP up to 3 MB</small></span><input type="file" id="artwork" name="artwork" accept="image/png,image/jpeg,image/webp" aria-label="Choose artwork for local preview"></label>
  <div id="file-status" class="file-status" aria-live="polite"></div>
- <small>Files stay on your device. Email artwork with your reference after submitting.</small>
+ <small>Preview here. Send the artwork from your receipt after checkout.</small>
  <div class="field"><label for="product-notes">Order notes</label><textarea id="product-notes" name="notes" rows="2" maxlength="2000" placeholder="${esc(example)}"></textarea></div></div></details>`;
 }
 function orderSummary(p,quantity){
@@ -942,7 +944,13 @@ function submitProduct(form,checkout){
  addCartItem(p,item,form,checkout);
 }
 function addCartItem(p,item,form=null,checkout=false){
- item.key=JSON.stringify([item.id,item.brand,item.color,item.size,item.personalisation,item.artworkName,item.notes,item.gsm]);
+ if(availability?.soldOut.includes(p.id)){toast('Out of stock');return}
+ const artwork=form?.querySelector?.('#artwork')?.files?.[0];
+ if(artwork&&item.artworkName){
+  item.attachment=makeReference();
+  pendingFiles.set(item.attachment,artwork);
+ }
+ item.key=JSON.stringify([item.id,item.brand,item.color,item.size,item.personalisation,item.artworkName,item.notes,item.gsm,...(item.attachment?[item.attachment]:[])]);
  if(saveEdit(item,form))return;
  if(form&&alreadyAdded(form,item,checkout))return;
  const previous=cart.find(x=>x.key===item.key);
@@ -992,6 +1000,7 @@ function summary(action=true){
  return `<aside class="summary-card"><h3>Your selection</h3>${action?'':checkoutItems()}
  <div class="summary-row"><span>Products</span><span>${cart.length}</span></div>
  ${cart.some(x=>x.card)?`<div class="summary-row"><span>Visiting cards</span><span>${cart.reduce((n,x)=>n+(x.card?normaliseCard(x.card,product(x.id).cardType).quantity*x.qty:0),0)}</span></div>`:''}${sellingTotal}${guideTotal}<div class="summary-row"><span>GST (18%)</span><span>${prices.subtotal?money(prices.gst):'Calculated after quote'}</span></div>${prices.subtotal?`<div class="summary-row total"><span>${prices.partial?'Priced items estimate':'Estimated total'} including GST</span><span>${money(prices.total)}</span></div>`:''}
+ ${!prices.partial&&prices.total?couponBox(prices.total):''}
  ${partialNote?`<p class="summary-note">${partialNote}</p>`:''}
  ${action?`<a class="btn full" href="#/checkout">Continue to checkout ${icon('arrow')}</a><button type="button" class="link share-selection" data-share-cart>Share cart</button>`:''}
  <p class="summary-note">${note}</p></aside>`;
@@ -1055,6 +1064,7 @@ function checkoutPage(){
  <div class="cart-layout"><form id="checkout-form" class="form-panel"><h2>Contact details</h2><div class="form-fields">
  <div class="form-row">${inputField('name','Full name *','text',d.name,'required maxlength="100" autocomplete="name"')}${inputField('phone','Phone number *','tel',d.phone,'required pattern="[+0-9 \\(\\)\\-]{7,20}" maxlength="20" autocomplete="tel"')}</div>
  <div class="form-row">${inputField('email','Email (optional)','email',d.email,'maxlength="150" autocomplete="email"')}${inputField('company','Company (optional)','text',d.company,'maxlength="150" autocomplete="organization"')}</div>
+ <div id="ib-address-slot"></div>
  ${deliveryForm(d)}
  ${inputField('requiredDate','Preferred delivery date (optional)','date',d.requiredDate,'min="'+deliveryDay()+'"')}
  <div class="field"><label for="checkout-notes">Any other details?</label><textarea id="checkout-notes" name="notes" maxlength="2000" placeholder="Packaging ideas or special requirements…">${esc(d.notes||'')}</textarea></div>${quoteOptions(d)}
@@ -1085,9 +1095,11 @@ function requestPage(){
  return `<div class="wrap">${crumb([[sent?'Receipt':'Review',null]])}<section class="success-panel ib-receipt">
  <div class="reference-code">${esc(r.reference)}</div><h1>${title}</h1>
  <p role="status" data-submit-status>${sent?'We’ll confirm the total and delivery. No payment taken.':'Review your details. No payment due now.'}</p>
+ ${sent?'<div id="ib-receipt-slot"></div>':''}
  <details class="ib-review" ${sent?'':'open'}><summary>Items & delivery</summary>
  ${lines?'<ul>'+lines+'</ul>':''}
  ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${money(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
+ ${r.discount?'<p>'+esc(r.coupon)+' · −'+money(r.discount/100)+' · After discount '+money((Math.round(r.totalIncludingGst*100)-r.discount)/100)+'</p>':''}
  <dl>${details}</dl>
  ${!sent&&r.items?.length&&r.cartSnapshot===selectionKey(cart)?'<a class="link" data-edit-checkout href="#/checkout">Edit address & contact details</a> <a class="link" href="#/cart">Edit cart</a>':''}</details>
  <div class="hero-actions">
@@ -1107,7 +1119,7 @@ function enquiryPage(kind){const quote=kind==='quote';return `<div class="wrap">
 function shoppingGuide(privacy){
  const topics=privacy?[
   ['Using your information','Your cart, saved products, recent searches, viewed items, design drafts and up to eight recent quotation drafts including contact information can be stored in this browser. Clear site data in your browser to remove them. Signed-in drafts are cleared on sign-out. Firebase handles email sign-in and stores only your account favourites and quote references for syncing. Remove these with the heart and account controls. Clearing browser data does not delete your account. For account deletion, contact support@inkbyte.co.'],
-  ['Sharing an enquiry','When you sign in, Inkbyte records your account email and sign-in time for customer support. Submitting an enquiry stores your contact details, product choices and notes with Inkbyte for follow-up and order management. Deleting a draft does not delete a submitted enquiry. Contact support@inkbyte.co to request removal. Inkbyte receives your details when you submit on the website. Artwork chosen for preview stays on your device until you share it separately. Avoid including sensitive details in artwork or notes.'],
+  ['Sharing an enquiry','When you sign in, Inkbyte records your account email and sign-in time for customer support. Submitting an enquiry stores your contact details, product choices and notes with Inkbyte for follow-up and order management. Deleting a draft does not delete a submitted enquiry. Contact support@inkbyte.co to request removal. Inkbyte receives your details when you submit on the website. Artwork sent from a receipt is stored privately with your order. Signed-in users can save and remove addresses. Public reviews are moderated and shown without your name. Never share your receipt access. Avoid including sensitive details in artwork or notes.'],
   ['Analytics and external services','This store uses Vercel Analytics for site usage statistics. Opening a WhatsApp link shares the prepared link with WhatsApp. WhatsApp handles messages under its own privacy terms. You can also contact us directly by email.'],
   ['Prices and artwork','Prices apply to the displayed quantity and options. Check GST, branding, delivery and availability in the final quote. Only share artwork you have permission to use. Review names, dimensions, colours and spelling before approval.']
  ]:[
@@ -1132,8 +1144,8 @@ function aboutPage(){
 }
 const FAQ=[['Ordering & enquiries',[
 ['How do I request a quote?','Add products and quantities to your cart, enter your contact details and review your quotation. Select Submit enquiry or Submit order. Keep the reference shown after Inkbyte receives it.'],
-['Is my order confirmed at checkout?','No payment is collected on this site. INKBYTE will confirm availability, personalisation, final charges and delivery with you before you place an order.']]],['Artwork & personalisation',[
-['How do I supply my artwork?','Add your requirements on the product page. The artwork preview stays on your device. Email your original artwork to support@inkbyte.co with your reference. Approve the final artwork before production.'],
+['Is my order confirmed at checkout?','Checkout sends your request. We confirm availability, customisation, total and delivery before payment.']]],['Artwork & personalisation',[
+['How do I supply my artwork?','Add your requirements on the product page. The artwork preview stays on your device. Use Attach artwork on your receipt to send a JPG, PNG or WebP up to 3 MB per product. Email other files with your reference. Approve the final artwork before production.'],
 ['Are the images actual product photos?','Product galleries use AI-enhanced studio illustrations. Confirm the final colour, finish, dimensions and contents with INKBYTE.']]],['Pricing & delivery',[
 ['How are prices and GST calculated?','Confirmed product prices are shown in INR. Products without a confirmed price show Request price. Your bill adds quantities first, then 18% GST to the priced subtotal. Unpriced items are excluded until quoted. Personalisation and delivery charges require confirmation.'],
 ['How does visiting card quantity work?','For products labelled pack of 100, one quantity means one pack of 100 cards.'],
@@ -1162,7 +1174,7 @@ function render(){$('.filter-sheet')?.close();closeSearch();closeImageViewer();c
  else for(const img of main.querySelectorAll('img[data-product-image]')){
   if(img.complete&&!img.naturalWidth)recoverImage(img);
  }
- initCardPage();enhancePage(r);compareBar();
+ initCardPage();enhancePage(r);compareBar();locateOrder();applyAvailability();
  document.title=initialPageTitle&&!location.hash?initialPageTitle:title;
  updateCounters();const current='#'+r.path+(r.params.toString()?'?'+r.params.toString():'');$$('.desktop-nav a').forEach(a=>{const active=a.getAttribute('href')===current||r.path==='/shop'&&a.getAttribute('href')==='/collections/'+(r.params.get('category')||r.params.get('collection')||'all');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});$$('.search-form input').forEach(x=>x.value=r.path==='/shop'?r.params.get('q')||'':'');if(!reuse){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true})}if(r.path==='/shop')restoreShopPosition();}
 function updateFilter(key,value){go(shopPath(route().params,{[key]:value}))}
@@ -1179,6 +1191,7 @@ function refreshArt() {
 }
 let cartStored=true;
 function persistCart(){
+ offer=null;
  for(const row of cart)if(!row.bagLine)row.bagLine=makeReference();
  cartStored=writeStore('cart',cart);
  if(!cartStored&&!cart.length)try{localStorage.removeItem('inkbyte-v1-cart')}catch{}
@@ -1282,6 +1295,7 @@ function cartQuote(){
  return {
   reference:makeReference(),type:'Product quotation request',createdAt:new Date().toISOString(),
   contact:{},items,sent:false,
+  ...(offer&&offer.amount===Math.round(prices.total*100)&&!prices.partial?{coupon:offer.coupon,discount:offer.discount}:{}),
   ...(prices.subtotal?{pricedSubtotal:prices.subtotal,gstRate:18,gstAmount:prices.gst,totalIncludingGst:prices.total,partialTotal:prices.partial}:{}),
   ...(prices.low||!prices.subtotal?{marketGuideTotal:rangeLabel(prices)}:{}),
  };
@@ -1289,7 +1303,9 @@ function cartQuote(){
 function saveCheckoutRequest(){
  if(cart.some(row=>!row.bagLine))persistCart();
  trackShop('Quote prepared',{items:cart.length});
- saveRequest({...cartQuote(),cartSnapshot:selectionKey(cart),contact:checkoutDraft||{}});
+ const draft=cartQuote();
+ if(checkoutDraft?.bulkPricing&&draft.coupon){toast('Remove the coupon before requesting bulk pricing.');return}
+ saveRequest({...draft,cartSnapshot:selectionKey(cart),contact:checkoutDraft||{}});
 }
 function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.price!=null?`Selling price per ${x.pricingUnit}: ${money(x.price)}\nLine subtotal (${x.qty} × ${money(x.price)}): ${money(Math.round(x.price*100)*x.qty/100)}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){closeSearch();closeDrawer()};if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
@@ -1394,7 +1410,7 @@ function loadMoreProducts(){
  if(!button||!grid)return;
  const start=grid.children.length;
  grid.insertAdjacentHTML('beforeend',visibleItems.slice(start,start+24).map((p,i)=>productCard(p,start+i)).join(''));
- compareBar();
+ compareBar();applyAvailability();
  if(grid.children.length>=visibleItems.length){button.remove();moreObserver?.disconnect()}
 }
 function quickView(id){
@@ -1486,7 +1502,7 @@ function enhancePage(r){
   if(actions&&(request.sent||request.cartSnapshot!==selectionKey(cart)))actions.insertAdjacentHTML('beforeend','<button class="btn light" type="button" data-repeat>Reuse this selection</button>');
   const panel=$('.success-panel');
   const artwork=request.items.flatMap(item=>item.artworkName?[item.artworkName]:[]);
-  if(panel&&request.sent&&artwork.length){
+  if(panel&&request.sent&&artwork.length&&(!request.ticket||request.tracking===false)){
    panel.insertAdjacentHTML('beforeend',`<div class="ib-follow"><strong>Artwork & updates</strong>
     <p>${artwork.length?'Your files stayed on your device. Attach '+esc(artwork.join(', '))+' to your email. ':''}Include your reference when contacting Inkbyte.</p>
     <a href="mailto:support@inkbyte.co?subject=${encodeURIComponent('Artwork for '+request.reference)}">Email artwork ↗</a>
@@ -1719,7 +1735,7 @@ function restoreOptions(p){
   if(old.size)set('size',old.size);
   set('split',opts.split||old.personalisation?.split('Size breakdown: ')[1]);
   currentArtwork=old.artworkName||null;
-  if(old.artworkName)$('#file-status').textContent=old.artworkName+' · email separately after submitting';
+  if(old.artworkName)$('#file-status').textContent=old.artworkName+' · attach on receipt';
   updateProductQuantityPrice();
   if(old.brand&&$('#brand-name'))refreshArt();
  }
@@ -1750,7 +1766,7 @@ function logoMockup(p,file,status){
 }
 
 
-if(!window.INKBYTE_BUILD){renderShell();render();}
+if(!window.INKBYTE_BUILD){renderShell();render();if(window.INKBYTE_NEXT&&typeof fetch==='function')watchAvailability();}
 window.addEventListener('inkbyte:sync',syncSaved);
 window.dispatchEvent?.(new Event('inkbyte:ready'));
 
@@ -1784,7 +1800,7 @@ function quotationText(r){
 const submitting=new Set();
 function requestPayload(r){
  return {ref:r.reference,source:isOrder(r)?'Order':r.type==='Custom order preview'?'Bulk':'Contact',contact:r.contact,
-  estimate:Math.round((r.totalIncludingGst||0)*100),
+  ticket:r.ticket,coupon:r.coupon,discount:r.discount,estimate:Math.round((r.totalIncludingGst||0)*100),
   items:(r.items||[]).map(x=>({id:x.id,revision:x.revision||0,qty:x.qty,batch:x.card?.quantity,
    details:[x.size,orderOptions(x),x.brand,x.notes,x.artworkName&&'Artwork filename: '+x.artworkName].filter(Boolean).join(' · ')}))};
 }
@@ -1796,6 +1812,11 @@ document.addEventListener('click',async e=>{
  btn.disabled=true;
  status.textContent='Submitting…';
  try{
+  if(!r.ticket){
+   r.ticket=Array.from(crypto.getRandomValues(new Uint8Array(24)),v=>v.toString(16).padStart(2,'0')).join('');
+   writeStore('request',r);
+   writeStore('history',draftRows().map(x=>x.reference===ref?r:x));
+  }
   const response=await new Promise((resolve,reject)=>{
    const timeout=setTimeout(reject,22000);
    window.dispatchEvent(new CustomEvent('inkbyte:submit',{detail:{uid,data:requestPayload(r),
@@ -1805,7 +1826,7 @@ document.addEventListener('click',async e=>{
   finishBag(r);
   if(customerId!==uid)return;
   r.receivedAs=response.source;
-  r.sent=true;
+  r.sent=true;r.tracking=response.tracking;r.mail=response.mail;
   const rows=draftRows().map(x=>x.reference===ref?r:x);
   writeStore('history',rows);
   if(request?.reference===ref){
@@ -1899,11 +1920,102 @@ async function downloadQuotationPdf(){
  await line('Selected products: '+(r.items||[]).length+'  |  Total quantity: '+(r.items||[]).reduce((sum,x)=>sum+Number(x.qty),0),{bold:true});
  if(r.pricedSubtotal!=null){await line('Products subtotal: '+moneyPdf(r.pricedSubtotal));await line('GST (18%): '+moneyPdf(r.gstAmount));await line((r.partialTotal?'Priced items total: ':'Total: ')+moneyPdf(r.totalIncludingGst),{bold:true,size:14});}
  else await line('Prices and GST will be confirmed with your quote.');
+ if(r.discount)await line('Coupon '+r.coupon+'  −'+moneyPdf(r.discount/100)+'   After discount '+moneyPdf((Math.round(r.totalIncludingGst*100)-r.discount)/100),{bold:true});
  y+=12;
  await line('Estimate only. Unpriced items are excluded. Customisation and delivery are extra. Confirm availability and specifications before ordering.',{size:9});
- await line('Email artwork separately to support@inkbyte.co with your reference. Downloading a PDF does not submit a request.',{size:9});
+ await line('Send artwork from the order receipt or email support@inkbyte.co. Downloading a PDF does not submit a request.',{size:9});
  await flush();
  const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=r.reference+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Your quotation PDF has been downloaded.');
  }catch(error){toast('Could not create the PDF. Please try again.');console.error(error);}
  finally{if(button)button.disabled=false;}
+}
+
+function locateOrder(){
+ const address=$('#ib-address-slot'),receipt=$('#ib-receipt-slot');
+ const files=new Map();
+ if(receipt&&request?.sent)request.items?.forEach((item,i)=>{
+  const file=pendingFiles.get(item.attachment);
+  if(file)files.set(i,file);
+ });
+ const detail=address?{node:address,kind:'checkout'}:receipt?{node:receipt,kind:'receipt',draft:request,files}:null;
+ if(window.INKBYTE_NEXT&&typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('inkbyte:screen',{detail}));
+}
+window.addEventListener('inkbyte:locate',locateOrder);
+function couponBox(total){
+ const amount=Math.round(total*100);
+ const active=offer?.amount===amount;
+ return '<details class="ib-coupon" '+(active?'open':'')+'><summary>Coupon code</summary>'+
+ (active?'<div><strong>'+esc(offer.coupon)+' · −'+money(offer.discount/100)+'</strong><button type="button" data-remove-offer>Remove</button></div><b>After discount '+money((amount-offer.discount)/100)+'</b>':
+ '<div><input aria-label="Coupon code" maxlength="24" placeholder="Enter code"><button type="button" data-apply-offer>Apply</button></div>')+
+ '<small role="status"></small></details>';
+}
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-apply-offer],[data-remove-offer]');
+ if(!btn)return;
+ const box=btn.closest('.ib-coupon'),total=cartPrices().total;
+ const amount=Math.round(total*100);
+ if(btn.hasAttribute('data-remove-offer'))offer=null;
+ else{
+  btn.disabled=true;
+  try{
+   const res=await fetch('/api/office',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'coupon',data:{code:box.querySelector('input').value,amount}})});
+   const result=await res.json();
+   if(!res.ok)throw Error(result.error);
+   if(!box.isConnected||Math.round(cartPrices().total*100)!==amount)return;
+   offer={...result,amount};
+  }catch(err){box.querySelector('small').textContent=err.message||'Please retry.';btn.disabled=false;return}
+ }
+ box.outerHTML=couponBox(total);
+});
+function applyAvailability(){
+ if(!availability)return;
+ const unavailable=id=>availability.soldOut.includes(id);
+ for(const card of $$('.product-card,.editor-product,.cart-item')){
+  const id=card.querySelector('[data-product-image]')?.dataset.productImage||card.querySelector('[data-id]')?.dataset.id;
+  const out=unavailable(id);
+  const button=card.querySelector('[data-action=quick-add]');
+  if(button)button.disabled=out;
+  let badge=card.querySelector('.ib-stock-label');
+  if(out&&!badge)(card.querySelector('.product-info,.editor-product-copy,.cart-item-info')||card).insertAdjacentHTML('afterbegin','<span class="ib-stock-label">Out of stock</span>');
+  if(!out)badge?.remove();
+ }
+ const id=route().path.split('/')[2];
+ if(!route().path.startsWith('/product/')||!id)return;
+ const out=unavailable(id),info=$('.detail-info');
+ for(const el of $$('#product-form [type=submit],#card-order-form [type=submit],.ib-sticky-buy button')){
+  if(out&&!el.disabled){el.disabled=true;el.dataset.stockLock='1'}
+  if(!out&&el.dataset.stockLock){el.disabled=false;delete el.dataset.stockLock}
+ }
+ if(!info)return;
+ for(const el of $$('.order-specs span'))if(['Available to order','Out of stock'].includes(el.textContent)){
+  el.hidden=out||!product(id)?.initialPrice;
+  if(!out)el.textContent='Available to order';
+ }
+ info.querySelector('.ib-stock-label')?.remove();
+ if(out)info.querySelector('h1')?.insertAdjacentHTML('afterend','<span class="ib-stock-label">Out of stock</span>');
+ const rows=availability.reviews.filter(x=>x.product===id);
+ let reviews=info.querySelector('.ib-ratings');
+ if(!rows.length){reviews?.remove();return}
+ const signature=JSON.stringify(rows);
+ if(reviews?.dataset.signature===signature)return;
+ reviews?.remove();
+ reviews=document.createElement('details');reviews.className='ib-ratings';reviews.dataset.signature=signature;
+ const avg=rows.reduce((n,r)=>n+r.stars,0)/rows.length;
+ reviews.innerHTML='<summary>★ '+avg.toFixed(1)+' · '+rows.length+' verified '+(rows.length===1?'review':'reviews')+'</summary>'+rows.map(x=>'<p><b>'+x.stars+'/5</b> '+esc(x.text)+'</p>').join('');
+ info.append(reviews);
+}
+function watchAvailability(){
+ let busy=false;
+ async function refresh(){
+  if(document.hidden||busy)return;
+  busy=true;
+  try{
+   const response=await fetch('/api/availability');
+   if(response.ok){availability=await response.json();applyAvailability()}
+  }catch{}finally{busy=false}
+ }
+ refresh();
+ window.addEventListener('focus',refresh);
+ document.addEventListener('visibilitychange',refresh);
+ setInterval(refresh,60000);
 }

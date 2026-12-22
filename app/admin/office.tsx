@@ -39,6 +39,7 @@ import {
 import deliveryStates from '@/lib/india-states.json';
 import { catalogue, productUrl } from '@/lib/catalogue';
 import { mergeProducts, type Listing } from '@/lib/listings';
+import { Services, OrderTools } from './services';
 import { ListingForm, Inventory, EditLines } from './catalogue-tools';
 import {
   active,
@@ -62,8 +63,9 @@ const sections = [
   'Orders',
   'Customers',
   'Products',
+  'Settings',
 ] as const;
-const icons = [LayoutDashboard, Inbox, ShoppingBag, Users, Boxes];
+const icons = [LayoutDashboard, Inbox, ShoppingBag, Users, Boxes, PackageOpen];
 const logo = (
   <img className="ib-logo" src="/assets/inkbyte-logo.png" alt="Inkbyte" />
 );
@@ -282,7 +284,7 @@ function Trend({ rows }: { rows: Entry[] }) {
   );
 }
 type Save = (action: string, data: unknown) => Promise<void>;
-function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
+function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy: boolean; user:User; controls:Dashboard['controls'] }) {
   const items = useContext(Items);
   const [stage, setStage] = useState(r.stage);
   const [confirming, confirmDelete] = useState(false);
@@ -300,7 +302,7 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
       stage,
       total: money(d.get('total')),
       paid: money(d.get('paid')),
-      tracking: d.get('tracking'),
+      tracking: d.get('tracking'), courier:d.get('courier'), trackingUrl:d.get('trackingUrl'),
       notes: d.get('notes'),
     });
   }
@@ -406,6 +408,7 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
           <Printer /> Print / PDF
         </button>
       </div>
+      {controls&&<OrderTools r={r} user={user} controls={controls} busy={busy} save={save}/>}
       {!r.deletedAt && r.stage === 'Enquiry' && !r.confirmed && (
         <EditLines items={items} save={save} busy={busy} order={r} />
       )}
@@ -472,8 +475,16 @@ function Detail({ r, save, busy }: { r: Entry; save: Save; busy: boolean }) {
             </div>
           )}
           <label>
-            Courier / tracking reference
+            Courier
+            <input name="courier" maxLength={70} defaultValue={r.courier} placeholder="Courier name" />
+          </label>
+          <label>
+            Tracking number / AWB
             <input name="tracking" maxLength={200} defaultValue={r.tracking} />
+          </label>
+          <label>
+            Tracking link
+            <input type="url" name="trackingUrl" placeholder="https://" maxLength={500} defaultValue={r.trackingUrl} />
           </label>
           <label>
             Private notes
@@ -736,7 +747,16 @@ export default function Office() {
       if (live)
         stop = api.newRequests(
           updated,
-          () => notify(true),
+          () => {
+            if (!live) return;
+            notify(true);
+            try {
+              if ('Notification' in window && Notification.permission==='granted' && localStorage.getItem('ib-alerts')==='on') {
+                const alert = new Notification('INKBYTE',{body:'New order or enquiry received',tag:'inkbyte-inbox'});
+                alert.onclick=()=>window.focus();
+              }
+            } catch { /* The in-app alert remains visible. */ }
+          },
           () => {
             if (live) clear();
           },
@@ -793,7 +813,8 @@ export default function Office() {
         (payload as { mode: string }).mode !== 'archive'
       )
         go('Products');
-      if (action === 'revise')
+      if(result.warning)alert(result.warning);
+      if (['revise','payment','sync'].includes(action))
         view(
           result.entries.find(
             (x) => x.ref === (payload as { ref: string }).ref,
@@ -1140,7 +1161,7 @@ export default function Office() {
             <a className="ib-store" href="/" target="_blank" rel="noopener">
               View store <ArrowUpRight size={16} />
             </a>
-            {section === 'Products' ? (
+            {section === 'Settings'?null:section === 'Products' ? (
               <button
                 className="ib-btn primary"
                 onClick={() => stock('new-listing')}
@@ -1161,7 +1182,7 @@ export default function Office() {
               New request received · Refresh dashboard <RefreshCw />
             </button>
           )}
-          {section === 'Overview' ? (
+          {section==='Settings'&&data.controls?<Services controls={data.controls} save={save} busy={busy} items={items}/>:section === 'Overview' ? (
             <>
               <div className="ib-stats">
                 {stats.map(([label, value, Icon, target]) => (
@@ -1434,7 +1455,7 @@ export default function Office() {
                 </small>
                 <Detail
                   key={detail.ref + detail.version}
-                  r={detail}
+                  user={user} controls={data.controls} r={detail}
                   save={save}
                   busy={busy}
                 />

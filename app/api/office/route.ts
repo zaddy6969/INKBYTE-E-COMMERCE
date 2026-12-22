@@ -1,3 +1,4 @@
+import * as shop from '@/lib/office/shop';
 import { snapshot, saveListing } from '@/lib/listing-store';
 import { mergeProducts, type Listing } from '@/lib/listings';
 import {
@@ -126,8 +127,7 @@ function dashboard(
         continue;
       }
       const body = JSON.parse(r.payload);
-      entries.push(
-        createEntry(
+      const entry = createEntry(
           { ...body, ref },
           r.uid === 'guest' ? '' : r.uid,
           r.created,
@@ -146,8 +146,14 @@ function dashboard(
                 body.source === 'Order' ? body.estimate : current.initialPrice,
             };
           },
-        ),
-      );
+        );
+      if(typeof body.receiptProof==='string'&&/^[0-9a-f]{64}$/.test(body.receiptProof))
+        entry.receiptProof=body.receiptProof;
+      if (body.coupon && typeof body.coupon==='string' && Number.isSafeInteger(body.discount) && body.discount>0){
+        entry.coupon=str(body.coupon,24);
+        entry.discount=body.discount;
+      }
+      entries.push(entry);
     } catch {
       /* Untrusted, malformed submissions must never break the inbox. */
     }
@@ -178,6 +184,11 @@ function dashboard(
 }
 export async function POST(req: Request) {
   try {
+    if(req.headers.get('x-inkbyte-art')==='1'){
+      if(req.headers.get('sec-fetch-site')==='cross-site')throw new Invalid('Invalid request.',403);
+      limit(req);
+      return response(await shop.upload(req));
+    }
     if (
       req.headers.get('sec-fetch-site') === 'cross-site' ||
       !/^application\/json(;|$)/i.test(req.headers.get('content-type') || '')
@@ -206,6 +217,22 @@ export async function POST(req: Request) {
       d: Input = payload.data;
     const { uid, email, time, db } = connection(req);
     const now = Date.now();
+    if(action==='coupon')return response(await shop.coupon(d));
+    if(action==='receipt'||action==='review'){
+      if(uid)await db('/status/'+uid);
+      if(action==='receipt'){
+        const order=await shop.receipt(d,uid);
+        const attachments=await shop.files(order.ref);
+        return response({...order,attachments:attachments.map(f=>f.item)});
+      }
+      await shop.review(d,uid);
+      return response({ok:true});
+    }
+    if(action==='account'||action==='address'){
+      if(!uid)throw new Invalid('Please sign in.',401);
+      await db('/status/'+uid);
+      return response(action==='address'?{addresses:await shop.address(uid,d)}:await shop.account(uid));
+    }
     if (action === 'submit') {
       const products = mergeProducts((await snapshot()).entries);
       if (Array.isArray(d.items))
@@ -225,7 +252,19 @@ export async function POST(req: Request) {
       const entry = createEntry(d, uid, now, false, (id) =>
         products.find((p) => p.id === id)!,
       );
+      if(d.ticket)entry.receiptProof=shop.proof(d.ticket);
+      if(entry.items.length)shop.enforceStock(entry,await shop.stock());
+      if(d.coupon){
+        check(entry.source==='Order'&&entry.estimate,'Coupons require a priced order.');
+        const deal=await shop.coupon({code:d.coupon,amount:entry.estimate});
+        check(deal.discount===d.discount,'Coupon changed. Review your cart.');
+        entry.coupon=deal.coupon;
+        entry.discount=deal.discount;
+        entry.estimate-=deal.discount;
+      }
       const body = JSON.stringify({
+        receiptProof:entry.receiptProof,
+        coupon:entry.coupon,discount:entry.discount,
         contact: entry.contact,
         source: entry.source,
         estimate: entry.estimate,
@@ -245,7 +284,9 @@ export async function POST(req: Request) {
         { uid: uid || 'guest', created: { '.sv': 'timestamp' }, payload: body },
         'PUT',
       );
-      return response({ ref: entry.ref, source: entry.source });
+      // Firebase acceptance is final. Secondary services cannot turn it into a failed checkout.
+      const [record,mail]=await Promise.allSettled([shop.project(entry),shop.notify(entry,'received')]);
+      return response({ ref:entry.ref,source:entry.source,tracking:record.status==='fulfilled',mail:mail.status==='fulfilled'?mail.value:'failed' });
     }
     if (!uid) throw new Invalid('Please sign in.', 401);
     if (action === 'access') {
@@ -275,18 +316,30 @@ export async function POST(req: Request) {
       });
     }
     // Authorize through Firebase rules before any private listing read or write.
+    if(action==='artwork'){
+      await db('/access');
+      const result=await shop.artwork(d);
+      return result instanceof Response?result:response(result);
+    }
     const raw = (await db('')) || {};
+    if(action==='offer')await shop.manageCoupon(d);
+    if(action==='moderate')await shop.moderate(d);
     const current = await snapshot();
     const products = mergeProducts(current.entries, true);
     const lookup = (id: string) => products.find((p) => p.id === id)!;
     const listed = (id: string) =>
       products.find((p) => p.id === id && !p.archived)!;
     const state = dashboard(raw, current.entries, lookup);
+    state.controls=await shop.controls();
+    if(action==='dashboard'||action==='offer'||action==='moderate'){
+      if(action==='dashboard'&&state.inventory.length)await shop.syncStock(state,now);
+      return response(state);
+    }
     if (action === 'listing') {
       state.listings = await saveListing(d, current);
       return response(state);
     }
-    if (action === 'dashboard') return response(state);
+
     if (action === 'stock') {
       const id = str(d.id);
       check(lookup(id));
@@ -303,9 +356,13 @@ export async function POST(req: Request) {
       const ref = reference(d.ref);
       const old = state.entries.find((r) => r.ref === ref);
       let next: Entry;
+      if(action==='sync'){check(old);await shop.project(old);return response(state)}
       if (action === 'manual') {
         check(!old);
         next = createEntry(d, '', now, true, listed);
+      } else if(action==='payment'){
+        check(old);
+        next=await shop.payment(old,d);
       } else if (action === 'revise') {
         check(
           old && !old.deletedAt && !old.confirmed && old.stage === 'Enquiry',
@@ -329,7 +386,7 @@ export async function POST(req: Request) {
         next = {
           ...old,
           items: updated.items,
-          estimate: undefined,
+          estimate: undefined, coupon:undefined, discount:undefined,
           version: old.version + 1,
           history: [
             ...old.history,
@@ -345,16 +402,26 @@ export async function POST(req: Request) {
         );
         next = changeEntry(old, d, now, action);
       }
+      if(next.confirmed&&!old?.confirmed)shop.enforceStock(next,shop.stockOf(state));
       const patch: Input = {
         ['changes/' + ref]: {
           version: next.version,
           entry: JSON.stringify(next),
         },
       };
-      if (next.uid && action === 'update')
+      if (next.uid && (action === 'update'||action==='payment'||action==='revise'))
         patch['status/' + next.uid + '/' + ref] = statusLabel(next);
       await db('', patch);
       state.entries = [next, ...state.entries.filter((r) => r.ref !== ref)];
+      if(action!=='delete'&&action!=='restore'){
+        try {await shop.project(next)}catch{state.warning='Order saved. Customer sync failed. Retry from order details.'}
+        if(next.confirmed&&!old?.confirmed){
+          try{await shop.notify(next,'confirmed')}catch{state.warning='Order saved. Confirmation email failed.'}
+        }
+      }
+    }
+    if(state.inventory.length&&(action==='stock'||action==='update')){
+      try{await shop.syncStock(state,now)}catch{state.warning='Saved. Refresh to retry stock sync.'}
     }
     return response(state);
   } catch (err) {

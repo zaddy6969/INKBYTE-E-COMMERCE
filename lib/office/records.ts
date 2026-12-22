@@ -232,13 +232,22 @@ export function changeEntry(
   );
   const tracking = str(d.tracking, 200),
     notes = str(d.notes, 3000);
+  const trackingUrl=str(d.trackingUrl??old.trackingUrl,500);
+  const courier=str(d.courier??old.courier,70);
+  if(trackingUrl){
+    let parsed:URL|undefined;
+    try { parsed=new URL(trackingUrl); }catch{}
+    check(parsed&&parsed.protocol==='https:'&&!parsed.username&&!parsed.password,'Enter an HTTPS tracking link.');
+  }
+  check(old.payment?.status!=='created'||(paid===old.paid&&stage!=='Cancelled'),'Cancel or reconcile the payment link first.');
+  check(old.payment?.status!=='paid'||paid===old.paid,'Reconcile the payment with Razorpay first.');
   const changes = [];
   if (stage !== old.stage)
     changes.push(
       stage === 'Confirmed' ? 'Confirmed at ' + rupees(total) : stage,
     );
   if (old.paid !== paid) changes.push('Received to date ' + rupees(paid));
-  if (old.tracking !== tracking) changes.push('Tracking updated');
+  if ((old.trackingUrl||'')!==trackingUrl||(old.courier||'')!==courier||old.tracking !== tracking) changes.push('Tracking updated');
   if (old.notes !== notes) changes.push('Private notes updated');
   check(changes.length, 'No changes to save.');
   return {
@@ -246,7 +255,7 @@ export function changeEntry(
     stage,
     total,
     paid,
-    tracking,
+    tracking, trackingUrl, courier,
     notes,
     confirmed,
     version: old.version + 1,

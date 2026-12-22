@@ -210,3 +210,22 @@
 }
 .ib-empty-cart {float:right;margin-top:20px;color:#963626}
 .ib-review a.link {display:inline-flex;align-items:center;min-height:44px;margin:8px 18px 0 0}
+.ib-stock-label{display:inline-block;background:#fcece5;color:#872e16;font-weight:750;font-size:12px;padding:5px 9px;border-radius:6px;margin:4px 0}
+.ib-ratings,.ib-coupon,.ib-purchase,.ib-account-orders{font:500 14px/1.5 Manrope,Arial,sans-serif;color:#193854;overflow-wrap:anywhere;text-align:left}
+.ib-ratings,.ib-coupon,.ib-purchase{margin:14px 0;border:1px solid #dce4eb;border-radius:14px;padding:14px}
+.ib-purchase{background:#f7f9fb}
+.ib-purchase-line{padding:10px 0;border-bottom:1px solid #dce4eb}
+.ib-purchase-head,.ib-purchase-links,.ib-coupon>div{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.ib-purchase-head time{font-size:12px}
+.ib-coupon>div{flex-wrap:nowrap;margin-block:10px}
+.ib-coupon input,.ib-live-order select,.ib-purchase :is(textarea,input,select){display:block;font:inherit;width:100%;min-width:0;max-width:100%;border:1px solid #c8d5df;background:white;border-radius:8px;padding:10px}
+.ib-live-order label,.ib-purchase label{display:block;text-align:left;margin:9px 0;font-size:13px;font-weight:650}
+.ib-live-order button,.ib-account-orders button,.ib-coupon button,.ib-purchase-links a{font-weight:700;color:#155084;padding-block:8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:13px;overflow-wrap:anywhere}
+.ib-ratings summary,.ib-coupon summary,.ib-live-order summary,.ib-account-orders summary{font-weight:700;cursor:pointer;padding-block:6px;text-align:left}
+.ib-coupon small,.ib-live-order small{display:block;margin-block:6px}
+.ib-purchase p,.ib-ratings p{margin:10px 0;font-size:14px}
+.ib-live-order:empty{display:none}
+.ib-account-orders h3{display:flex;justify-content:space-between;align-items:center}
+.ib-account-orders>details{border-bottom:1px solid #dce4eb;padding-block:7px}
+.ib-account-orders>details>summary{font-size:12px}
+.ib-purchase button:disabled,.order-form button:disabled,.card-buy:disabled{opacity:.5;cursor:default}

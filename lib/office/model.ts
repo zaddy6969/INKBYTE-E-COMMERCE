@@ -24,6 +24,7 @@ export type Person = {
 };
 export type Contact = Record<string, string> & { name: string; phone: string };
 export type Entry = {
+  receiptProof?: string;
   ref: string;
   created: number;
   uid: string;
@@ -38,6 +39,11 @@ export type Entry = {
   total: number;
   paid: number;
   tracking: string;
+  trackingUrl?: string;
+  courier?: string;
+  coupon?: string;
+  discount?: number;
+  payment?: {id:string;url:string;status:string;reference:string};
   notes: string;
   history: { at: number; event: string }[];
   version: number;
@@ -50,6 +56,8 @@ export type Stock = {
   version: number;
 };
 export type Dashboard = {
+  controls?: import('./shop').Controls;
+  warning?: string;
   listings: import('../listings').Listing[];
   people: Person[];
   entries: Entry[];

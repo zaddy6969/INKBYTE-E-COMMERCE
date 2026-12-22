@@ -719,3 +719,13 @@
 .ib-range legend{margin-bottom:8px;font-weight:700}
 .ib-range input{padding-inline:8px}
 .ib-tools select{max-width:100%}
+.ib-integrations,.ib-offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:14px;align-items:end}
+.ib-integrations{align-items:start;margin:18px 0 30px}
+.ib-integrations>div{background:#f3f7fa;border-radius:12px;padding:16px;height:100%}
+.ib-services .ib-offers{display:grid;margin:14px 0}
+.ib-services .ib-offers input{width:100%;min-width:0}
+.ib-services h2:not(:first-child){margin-top:26px}
+.ib-service-row{border-top:1px solid #e1e7ee;padding-block:14px;overflow-wrap:anywhere}
+.ib-order-tools{margin-block:14px;overflow-wrap:anywhere}
+.ib-order-tools .ib-btn{white-space:normal;max-width:100%;height:auto}
+@media print{.ib-order-tools{display:none}}

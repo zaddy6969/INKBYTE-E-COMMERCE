@@ -22,13 +22,13 @@ Run `npm run test:catalogue` for catalogue, drinkware, search, visiting-card pri
 
 ## Enquiries and account scope
 
-Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Customers review their selection and explicitly submit directly to Inkbyte. Priced carts enter Orders as Pending. Bulk pricing, custom enquiries and carts with unpriced items enter Enquiries. Customers can save a PDF and email artwork separately with the reference. Preparing a request does not submit an order or take payment. Guests keep their saved products and cart in the browser. Sign-in is optional and the cart stays local.
+Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Customers review their selection and explicitly submit directly to Inkbyte. Priced carts enter Orders as Pending. Bulk pricing, custom enquiries and carts with unpriced items enter Enquiries. Customers can download a PDF and attach artwork from the submitted receipt. Preparing a request does not submit an order or take payment. Guests keep their saved products and cart in the browser. Sign-in is optional and the cart stays local.
 
 Firebase Authentication handles email and password sign-in, verification and password resets. The account button loads Firebase on demand. After verification, sign in again to start a tab session. Signed-in favourites and quote reference numbers sync to the Singapore Realtime Database. Full signed-in drafts stay in session storage until sign-out. Guests and customers use separate lists.
 
 The public Firebase web config lives in `lib/customer.ts`. Keep the deployed database rules aligned with `database.rules.json`. Store account data remains private to each verified user. Office data has separate permissions. Never put administrative credentials in the frontend. For the local account test, start the built app on 127.0.0.1:3202 and run `firebase emulators:exec --project demo-inkbyte --only auth,database "node tests/account.cjs"` with Firebase CLI and Java installed.
 
-Supabase/PostgreSQL, Razorpay, Cloudinary, Redis and a hosted search service are deferred until accounts are configured. The current site does not claim online payment acceptance, newsletter subscriptions or unconfirmed returns guarantees. Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
+Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
 
 ## Catalogue management
 
@@ -42,15 +42,30 @@ Successful submissions clear the purchased lines. Unconfirmed submissions retain
 
 Use `/admin` with the verified password account identified by the private Realtime Database string `/officeOwner`. Only a Firebase project administrator can set that key. Remove the key to revoke dashboard access. An absent value denies access. The session signs out after 15 minutes of inactivity. The database requires a fresh sign-in within eight hours.
 
-`/api/office` uses the caller's Firebase ID token and database rules. Do not log request bodies, bearer tokens or database URLs with query strings. A guest can submit a bounded enquiry with no read access. Treat enquiries as untrusted and check customer details and quantities before confirming. A local draft, PDF or direct WhatsApp message is not a submitted request. The owner can enter phone or WhatsApp enquiries manually. No historic drafts are imported. Verified storefront login timestamps are recorded by account, with the latest 60 shown. The owner can search requests, record the agreed amount inclusive of extras and tax, track received payments, print summaries, advance production and export CSV. This does not process payments or issue tax invoices. Internal stock counts deduct new confirmed orders after the last count and do not change the public catalogue.
+`/api/office` uses the caller's Firebase ID token and database rules. Do not log request bodies, bearer tokens or database URLs with query strings. A guest can submit a request. Their private receipt key opens only a limited order summary. Treat enquiries as untrusted and check customer details and quantities before confirming. A local draft, PDF or direct WhatsApp message is not a submitted request. The owner can enter phone or WhatsApp enquiries manually. No historic drafts are imported. Verified storefront login timestamps are recorded by account, with the latest 60 shown. The owner can search requests, record the agreed amount inclusive of extras and tax, track received payments, print summaries, advance production and export CSV. Open the dashboard after deployment to sync existing stock. Confirmations deduct pieces counted since the last stock update. Zero stock disables ordering, and uncounted products remain orderable. A pending request does not reserve stock.
 
 Checkout supports full Indian delivery addresses and PIN-only estimates. Customers can review and edit their details before submission. Confirm the address before dispatch. The form checks required fields, state or union territory and PIN format only.
 
 Open an order in the owner dashboard and select Delete order, then Confirm deletion. Use the Deleted filter in the same section to restore it. Deletion hides a record from the main list and preserves customer status, history, sales, stock and payments. Cancellation, refunds and personal data erasure are separate actions.
 
-The office reads its full dataset per refresh. Monitor usage and archive old records as the dataset grows. Apply rate limits at the edge and monitor the write-only inbox for spam. No private notes or payment data are returned to shoppers. When a customer requests erasure, review the office records separately from authentication and saved references.
+The office reads its full dataset per refresh. Monitor usage and archive old records as the dataset grows. Apply rate limits at the edge and monitor the write-only inbox for spam. Shoppers see the agreed balance and any active payment link. Internal notes stay private. When a customer requests erasure, review the office records separately from authentication and saved references.
 
 Run `npm run build`, start `INKBYTE_EMULATOR=1 npx next start -H 127.0.0.1 -p 3202`, and use `firebase emulators:exec --project demo-inkbyte --only auth,database "INKBYTE_EMULATOR=1 node tests/office.cjs"`. The test resets demo users and office records only on loopback. Never enable emulator mode for deployed builds.
+
+## Connected orders
+
+New requests use the private Blob store for receipt summaries, account history, addresses, artwork and promotions. The public availability endpoint exposes sold-out IDs and published reviews. Keep receipt keys private. If the dashboard reports a failed sync, retry from order details. The account shows the latest 100 synced orders. Earlier Firebase status records remain visible.
+
+Customers can send one JPG, PNG or WebP up to 3 MB per line on the original receipt before production. Use email with the order reference for other formats. After confirmation, enter the courier, tracking number and HTTPS tracking link on the order. This does not book a shipment. The downloadable pro forma PDF is an estimate for confirmed work and cannot serve as a GST tax invoice.
+
+Under Settings, enable desktop alerts while the dashboard is open, create or pause percentage coupons and moderate reviews. Coupon expiry follows Indian time. Check all estimates, discounts, tax and delivery charges before entering the agreed total. Only delivered purchases are eligible for review.
+
+Optional production integrations use server-only Vercel environment variables. Redeploy after changing them.
+
+- Set `RESEND_API_KEY` and `INKBYTE_FROM` with a verified sender for receipt and confirmation emails. Set `INKBYTE_ALERT_EMAIL` for new request alerts to the owner.
+- Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` together. Create a payment link for a confirmed order from order details. Use Check payment to verify settlement against the reference, INR amount and outstanding balance. Reconcile with the provider if a request times out. Cancel outstanding links before making changes. Refunds and courier bookings remain manual.
+
+After building, run `node tests/connected.cjs --api` with ports 9000 and 3217 free. Omit `--api` to include the Chromium checkout flow. Run `node tests/providers.cjs` for isolated email and payment simulations.
 
 ## Publishing
 
@@ -58,7 +73,7 @@ Build and regression checks must pass before publishing. Verify home, catalogue,
 
 ## Product discovery
 
-As confirmed on 19 December 2026, all priced products are Inkbyte branded and available to order. The catalogue preparation step supplies these facts to both product page renderers and the Google Product schema. This is a catalogue rule, not a live stock feed. Review it when adding brands or changing availability. Keep internal product numbers as SKUs. Only publish product reviews, ratings, shipping fees, delivery windows and returns after verification. Run `node tests/seo.cjs` after the production build to audit each page.
+As confirmed on 19 December 2026, all priced products are Inkbyte branded and available to order. The catalogue preparation step supplies these facts to both product page renderers and the Google Product schema. The latest stock snapshot overrides default availability. Review it when adding brands or changing availability. Keep internal product numbers as SKUs. Only publish product reviews, ratings, shipping fees, delivery windows and returns after verification. Run `node tests/seo.cjs` after the production build to audit each page.
 
 Next.js generates the product and collection pages, canonical metadata and sitemap from the prepared catalogue. Keep shared names and group membership in sync between lib/catalogue.ts and the browser runtime. Missing descriptions are filled from scripts/product-copy.mjs by section code. The first 32 matching products render immediately and subsequent batches append on scroll.
 
