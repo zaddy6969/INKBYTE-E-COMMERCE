@@ -12,7 +12,6 @@ type Mode = 'signin' | 'register' | 'resend' | 'reset';
 const labels = { signin: 'Sign in', register: 'Create account', reset: 'Send reset link', resend: 'Resend verification' };
 const mailDomain = 'inkbyte-store.firebaseapp.com';
 const gmailSearch = 'https://mail.google.com/mail/#search/' + encodeURIComponent('in:anywhere from:' + mailDomain);
-const marker = 'inkbyte-account-session';
 const empty = {saved: [] as string[], quotes: [] as string[]};
 const load = () => import('@/lib/customer');
 function errorMessage(error: unknown, mode: Mode) {
@@ -31,6 +30,7 @@ function errorMessage(error: unknown, mode: Mode) {
 export default function Account() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [user,setUser] = useState<User|null>(null);
+  const [restoring,setRestoring] = useState(true);
   const [isOwner,setIsOwner] = useState(false);
   const [items,setItems] = useState(empty);
   const [online,setOnline] = useState(false);
@@ -58,49 +58,58 @@ export default function Account() {
   useEffect(()=>{
     function submitRequest(event:Event){
       const {data,resolve,reject,uid}=(event as CustomEvent).detail;
-      if((user?.uid||null)!==uid){reject();return;}
+      if(restoring||(user?.uid||null)!==uid){reject(new Error('Account is loading. Try again.'));return;}
       office('submit',user,data).then(resolve,reject);
     }
     window.addEventListener('inkbyte:submit',submitRequest);
     return ()=>window.removeEventListener('inkbyte:submit',submitRequest);
-  },[user]);
+  },[user,restoring]);
   const [updates,setUpdates]=useState<{ref:string;stage:string}[]|null>([]);
   function enter(customer: User | null) {
     setIsOwner(false);
     setUpdates([]);setItems(empty); setUser(customer); setEmail(''); setOnline(false); setSyncError(false);
-    try {
-      if (customer) sessionStorage.setItem(marker,customer.uid);
-      else sessionStorage.removeItem(marker);
-    } catch { /* In-memory sessions still work. */ }
+    if (!customer) window.dispatchEvent(new CustomEvent('inkbyte:customer',{detail:null}));
   }
   useEffect(() => {
-    // A previous page can be restored after sign-out using the Back button.
+    let live = true;
+    let stop: (() => void) | undefined;
+    // A cached page can belong to a different account after a change in another tab.
     const restorePage = (event: PageTransitionEvent) => {
-      if (!event.persisted) return;
-      try {
-        if (sessionStorage.getItem(marker) !== (user?.uid ?? null)) location.reload();
-      } catch { if (user) location.reload(); }
+      if (event.persisted) location.reload();
     };
     window.addEventListener('pageshow',restorePage);
-    return () => window.removeEventListener('pageshow',restorePage);
-  },[user]);
-  useEffect(() => {
-    let live = true;
     if (new URLSearchParams(location.search).get('account') === 'signin') {
       const url = new URL(location.href);
       url.searchParams.delete('account');
       history.replaceState(history.state, '', url);
       start();
     }
-    try {
-      if (sessionStorage.getItem(marker)) {
-        setBusy(true);
-        load().then(api => api.restore()).then(current => { if (live) enter(current); })
-          .catch(() => { if (live) setError('Please sign in again to restore your session.'); })
-          .finally(() => { if (live) setBusy(false); });
+    // Listen even on a new tab with no sessionStorage. Ignore the temporary
+    // unverified user created during registration and verification requests.
+    load().then(({auth}) => {
+      if (!live) return;
+      let previous: string | null = null;
+      stop = auth.onAuthStateChanged(current => {
+        if (!live) return;
+        const verified = current?.emailVerified ? current : null;
+        if (previous !== (verified?.uid ?? null)) {
+          previous = verified?.uid ?? null;
+          enter(verified);
+          switchMode('signin');
+        }
+        setRestoring(false);
+      });
+    }).catch(() => {
+      if (live) {
+        setRestoring(false);
+        setError('Couldn’t load your account. Refresh to try again.');
       }
-    } catch { /* Guest shopping requires no storage. */ }
-    return () => {live=false;};
+    });
+    return () => {
+      live=false;
+      stop?.();
+      window.removeEventListener('pageshow',restorePage);
+    };
   }, []);
   useEffect(() => {
     if (!until) return;
@@ -141,12 +150,7 @@ export default function Account() {
         saved = ids.filter(id => findProduct(id)||id.startsWith("sku-"));
         setItems({saved,quotes});
         publish();
-      },connected => {if(active) setOnline(connected);},failed,()=>{
-        if (!active) return;
-        enter(null);
-        window.dispatchEvent(new CustomEvent('inkbyte:customer',{detail:null}));
-        setNotice('Your session has ended. Sign in again to sync your favourites.');
-      });
+      },connected => {if(active) setOnline(connected);},failed);
     }).catch(failed);
     return () => {
       active=false; stop?.();stopUpdates?.();
@@ -167,10 +171,7 @@ export default function Account() {
         switchMode('signin','If an account exists for this email, a reset link is on its way. Check your spam folder too.');
       } else {
         const customer = await api.authenticate(mode,email.trim(),password);
-        if (customer) {
-          enter(customer);
-          switchMode('signin');
-        } else {
+        if (!customer) {
           if (mode!=='signin') {
             setSeconds(60);
             setUntil(Date.now()+60000);
@@ -190,19 +191,17 @@ export default function Account() {
     setBusy(true); setError('');
     try {
       await (await load()).logout();
-      enter(null);
-      window.dispatchEvent(new CustomEvent('inkbyte:customer',{detail:null}));
       switchMode('signin','You’re signed out. Your guest favourites are available again.');
     } catch {setError('Couldn’t sign out. Please try again.');}
     finally {setBusy(false);}
   }
 
   return <>
-    <Centre user={user} updates={updates} dialog={dialog}/>
+    <Centre key={user?.uid ?? 'guest'} user={user} updates={updates} dialog={dialog}/>
     {user && isOwner && <a className="ib-admin-shortcut" href="/admin"><LayoutDashboard size={17}/> Dashboard</a>}
-    <button className="ib-user" aria-haspopup="dialog" onClick={start} type="button"
-      aria-label={user?'My account':'Sign in'} title={user?'My account':'Sign in'}>
-      <UserRound size={22}/><span>{user?'Account':'Sign in'}</span>
+    <button className="ib-user" disabled={restoring} aria-busy={restoring} aria-haspopup="dialog" onClick={start} type="button"
+      aria-label={restoring?'Restoring account':user?'My account':'Sign in'} title={restoring||user?'My account':'Sign in'}>
+      <UserRound size={22}/><span>{restoring||user?'Account':'Sign in'}</span>
       {user && <i className={online && !syncError?'connected':''}/>}
     </button>
     <dialog className="ib-account" ref={dialog} aria-labelledby="ib-title"
@@ -210,10 +209,10 @@ export default function Account() {
       <div className="ib-body">
         <button type="button" aria-label="Close account" disabled={busy} className="ib-close" onClick={()=>dialog.current?.close()}><X size={20}/></button>
         <div className="ib-kicker"><UserRound size={17}/> Inkbyte account</div>
-        <h2 id="ib-title" tabIndex={-1}>{verify?'Check your email':user?'My account':mode==='signin'?'Welcome back':mode==='register'?'Create an account':mode==='reset'?'Reset password':'Verify your email'}</h2>
-        {user ? <>
+        <h2 id="ib-title" tabIndex={-1}>{restoring?'Checking account…':verify?'Check your email':user?'My account':mode==='signin'?'Welcome back':mode==='register'?'Create an account':mode==='reset'?'Reset password':'Verify your email'}</h2>
+        {restoring ? null : user ? <>
           <p className="ib-email"><MailCheck size={18}/>{user.email}</p>
-          {(syncError || !online) && <p role="status">{syncError?'Sync failed. Check your connection or sign in again.':'Connecting… Changes may be lost if you leave before syncing.'}
+          {(syncError || !online) && <p role="status">{syncError?'Sync failed. Check your connection.':'Connecting… Changes may be lost if you leave before syncing.'}
             {syncError && <button className="ib-link" onClick={()=>{setSyncError(false);setRetry(v=>v+1);}}>Retry</button>}</p>}
           {isOwner && <a className="ib-primary ib-owner-link" href="/admin"><LayoutDashboard size={18}/> Open dashboard <ArrowRight size={17}/></a>}
           <a className="ib-primary" href="#/saved" onClick={()=>dialog.current?.close()}><Heart size={17}/> Saved products ({items.saved.length}) <ArrowRight size={17}/></a>
@@ -225,6 +224,7 @@ export default function Account() {
             <button aria-label={'Remove '+id+' from account'} onClick={()=>window.dispatchEvent(new CustomEvent('inkbyte:change',{detail:{group:'quotes',id,add:false}}))}><X size={16}/></button>
           </li>)}</ul>
           <p className="ib-note">Removing a reference won’t cancel an order.</p></details>}
+          {error && <p role="alert" className="ib-error">{error}</p>}
           <button className="ib-link" disabled={busy} onClick={signOut}>Sign out</button>
         </> : verify ? <div className="ib-verify">
           <p role="status" className="ib-notice">{notice} Look for a message at <strong>{email.trim()}</strong>.</p>

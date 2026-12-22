@@ -725,6 +725,8 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
 export default function Office() {
   const [user, setUser] = useState<User | null>(null);
   const [data, setData] = useState<Dashboard | null>(null);
+  const [checking, setChecking] = useState(true);
+  const [retryUser, setRetryUser] = useState<User | null>(null);
   const [section, setSection] = useState<(typeof sections)[number]>('Overview');
   const [menu, setMenu] = useState(false),
     [q, query] = useState(''),
@@ -787,21 +789,30 @@ export default function Office() {
     session.current++;
     setData(null);
     setUser(null);
+    setChecking(false);
+    setRetryUser(null);
     setBusy(false);
     go('Overview');
   }
   async function leave() {
-    clear();
-    sessionStorage.removeItem('inkbyte-account-session');
-    await (await import('@/lib/customer')).logout();
+    setBusy(true);
+    try {
+      await (await import('@/lib/customer')).logout();
+      clear();
+    } catch {
+      setBusy(false);
+      alert('Could not sign out. Try again.');
+    }
   }
   async function load(u: User, action = 'dashboard', payload: unknown = {}) {
     const n = ++session.current;
+    if (!data) setChecking(true);
     setBusy(true);
     alert('');
     try {
       const result = await office<Dashboard>(action, u, payload);
       if (n !== session.current) return;
+      setRetryUser(null);
       setUser(u);
       setData(result);
       notify(false);
@@ -823,14 +834,19 @@ export default function Office() {
     } catch (err) {
       if (n !== session.current) return;
       const message = err instanceof Error ? err.message : 'Please retry.';
-      if (!data || message.includes('sign in') || message.includes('access')) {
+      const status = (err as {status?:number})?.status;
+      // Losing dashboard access must never sign out the storefront.
+      if (status === 401 || status === 403) {
         clear();
-        if (message.includes('sign in') || message.includes('access'))
-          await leave();
+      } else if (!data) {
+        setRetryUser(u);
       }
       alert(message);
     } finally {
-      if (n === session.current) setBusy(false);
+      if (n === session.current) {
+        setBusy(false);
+        setChecking(false);
+      }
     }
   }
   useEffect(() => {
@@ -841,13 +857,14 @@ export default function Office() {
       if (!live) return;
       sub = auth.onAuthStateChanged((u) => {
         if (!live) return;
-        if (!u) {
-          clear();
-          return;
-        }
-        if (u.emailVerified) void load(u);
+        clear();
+        if (u?.emailVerified) void load(u);
       });
-    })();
+    })().catch(() => {
+      if (!live) return;
+      clear();
+      alert('Could not load your account. Refresh to retry.');
+    });
     const back = (event: PageTransitionEvent) => {
       if (event.persisted) location.reload();
     };
@@ -861,19 +878,19 @@ export default function Office() {
   }, []);
   useEffect(() => {
     if (!user) return;
-    let t: ReturnType<typeof setTimeout>;
-    const reset = () => {
-      clearTimeout(t);
-      t = setTimeout(() => void leave(), 15 * 60000);
-    };
-    reset();
-    window.addEventListener('pointerdown', reset);
-    window.addEventListener('keydown', reset);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener('pointerdown', reset);
-      window.removeEventListener('keydown', reset);
-    };
+    // Mirror the database's eight-hour owner rule without ending the
+    // shared Firebase login. A fresh sign-in unlocks only the dashboard.
+    let live = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    void user.getIdTokenResult().then(({authTime}) => {
+      if (!live) return;
+      const remaining = Date.parse(authTime) + 8 * 3600000 - Date.now();
+      timer = setTimeout(() => {
+        clear();
+        alert('Verify owner access again to open the dashboard.');
+      }, Math.max(0, remaining));
+    }).catch(() => { /* The database checks each request independently. */ });
+    return () => { live = false; clearTimeout(timer); };
   }, [user]);
   async function login(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -882,6 +899,7 @@ export default function Office() {
     alert('');
     try {
       const api = await import('@/lib/customer');
+      const previous = api.auth.currentUser?.uid;
       const u = await api.authenticate(
         'signin',
         String(d.get('email')).trim(),
@@ -890,7 +908,10 @@ export default function Office() {
       if (!u) {
         setBusy(false);
         alert('Verify your store email first, then sign in.');
-      } else sessionStorage.setItem('inkbyte-account-session', u.uid);
+      } else if (previous === u.uid) {
+        // Re-verification of the same UID does not trigger onAuthStateChanged.
+        await load(u);
+      }
     } catch {
       alert('Sign-in failed. Check your email and password.');
       setBusy(false);
@@ -906,7 +927,13 @@ export default function Office() {
       <div className="ib-office ib-gate">
         <div className="ib-login">
           <a href="/">{logo}</a>
-          <form className="ib-form" onSubmit={login} method="post">
+          {checking ? <p role="status">Checking owner access…</p> : retryUser ? (
+            <div className="ib-form">
+              {warning}
+              <button className="ib-btn primary" onClick={() => load(retryUser)} disabled={busy}>Retry</button>
+              <button className="ib-btn" onClick={leave} disabled={busy}>Sign out</button>
+            </div>
+          ) : <form className="ib-form" onSubmit={login} method="post">
             <div className="ib-caption">
               <LockKeyhole size={15} /> Owner access
             </div>
@@ -946,7 +973,7 @@ export default function Office() {
               {busy ? 'Checking access…' : 'Sign in'} <ArrowRight />
             </button>
             <a href="/?account=signin">Forgot your password?</a>
-          </form>
+          </form>}
           <a href="/">← Back to Inkbyte</a>
         </div>
         <div className="ib-scene" aria-hidden="true" />

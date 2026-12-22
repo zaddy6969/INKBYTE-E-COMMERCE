@@ -1,6 +1,6 @@
 import { initializeApp } from 'firebase/app';
 import {
-  initializeAuth, onAuthStateChanged, browserSessionPersistence, createUserWithEmailAndPassword,
+  initializeAuth, browserLocalPersistence, indexedDBLocalPersistence, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut,
 } from 'firebase/auth';
 import { getDatabase, ref, onValue, set, query, orderByChild, limitToLast } from 'firebase/database';
@@ -13,17 +13,13 @@ const app = initializeApp({
   apiKey: 'AIzaSyDRxg-twWCENywjljI2RwTvmbjp1FAHN5Q',
   databaseURL: 'https://inkbyte-store-default-rtdb.asia-southeast1.firebasedatabase.app',
 });
-export const auth = initializeAuth(app, { persistence: browserSessionPersistence });
+// Firebase manages the session and propagates sign-in and sign-out across tabs.
+// Do not restore a tab-scoped copy after another tab has signed out.
+export const auth = initializeAuth(app, {
+  persistence: [browserLocalPersistence, indexedDBLocalPersistence],
+});
 const action = { url: 'https://inkbyte.co/?account=signin' };
 export const logout = () => signOut(auth);
-
-export async function restore() {
-  await auth.authStateReady();
-  const user = auth.currentUser;
-  if (user?.emailVerified) return user;
-  if (user) await logout();
-  return null;
-}
 
 export async function authenticate(mode: 'signin' | 'register' | 'resend', email: string, password: string) {
   const start = mode === 'register' ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
@@ -47,8 +43,7 @@ export async function reset(email: string) {
 
 export type Change = { group: 'saved' | 'quotes'; id: string; add: boolean };
 export function connect(uid: string, update: (saved: string[], quotes: string[]) => void,
-                        status: (online: boolean) => void, failed: () => void, expired: () => void) {
-  const authWatch = onAuthStateChanged(auth, current => { if (current?.uid !== uid) expired(); });
+                        status: (online: boolean) => void, failed: () => void) {
   const db = getDatabase(app);
   const root = 'customers/' + uid;
   const watch = onValue(ref(db, root), snapshot => {
@@ -65,7 +60,6 @@ export function connect(uid: string, update: (saved: string[], quotes: string[])
   window.addEventListener('inkbyte:change', change);
   return () => {
     window.removeEventListener('inkbyte:change', change);
-    authWatch();
     watch();
     online();
   };

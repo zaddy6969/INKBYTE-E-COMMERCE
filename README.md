@@ -24,7 +24,7 @@ Run `npm run test:catalogue` for catalogue, drinkware, search, visiting-card pri
 
 Approved contacts: support@inkbyte.co and +91 96067 96764. Footer links use these details. Customers review their selection and explicitly submit directly to Inkbyte. Priced carts enter Orders as Pending. Bulk pricing, custom enquiries and carts with unpriced items enter Enquiries. Customers can download a PDF and attach artwork from the submitted receipt. Preparing a request does not submit an order or take payment. Guests keep their saved products and cart in the browser. Sign-in is optional and the cart stays local.
 
-Firebase Authentication handles email and password sign-in, verification and password resets. The account button loads Firebase on demand. After verification, sign in again to start a tab session. Signed-in favourites and quote reference numbers sync to the Singapore Realtime Database. Full signed-in drafts stay in session storage until sign-out. Guests and customers use separate lists.
+Firebase Authentication handles email and password sign-in, verification and password resets. After email verification, sign in once. Firebase restores verified accounts on this browser across tabs and restarts. Sign out before leaving a shared device. Signed-in favourites and quote reference numbers sync to the Singapore Realtime Database. Full signed-in drafts stay in session storage until sign-out. Guests and customers use separate lists.
 
 The public Firebase web config lives in `lib/customer.ts`. Keep the deployed database rules aligned with `database.rules.json`. Store account data remains private to each verified user. Office data has separate permissions. Never put administrative credentials in the frontend. For the local account test, start the built app on 127.0.0.1:3202 and run `firebase emulators:exec --project demo-inkbyte --only auth,database "node tests/account.cjs"` with Firebase CLI and Java installed.
 
@@ -40,7 +40,7 @@ Successful submissions clear the purchased lines. Unconfirmed submissions retain
 
 ## Owner dashboard
 
-Use `/admin` with the verified password account identified by the private Realtime Database string `/officeOwner`. Only a Firebase project administrator can set that key. Remove the key to revoke dashboard access. An absent value denies access. The session signs out after 15 minutes of inactivity. The database requires a fresh sign-in within eight hours.
+Use `/admin` with the verified password account identified by the private Realtime Database string `/officeOwner`. Only a Firebase project administrator can set that key. Remove the key to revoke dashboard access. An absent value denies access. Opening or leaving the dashboard preserves the store login. Owner access requires re-verification after eight hours under the database rules. Explicit sign-out clears the shared login across tabs.
 
 `/api/office` uses the caller's Firebase ID token and database rules. Do not log request bodies, bearer tokens or database URLs with query strings. A guest can submit a request. Their private receipt key opens only a limited order summary. Treat enquiries as untrusted and check customer details and quantities before confirming. A local draft, PDF or direct WhatsApp message is not a submitted request. The owner can enter phone or WhatsApp enquiries manually. No historic drafts are imported. Verified storefront login timestamps are recorded by account, with the latest 60 shown. The owner can search requests, record the agreed amount inclusive of extras and tax, track received payments, print summaries, advance production and export CSV. Open the dashboard after deployment to sync existing stock. Confirmations deduct pieces counted since the last stock update. Zero stock disables ordering, and uncounted products remain orderable. A pending request does not reserve stock.
 
@@ -65,7 +65,7 @@ Optional production integrations use server-only Vercel environment variables. R
 - Set `RESEND_API_KEY` and `INKBYTE_FROM` with a verified sender for receipt and confirmation emails. Set `INKBYTE_ALERT_EMAIL` for new request alerts to the owner.
 - Set `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` together. Create a payment link for a confirmed order from order details. Use Check payment to verify settlement against the reference, INR amount and outstanding balance. Reconcile with the provider if a request times out. Cancel outstanding links before making changes. Refunds and courier bookings remain manual.
 
-After building, run `node tests/connected.cjs --api` with ports 9000 and 3217 free. Omit `--api` to include the Chromium checkout flow. Run `node tests/providers.cjs` for isolated email and payment simulations.
+After building, run `node tests/connected.cjs --api` with ports 9000 and 3217 free. Omit `--api` to include the Chromium checkout flow. Run `node tests/providers.cjs` for isolated email and payment simulations. With Playwright Chromium installed, run `node tests/session.cjs` for login persistence, tab sync, owner access and explicit sign-out checks.
 
 ## Publishing
 

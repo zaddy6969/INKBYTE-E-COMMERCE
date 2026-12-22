@@ -133,10 +133,12 @@ async function code(type) {
     assert.equal(await page.locator('.cart-counter:visible').count(),0);
     assert.equal(await page.locator('.success-panel a[href*="wa.me"]').count(),0);
     await click('.ib-user');
+    await click('.ib-account summary:has-text("Saved references")');
     await visible('.ib-account a[href^="mailto:"]');
     await page.reload();
     await visible('.ib-user i.connected');
     await click('.ib-user');
+    await click('.ib-account summary:has-text("Saved references")');
     await visible('.ib-account a[href^="mailto:"]');
     const doc=await (await customer(owner)).json();
     assert.deepEqual(doc.saved,{p16:true});
