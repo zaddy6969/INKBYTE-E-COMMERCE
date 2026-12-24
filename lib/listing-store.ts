@@ -1,4 +1,4 @@
-import { get, put, BlobPreconditionFailedError } from '@vercel/blob';
+import { get, head, put, BlobPreconditionFailedError } from '@vercel/blob';
 import { cache } from 'react';
 import { unstable_cache, revalidateTag, revalidatePath } from 'next/cache';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -20,7 +20,11 @@ export async function read(key: string) {
     }
   }
   if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.VERCEL) return null;
-  const found = await get(prefix + key, { access: 'private', useCache: false });
+  const found = await get(prefix + key, {
+    access: 'private',
+    useCache: false,
+    ...(key === 'listings.json' ? { headers: { 'Accept-Encoding': 'identity' } } : {}),
+  });
   if (!found || found.statusCode !== 200) return null;
   return {
     body: new Uint8Array(await new Response(found.stream).arrayBuffer()),
@@ -118,17 +122,17 @@ async function upload(image: string) {
   };
   return { photo, gallery: [photo], customImage: url + '.webp' };
 }
-export async function saveListing(
+async function prepareListing(
   d: Input,
-  state: Awaited<ReturnType<typeof snapshot>>,
+  entries: Listing[],
+  preparePhoto: typeof upload,
 ) {
-  const { entries, etag } = state;
   const all = mergeProducts(entries, true);
   const id = str(d.id);
   const existing = all.find((p) => p.id === id);
   check(!id || existing);
   if ((existing?.revision || 0) !== d.revision)
-    throw new Invalid('This listing changed. Refresh and try again.', 409);
+    throw new Invalid('This product changed. Copy your edits, refresh and review the latest details before saving.', 409);
   let item: Listing;
   if (d.mode === 'archive' || d.mode === 'restore') {
     check(existing);
@@ -216,22 +220,48 @@ export async function saveListing(
     const image = str(d.image, 3000000);
     check(existing || image, 'Add a product photo.');
     if (image) {
-      const uploaded = await upload(image);
+      const uploaded = await preparePhoto(image);
       Object.assign(item, uploaded, {
         gallery: [uploaded.photo, ...item.gallery.slice(1)],
       });
     }
   }
   item.revision = (existing?.revision || 0) + 1;
-  const next = [item, ...entries.filter((x) => x.id !== item.id)];
-  const bytes = Buffer.from(JSON.stringify(next));
-  check(
-    bytes.length < 1800000,
-    'Catalogue storage limit reached. Contact support.',
-  );
-  await write('listings.json', bytes, etag);
-  revalidateTag('shop-listings', { expire: 0 });
-  revalidatePath('/', 'layout');
-  revalidatePath('/sitemap.xml');
-  return next;
+  return [item, ...entries.filter((x) => x.id !== item.id)];
+}
+
+export async function saveListing(
+  d: Input,
+  state: Awaited<ReturnType<typeof snapshot>>,
+) {
+  let photo: ReturnType<typeof upload> | undefined;
+  const preparePhoto = (image: string) => (photo ??= upload(image));
+  for (let attempt = 0; ; attempt++) {
+    // Recheck the submitted product revision and allocate new codes on every
+    // attempt. Never replay a stale array or upload the same photo twice.
+    const next = await prepareListing(d, state.entries, preparePhoto);
+    const bytes = Buffer.from(JSON.stringify(next));
+    check(
+      bytes.length < 1800000,
+      'Catalogue storage limit reached. Contact support.',
+    );
+    try {
+      await write('listings.json', bytes, state.etag);
+    } catch (error) {
+      if (!(error instanceof Invalid) || error.status !== 409) throw error;
+      if (attempt >= 2)
+        throw new Invalid('Product not saved. The catalogue is busy. Please try Save again.', 409);
+      // Get the storage API's write validator BEFORE reading the uncached
+      // body. A concurrent write after head() will fail the next ifMatch.
+      const meta = await head(prefix + 'listings.json');
+      const fresh = await snapshot();
+      if (!meta.etag || fresh.etag === undefined) throw error;
+      state = { entries: fresh.entries, etag: meta.etag };
+      continue;
+    }
+    revalidateTag('shop-listings', { expire: 0 });
+    revalidatePath('/', 'layout');
+    revalidatePath('/sitemap.xml');
+    return next;
+  }
 }
