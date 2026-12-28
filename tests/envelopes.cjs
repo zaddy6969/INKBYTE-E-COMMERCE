@@ -27,3 +27,40 @@ for(const row of audit){
 assert(!/Printo|reference price/i.test(fs.readFileSync('dist/cards.js','utf8')));
 assert.equal(data.products.filter(p=>p.category==='envelopes').length,9);
 console.log('PASS: six envelope pack prices with volume pricing by piece count and GST, three gallery views, pack quantities in cart/quotations and no competitor pricing statement.');
+
+const windowEnvelope=ctx.p=data.products.find(p=>p.id==='window-business-envelopes');
+assert.equal(windowEnvelope.price,12);
+assert.equal(windowEnvelope.unit,'envelope');
+assert.deepEqual(windowEnvelope.quantityOptions,{min:100,max:1000,step:100});
+assert.equal(run('startingPrice(p)'),1200);
+assert.equal(run('productQuantity(p,1)'),100);
+assert.equal(run('productQuantity(p,101)'),200);
+assert.equal(run('productQuantity(p,1200)'),1000);
+const page=run('productPage(p.id)');
+assert.match(page,/Quantity \(envelopes\)/);
+assert.doesNotMatch(page,/id="product-gsm"|id="envelope-count"|one pack of/);
+assert.match(run('productCard(p)'),/For 100 envelopes · ₹12 each/);
+assert.equal(run('PRODUCTS.filter(p=>startingPrice(p)==null).length'),57);
+run('persistCart=()=>{};saveRequest=r=>{request=r}');
+assert.deepEqual(require('../catalogue-additions.json').find(x=>x.id===windowEnvelope.id).unitRatesPaise,windowEnvelope.unitRatesPaise);
+const totals=[1200,2000,2550,3000,3375,3660,3920,4120,4320,4500];
+let previous=Infinity;
+for(const [index,total] of totals.entries()){
+ const qty=ctx.qty=(index+1)*100;
+ ctx.items=[{id:windowEnvelope.id,qty}];
+ run('cart=items;saveCheckoutRequest()');
+ const rate=total/qty;
+ assert(rate<previous&&total>(totals[index-1]||0));
+ previous=rate;
+ assert.equal(run('request.pricedSubtotal'),total);
+ assert.equal(run('request.items[0].price'),rate);
+ assert.equal(run('requestPayload(request).estimate'),total*118);
+ assert.equal(run('requestPayload(request).items[0].qty'),qty);
+ const shown=run('money(request.pricedSubtotal)');
+ assert(run('displayPrice(p,qty)').includes(shown));
+ assert(run('checkoutItems()').includes(shown));
+ assert(run('cartPage()').includes(shown));
+ assert(run('quotationText(request)').includes(shown+' before GST'));
+ assert(page.includes(run('unitMoney(request.items[0].price)')+' each'));
+}
+console.log('PASS: all 10 Window business envelope prices, per-piece discounts, cart, checkout and GST.');

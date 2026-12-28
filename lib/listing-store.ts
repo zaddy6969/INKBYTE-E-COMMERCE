@@ -204,7 +204,20 @@ async function prepareListing(
       );
       item.quantityOptions = { min, max, step };
     }
-    if (simpleRate(item)) {
+    if (item.unitRatesPaise && item.quantityOptions) {
+      const rates = d.unitRatesPaise;
+      check(rates && typeof rates === 'object' && !Array.isArray(rates), 'Enter a price for each quantity.');
+      const updated: Record<string, number> = {};
+      for (const count of Object.keys(item.unitRatesPaise)) {
+        const paise = num((rates as Input)[count], 100000000);
+        check(paise > 0, 'Enter a positive price for each quantity.');
+        updated[count] = paise;
+      }
+      const minimum = item.quantityOptions.min;
+      item.unitRatesPaise = updated;
+      item.price = updated[minimum] / 100;
+      item.initialPrice = updated[minimum] * minimum / 100;
+    } else if (simpleRate(item)) {
       const rate = d.price === null ? 0 : num(d.price, 100000000);
       if (rate && category === 'envelopes')
         check(

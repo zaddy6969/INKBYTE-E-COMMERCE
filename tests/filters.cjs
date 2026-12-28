@@ -39,7 +39,7 @@ const { spawn } = require('node:child_process');
     await go('/shop?collection=all');
     await results(231);
     await click('label:has([name="pricing"][value="quote"])');
-    await results(58);
+    await results(57);
     assert.equal(await page.locator('.catalogue .regular-price').count(),0);
     await click('.filter-reset');
     await results(231);
@@ -100,6 +100,6 @@ const { spawn } = require('node:child_process');
     await detail('p32');
     await page.waitForSelector('#card-price .selling-price');
     assert.deepEqual(errors,[]);
-    console.log('PASS: 173 priced products, 58 quotes, grid and list views, quick add, mixed filters, mobile drawer, sorting, range, verified prices and responsive layout.');
+    console.log('PASS: 174 priced products, 57 quotes, grid and list views, quick add, mixed filters, mobile drawer, sorting, range, verified prices and responsive layout.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

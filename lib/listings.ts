@@ -29,7 +29,7 @@ export function storeData(entries: Listing[]) {
     photoSheets: sheets,
   };
 }
-export const simpleRate = (p: Product) => !p.cardType && !p.sizePrices && !p.sheetPricing;
+export const simpleRate = (p: Product) => !p.cardType && !p.sizePrices && !p.sheetPricing && !p.unitRatesPaise;
 export function nextCode(category: string, items: Product[]) {
   const codes = items
     .filter((x) => x.category === category)

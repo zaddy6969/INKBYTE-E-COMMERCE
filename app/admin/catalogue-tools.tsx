@@ -62,6 +62,11 @@ export function ListingForm({
             step: Number(form.get('step')),
           }
         : {}),
+      ...(p?.unitRatesPaise ? {
+        unitRatesPaise: Object.fromEntries(Object.keys(p.unitRatesPaise).map(count =>
+          [count, Math.round(Number(form.get('rate-' + count)) * 100)]
+        )),
+      } : {}),
       price: price ? Math.round(Number(price) * 100) : null,
       image,
     });
@@ -209,6 +214,17 @@ export function ListingForm({
               defaultValue={p?.price ?? ''}
             />
           </label>
+        ) : p.unitRatesPaise ? (
+          <fieldset className="ib-range">
+            <legend>Price per envelope (₹) by quantity</legend>
+            {Object.entries(p.unitRatesPaise).map(([count, paise]) => (
+              <label key={count}>
+                {count} pieces
+                <input type="number" step="0.01" min="0.01" max="1000000" required
+                  name={'rate-' + count} defaultValue={paise / 100} />
+              </label>
+            ))}
+          </fieldset>
         ) : p.sheetPricing ? (
           <div>
             <strong>{p.sheetPricing.mode === 'total' ? 'Flat order totals' : 'Price per sheet'}</strong>
@@ -420,7 +436,7 @@ export function EditLines({
               Quantity{' '}
               {p?.packSize
                 ? ' · packs of ' + p.packSize
-                : x.batch > 1
+                : p?.unitRatesPaise ? ' · pieces' : x.batch > 1
                   ? ' · batches of ' + x.batch
                   : ''}
               <input

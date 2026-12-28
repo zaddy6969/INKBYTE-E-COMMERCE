@@ -9,6 +9,8 @@ const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>p.quoteLabel||'Request price';
 const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:productPaise(item,null,item.quantityOptions?.min||1)/100;
 const unitPrice=(p,size,quantity=1)=>{
+ // Explicit piece rates already include the full quantity discount.
+ if(p.unitRatesPaise)return p.unitRatesPaise[productQuantity(p,quantity)]/100;
  if(p.sheetPricing)return sheetRate(p,quantity);
  const rate=p.sizePrices?.[size]??p.price;
  if(rate==null||!['flyers','envelopes'].includes(p.category))return rate;
@@ -90,12 +92,15 @@ function productQuantity(p,value){
  const {min,max,step}=p.quantityOptions,n=Number(value);
  return Math.min(max,Math.max(min,min+Math.ceil(((Number.isFinite(n)?n:min)-min)/step)*step));
 }
+function quantityUnit(p){
+ return p.sheetPricing?'sheets':p.category==='envelopes'?'envelopes':'flyers';
+}
 function quantitySelect(p,value,index=null){
  const {min,max,step}=p.quantityOptions,selected=productQuantity(p,value);
- const unit=p.sheetPricing?'sheets':'flyers';
+ const unit=quantityUnit(p);
  const id=index===null?'product-quantity':`cart-quantity-${index}`;
  const options=Array.from({length:(max-min)/step+1},(_,i)=>min+i*step);
- return `<div class="field quantity-select"><label for="${id}">Quantity${index===null?' ('+unit+')':''}</label><select id="${id}" ${index===null?'name="quantity"':`data-cart-quantity="${index}"`} aria-label="Quantity for ${esc(p.name)}">${options.map(q=>`<option value="${q}"${q===selected?' selected':''}>${q.toLocaleString('en-IN')} ${unit}</option>`).join('')}</select></div>`;
+ return `<div class="field quantity-select"><label for="${id}">Quantity${index===null?' ('+unit+')':''}</label><select id="${id}" ${index===null?'name="quantity"':`data-cart-quantity="${index}"`} aria-label="Quantity for ${esc(p.name)}">${options.map(q=>`<option value="${q}"${q===selected?' selected':''}>${q.toLocaleString('en-IN')} ${unit}${p.unitRatesPaise&&index===null?' · '+unitMoney(unitPrice(p,null,q))+' each':''}</option>`).join('')}</select></div>`;
 }
 function sellingPriceNote(p,quantity=p.quantityOptions?.min||1){
  if(!p.quantityOptions)return p.price!=null?`Per ${p.unit}`:'Ask for a personalised quote';
@@ -104,7 +109,8 @@ function sellingPriceNote(p,quantity=p.quantityOptions?.min||1){
   const note=p.sheetPricing.mode==='total'?'Flat price':money(sheetRate(p,q))+' per sheet';
   return `For ${q.toLocaleString('en-IN')} sheets · ${note} · GST extra`;
  }
- const label=`For ${q.toLocaleString('en-IN')} flyers`;
+ const label=`For ${q.toLocaleString('en-IN')} ${quantityUnit(p)}`;
+ if(p.category==='envelopes')return label+(p.price==null?' · Request price':' · '+unitMoney(unitPrice(p,null,q))+' each · GST extra');
  if(p.price==null)return label+' · Priced after design review';
  const saving=(10000-flyerRateBps(q))/100;
  return label+' · '+unitMoney(unitPrice(p,null,q))+' each'+(saving?' · '+saving+'% off':'')+' · GST extra';
@@ -938,7 +944,7 @@ function productPage(id,weight){
  <div class="order-price" aria-live="polite" aria-atomic="true"><div class="detail-price">${displayPrice(initial,qty)}</div><div class="detail-price-note">${orderSummary(initial,qty)}</div></div>
  <form id="product-form" class="order-form">
  ${sizePicker(p)}
- ${p.sheetPricing?orderQuantity(p):p.quantityOptions?`<div class="order-pair">${flyerPicker(initial)}${orderQuantity(p)}</div>`:''}
+ ${p.category==='flyers'?`<div class="order-pair">${flyerPicker(initial)}${orderQuantity(p)}</div>`:p.quantityOptions?orderQuantity(p):''}
  ${fields.map(fieldMarkup).join('')}
  ${nameInput?`<div class="field" id="order-name" hidden><label for="brand-name">Name to print</label><input id="brand-name" name="brand" placeholder="Enter the exact lettering" maxlength="30" disabled><figure class="personalisation-preview" id="personalisation-preview" hidden><div class="personalisation-preview-art"></div><figcaption>Lettering preview · placement may vary</figcaption></figure></div>`:''}
  ${artworkOptions(p)}
@@ -1011,7 +1017,7 @@ function addCartItem(p,item,form=null,checkout=false){
  else cart.push(item);
  persistCart();
  if(checkout&&!capped){go('/checkout');return}
- toast(capped?`Cart quantity set to the maximum of ${p.quantityOptions.max} ${p.sheetPricing?'sheets':'flyers'}.`:storageAvailable?`${p.name} added to your ${p.price==null?'quote':'cart'}.`:'Added for this session. Browser storage is unavailable.','/cart','View cart');
+ toast(capped?`Cart quantity set to the maximum of ${p.quantityOptions.max} ${quantityUnit(p)}.`:storageAvailable?`${p.name} added to your ${p.price==null?'quote':'cart'}.`:'Added for this session. Browser storage is unavailable.','/cart','View cart');
 }
 function checkoutItems(){
  return '<div class="checkout-items">'+cart.map(item=>{

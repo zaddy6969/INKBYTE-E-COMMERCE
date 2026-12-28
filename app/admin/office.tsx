@@ -689,7 +689,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
             ))}
           </select>
           <label>
-            Quantity (envelopes in packs, cards in pieces)
+            Quantity (window envelopes and cards in pieces, other envelope packs as listed)
             <input
               type="number"
               name={'qty' + i}

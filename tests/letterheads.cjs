@@ -7,7 +7,7 @@ vm.createContext(ctx);
 const run=s=>vm.runInContext(s,ctx);
 for(const f of ['artwork.js','cards.js','app.js'])run(fs.readFileSync('dist/'+f,'utf8').replace('renderShell();render();',''));
 run('persistCart=()=>{};saveRequest=r=>{request=r}');
-assert.equal(run('PRODUCTS.filter(p=>startingPrice(p)==null).length'),58);
+assert.equal(run('PRODUCTS.filter(p=>p.category==="letterheads" && startingPrice(p)!=null).length'),3);
 const cases={
  'LH-01':[899,2999,2999,2999,2999,3799,3799,3799,3799,3799],
  'LH-02':[4500,6000,9000,12000,15000,7200,8400,9600,10800,12000],
