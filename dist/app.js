@@ -7,15 +7,29 @@ const money=amount=>'₹'+(Number.isInteger(amount)?wholeRupees:rupeesWithPaise)
 const category=id=>CATEGORIES.find(c=>c.id===id);
 const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>p.quoteLabel||'Request price';
-const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:Math.round(unitPrice(item,null,item.quantityOptions?.min||1)*100)*(item.quantityOptions?.min||1)/100;
+const startingPrice=item=>item.cardType?(cardPrice(cardDefault(item))?.grossPaise/100||null):item.price==null?null:linePaise(unitPrice(item,null,item.quantityOptions?.min||1),item.quantityOptions?.min||1)/100;
 const unitPrice=(p,size,quantity=1)=>{
  const rate=p.sizePrices?.[size]??p.price;
  if(rate==null||!['flyers','envelopes'].includes(p.category))return rate;
- // Flyer stock is already priced. Envelope quantities are stored as packs.
+ // The chosen GSM is already priced. Keep fractional paise until the line total.
+ if(p.category==='flyers')return Math.round(rate*100)*flyerRateBps(quantity)/1000000;
+ // Envelope quantities are stored as packs.
  const pieces=p.packSize||1;
  const discount=printDiscountPaise(pieces*quantity);
  return (Math.round(rate*100)-discount*pieces)/100;
 };
+function flyerRateBps(quantity){
+ const tiers=window.INKBYTE.flyerRateBps;
+ return tiers[Math.min(tiers.length-1,Math.floor(quantity/100))];
+}
+// Rates can contain six decimal places in INR. Round to paise just once per line.
+function linePaise(rate,quantity){
+ return Math.round(Math.round(rate*1000000)*quantity/10000);
+}
+function rateText(rate){
+ return Number(rate).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:6});
+}
+const unitMoney=rate=>Number.isInteger(rate)?money(rate):'₹'+rateText(rate);
 function sizedProduct(p,size){
  const price=p.sizePrices?.[size]??p.price;
  return price===p.price?p:{...p,price,regularPrice:null};
@@ -47,7 +61,7 @@ function pricePair(total,list=null){
 }
 function linePrice(item,quantity){
  if(item.price==null)return esc(guide(item));
- const total=amount=>Math.round(amount*100)*quantity/100;
+ const total=amount=>linePaise(amount,quantity)/100;
  return pricePair(total(unitPrice(item,null,quantity)),item.regularPrice==null?null:total(item.regularPrice));
 }
 function displayPrice(item,quantity=item.quantityOptions?.min||1){
@@ -71,7 +85,11 @@ function quantitySelect(p,value,index=null){
 }
 function sellingPriceNote(p,quantity=p.quantityOptions?.min||1){
  if(!p.quantityOptions)return p.price!=null?`Per ${p.unit}`:'Ask for a personalised quote';
- return `For ${productQuantity(p,quantity).toLocaleString('en-IN')} flyers${p.price!=null?` · ${money(unitPrice(p,null,quantity))} each · GST extra`:' · Priced after design review'}`;
+ const q=productQuantity(p,quantity);
+ const label=`For ${q.toLocaleString('en-IN')} flyers`;
+ if(p.price==null)return label+' · Priced after design review';
+ const saving=(10000-flyerRateBps(q))/100;
+ return label+' · '+unitMoney(unitPrice(p,null,q))+' each'+(saving?' · '+saving+'% off':'')+' · GST extra';
 }
 let storageAvailable=true;
 let customerId=null;
@@ -835,13 +853,19 @@ function orderSummary(p,quantity){
  return `${money(rate)} per ${esc(p.unit)} · GST extra`;
 }
 function printSteps(p){
- if(p.price==null||!(p.packSize||p.quantityOptions))return '';
- const counts=[100,200,300,400,500,600,700,800,900,1000].filter(n=>
-  p.packSize?n%p.packSize===0:productQuantity(p,n)===n);
+ if(p.price==null)return '';
+ if(p.category==='flyers'){
+  const {min,max}=p.quantityOptions;
+  if(flyerRateBps(min)===flyerRateBps(max))return '';
+  const saving=(10000-flyerRateBps(max))/100;
+  return `<small class="tier-hint">Save up to ${saving}% per flyer at ${max.toLocaleString('en-IN')} flyers. Discounts apply automatically.</small>`;
+ }
+ if(!p.packSize)return '';
+ const counts=[100,200,300,400,500,600,700,800,900,1000].filter(n=>n%p.packSize===0);
  if(counts.length<2)return '';
- const options=p.packSize?counts.map(n=>`<option value="${n/p.packSize}" ${n===p.packSize?'selected':''}>${n.toLocaleString('en-IN')} envelopes</option>`):[];
- const picker=p.packSize?`<div class="field"><label for="envelope-count">Quick quantity</label><select id="envelope-count"><option value="">Custom pack count</option>${options.join('')}</select></div>`:'';
- return picker+'<small class="tier-hint">Save ₹0.10 per piece at each 100-piece step from 200 to 500. '+(p.quantityOptions?.max===500?'':'The 500-piece rate continues through 1,000.')+'</small>';
+ const options=counts.map(n=>`<option value="${n/p.packSize}" ${n===p.packSize?'selected':''}>${n.toLocaleString('en-IN')} envelopes</option>`);
+ const picker=`<div class="field"><label for="envelope-count">Quick quantity</label><select id="envelope-count"><option value="">Custom pack count</option>${options.join('')}</select></div>`;
+ return picker+'<small class="tier-hint">Save ₹0.10 per piece at each 100-piece step from 200 to 500. The 500-piece rate continues through 1,000.</small>';
 }
 function updateProductQuantityPrice(){
  const p=currentProduct,form=$('#product-form');
@@ -854,7 +878,7 @@ function updateProductQuantityPrice(){
  $('.detail-price').innerHTML=displayPrice(chosen,q);
  $('.detail-price-note').textContent=orderSummary(chosen,q);
  $('#order-action').textContent=form.hasAttribute('data-editing')?'Save changes':chosen.price==null?'Add to quote':'Add to cart';
- $('#order-sum').textContent=chosen.price==null?'':money(Math.round(unitPrice(chosen,null,q)*100)*q/100);
+ $('#order-sum').textContent=chosen.price==null?'':money(linePaise(unitPrice(chosen,null,q),q)/100);
  const first=fields.get('option0');
  form.querySelectorAll('[data-if-branded]').forEach(el=>el.hidden=first==='Plain');
  const nameField=$('#order-name');
@@ -893,7 +917,7 @@ function productPage(id,weight){
  ${artworkOptions(p)}
  ${p.packSize?`<small>Each unit is one pack of ${p.packSize.toLocaleString('en-IN')} envelopes.</small>`:''}
  ${printSteps(p)}
- <div class="order-submit">${p.quantityOptions?'':orderQuantity(p)}<button type="submit" class="btn order-add">${icon('bag')}<span id="order-action">${p.price==null?'Add to quote':'Add to cart'}</span><span id="order-sum">${initial.price==null?'':money(Math.round(unitPrice(initial,null,qty)*100)*qty/100)}</span></button></div>
+ <div class="order-submit">${p.quantityOptions?'':orderQuantity(p)}<button type="submit" class="btn order-add">${icon('bag')}<span id="order-action">${p.price==null?'Add to quote':'Add to cart'}</span><span id="order-sum">${initial.price==null?'':money(linePaise(unitPrice(initial,null,qty),qty)/100)}</span></button></div>
  <button type="submit" class="order-checkout" name="next" value="checkout">Continue to checkout ${icon('arrow')}</button>
 
  </form>
@@ -979,7 +1003,7 @@ function cartPrices(){
  for(const item of cart){
   const p=cartProduct(item);
   if(p.price!=null){
-   const base=Math.round(unitPrice(p,item.size,item.qty)*100)*item.qty;subtotalPaise+=base;
+   const base=linePaise(unitPrice(p,item.size,item.qty),item.qty);subtotalPaise+=base;
    if(p.card){cardGstPaise+=p.cardRate.gstPaise*item.qty;}else ordinarySubtotalPaise+=base;
    gstExtra||=p.gstExtra===true;
   }else{unknown=true;}
@@ -1011,7 +1035,7 @@ function cartLinePrice(p,quantity,size){
  if(price)return pricePair(price.grossPaise*quantity/100)+'<small> incl. GST</small>';
  return linePrice(sizedProduct(p,size),quantity);
 }
-function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><h1>Your cart</h1></div>${!cart.length?empty('Your cart is empty','Choose a product to get started.'): `<div class="cart-layout"><div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${money(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Add products ${icon('arrow')}</a> <button class="link ib-empty-cart" type="button" data-clear-bag>Clear cart</button></div>${summary()}</div>`}</div>`}
+function cartPage(){return `<div class="wrap">${crumb([['Your cart',null]])}<div class="page-heading"><h1>Your cart</h1></div>${!cart.length?empty('Your cart is empty','Choose a product to get started.'): `<div class="cart-layout"><div><div class="cart-items">${cart.map((item,i)=>{const p=cartProduct(item);return `<article class="cart-item"><a class="cart-item-art" href="${productHref(p)}" aria-label="View ${esc(p.name)}">${productImage(p,{eager:i<3})}</a><div>${productNumber(p)}<h3><a href="${productHref(p)}">${esc(p.name)}</a></h3><p>${esc([orderOptions(item),item.brand].filter(Boolean).join(' · '))} ${item.size?' · '+esc(item.size):''}</p>${item.artworkName?`<p>Artwork: ${esc(item.artworkName)}</p>`:''}${p.quantityOptions?quantitySelect(p,item.qty,i):`<div class="qty"><button data-action="cart-minus" data-index="${i}" aria-label="Decrease quantity for ${esc(p.name)}">−</button><input type="number" min="1" max="10000" step="1" value="${item.qty}" data-cart-quantity="${i}" aria-label="Quantity for ${esc(p.name)}"><button data-action="cart-plus" data-index="${i}" aria-label="Increase quantity for ${esc(p.name)}">+</button></div>`}${p.card?`<small class="limit-note">Batches of ${p.card.quantity} cards · ${p.card.quantity*item.qty} cards total</small>`:p.packSize?`<small class="limit-note">Packs of ${p.packSize.toLocaleString('en-IN')} envelopes · ${(p.packSize*item.qty).toLocaleString('en-IN')} envelopes total</small>`:p.unit==='pack of 100'?'<small class="limit-note">Packs of 100 cards</small>':''}</div><div class="cart-item-end"><strong>${cartLinePrice(p,item.qty,item.size)}</strong>${p.price!=null&&!p.card?`<small style="display:block;margin-top:5px">${unitMoney(unitPrice(p,item.size,item.qty))} × ${item.qty}</small>`:''}${item.kit?'':`<button class="link edit-line" data-edit-line="${i}">Edit options</button>`}<button class="remove-btn" data-action="remove"  data-index="${i}">Remove</button></div></article>`}).join('')}</div><a class="link cart-bottom-link" href="#${shopUrl()}">Add products ${icon('arrow')}</a> <button class="link ib-empty-cart" type="button" data-clear-bag>Clear cart</button></div>${summary()}</div>`}</div>`}
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-clear-bag]')&&confirm('Remove all items from your cart?')){
   cart=[];checkoutDraft=null;persistCart();render();
@@ -1307,7 +1331,7 @@ function saveCheckoutRequest(){
  if(checkoutDraft?.bulkPricing&&draft.coupon){toast('Remove the coupon before requesting bulk pricing.');return}
  saveRequest({...draft,cartSnapshot:selectionKey(cart),contact:checkoutDraft||{}});
 }
-function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.price!=null?`Selling price per ${x.pricingUnit}: ${money(x.price)}\nLine subtotal (${x.qty} × ${money(x.price)}): ${money(Math.round(x.price*100)*x.qty/100)}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
+function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.price!=null?`Selling price per ${x.pricingUnit}: ${unitMoney(x.price)}\nLine subtotal (${x.qty} × ${unitMoney(x.price)}): ${money(linePaise(x.price,x.qty)/100)}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){closeSearch();closeDrawer()};if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 function recoverImage(image){
  if(!image.matches?.('img[data-product-image]'))return;
@@ -1772,7 +1796,7 @@ window.dispatchEvent?.(new Event('inkbyte:ready'));
 
 function quotationHtml(r){
  const amount=n=>'INR '+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
- const lines=(r.items||[]).map(x=>`<tr><td><strong>${esc(x.productNumber||'')}</strong><br>${esc(x.name)}${orderOptions(x)?'<br>'+esc(orderOptions(x)):''}${x.size?'<br>Size: '+esc(x.size):''}${x.brand?'<br>Personalisation: '+esc(x.brand):''}</td><td>${esc(String(x.qty))}${x.pricingUnit?`<br><small>${esc(x.pricingUnit)}</small>`:""}</td><td>${x.price!=null?amount(x.price):'On request'}</td><td>${x.price!=null?amount(Math.round(x.price*100)*x.qty/100):'To be quoted'}</td></tr>`).join('');
+ const lines=(r.items||[]).map(x=>`<tr><td><strong>${esc(x.productNumber||'')}</strong><br>${esc(x.name)}${orderOptions(x)?'<br>'+esc(orderOptions(x)):''}${x.size?'<br>Size: '+esc(x.size):''}${x.brand?'<br>Personalisation: '+esc(x.brand):''}</td><td>${esc(String(x.qty))}${x.pricingUnit?`<br><small>${esc(x.pricingUnit)}</small>`:""}</td><td>${x.price!=null?'INR '+rateText(x.price):'On request'}</td><td>${x.price!=null?amount(linePaise(x.price,x.qty)/100):'To be quoted'}</td></tr>`).join('');
  const contact=Object.entries(r.contact||{}).filter(([k,v])=>v&&k!=='acknowledge').map(([k,v])=>`<div><b>${esc(k.replace(/([A-Z])/g,' $1'))}:</b> ${esc(String(v))}</div>`).join('');
  return `<!doctype html><html><head><meta charset="utf-8"><title>INKBYTE quotation ${esc(r.reference)}</title><style>@page{size:A4;margin:18mm}*{box-sizing:border-box}body{font:12px/1.6 Arial,sans-serif;color:#142b45;margin:25px auto;padding:24px;max-width:900px}header{border-bottom:5px solid #ffc83d;display:flex;justify-content:space-between;align-items:center;padding:20px 0}h1{font-size:30px;letter-spacing:3px;margin:0}h2{font-size:20px}small{color:#657284}.contact{background:#f6f7f9;padding:16px;margin:20px 0;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;table-layout:fixed}th{text-align:left;background:#142b45;color:white;padding:10px}td{padding:12px 10px;border-bottom:1px solid #dce1e8;vertical-align:top;overflow-wrap:anywhere}th:first-child{width:48%}th:nth-child(2){width:10%}thead{display:table-header-group}tr{break-inside:avoid}.totals{width:310px;margin:25px 0 25px auto;break-inside:avoid}.totals div{display:flex;justify-content:space-between;padding:8px;gap:20px}.grand{background:#fff3ce;font-size:16px;font-weight:bold}footer{border-top:1px solid #dce1e8;padding-top:16px;color:#657284}.toolbar{padding:15px;background:#f6f7f9}button{background:#142b45;color:white;padding:12px 20px;border:0;cursor:pointer}@media print{body{margin:0;padding:0;max-width:none}.toolbar{display:none}}</style></head><body><div class="toolbar"><button onclick="window.print()">Print / Save as PDF</button> Choose “Save as PDF” in the print dialog.</div><header><div><h1>INKBYTE</h1><small>Personalised gifts & custom print · +91 96067 96764</small></div><div>QUOTATION DRAFT<br>${esc(r.reference)}<br>${esc(new Date(r.createdAt).toLocaleDateString('en-IN'))}</div></header><section class="contact">${contact||'Customer details not provided.'}</section>${lines?`<table><thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Subtotal</th></tr></thead><tbody>${lines}</tbody></table>`:'<h2>Custom enquiry</h2>'}<section class="totals">${r.pricedSubtotal!=null?`<div><span>Subtotal before GST</span><span>${amount(r.pricedSubtotal)}</span></div><div><span>GST (${r.gstRate||18}%)</span><span>${r.gstAmount!=null?amount(r.gstAmount):'To be confirmed'}</span></div><div class="grand"><span>${r.partialTotal?'Priced items total':'Total'}</span><span>${r.totalIncludingGst!=null?amount(r.totalIncludingGst):'To be confirmed'}</span></div>`:'Prices to be quoted.'}</section><footer>This is a quotation draft, not a tax invoice or order confirmation. No request has been sent. ${r.partialTotal?'Products marked “To be quoted” are excluded from the total. ':''}Personalisation, delivery, availability and final specifications require confirmation. Artwork files are not attached.</footer></body></html>`;
 }
@@ -1787,7 +1811,7 @@ function quotationText(r){
  const lines=[r.type==='Enquiry preview'?'Hello INKBYTE, I have an enquiry.':'Hello INKBYTE, I would like a quote.', 'Reference: '+r.reference];
  if(r.contact?.name)lines.push('Name: '+r.contact.name);
  if(r.contact?.company)lines.push('Company: '+r.contact.company);
- for(const x of r.items||[])lines.push((x.productNumber||'')+' '+x.name+(x.size?' ('+x.size+')':'')+' x '+x.qty+(x.card?' batches ('+x.card.quantity*x.qty+' cards)':x.pricingUnit?' ('+x.pricingUnit+')':'')+(x.price!=null?' — '+money(Math.round(x.price*100)*x.qty/100)+' before GST':' — request price')+(orderOptions(x)?' | '+orderOptions(x):'')+(x.artworkName?' | Artwork: '+x.artworkName:'')+(x.brand?' | Branding: '+x.brand:'')+(x.notes?' | '+x.notes:''));
+ for(const x of r.items||[])lines.push((x.productNumber||'')+' '+x.name+(x.size?' ('+x.size+')':'')+' x '+x.qty+(x.card?' batches ('+x.card.quantity*x.qty+' cards)':x.pricingUnit?' ('+x.pricingUnit+')':'')+(x.price!=null?' — '+money(linePaise(x.price,x.qty)/100)+' before GST':' — request price')+(orderOptions(x)?' | '+orderOptions(x):'')+(x.artworkName?' | Artwork: '+x.artworkName:'')+(x.brand?' | Branding: '+x.brand:'')+(x.notes?' | '+x.notes:''));
  if(r.pricedSubtotal!=null)lines.push('Subtotal: '+money(r.pricedSubtotal),'GST (18%): '+money(r.gstAmount),'Total'+(r.partialTotal?' (priced items)':'')+': '+money(r.totalIncludingGst));
  for(const key of ['email','phone','address','city','state','postcode','interest','quantity','requiredDate','message','notes','bulkPricing'])if(r.contact?.[key])lines.push(key+': '+r.contact[key]);
  if(r.pricedSubtotal!=null)lines.push('Estimate only. Customisation and delivery are extra.'+(r.partialTotal?' Unpriced items are excluded.':''));
@@ -1912,8 +1936,8 @@ async function downloadQuotationPdf(){
   if(y>675){await flush();begin();}
   await line((x.productNumber||'')+'  '+x.name,{bold:true,size:11});
   if(x.size)await line((x.card?'Configuration: ':'Size: ')+x.size);
-  await line('Quantity: '+x.qty+(x.card?' batches of '+x.card.quantity+' cards':x.pricingUnit?' ('+x.pricingUnit+')':'')+'  |  Unit price: '+(x.price!=null?moneyPdf(x.price):'Request price'));
-  await line('Subtotal: '+(x.price!=null?moneyPdf(Math.round(x.price*100)*x.qty/100):'To be quoted'));
+  await line('Quantity: '+x.qty+(x.card?' batches of '+x.card.quantity+' cards':x.pricingUnit?' ('+x.pricingUnit+')':'')+'  |  Unit price: '+(x.price!=null?'INR '+rateText(x.price):'Request price'));
+  await line('Subtotal: '+(x.price!=null?moneyPdf(linePaise(x.price,x.qty)/100):'To be quoted'));
   for(const [label,value]of [['Branding',x.brand],['Options',orderOptions(x)],['Artwork filename',x.artworkName],['Notes',x.notes]])if(value)await line(label+': '+value);
   ctx.strokeStyle='#dce1e8';ctx.beginPath();ctx.moveTo(40,y);ctx.lineTo(555,y);ctx.stroke();y+=20;
  }

@@ -4,6 +4,7 @@ import { unstable_cache, revalidateTag, revalidatePath } from 'next/cache';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { catalogue } from './catalogue';
+import flyerRates from './flyer-rates.json';
 import { mergeProducts, nextCode, simpleRate, type Listing } from './listings';
 import { check, Invalid, str, num, type Input } from './office/records';
 
@@ -51,11 +52,20 @@ export async function write(key: string, body: Buffer, etag?: string) {
     throw e;
   }
 }
+function flyerMinimumPrice(ratePaise: number, minimum: number) {
+  const tier = Math.min(flyerRates.length - 1, Math.floor(minimum / 100));
+  return Math.round(ratePaise * flyerRates[tier] * minimum / 10000) / 100;
+}
 export async function snapshot() {
   const result = await read('listings.json');
   const entries: Listing[] = result
     ? JSON.parse(new TextDecoder().decode(result.body))
     : [];
+  // Existing overrides may still hold the old minimum-quantity total.
+  for (const item of entries) {
+    if (item.category === 'flyers' && item.price && item.quantityOptions)
+      item.initialPrice = flyerMinimumPrice(Math.round(item.price * 100), item.quantityOptions.min);
+  }
   return { entries, etag: result?.etag };
 }
 const cached = unstable_cache(
@@ -196,21 +206,20 @@ async function prepareListing(
     }
     if (simpleRate(item)) {
       const rate = d.price === null ? 0 : num(d.price, 100000000);
-      if (rate && ['flyers', 'envelopes'].includes(category))
+      if (rate && category === 'envelopes')
         check(
           rate > 40 * (item.packSize || 1),
           'Price must cover the volume discount.',
         );
       const price = rate / 100;
       const minimum = item.quantityOptions?.min || 1;
-      const discount =
-        category === 'flyers'
-          ? 10 * Math.max(0, Math.min(4, Math.floor(minimum / 100) - 1))
-          : 0;
+      const startingPrice = category === 'flyers'
+        ? flyerMinimumPrice(rate, minimum)
+        : price * minimum;
       Object.assign(item, {
         price: price || null,
         regularPrice: Math.round(rate * 1.2) / 100 || null,
-        initialPrice: rate ? ((rate - discount) * minimum) / 100 : null,
+        initialPrice: rate ? startingPrice : null,
         productBrand: rate ? 'Inkbyte' : undefined,
         availability: rate
           ? { status: 'InStock', label: 'Available to order' }

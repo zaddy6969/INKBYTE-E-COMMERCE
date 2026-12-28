@@ -30,6 +30,12 @@ The public Firebase web config lives in `lib/customer.ts`. Keep the deployed dat
 
 Search currently provides local ranked product/code/category matches, typo/alias handling and recent searches.
 
+## Flyer pricing
+
+Set the base price per 120 GSM flyer in the dashboard. Paper weight is applied first. Below 200 pieces the rate is unchanged. At 200 the rate falls 10%, then at 400 it falls 5% from that reduced rate. From 500 to 1,000 each additional full hundred takes off 4% of the 500-piece rate. This reaches 20% off that rate at 1,000 (31.6% off the original). The final rate continues above 1,000. Round each line total to paise before GST, retaining fractional paise in the unit rate.
+
+Both the storefront and listing editor use `lib/flyer-rates.json`, indexed by full hundreds with 10,000 representing 100%. Regenerate the catalogue after changing this table. Run `node tests/flyers.cjs` and `node tests/listing-conflicts.cjs` to check the storefront and admin totals.
+
 ## Catalogue management
 
 In Products, use Add product to publish a standard listing with a category code, photo, description and optional rate. Prices are entered in INR before GST. Leave the price blank for a quotation. Existing size and card pricing tables remain in the catalogue code. Use Remove from store to hide a listing and the Removed filter to restore it. Use the category filter to narrow the list. Flyer listings support minimum, maximum and quantity steps. Stock counts remain private and separate from visibility. Count in individual pieces.

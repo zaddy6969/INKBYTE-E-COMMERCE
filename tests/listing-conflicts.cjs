@@ -60,7 +60,7 @@ const compiled = esbuild.buildSync({
 }).outputFiles[0].text;
 const mocks = {
   '@vercel/blob': blob, 'next/cache': cache, react: { cache: fn => fn },
-  '@/generated/catalogue.json': { products: [stamp], categories: [], photoSheets: {} },
+  '@/generated/catalogue.json': { products: [stamp, { ...stamp, id: 'flyer', category: 'flyers' }], categories: [], photoSheets: {} },
 };
 const store = {};
 new Function('module', 'require', compiled)(store, name => mocks[name] || require(name));
@@ -114,5 +114,12 @@ const save = async (input = edit) => saveListing(input, await snapshot());
   await assert.rejects(save(), /offline/);
   assert.equal(attempts, 1);
   assert.equal(invalidate, 0);
+  reset();
+  rows = [{ ...stamp, id: 'flyer', category: 'flyers', price: 8.5, initialPrice: 4050,
+    quantityOptions: { min: 500, max: 1000, step: 100 } }];
+  assert.equal((await snapshot()).entries[0].initialPrice, 3633.75);
+  await save({ ...edit, id: 'flyer', price: 850, min: 600, max: 1000, step: 100 });
+  assert.equal(rows[0].price, 8.5);
+  assert.equal(rows[0].initialPrice, 4186.08);
   console.log('Listing conflict, pricing and retry checks passed.');
 })().catch(e => { console.error(e); process.exitCode = 1; });

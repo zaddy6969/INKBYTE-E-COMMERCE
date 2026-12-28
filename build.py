@@ -200,6 +200,9 @@ for item in data['products']:
 data['photoSheets'] = photo_sheets
 data['cardPricing'] = json.loads((ROOT / 'card-pricing.json').read_text())
 
+# Index by full hundreds. Preserve the same basis points in browser and admin.
+data['flyerRateBps'] = json.loads((ROOT / 'lib/flyer-rates.json').read_text())
+
 template=(DIST/'template.html').read_text()
 html=template.replace('__CATALOGUE__',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
 # Version CSS and scripts together so returning visitors cannot mix releases.
