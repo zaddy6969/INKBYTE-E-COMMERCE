@@ -2,6 +2,7 @@ import raw from '@/generated/catalogue.json';
 
 export type Photo = { sheet: string; index: number; label?: string; small?: string; thumbnail?: string; thumbnailWidth?: number; thumbnailHeight?: number };
 export type Product = {
+  sheetPricing?: { mode: 'total' | 'perSheet'; tiers: { fromQty: number; price: number }[] };
   customImage?: string; productBrand?: string;
   availability?: { status: string; label: string };
   slug: string; division: string; capacity?: string; packSize?: number; initialPrice?: number | null; quantityOptions?: {min:number;max?:number;step?:number}; id: string; name: string; category: string; productNumber: string; legacyProductNumber?: string; description: string; price?: number; regularPrice?: number; unit: string; photo: Photo; gallery: Photo[]; [key: string]: unknown };

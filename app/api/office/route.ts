@@ -246,7 +246,7 @@ export async function POST(req: Request) {
               line.qty >= range.min &&
                 line.qty <= (range.max ?? 10000) &&
                 (line.qty - range.min) % (range.step || 1) === 0,
-              'Check the flyer quantity.',
+              'Check the selected quantity.',
             );
         }
       const entry = createEntry(d, uid, now, false, (id) =>

@@ -1,7 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Plus, RotateCcw, Trash2 } from 'lucide-react';
-import { catalogue, productUrl } from '@/lib/catalogue';
+import { catalogue, productUrl, money } from '@/lib/catalogue';
 import { nextCode, simpleRate, type Listing } from '@/lib/listings';
 import type { Entry, Stock } from '@/lib/office/model';
 type Common = {
@@ -209,6 +209,14 @@ export function ListingForm({
               defaultValue={p?.price ?? ''}
             />
           </label>
+        ) : p.sheetPricing ? (
+          <div>
+            <strong>{p.sheetPricing.mode === 'total' ? 'Flat order totals' : 'Price per sheet'}</strong>
+            {p.sheetPricing.tiers.map(({ fromQty, price }, index, tiers) => {
+              const end = tiers[index + 1] ? tiers[index + 1].fromQty - (p.quantityOptions?.step || 1) : p.quantityOptions?.max;
+              return <div key={fromQty}>{fromQty}{end && end !== fromQty ? '–' + end : ''} sheets · {money(price)}</div>;
+            })}
+          </div>
         ) : (
           <small>Prices follow the existing size or print options.</small>
         )}

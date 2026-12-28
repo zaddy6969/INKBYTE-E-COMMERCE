@@ -32,7 +32,7 @@ function cardPrice(config,batches=1){
  return {checkedAt:row.checkedAt||pricing.checkedAt,source:row.source,sourcePaise:Math.round(row.total*100),grossPaise:gross,basePaise:base,gstPaise:gross-base};
 }
 function cardConfigurationText(c){return `${CARD_MATERIALS[c.material]} · ${CARD_FINISHES[c.finish]} · ${cardProfile(c.type)?.square?'Square 2.5 × 2.5 in (requested)':c.orientation==='portrait'?'Portrait':'Landscape'} · ${c.side==='both'?'Front & back':'Front only'} · ${c.quantity} cards`}
-function cartProduct(item){const p=product(item.id);if(p?.quantityOptions)return flyerVariant(p,item.gsm);if(!p?.cardType)return p;if(!item.card)return {...p,price:null};const c=normaliseCard(item.card,p.cardType),price=cardPrice(c,item.qty);return {...p,cardRate:price,price:price?price.basePaise/100:null,unit:`batch of ${c.quantity} cards`,card:c};}
+function cartProduct(item){const p=product(item.id);if(p?.category==='flyers')return flyerVariant(p,item.gsm);if(!p?.cardType)return p;if(!item.card)return {...p,price:null};const c=normaliseCard(item.card,p.cardType),price=cardPrice(c,item.qty);return {...p,cardRate:price,price:price?price.basePaise/100:null,unit:`batch of ${c.quantity} cards`,card:c};}
 function cardDefault(p){return normaliseCard({},p.cardType)}
 function cardSelect(name,label,options,value){
  if(Object.keys(options).length===1)return '<div class="fixed-choice"><span>'+esc(label)+'</span><strong>'+esc(Object.values(options)[0])+'</strong></div>';

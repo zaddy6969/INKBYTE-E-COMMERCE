@@ -536,29 +536,76 @@
   },
   {
     "id": "textured-letterheads",
-    "name": "Textured letterheads",
+    "name": "Bold Sheet Foil Letterhead",
     "category": "letterheads",
-    "description": "Letterheads on textured paper for client letters or proposals. Request your paper colour, size and artwork.",
+    "description": "Highlight your logo or business name with foil. Mark the areas for foil on your artwork.",
     "keywords": [
+      "foil",
       "stationery",
-      "cotton paper",
       "office",
       "business"
     ],
-    "colour": "#2c5d87"
+    "colour": "#2c5d87",
+    "unit": "sheet",
+    "price": 45,
+    "gstExtra": true,
+    "quantityOptions": {
+      "min": 100,
+      "max": 1000,
+      "step": 100
+    },
+    "sheetPricing": {
+      "mode": "perSheet",
+      "tiers": [
+        {
+          "fromQty": 100,
+          "price": 45
+        },
+        {
+          "fromQty": 200,
+          "price": 30
+        },
+        {
+          "fromQty": 600,
+          "price": 12
+        }
+      ]
+    }
   },
   {
     "id": "kraft-letterheads",
     "name": "Kraft letterheads",
     "category": "letterheads",
-    "description": "Letterheads with a natural kraft paper look. Share the paper weight and print colours you want quoted.",
+    "description": "Give your business letters a natural kraft paper look. Share your artwork and preferred paper weight.",
     "keywords": [
       "brown paper",
       "stationery",
       "office",
-      "recycled"
+      "recycled",
+      "crafted"
     ],
-    "colour": "#977251"
+    "colour": "#977251",
+    "unit": "sheet",
+    "price": 20,
+    "gstExtra": true,
+    "quantityOptions": {
+      "min": 100,
+      "max": 1000,
+      "step": 100
+    },
+    "sheetPricing": {
+      "mode": "perSheet",
+      "tiers": [
+        {
+          "fromQty": 100,
+          "price": 20
+        },
+        {
+          "fromQty": 600,
+          "price": 15
+        }
+      ]
+    }
   },
   {
     "id": "self-inking-logo-stamp",

@@ -1518,19 +1518,50 @@
     },
     {
       "id": "p46",
-      "name": "Letterheads",
+      "name": "Normal letterheads",
       "category": "letterheads",
       "division": "printing",
       "art": "letterhead",
       "min": null,
       "max": null,
-      "unit": "item",
+      "unit": "sheet",
       "source": {
         "sheet": "printing",
         "row": 46,
         "description": "Letter Head",
         "market_price": "",
         "our_price": null
+      },
+      "description": "Print your logo and contact details on standard letterheads for everyday business correspondence.",
+      "keywords": [
+        "standard",
+        "office",
+        "business",
+        "stationery"
+      ],
+      "price": 899,
+      "gstExtra": true,
+      "quantityOptions": {
+        "min": 100,
+        "max": 1000,
+        "step": 100
+      },
+      "sheetPricing": {
+        "mode": "total",
+        "tiers": [
+          {
+            "fromQty": 100,
+            "price": 899
+          },
+          {
+            "fromQty": 200,
+            "price": 2999
+          },
+          {
+            "fromQty": 600,
+            "price": 3799
+          }
+        ]
       }
     },
     {
