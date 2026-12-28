@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
    };
    await go('/products/standard-matte-visiting-cards');
    await p.click('.card-bulk-table summary');
-   assert.equal(await p.locator('#card-tier-table [data-tier]').count(),16);
+   assert.equal(await p.locator('#card-tier-table [data-tier]').count(),11);
    await p.click('[data-tier="500"]');
    assert.equal(await p.inputValue('#card-quantity'),'500');
    assert.equal(await p.locator('[data-tier="500"]').getAttribute('aria-pressed'),'true');

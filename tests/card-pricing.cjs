@@ -65,3 +65,29 @@ for(const p of visiting){
   assert.equal(v.partial,!base);
  }
 }
+
+const presets=[100,200,300,400,500,600,700,750,800,900,1000];
+assert.deepEqual(Array.from(run('CARD_QUANTITIES')),presets);
+for(const p of visiting){
+ ctx.p=p;
+ const html=run('cardPage(p)');
+ const picker=html.match(/<select id="card-quantity"[^>]*>(.*?)<\/select>/)[1];
+ assert.deepEqual(Array.from(picker.matchAll(/value="([^"]+)"/g),m=>m[1]),[...presets.map(String),'custom']);
+ assert(html.includes('id="card-custom-quantity"'));
+ for(const count of [1001,1234,1500,2000,3000,4000,5000,8127,100000]){
+  ctx.count=count;
+  const config=run('normaliseCard({quantity:count},p.cardType)');
+  assert.equal(config.quantity,count,p.id);
+  ctx.cart=[{id:p.id,qty:2,card:config}];
+  assert.equal(run('cartProduct(cart[0]).card.quantity'),count);
+  assert(run('cardQuantityFields(count,2)').includes('value="custom" selected'));
+  const amount=run('cardPrice(cart[0].card,2)');
+  assert.equal(run('cartPrices().partial'),!amount);
+  if(![1500,2000,3000,4000,5000].includes(count))assert.equal(amount,null);
+ }
+}
+for(const count of [0,99,999,1000.5,100001]){
+ ctx.count=count;
+ assert.equal(run('cardQuantity(count)'),100);
+}
+console.log('PASS: 15 visiting card styles, 11 presets through 1,000, larger typed quantities, saved configurations and quote handling.');
