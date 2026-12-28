@@ -1,3 +1,4 @@
+import {recalculate} from '@/lib/office/estimate';
 import * as shop from '@/lib/office/shop';
 import { snapshot, saveListing } from '@/lib/listing-store';
 import { mergeProducts, type Listing } from '@/lib/listings';
@@ -223,7 +224,8 @@ export async function POST(req: Request) {
       if(action==='receipt'){
         const order=await shop.receipt(d,uid);
         const attachments=await shop.files(order.ref);
-        return response({...order,attachments:attachments.map(f=>f.item)});
+        return response({...order,attachments:attachments.map(f=>f.item),
+          artwork:attachments.map(({name,item,line,slot})=>({name,item,line,slot:slot||0}))});
       }
       await shop.review(d,uid);
       return response({ok:true});
@@ -235,23 +237,9 @@ export async function POST(req: Request) {
     }
     if (action === 'submit') {
       const products = mergeProducts((await snapshot()).entries);
-      if (Array.isArray(d.items))
-        for (const line of d.items) {
-          const item = products.find((p) => p.id === line?.id);
-          if (!item || (line?.revision ?? 0) !== (item.revision || 0))
-            throw new Invalid('Review the updated catalogue.', 409);
-          const range = item.quantityOptions;
-          if (range)
-            check(
-              Number.isSafeInteger(line.qty) &&
-                line.qty >= range.min &&
-                line.qty <= (range.max ?? 10000),
-              'Check the selected quantity.',
-            );
-        }
+      recalculate(d,products);
       const entry = createEntry(d, uid, now, false, (id) =>
-        products.find((p) => p.id === id)!,
-      );
+        products.find(p=>p.id===id)!, true);
       if(d.ticket)entry.receiptProof=shop.proof(d.ticket);
       if(entry.items.length)shop.enforceStock(entry,await shop.stock());
       if(d.coupon){

@@ -45,6 +45,7 @@ export function createEntry(
   at: number,
   manual = false,
   lookup = findProduct,
+  verifiedEstimate = false,
 ): Entry {
   const ref = reference(data.ref);
   const raw = data.contact;
@@ -147,7 +148,7 @@ export function createEntry(
     !!estimate &&
     !contact.bulkPricing &&
     !!contact.postcode &&
-    items.every((line) => (lookup(line.id).initialPrice || 0) > 0);
+    (verifiedEstimate || items.every((line) => (lookup(line.id).initialPrice || 0) > 0));
   return {
     ref,
     ...(estimate ? { estimate } : {}),

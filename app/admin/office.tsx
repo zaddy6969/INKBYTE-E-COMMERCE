@@ -722,6 +722,53 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
     </form>
   );
 }
+function StockAlerts({rows,open,updated}:{
+  rows:{p:Listing;remaining:number|null;s?:{threshold:number}}[];
+  open:()=>void;
+  updated:number;
+}){
+  const [live,setLive]=useState<{updated:number;counts:Record<string,number>}>();
+  useEffect(()=>{
+    let active=true;
+    async function refresh(){
+      try{
+        const reply=await fetch('/api/availability',{cache:'no-store'});
+        if(!reply.ok)return;
+        const {counts}=await reply.json();
+        if(active&&counts)setLive({updated,counts});
+      }catch{ /* Retain the last dashboard count on connection loss. */ }
+    }
+    const timer=window.setInterval(refresh,60000);
+    return ()=>{active=false;clearInterval(timer)};
+  },[updated]);
+  const low=rows.flatMap(({p,s,remaining})=>{
+    const n=live?.updated===updated?live.counts[p.id]??remaining:remaining;
+    if(p.archived||!s||n===null||n>s.threshold)return [];
+    return [{id:p.id,label:p.productNumber+' · '+p.name+' ('+Math.max(n,0)+' left)',out:n<=0}];
+  });
+  const signature=JSON.stringify(low);
+  useEffect(()=>{
+    try{
+      const key='ib-stock-alerts';
+      const previous:Record<string,string>=JSON.parse(localStorage.getItem(key)||'{}');
+      const changed=low.filter(x=>!previous[x.id]||(x.out&&previous[x.id]!=='out'));
+      if(!low.length){localStorage.removeItem(key);return}
+      if(!('Notification' in window)||Notification.permission!=='granted'||localStorage.getItem('ib-alerts')!=='on')return;
+      if(changed.length){
+        const alert=new Notification('INKBYTE · Low stock',{tag:'inkbyte-stock',body:changed.slice(0,3).map(x=>x.label).join(', ')});
+        alert.onclick=()=>window.focus();
+      }
+      localStorage.setItem(key,JSON.stringify(Object.fromEntries(low.map(x=>[x.id,x.out?'out':'low']))));
+    }catch{ /* In-app notifications also work without desktop permission. */ }
+  },[signature]);
+  if(!low.length)return null;
+  return <div role="status" className="ib-warning">
+    <strong>Low stock · {low.length}</strong> {low.slice(0,2).map(x=>x.label).join(', ')}
+    {low.length>2?' and '+(low.length-2)+' more ': ' '}
+    <button type="button" className="ib-btn" onClick={open}>Review stock</button>
+  </div>
+}
+
 export default function Office() {
   const [user, setUser] = useState<User | null>(null);
   const [data, setData] = useState<Dashboard | null>(null);
@@ -1204,6 +1251,9 @@ export default function Office() {
             )}
           </div>
           {!drawer && warning}
+          <StockAlerts rows={productRows} updated={updated} open={()=>{
+            go('Products');select('Low stock');void load(user);
+          }}/>
           {incoming && (
             <button role="status" className="ib-btn" onClick={() => load(user)}>
               New request received · Refresh dashboard <RefreshCw />
@@ -1242,7 +1292,7 @@ export default function Office() {
                       ],
                       [
                         'Low stock',
-                        productRows.filter((p) => p.low).length,
+                        productRows.filter((p) => p.low && !p.p.archived).length,
                         'Products',
                         'Low stock',
                       ],
@@ -1520,6 +1570,7 @@ export default function Office() {
                   remaining
                 </p>
                 <ListingForm
+                  key={selection.p.id+'-'+(selection.p.revision||0)}
                   product={selection.p}
                   save={save}
                   busy={busy}

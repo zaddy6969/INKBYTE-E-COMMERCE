@@ -14,7 +14,7 @@ export function Services({controls,busy,save,items}:Props&{items:Listing[]}){
  return <section className="ib-block ib-services">
   <h2>Store settings</h2>
   <div className="ib-integrations">
-   <div><b>New order alerts</b><p>While the dashboard is open</p>
+   <div><b>Order & low-stock alerts</b><p>While the dashboard is open</p>
     <button className="ib-btn" onClick={async()=>{
      if(!('Notification' in window)){show('Browser alerts unavailable. In-app alerts are on.');return}
      const enabled=!notifications&&await Notification.requestPermission()==='granted';

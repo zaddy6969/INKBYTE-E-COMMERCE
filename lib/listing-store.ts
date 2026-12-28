@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { unstable_cache, revalidateTag, revalidatePath } from 'next/cache';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { prices } from '@/generated/pricing';
 import { catalogue } from './catalogue';
 import flyerRates from './flyer-rates.json';
 import { mergeProducts, nextCode, simpleRate, type Listing } from './listings';
@@ -67,7 +68,7 @@ export async function snapshot() {
       // Saved listings can still carry the previous small-run limits.
       if (item.quantityOptions.min < 100 && (item.id === 'p24' || item.id === 'p25'))
         item.quantityOptions = { min: 100, max: 1000, step: 100 };
-      if (item.price)
+      if (item.price && !item.volumeRates?.length)
         item.initialPrice = flyerMinimumPrice(Math.round(item.price * 100), item.quantityOptions.min);
     }
   }
@@ -200,7 +201,7 @@ async function prepareListing(
         max = num(d.max, 10000),
         step = num(d.step, 10000);
       check(
-        min > 0 &&
+        min >= 100 && max <= 1000 &&
           max >= min &&
           step > 0 &&
           (max - min) % step === 0 &&
@@ -243,6 +244,36 @@ async function prepareListing(
           ? { status: 'InStock', label: 'Available to order' }
           : undefined,
       });
+    }
+    if(item.division==='printing' && !item.unitRatesPaise && d.volumeRates!==undefined){
+      const engine=prices(catalogue,[item]);
+      const options=item.cardType?engine.options(item):[];
+      const seen=new Set<string>();
+      const min=item.cardType?100:item.quantityOptions?.min||1;
+      const max=item.cardType?100000:item.quantityOptions?.max||10000;
+      check(Array.isArray(d.volumeRates)&&d.volumeRates.length<=200,'Use up to 200 price rows.');
+      const rates=d.volumeRates.map(row=>{
+        check(row && typeof row==='object');
+        const from=num(row.from,max), paise=num(row.paise,100000000);
+        const variant=item.cardType?str(row.variant):undefined;
+        if(item.cardType)check(engine.cardQuantity(from)===from&&options.some(x=>x.value===variant),'Check the card quantity and finish.');
+        check(from>=min&&paise>0,'Check the quantity and price.');
+        const key=from+'-'+variant;
+        check(!seen.has(key),'Each quantity and option needs a single price.');
+        seen.add(key);
+        return {from,paise,variant};
+      }).sort((a,b)=>a.from-b.from);
+      if(item.sheetPricing){
+        check(rates[0]?.from===min,'Keep the starting price at '+min+' sheets.');
+        item.sheetPricing={...item.sheetPricing,tiers:rates.map(r=>({fromQty:r.from,price:r.paise/100}))};
+        item.price=rates[0].paise/100;
+      }else{
+        check(item.cardType||!rates.length||item.price,'Add a base price before setting quantity rates.');
+        item.volumeRates=rates.length?rates:undefined;
+      }
+      item.initialPrice=engine.startingPrice(item);
+      if(item.initialPrice) item.availability={status:'InStock',label:'Available to order'};
+      else if(item.cardType)delete item.availability;
     }
     const image = str(d.image, 3000000);
     check(existing || image, 'Add a product photo.');

@@ -64,6 +64,8 @@ let app,browser;
  if(apiOnly){
    const deal=await call('coupon',{code:'test15',amount:7316},null);
    const order={ref,ticket,...deal,estimate:7316,source:'Order',contact:address,items:[{id,qty:1}]};
+   await call('submit',{...order,estimate:1},null,409);
+   assert(!memory.inbox[ref]);
    await call('submit',{...order,discount:100},null,400);
    assert.equal((await call('submit',order,null)).tracking,true);
    await call('submit',order,null);
@@ -82,6 +84,11 @@ let app,browser;
    await call('receipt',{ref:signed},'buyer02',403);
    const file=await fetch(base+'/api/office',{method:'POST',headers:{'x-inkbyte-art':'1','x-reference':ref,'x-ticket':ticket,'x-name':'favicon.png','x-line':'0'},body:readFileSync('dist/favicon.png')});
    assert.equal(file.status,200,await file.text());
+   const headers={'x-inkbyte-art':'1','x-reference':ref,'x-ticket':ticket,'x-name':'back.pdf','x-line':'0','x-slot':'1'};
+   const invalid=await fetch(base+'/api/office',{method:'POST',headers,body:'%PDF-1.4 invalid'});
+   assert.equal(invalid.status,400);
+   const receipt=await call('receipt',{ref,ticket},null);
+   assert.deepEqual(receipt.artwork.map(x=>[x.line,x.slot,x.name]),[[0,0,'favicon.png']]);
  }else{
  const browserBin=process.env.INKBYTE_CHROMIUM_MODULE?require(process.env.INKBYTE_CHROMIUM_MODULE).default:null;
  browser=await chromium.launch(browserBin?{executablePath:await browserBin.executablePath(),args:browserBin.args}:{});
@@ -108,7 +115,7 @@ let app,browser;
  await page.waitForSelector('.ib-purchase');
  assert.equal(await page.evaluate(()=>localStorage.getItem('inkbyte-v1-cart')),'[]');
  await page.getByRole('button',{name:'Send favicon.png'}).click();
- await page.waitForSelector('text=Artwork received.');
+ await page.waitForSelector('text=Artwork received · favicon.png');
  }
  await call('artwork',{ref},'buyer02',403);
  const f=await call('artwork',{ref});
@@ -128,7 +135,8 @@ let app,browser;
   await call('update',data);version++;
  }
  assert.deepEqual((await status()).soldOut,[id]);
- await call('submit',{ref:'IB-QUOTE-UNAVAILABLE',contact:address,items:[{id,qty:1}]},null,400);
+ assert.equal((await status()).counts[id],0);
+ await call('submit',{ref:'IB-QUOTE-UNAVAILABLE',estimate:7316,contact:address,items:[{id,qty:1}]},null,400);
  if(apiOnly){
    const receipt=await call('receipt',{ref,ticket},null);
    assert.equal(receipt.stage,'Delivered');

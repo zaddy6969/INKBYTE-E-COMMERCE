@@ -229,3 +229,5 @@
 .ib-account-orders>details{border-bottom:1px solid #dce4eb;padding-block:7px}
 .ib-account-orders>details>summary{font-size:12px}
 .ib-purchase button:disabled,.order-form button:disabled,.card-buy:disabled{opacity:.5;cursor:default}
+
+.ib-stock-label.ib-available{color:#13583f;background:#eef9f5}

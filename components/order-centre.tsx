@@ -6,23 +6,25 @@ import {office} from '@/lib/office/client';
 import {invoice} from '@/lib/office/invoice';
 import type {Contact} from '@/lib/office/model';
 import {when,rupees} from '@/lib/office/model';
-type Order=ReturnType<typeof import('@/lib/office/shop').summary>&{attachments?:string[]};
+type Order=ReturnType<typeof import('@/lib/office/shop').summary>&{artwork?:{name:string;item:string;line?:number;slot:number}[]};
 type Data={orders:Order[];addresses:Contact[]};
 type Draft={reference:string;sent:boolean;ticket:string;mail?:string;tracking?:boolean;contact:Contact};
-type Screen={node:HTMLElement;kind:string;draft?:Draft;files?:Map<number,File>};
-function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticket?:string;files?:Map<number,File>}){
+type Screen={node:HTMLElement;kind:string;draft?:Draft;files?:Map<string,File>};
+function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticket?:string;files?:Map<string,File>}){
  const [message,show]=useState('');
  const [busy,setBusy]=useState(false);
- const [sent,mark]=useState<number[]>([]);
+ const [sent,mark]=useState<Record<string,string>>({});
  const [reviewed,done]=useState<string[]>([]);
  const billed=!!o.confirmed&&o.stage!=='Cancelled';
- async function send(file:File,index:number){
+ async function send(file:File,index:number,slot:number){
   setBusy(true);show('Uploading…');
   try{
-   if(file.size>3145728)throw Error('Choose an image up to 3 MB.');
-   const res=await fetch('/api/office',{method:'POST',headers:{'x-inkbyte-art':'1','x-reference':o.ref,'x-ticket':ticket||'','x-line':String(index),'x-name':encodeURIComponent(file.name)},body:file});
+   if(file.size>3145728)throw Error('Choose a PDF or image up to 3 MB.');
+   const res=await fetch('/api/office',{method:'POST',headers:{'x-inkbyte-art':'1','x-reference':o.ref,'x-ticket':ticket||'','x-line':String(index),'x-slot':String(slot),'x-name':encodeURIComponent(file.name)},body:file});
    if(!res.ok)throw Error((await res.json()).error);
-   mark(old=>[...old,index]);show('Artwork received.');
+   const {name}=await res.json();
+   if(!name)throw Error('Check your receipt for upload confirmation.');
+   mark(old=>({...old,[index+'-'+slot]:name}));show('Artwork received · '+name);
   }catch(e){show(e instanceof Error?e.message:'Upload failed. Try again.')}
   finally{setBusy(false)}
  }
@@ -30,14 +32,21 @@ function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticke
   <div className="ib-purchase-head"><b>{o.stage==='Enquiry'?'Received':o.stage}</b><time>{when(o.created)}</time></div>
   {o.items.map((x,i)=><div className="ib-purchase-line" key={i}>
    <b>{x.code} · {x.name}</b> × {x.qty}{x.units!==x.qty?' ('+x.units+' pieces)':''}
-   {ticket&&['Pending','Enquiry','Confirmed'].includes(o.stage)&&
-    (sent.includes(i)||o.attachments?.includes(x.code)&&o.items.filter(v=>v.code===x.code).length===1?<small>Artwork attached</small>:<details open={!!files?.get(i)}>
-     <summary>Attach artwork</summary>
-     {files?.get(i)&&<button disabled={busy} onClick={()=>send(files.get(i)!,i)}>Send {files.get(i)!.name}</button>}
-     <label>Upload JPG, PNG or WebP · max 3 MB
-      <input type="file" disabled={busy} accept="image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f)void send(f,i);e.target.value=''}}/>
+   {ticket&&[0,1].map(slot=>{
+    const key=i+'-'+slot, file=files?.get(key);
+    const saved=sent[key]||o.artwork?.find(f=>f.slot===slot&&(f.line===i||
+      (f.line===undefined&&f.item===x.code&&o.items.filter(v=>v.code===x.code).length===1)))?.name;
+    if(saved)return <small key={key} role="status">✓ {slot?'Back artwork':'Artwork'} attached · {saved}</small>;
+    if(!['Pending','Enquiry','Confirmed'].includes(o.stage))return null;
+    if(slot&&!file&&!sent[i+'-0']&&!o.artwork?.some(f=>f.line===i))return null;
+    return <details key={key} open={!!file}>
+     <summary>{slot?'Attach back artwork':'Attach artwork'}</summary>
+     {file&&<button type="button" disabled={busy} onClick={()=>send(file,i,slot)}>Send {file.name}</button>}
+     <label>{file?'Or choose another file':'Choose PDF, JPG, PNG or WebP'} · max 3 MB
+      <input type="file" disabled={busy} accept="application/pdf,image/jpeg,image/png,image/webp" onChange={e=>{const f=e.target.files?.[0];if(f)void send(f,i,slot);e.target.value=''}}/>
      </label>
-    </details>)}
+    </details>
+   })}
    {o.stage==='Delivered'&&!reviewed.includes(x.id)&&<details>
     <summary>Review product</summary>
     <form onSubmit={async e=>{

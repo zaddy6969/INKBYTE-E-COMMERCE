@@ -199,7 +199,7 @@ export async function payment(old:Entry,d:Input){
   history:[...old.history,{at:Date.now(),event:'Razorpay · '+p.status}]};
 }
 
-type Attachment={name:string;key:string;item:string};
+type Attachment={name:string;key:string;item:string;line?:number;slot?:number};
 export async function files(ref:string){
  return (await get<Attachment[]>('art-'+reference(ref),[])).data;
 }
@@ -208,31 +208,45 @@ export async function upload(req:Request){
  const order=await receipt({ref,ticket:req.headers.get('x-ticket')});
  const index=num(Number(req.headers.get('x-line')),99);
  check(order.items[index]&&['Pending','Enquiry','Confirmed'].includes(order.stage),'Artwork is locked for this order.');
- const key='file-'+digest(ref+':'+index)+'.bin';
+ const slot=num(Number(req.headers.get('x-slot')||0),1);
+ const key='file-'+digest(ref+':'+index+(slot?':back':''))+'.bin';
  const name=decodeURIComponent(req.headers.get('x-name')||'').replace(/[^\w. -]/g,'_').slice(-110);
  const length=Number(req.headers.get('content-length'));
- check(length>0&&length<=3145728,'Choose an image up to 3 MB.');
+ check(length>0&&length<=3145728,'Choose a PDF or image up to 3 MB.');
  const bytes=Buffer.from(await req.arrayBuffer());
  check(bytes.length===length);
+ let format:string;
+ if(bytes.subarray(0,5).toString()==='%PDF-'){
+  const pdf=bytes.toString('latin1');
+  check(/^%PDF-(1\.[0-7]|2\.0)\b/.test(pdf)&&/startxref\s+\d+\s+%%EOF\s*$/.test(pdf)&&/\/Type\s*\/(?:Page|ObjStm)\b/.test(pdf),'Choose a valid print PDF.');
+  check(!/\/(?:JavaScript|JS|Launch|EmbeddedFile|OpenAction|Encrypt)\b/i.test(pdf),'Export a flat PDF without scripts, attachments or passwords.');
+  format='pdf';
+ }else{
  const sharp=(await import('sharp')).default;
  const src=sharp(bytes,{limitInputPixels:30000000});
  const meta=await src.metadata().catch(()=>null);
  check(meta&&['jpeg','png','webp'].includes(meta.format)&&(meta.pages||1)===1,'Use a single JPG, PNG or WebP.');
  await src.clone().resize(20).png().toBuffer();
- const entry={key,name:name.replace(/\.[^.]*$/,'')+'.'+meta.format,item:order.items[index].code};
+ format=meta.format;
+ }
+ const entry={key,line:index,slot,name:(name.replace(/\.[^.]*$/,'')||'artwork')+'.'+format,item:order.items[index].code};
  const current=await files(ref);
  if(!current.some(f=>f.key===key)){
   const saved=await read(key);
   if(!saved)await write(key,bytes);
-  else check(bytes.equals(Buffer.from(saved.body)),'An image was already attached.');
+  else check(bytes.equals(Buffer.from(saved.body)),'A file was already attached.');
   await modify<Attachment[]>('art-'+ref,[],rows=>rows.some(f=>f.key===key)?rows:[...rows,entry]);
- }else throw new Invalid('Artwork already received. Contact us for changes.');
+ }else{
+  const saved=await read(key);
+  check(saved&&bytes.equals(Buffer.from(saved.body)),'Artwork already received. Contact us for changes.');
+  return {name:current.find(f=>f.key===key)!.name};
+ }
  return {name:entry.name};
 }
 export async function artwork(d:Input){
  const rows=await files(reference(d.ref));
- if(d.index===undefined)return {files:rows.map(({name,item})=>({name,item}))};
- const f=rows[num(d.index,99)];
+ if(d.index===undefined)return {files:rows.map(({name,item,line,slot})=>({name,item:line===undefined?item:item+' · line '+(line+1)+(slot?' · back':'')}))};
+ const f=rows[num(d.index,199)];
  check(f);
  const result=await read(f.key);
  check(result);

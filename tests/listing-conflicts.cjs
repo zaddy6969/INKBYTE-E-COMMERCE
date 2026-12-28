@@ -48,6 +48,8 @@ const cache = {
   revalidateTag: () => invalidate++,
   revalidatePath: () => {},
 };
+async function run(){
+await (await import('../scripts/pricing.mjs')).buildPricing();
 const compiled = esbuild.buildSync({
   entryPoints: ['lib/listing-store.ts'],
   platform: 'node', format: 'cjs', bundle: true, write: false,
@@ -132,3 +134,6 @@ const save = async (input = edit) => saveListing(input, await snapshot());
   assert.deepEqual(rows[0].unitRatesPaise,unitRatesPaise);
   console.log('Listing conflict, pricing and retry checks passed.');
 })().catch(e => { console.error(e); process.exitCode = 1; });
+
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

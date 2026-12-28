@@ -2,6 +2,7 @@ import raw from '@/generated/catalogue.json';
 
 export type Photo = { sheet: string; index: number; label?: string; small?: string; thumbnail?: string; thumbnailWidth?: number; thumbnailHeight?: number };
 export type Product = {
+  volumeRates?: {from:number;paise:number;variant?:string}[];
   unitRatesPaise?: Record<string, number>;
   sheetPricing?: { mode: 'total' | 'perSheet'; tiers: { fromQty: number; price: number }[] };
   customImage?: string; productBrand?: string;

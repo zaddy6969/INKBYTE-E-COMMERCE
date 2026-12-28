@@ -1,7 +1,8 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Plus, RotateCcw, Trash2 } from 'lucide-react';
-import { catalogue, productUrl, money } from '@/lib/catalogue';
+import { prices } from '@/generated/pricing';
+import { catalogue, productUrl } from '@/lib/catalogue';
 import { nextCode, simpleRate, type Listing } from '@/lib/listings';
 import type { Entry, Stock } from '@/lib/office/model';
 type Common = {
@@ -39,6 +40,14 @@ export function ListingForm({
   const [error, show] = useState('');
   const [reading, read] = useState(false);
   const [confirm, ask] = useState(false);
+  const table=!p?.unitRatesPaise && (p||items.find(x=>x.category===category)||catalogue.products.find(x=>x.category===category))?.division==='printing';
+  const calculator=prices(catalogue,p?[p]:[]);
+  const variants=p?.cardType?calculator.options(p):[];
+  const [preview,chooseVariant]=useState('');
+  const variant=preview||variants[0]?.value||'';
+  const [rows,setRows]=useState(()=>p?.sheetPricing
+    ? p.sheetPricing.tiers.map((t,key)=>({key,from:t.fromQty,paise:Math.round(t.price*100),variant:''}))
+    : (p?.volumeRates||[]).map((t,key)=>({...t,key,variant:t.variant||''})));
   const identity = { id: p?.id || '', revision: p?.revision || 0 };
   const unit = p?.packSize
     ? 'pack of ' + p.packSize
@@ -62,6 +71,10 @@ export function ListingForm({
             step: Number(form.get('step')),
           }
         : {}),
+      ...(table?{volumeRates:form.getAll('tierFrom').map((from,i)=>({
+        from:Number(from),paise:Math.round(Number(form.getAll('tierPrice')[i])*100),
+        variant:form.getAll('variant')[i]||undefined
+      }))}:{}),
       ...(p?.unitRatesPaise ? {
         unitRatesPaise: Object.fromEntries(Object.keys(p.unitRatesPaise).map(count =>
           [count, Math.round(Number(form.get('rate-' + count)) * 100)]
@@ -138,7 +151,7 @@ export function ListingForm({
             <select
               name="category"
               value={category}
-              onChange={(e) => choose(e.target.value)}
+              onChange={(e) => {choose(e.target.value);setRows([])}}
             >
               {catalogue.categories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -171,8 +184,8 @@ export function ListingForm({
               <input
                 required
                 type="number"
-                min="1"
-                max="10000"
+                min="100"
+                max="1000"
                 name="min"
                 defaultValue={p?.quantityOptions?.min ?? 100}
               />
@@ -182,8 +195,8 @@ export function ListingForm({
               <input
                 required
                 type="number"
-                min="1"
-                max="10000"
+                min="100"
+                max="1000"
                 name="max"
                 defaultValue={p?.quantityOptions?.max ?? 1000}
               />
@@ -225,17 +238,49 @@ export function ListingForm({
               </label>
             ))}
           </fieldset>
-        ) : p.sheetPricing ? (
-          <div>
-            <strong>{p.sheetPricing.mode === 'total' ? 'Flat order totals' : 'Price per sheet'}</strong>
-            {p.sheetPricing.tiers.map(({ fromQty, price }, index, tiers) => {
-              const end = tiers[index + 1] ? tiers[index + 1].fromQty - 1 : p.quantityOptions?.max;
-              return <div key={fromQty}>{fromQty}{end && end !== fromQty ? '–' + end : ''} sheets · {money(price)}</div>;
-            })}
-          </div>
-        ) : (
+        ) : p.sheetPricing || p.cardType ? null : (
           <small>Prices follow the existing size or print options.</small>
         )}
+        {table && <fieldset style={{border:'1px solid #d5dfe7',borderRadius:12,padding:12,minWidth:0}}>
+          <legend>Quantity pricing</legend>
+          <small>{p?.cardType?'Enter an exact batch total including GST for the selected finish and side. Other quantities keep their usual prices.':
+            p?.sheetPricing?'Each rate applies until the next quantity. Keep a row for 100 sheets.':
+            'Each rate replaces automatic pricing from that quantity onwards. Earlier quantities keep their usual prices.'}
+            {category==='flyers'?' Enter 120 GSM prices. The 200 and 300 GSM multipliers still apply.':''}
+          </small>
+          {p&&!p.sheetPricing&&<details style={{marginTop:10}}>
+            <summary style={{cursor:'pointer'}}>Current prices</summary>
+            {!!p.cardType&&<select aria-label="View card prices" value={variant} onChange={e=>chooseVariant(e.target.value)}>
+              {variants.map(v=><option key={v.value} value={v.value}>{v.label}</option>)}
+            </select>}
+            <table style={{width:'100%',textAlign:'left',marginTop:8}}>
+              <thead><tr><th>{p.packSize?'Packs':'Qty'}</th><th>{p.cardType?'Total incl. GST':p.packSize?'Per pack':'Per piece'}</th><th/></tr></thead>
+              <tbody>{calculator.sample(p,variant).map(({n,rate})=><tr key={n}>
+                <td>{n}</td><td>{rate?'₹'+rate.toLocaleString('en-IN',{maximumFractionDigits:6}):'Quote'}</td>
+                <td><button type="button" className="ib-btn" disabled={rows.length>=200||rows.some(r=>r.from===n&&r.variant===variant)}
+                  onClick={()=>setRows([...rows,{key:(rows.at(-1)?.key??-1)+1,from:n,paise:Math.round(rate*100),variant}])}>Set rate</button></td>
+              </tr>)}</tbody>
+            </table>
+          </details>}
+          {rows.map(row=><div key={row.key} style={{marginTop:14,display:'grid',gap:8,gridTemplateColumns:'1fr 1fr auto',alignItems:'end'}}>
+            {!!p?.cardType&&<label style={{gridColumn:'1/-1'}}>Card options
+              <select name="variant" required defaultValue={row.variant||''}>
+                <option disabled value="">Select finish and sides</option>
+                {variants.map(v=><option value={v.value} key={v.value}>{v.label}</option>)}
+              </select>
+            </label>}
+            <label>{p?.cardType?'Exact cards':p?.packSize||category==='envelopes'?'From packs':'From qty'}
+              <input type="number" name="tierFrom" required min={p?.cardType?100:p?.quantityOptions?.min||1} step="1"
+                max={p?.cardType?100000:p?.quantityOptions?.max||10000} defaultValue={row.from||''}/>
+            </label>
+            <label>{p?.cardType||p?.sheetPricing?.mode==='total'?'Total':p?.packSize||category==='envelopes'?'Per pack':'Per piece'} (₹)
+              <input type="number" name="tierPrice" required step="0.01" min="0.01" max="1000000" defaultValue={row.paise?row.paise/100:''}/>
+            </label>
+            <button type="button" aria-label="Remove rate" className="ib-btn" onClick={()=>setRows(rows.filter(r=>r!==row))}><Trash2 size={16}/></button>
+          </div>)}
+          <button type="button" className="ib-btn" style={{marginTop:12}} disabled={rows.length>=200}
+            onClick={()=>setRows([...rows,{key:(rows.at(-1)?.key??-1)+1,from:0,paise:0,variant}])}>+ Add rate</button>
+        </fieldset>}
         <label>
           {p ? 'Replace cover photo' : 'Product photo'}
           {image && (

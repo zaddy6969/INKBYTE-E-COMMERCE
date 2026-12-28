@@ -1,3 +1,4 @@
+import {buildPricing} from './pricing.mjs';
 import { prepareImages } from './product-images.mjs';
 import { descriptions } from "./product-copy.mjs";
 import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
@@ -26,6 +27,7 @@ for(const p of data.products){
 }
 if (data.products.length !== 231) throw new Error('Unexpected catalogue count; review the data before publishing.');
 await mkdir('generated', { recursive: true });
+await buildPricing();
 // These two output directories are generated exclusively by this script.
 for (const dir of ['public/assets', 'public/runtime']) await rm(dir, { recursive: true, force: true });
 await mkdir('public/runtime', { recursive: true });
