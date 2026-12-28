@@ -243,9 +243,9 @@ export async function POST(req: Request) {
           const range = item.quantityOptions;
           if (range)
             check(
-              line.qty >= range.min &&
-                line.qty <= (range.max ?? 10000) &&
-                (line.qty - range.min) % (range.step || 1) === 0,
+              Number.isSafeInteger(line.qty) &&
+                line.qty >= range.min &&
+                line.qty <= (range.max ?? 10000),
               'Check the selected quantity.',
             );
         }

@@ -67,7 +67,7 @@ const { spawn } = require('node:child_process');
     await page.evaluate(()=>location.hash='/shop?collection=printing&category=envelopes');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),9);
     await page.screenshot({path:'/tmp/inkbyte-envelopes.png',fullPage:true});
     await page.evaluate(()=>location.hash='/shop?collection=all');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),32);
-    for(const [id,min,max,price,total] of [['p16','100','1000','₹850','₹5,814'],['p24','25','500','₹850','₹14,535'],['p25','10','100','₹500','₹5,000']]) {
+    for(const [id,min,max,price,total] of [['p16','100','1000','₹850','₹5,814'],['p24','100','1000','₹3,400','₹23,256'],['p25','100','1000','₹5,000','₹34,200']]) {
       await page.evaluate(id=>location.hash='/product/'+id,id);await page.waitForSelector(`.product-gallery[data-gallery="${id}"]`);
       assert.equal(await page.locator('#product-quantity').inputValue(),min);
       assert.match(await page.locator('.detail-price').innerText(),new RegExp(price.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));

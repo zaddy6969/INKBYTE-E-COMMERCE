@@ -34,7 +34,7 @@ assert.equal(windowEnvelope.unit,'envelope');
 assert.deepEqual(windowEnvelope.quantityOptions,{min:100,max:1000,step:100});
 assert.equal(run('startingPrice(p)'),1200);
 assert.equal(run('productQuantity(p,1)'),100);
-assert.equal(run('productQuantity(p,101)'),200);
+assert.equal(run('productQuantity(p,101)'),101);
 assert.equal(run('productQuantity(p,1200)'),1000);
 const page=run('productPage(p.id)');
 assert.match(page,/Quantity \(envelopes\)/);

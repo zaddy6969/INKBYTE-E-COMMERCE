@@ -16,13 +16,13 @@ const ctx={window:{INKBYTE:data,addEventListener(){}},document:{addEventListener
 vm.createContext(ctx);
 for(const f of ['artwork.js','cards.js','app.js'])vm.runInContext(fs.readFileSync('dist/'+f,'utf8').replace('renderShell();render();',''),ctx);
 const run=s=>vm.runInContext(s,ctx),byCode=code=>data.products.find(p=>p.legacyProductNumber===code);
-assert.equal(run('cart.length'),2);assert.equal(run('cart[0].qty'),100);assert.equal(run('cart[1].qty'),500);
+assert.equal(run('cart.length'),2);assert.equal(run('cart[0].qty'),100);assert.equal(run('cart[1].qty'),501);
 assert.equal(data.products.filter(p=>p.category==='flyers').length,12);
 assert(!byCode('INK-114'));assert.equal(run('productPage("a5-handout-flyer")'),run('notFound()'));
 assert.equal(byCode('INK-050').name,'A3 flyer');assert.match(byCode('INK-050').description,/A3 flyer/);
 assert.equal(byCode('INK-157').price,188,'Pen price must remain unchanged');
 for(const [code,rate] of Object.entries(prices)){
- const p=byCode(code),min=code==='INK-058'?25:code==='INK-059'?10:100,max=code==='INK-058'?500:code==='INK-059'?100:1000;
+ const p=byCode(code),min=100,max=1000;
  assert.equal(p.price,rate);assert.deepEqual(p.quantityOptions,{min,max,step:min});
  ctx.p=p;
  assert.equal(run('startingPrice(p)'),rate*min);
@@ -38,8 +38,8 @@ for(const [code,rate] of Object.entries(prices)){
 const die=byCode('INK-057');assert.equal(die.price,undefined);assert.equal(die.quoteLabel,'Request price as per design');
 assert(run('productPage("p23")').includes('Request price as per design'));
 assert.equal(run('cartLinePrice(product("p23"),100)'), 'Request price as per design');
-ctx.items=[{id:'p16',qty:100},{id:'p24',qty:25},{id:'p25',qty:10},{id:'p23',qty:100}];run('cart=items');
-assert.equal(run('cartPrices().subtotal'),2200);assert.equal(run('cartPrices().gst'),396);assert.equal(run('cartPrices().total'),2596);assert.equal(run('cartPrices().partial'),true);
+ctx.items=[{id:'p16',qty:100},{id:'p24',qty:100},{id:'p25',qty:100},{id:'p23',qty:100}];run('cart=items');
+assert.equal(run('cartPrices().subtotal'),9250);assert.equal(run('cartPrices().gst'),1665);assert.equal(run('cartPrices().total'),10915);assert.equal(run('cartPrices().partial'),true);
 run('toast=()=>{};persistCart=()=>{};render=()=>{};cart=[];currentProduct=product("p16")');
 const submit=qty=>events.submit.forEach(fn=>fn({preventDefault(){},target:{id:'product-form',hasAttribute(){return false},matches(){return false},values:{quantity:String(qty)}}}));
 submit(100);assert.equal(run('cart[0].qty'),100);submit(200);assert.equal(run('cart[0].qty'),300);submit(1000);assert.equal(run('cart[0].qty'),1000);

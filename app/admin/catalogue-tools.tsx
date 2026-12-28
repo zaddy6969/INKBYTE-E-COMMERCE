@@ -189,7 +189,7 @@ export function ListingForm({
               />
             </label>
             <label>
-              Step
+              Preset step
               <input
                 required
                 type="number"
@@ -229,7 +229,7 @@ export function ListingForm({
           <div>
             <strong>{p.sheetPricing.mode === 'total' ? 'Flat order totals' : 'Price per sheet'}</strong>
             {p.sheetPricing.tiers.map(({ fromQty, price }, index, tiers) => {
-              const end = tiers[index + 1] ? tiers[index + 1].fromQty - (p.quantityOptions?.step || 1) : p.quantityOptions?.max;
+              const end = tiers[index + 1] ? tiers[index + 1].fromQty - 1 : p.quantityOptions?.max;
               return <div key={fromQty}>{fromQty}{end && end !== fromQty ? '–' + end : ''} sheets · {money(price)}</div>;
             })}
           </div>

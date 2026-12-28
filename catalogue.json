@@ -1177,9 +1177,9 @@
         "our_price": null
       },
       "quantityOptions": {
-        "min": 25,
-        "max": 500,
-        "step": 25
+        "min": 100,
+        "max": 1000,
+        "step": 100
       },
       "price": 34
     },
@@ -1200,9 +1200,9 @@
         "our_price": null
       },
       "quantityOptions": {
-        "min": 10,
-        "max": 100,
-        "step": 10
+        "min": 100,
+        "max": 1000,
+        "step": 100
       },
       "price": 50
     },

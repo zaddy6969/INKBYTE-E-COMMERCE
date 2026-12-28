@@ -63,8 +63,13 @@ export async function snapshot() {
     : [];
   // Existing overrides may still hold the old minimum-quantity total.
   for (const item of entries) {
-    if (item.category === 'flyers' && item.price && item.quantityOptions)
-      item.initialPrice = flyerMinimumPrice(Math.round(item.price * 100), item.quantityOptions.min);
+    if (item.category === 'flyers' && item.quantityOptions) {
+      // Saved listings can still carry the previous small-run limits.
+      if (item.quantityOptions.min < 100 && (item.id === 'p24' || item.id === 'p25'))
+        item.quantityOptions = { min: 100, max: 1000, step: 100 };
+      if (item.price)
+        item.initialPrice = flyerMinimumPrice(Math.round(item.price * 100), item.quantityOptions.min);
+    }
   }
   return { entries, etag: result?.etag };
 }
