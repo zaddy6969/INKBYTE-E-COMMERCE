@@ -32,11 +32,12 @@ export function Breadcrumbs({ trail }: { trail: [string, string][] }) {
 }
 
 export function productSummary(p: Product) {
-  const quantity = p.cardType ? 100 : p.packSize || p.quantityOptions?.min || 1;
+  const quantity = p.cardType ? 100 : p.packSize || p.quantityOptions?.min || p.bulkMin || 1;
   const unit = p.cardType ? 'for 100 cards including GST'
     : p.sheetPricing ? 'for ' + quantity + ' sheets'
     : p.category === 'envelopes' && p.quantityOptions ? 'for ' + quantity + ' envelopes'
     : p.quantityOptions ? 'for ' + quantity + ' flyers on 120 GSM paper'
+    : p.bulkMin && p.bulkMin > 1 ? 'for ' + quantity + ' pieces'
     : 'per ' + p.unit;
   const offer = p.initialPrice ? money(p.initialPrice) + ' ' + unit + (p.cardType ? '' : ' plus GST') : 'Request a custom quote';
   const name = p.name + (p.capacity && !p.name.includes(p.capacity) ? ' (' + p.capacity + ')' : '');

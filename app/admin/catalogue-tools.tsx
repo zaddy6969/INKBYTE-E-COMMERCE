@@ -214,6 +214,7 @@ export function ListingForm({
             </label>
           </fieldset>
         )}
+        {p?.bulkMin && p.bulkMin>1 ? <small>Minimum order · {p.bulkMin} pieces</small> : null}
         {!p || simpleRate(p) ? (
           <label>
             Price per {unit} (₹){category === 'flyers' ? ' · 120 GSM' : ''}
@@ -270,7 +271,7 @@ export function ListingForm({
               </select>
             </label>}
             <label>{p?.cardType?'Exact cards':p?.packSize||category==='envelopes'?'From packs':'From qty'}
-              <input type="number" name="tierFrom" required min={p?.cardType?100:p?.quantityOptions?.min||1} step="1"
+              <input type="number" name="tierFrom" required min={p?.cardType?100:p?.quantityOptions?.min||p?.bulkMin||1} step="1"
                 max={p?.cardType?100000:p?.quantityOptions?.max||10000} defaultValue={row.from||''}/>
             </label>
             <label>{p?.cardType||p?.sheetPricing?.mode==='total'?'Total':p?.packSize||category==='envelopes'?'Per pack':'Per piece'} (₹)

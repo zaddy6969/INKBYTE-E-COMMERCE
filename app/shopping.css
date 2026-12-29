@@ -231,3 +231,10 @@
 .ib-purchase button:disabled,.order-form button:disabled,.card-buy:disabled{opacity:.5;cursor:default}
 
 .ib-stock-label.ib-available{color:#13583f;background:#eef9f5}
+
+.flagship .ib-arrivals{padding-block:24px 32px}
+.ib-arrival-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin-top:16px}
+.ib-arrival-grid a{display:flex;align-items:center;gap:13px;font-size:14px;font-weight:750;line-height:1.35;padding:8px;border:1px solid #e4e8eb;border-radius:12px;background:white;color:#14334b}
+.ib-arrival-grid a:hover,.ib-arrival-grid a:focus-visible{border-color:#46728b;background:#f6fafc}
+.ib-arrival-grid a .editor-photo{position:static;width:66px;height:66px;flex-shrink:0;object-fit:contain;border-radius:7px}
+@media(max-width:620px){.ib-arrival-grid{grid-template-columns:1fr 1fr;gap:8px}.ib-arrival-grid a{gap:8px;font-size:12px;padding:6px}.ib-arrival-grid a .editor-photo{width:44px;height:44px}}

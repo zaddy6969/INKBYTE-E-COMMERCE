@@ -201,6 +201,21 @@ function departmentRate(link:string,items:Product[]) {
   return prices.length ? 'From '+money(Math.min(...prices))+(group==='visiting-cards'?' / 100':'') : 'Get a quote';
 }
 
+function NewCollections({items}:{items:Product[]}) {
+  const groups=new Map<string,Product>();
+  for(const p of items)if(p.studioSample&&!groups.has(p.category))groups.set(p.category,p);
+  if(!groups.size)return null;
+  return <section className="wrap ib-arrivals" aria-label="New collections">
+    <div className="department-heading"><h2>New in store</h2><a href={shop()}>All products <ArrowRight size={17}/></a></div>
+    <div className="ib-arrival-grid">
+      {Array.from(groups,([id,p])=><a href={shop(id)} key={id}>
+        <ProductPhoto product={p}/>
+        <span>{id==='bags'?'Bags':catalogue.categories.find(c=>c.id===id)?.name}</span>
+      </a>)}
+    </div>
+  </section>;
+}
+
 function Home({items}:{items:Product[]}) {
   return <div className="premium-home flagship">
     <Hero/>
@@ -216,6 +231,7 @@ function Home({items}:{items:Product[]}) {
       </div>
     </section>
     <ProductShelf items={items}/>
+    <NewCollections items={items}/>
     <section className="wrap ib-budgets">
       <h2>Shop by budget</h2>
       <div>{[100,250,500,1000].map(n=><a href={`#/shop?collection=all&max=${n-0.01}`} key={n}>Under {money(n)} <ArrowUpRight size={16}/></a>)}</div>

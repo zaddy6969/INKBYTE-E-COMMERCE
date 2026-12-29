@@ -31,7 +31,7 @@ export async function buildPricing(){
    return CARD_QUANTITIES.map(n=>({n,rate:(cardPrice({material,finish,side,quantity:n},1,p)?.grossPaise||0)/100}));
   }
   const quantities=p.category==='flyers'?Array.from({length:10},(_,i)=>(i+1)*100)
-    :p.packSize?[...new Set([1,...[200,300,400,500].map(n=>Math.ceil(n/p.packSize))])]:[1];
+    :p.packSize?[...new Set([1,...[200,300,400,500].map(n=>Math.ceil(n/p.packSize))])]:[p.bulkMin||1];
   return quantities.filter(n=>n>=(p.quantityOptions?.min||1)&&n<=(p.quantityOptions?.max||10000))
    .map(n=>({n,rate:p.price==null?0:unitPrice(p,null,n)}));
  }

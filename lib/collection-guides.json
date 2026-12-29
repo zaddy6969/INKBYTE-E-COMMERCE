@@ -26,5 +26,16 @@
   "letterheads": ["Custom Business Letterhead Printing", "Compare normal, bold sheet foil and kraft letterheads. Check that the header and footer leave enough space for your usual document layout."],
   "stamps": ["Custom Rubber Stamps in Bengaluru", "Choose a self inking logo stamp, company seal, date stamp or pocket stamp. Send the exact wording, line breaks and impression size for a quote."],
   "envelopes": ["Custom Envelope Printing & Branded Mailers", "Choose an envelope to fit your insert, from A6 notes to business letters and rigid mailers. Check the pack size and price per envelope before ordering."],
-  "stickers": ["Custom Sticker & Product Label Printing", "Compare kiss cut sticker sheets with vinyl product labels. Share the surface, label measurements and expected exposure to moisture for a material recommendation."]
+  "stickers": ["Custom Sticker & Product Label Printing", "Compare kiss cut sticker sheets with vinyl product labels. Share the surface, label measurements and expected exposure to moisture for a material recommendation."],
+  "notepads": ["Custom Notepads & Desk Planners", "Choose ruled office pads, pocket pads and weekly planners. Pick a size, add a logo and compare quantity pricing for your team."],
+  "bill-books": ["Custom Bill Books & Receipt Printing", "Order business invoices, cash memos and delivery challans. Share your bill format, business details and starting number."],
+  "id-cards": ["Printed ID Cards, Event Passes & Holders", "Find PVC staff cards, paper passes and lanyard sets. Choose the orientation and check whether your selection includes the holder."],
+  "posters": ["Custom Posters & Photo Prints", "Print a café menu, exhibition display or wall artwork. Compare paper, sunboard, matte, gloss, foil and canvas finishes."],
+  "packaging-labels": ["Packaging Labels, Stickers & Hang Tags", "Choose adhesive seals, bottle labels, die-cut stickers and printed hang tags for clothing, jars and retail packaging."],
+  "packaging-products": ["Custom Packaging Supplies & Gift Wrap", "Browse printed paper pouches, kraft bags, branded sleeves, tissue and gift wrapping sheets. Check the minimum quantity on each item."],
+  "packaging-boxes": ["Mailer Boxes & Shipping Cartons", "Compare folding mailers, printed sleeves and corrugated cartons. Measure your product with its protective wrapping before choosing a box."],
+  "photo-frames": ["Personalised Photo Frames & Gifts", "Choose a tabletop frame, acrylic block or canvas print for your photographs. Compare square, portrait and landscape formats."],
+  "signage": ["Office Signs, Window Decals & Nameplates", "Customise reception signs, shop graphics and home nameplates with your wording, measurements and preferred design."],
+  "trophies-awards": ["Personalised Trophies, Plaques & Awards", "Choose a cup, plaque or star award for your event. Add the award title, recipient and presentation date."],
+  "button-badges": ["Custom Button Badges in 40 mm & 60 mm", "Print round pin badges for events, clubs and team gifts. Choose a sample design or upload your own artwork. Minimum order of five."]
 }

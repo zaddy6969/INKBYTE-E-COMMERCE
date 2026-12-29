@@ -1,3 +1,4 @@
+import {extendCatalogue} from './launch.mjs';
 import {buildPricing} from './pricing.mjs';
 import { prepareImages } from './product-images.mjs';
 import { descriptions } from "./product-copy.mjs";
@@ -10,6 +11,8 @@ const html = await readFile('dist/index.html', 'utf8');
 const match = html.match(/window.INKBYTE=(.*);<\/script>/);
 if (!match) throw new Error('Build the catalogue with python build.py before preparing the storefront.');
 const data = JSON.parse(match[1]);
+if(data.products.length!==231)throw Error('Check the base catalogue count.');
+extendCatalogue(data);
 data.business = JSON.parse(await readFile('lib/business.json', 'utf8'));
 data.deliveryStates = JSON.parse(await readFile('lib/india-states.json', 'utf8'));
 const pages = JSON.parse(await readFile('lib/pages.json', 'utf8'));
@@ -25,7 +28,7 @@ for(const p of data.products){
   if(slugs.has(p.slug)) p.slug += "-" + p.productNumber.toLowerCase();
   slugs.add(p.slug);
 }
-if (data.products.length !== 231) throw new Error('Unexpected catalogue count; review the data before publishing.');
+if (data.products.length !== 367) throw new Error('Unexpected catalogue count; review the data before publishing.');
 await mkdir('generated', { recursive: true });
 await buildPricing();
 // These two output directories are generated exclusively by this script.

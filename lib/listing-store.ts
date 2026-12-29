@@ -231,7 +231,7 @@ async function prepareListing(
           'Price must cover the volume discount.',
         );
       const price = rate / 100;
-      const minimum = item.quantityOptions?.min || 1;
+      const minimum = item.quantityOptions?.min || item.bulkMin || 1;
       const startingPrice = category === 'flyers'
         ? flyerMinimumPrice(rate, minimum)
         : price * minimum;
@@ -249,7 +249,7 @@ async function prepareListing(
       const engine=prices(catalogue,[item]);
       const options=item.cardType?engine.options(item):[];
       const seen=new Set<string>();
-      const min=item.cardType?100:item.quantityOptions?.min||1;
+      const min=item.cardType?100:item.quantityOptions?.min||item.bulkMin||1;
       const max=item.cardType?100000:item.quantityOptions?.max||10000;
       check(Array.isArray(d.volumeRates)&&d.volumeRates.length<=200,'Use up to 200 price rows.');
       const rates=d.volumeRates.map(row=>{

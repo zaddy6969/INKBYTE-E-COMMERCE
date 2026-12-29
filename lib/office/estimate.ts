@@ -13,7 +13,7 @@ export function recalculate(data: Input, products: Product[]) {
     const p=products.find(p=>p.id===line?.id);
     if(!p || (line.revision??0)!==(p.revision||0))throw new Invalid('Review the updated catalogue.',409);
     const range=p.quantityOptions;
-    check(Number.isSafeInteger(line.qty)&&line.qty>=(range?.min??1)&&line.qty<=(range?.max??10000),'Check the selected quantity.');
+    check(Number.isSafeInteger(line.qty)&&line.qty>=(range?.min??p.bulkMin??1)&&line.qty<=(range?.max??10000),'Check the selected quantity.');
     if(p.category==='flyers')check([120,200,300].includes(line.gsm),'Choose a paper weight again.');
     if(p.sizePrices)check(typeof line.size==='string'&&Object.hasOwn(p.sizePrices,line.size),'Choose a size again.');
     if(p.cardType){
