@@ -14,6 +14,15 @@ const items=data.products.filter(x=>x.studioSample);
 assert.equal(items.length,136);
 assert.equal(new Set(items.map(x=>x.photo.sheet)).size,136);
 assert.equal(new Set(data.products.map(x=>x.slug)).size,data.products.length);
+// Product amounts display in whole rupees. Never feed the rounded numbers back into orders.
+assert.equal(run('money(48.60)'),'₹49');
+assert.equal(run('money(4.5)'),'₹5');
+assert.equal(run('money(123456.49)'),'₹1,23,456');
+assert.equal(run('billingMoney(48.60)'),'₹48.60');
+for(const p of data.products){
+ ctx.p=p;
+ assert.doesNotMatch(run('displayPrice(p)+sellingPriceNote(p)+productPage(p.id)'),/₹[\d,]+\.\d/,p.productNumber);
+}
 let cases=0;
 for(const p of items){
  ctx.p=p;
@@ -26,6 +35,7 @@ for(const p of items){
  for(const [qty,rate] of rates){
   ctx.qty=qty;
   const payload=JSON.parse(JSON.stringify(run('cart=[{id:p.id,qty}];requestPayload(cartQuote())')));
+  assert.doesNotMatch(run('checkoutItems()'),/₹[\d,]+\.\d/,p.productNumber);
   recalculate(payload,data.products);
   const net=Math.round(rate*100)*qty;
   assert.equal(payload.estimate,net+Math.round(net*18/100));

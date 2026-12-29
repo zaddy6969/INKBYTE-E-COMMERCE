@@ -74,7 +74,7 @@ for(const p of data.products.filter(p=>p.category==='flyers')){
     const shown=run('money(request.pricedSubtotal)');
     assert(run('displayPrice(flyerVariant(p,gsm),items[0].qty)').includes(shown));
     assert(run('checkoutItems()').includes(shown));
-    assert(run('quotationText(request)').includes(shown+' before GST'));
+    assert(run('quotationText(request)').includes(run('billingMoney(request.pricedSubtotal)')+' before GST'));
     const amount=(paise/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
     assert(run('quotationHtml(request)').includes('INR '+amount+'</td>'));
    }
@@ -100,7 +100,7 @@ for(const [index,total] of sample.entries()){
  ctx.items=[{id:'p16',gsm:120,qty:(index+1)*100}];
  assert.equal(run('cart=items;cartPrices().subtotal'),total);
 }
-assert.match(run('sellingPriceNote(product("p16"),500)'),/7\.2675 each · 14\.5% off/);
-assert.match(run('sellingPriceNote(product("p16"),1000)'),/5\.814 each · 31\.6% off/);
+assert.match(run('sellingPriceNote(product("p16"),500)'),/≈₹7 each · 14\.5% off/);
+assert.match(run('sellingPriceNote(product("p16"),1000)'),/≈₹6 each · 31\.6% off/);
 assert.equal(run('linePaise(unitPrice({category:"flyers",price:8.51},null,425),425)'),309232);
 console.log('PASS: 100–1,000 flyer schedule, fractional unit rates and consistent line totals.');

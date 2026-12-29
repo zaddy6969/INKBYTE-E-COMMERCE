@@ -103,7 +103,7 @@ function updateCardPrice(){
  const c=cardDraft.config,v=cardPrice(c,batches,product($('#card-order-form').dataset.product));
  const pieces=c.quantity*batches;
  const total=v?v.grossPaise*batches/100:null;
- $('#card-price').innerHTML=v?`<div class="card-price-main">${pricePair(total)} <span class="batch-label">for ${pieces.toLocaleString('en-IN')} cards</span></div><p>Including 18% GST · ${money(total/pieces)} per card</p>`:`<div class="card-price-main">Request price</div><p>We’ll confirm the price for ${pieces.toLocaleString('en-IN')} cards before ordering.</p>`;
+ $('#card-price').innerHTML=v?`<div class="card-price-main">${pricePair(total)} <span class="batch-label">for ${pieces.toLocaleString('en-IN')} cards</span></div><p>Including 18% GST · ${unitMoney(total/pieces)} per card</p>`:`<div class="card-price-main">Request price</div><p>We’ll confirm the price for ${pieces.toLocaleString('en-IN')} cards before ordering.</p>`;
  const p=product($('#card-order-form').dataset.product);
  $('#card-price').insertAdjacentHTML('beforeend',betterValue(p,c.quantity,cart.indexOf(previous),c,batches));
  $('#card-add-button').textContent=previous?'Save changes':v?'Add to cart · '+money(total):'Add to quote';
@@ -117,7 +117,7 @@ function renderTiers(config,batches){
   const current=config.quantity===quantity;
   const count=quantity.toLocaleString('en-IN');
   const pick=`<button type="button" data-tier="${quantity}" aria-pressed="${current}" aria-label="Select ${count} cards">${count}</button>`;
-  if(price)priced.push(`<tr class="${current?'selected':''}"><td>${pick}</td><td>${money(price.grossPaise/100/quantity)}</td><td>${money(price.grossPaise*batches/100)}</td></tr>`);
+  if(price)priced.push(`<tr class="${current?'selected':''}"><td>${pick}</td><td>${unitMoney(price.grossPaise/100/quantity)}</td><td>${money(price.grossPaise*batches/100)}</td></tr>`);
   else custom.push(pick);
  }
  const table=priced.length?`<table><caption>${batches>1?'Choose cards per batch. Totals cover all '+batches+' batches.':'Choose a quantity.'} Prices include GST. Per-card rates are rounded for display.</caption><thead><tr><th>Cards</th><th>Per card</th><th>Total</th></tr></thead><tbody>${priced.join('')}</tbody></table>`:'';

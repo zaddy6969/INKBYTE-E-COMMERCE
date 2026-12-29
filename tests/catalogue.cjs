@@ -91,7 +91,7 @@ assert(vm.runInContext('productPage(bag.id)',ctx).includes('Add to cart'));
 vm.runInContext("cart=[{id:bag.id,qty:2},{id:'cobalt-and-chrome-pen',qty:2}]",ctx);
 assert.equal(vm.runInContext('cartPrices().subtotal',ctx),214);
 assert.equal(vm.runInContext('cartPrices().total',ctx),252.52);
-assert(vm.runInContext('checkoutItems()',ctx).includes('₹148.80'));
+assert(vm.runInContext('checkoutItems()',ctx).includes('₹149'));
 assert(!vm.runInContext('cartLinePrice(product("sand-sculpted-lid-ribbed-cup"),2,"Big")',ctx).includes('regular-price'));
 console.log('PASS: B-07, stored comparison prices, variant isolation and mixed cart totals.');
 

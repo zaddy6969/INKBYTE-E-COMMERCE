@@ -92,7 +92,7 @@ const assert=require('node:assert/strict');
   await page.click('#card-add-button');
   await page.click('a[aria-label="Shopping cart"]');
   await page.waitForSelector('.cart-item');
-  assert.match(await page.innerText('.cart-items'),/₹303.05/);
+  assert.match(await page.innerText('.cart-items'),/₹303(?![.\d])/);
   await goto('/#/privacy');await page.waitForSelector('.ib-guide');
   await goto('/');await page.waitForSelector('.ib-recent');
   for(const tab of await page.locator('.shelf-tabs button').all()){

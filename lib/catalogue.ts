@@ -12,7 +12,8 @@ export type Product = {
 export type Catalogue = { products: Product[]; categories: { id: string; name: string }[]; photoSheets: Record<string, { src: string; width: number; height: number; columns: number; rows: number }>; [key: string]: unknown };
 export const catalogue = raw as unknown as Catalogue;
 export const findProduct = (id: string) => catalogue.products.find(item => item.id === id)!;
-export const money = (value: number) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: Number.isInteger(value) ? 0 : 2 }).format(value);
+const wholeRupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+export const money = (value: number) => value > 0 && value < 0.5 ? 'Under ₹1' : wholeRupees.format(value);
 export const shop = (category = '', collection = 'all') => '/collections/' + (category || collection);
 export const productUrl = (p:Product) => '/products/' + p.slug;
 export const buildCollections = (products:Product[]) => [

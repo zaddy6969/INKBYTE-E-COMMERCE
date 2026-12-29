@@ -1,9 +1,11 @@
 'use strict';
 const {products:PRODUCTS,categories:CATEGORIES,photoSheets:PHOTO_SHEETS}=window.INKBYTE;
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const wholeRupees=new Intl.NumberFormat('en-IN');
+// Round only for display. Order summaries and documents retain the exact charge.
+const wholeRupees=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
 const rupeesWithPaise=new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-const money=amount=>'₹'+(Number.isInteger(amount)?wholeRupees:rupeesWithPaise).format(amount);
+const money=amount=>amount>0&&amount<0.5?'Under ₹1':'₹'+wholeRupees.format(amount);
+const billingMoney=amount=>'₹'+(Number.isInteger(amount)?wholeRupees:rupeesWithPaise).format(amount);
 const category=id=>CATEGORIES.find(c=>c.id===id);
 const product=id=>PRODUCTS.find(p=>p.id===id);
 const guide=p=>p.quoteLabel||'Request price';
@@ -53,7 +55,7 @@ function linePaise(rate,quantity){
 function rateText(rate){
  return Number(rate).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:6});
 }
-const unitMoney=rate=>Number.isInteger(rate)?money(rate):'₹'+rateText(rate);
+const unitMoney=rate=>(Number.isInteger(rate)||rate<0.5?'':'≈')+money(rate);
 function sizedProduct(p,size){
  const price=p.sizePrices?.[size]??p.price;
  return price===p.price?p:{...p,price,regularPrice:null};
@@ -80,7 +82,7 @@ function updateFlyerCard(el){
 const productNumber=p=>`<span class="product-number">Product ${esc(p.productNumber)}</span>`;
 // Comparison amounts are display-only. Checkout and quotes use selling prices.
 function pricePair(total,list=null){
- const regular=list>total?`<s class="regular-price"><span class="sr-only">Regular price </span>${money(list)}</s>`:'';
+ const regular=list>total&&money(list)!==money(total)?`<s class="regular-price"><span class="sr-only">Regular price </span>${money(list)}</s>`:'';
  return `<span class="price-pair">${regular}<span class="selling-price"><span class="sr-only">Selling price </span>${money(total)}</span></span>`;
 }
 function linePrice(item,quantity){
@@ -140,11 +142,11 @@ function selectedQuantity(fields){
  return fields.get('quantity')==='custom'?fields.get('customQuantity'):fields.get('quantity');
 }
 function sellingPriceNote(p,quantity=p.quantityOptions?.min||p.bulkMin||1){
- if(p.bulkMin>1&&p.price!=null)return 'For '+quantity.toLocaleString('en-IN')+' pieces · '+money(unitPrice(p,null,quantity))+' each · GST extra';
+ if(p.bulkMin>1&&p.price!=null)return 'For '+quantity.toLocaleString('en-IN')+' pieces · '+unitMoney(unitPrice(p,null,quantity))+' each · GST extra';
  if(!p.quantityOptions)return p.price!=null?`Per ${p.unit}`:'Ask for a personalised quote';
  const q=productQuantity(p,quantity);
  if(p.sheetPricing){
-  const note=p.sheetPricing.mode==='total'?'Flat price':money(sheetRate(p,q))+' per sheet';
+  const note=p.sheetPricing.mode==='total'?'Flat price':unitMoney(sheetRate(p,q))+' per sheet';
   return `For ${q.toLocaleString('en-IN')} sheets · ${note} · GST extra`;
  }
  const label=`For ${q.toLocaleString('en-IN')} ${quantityUnit(p)}`;
@@ -926,18 +928,18 @@ function artworkOptions(p){
 function orderSummary(p,quantity){
  if(p.studioSample&&p.price!=null){
   const base=productPaise(p,null,quantity);
-  return money(unitPrice(p,null,quantity))+' per '+p.unit+(p.bulkMin>1?' · Min. '+p.bulkMin:'')+' · '+money((base+Math.round(base*0.18))/100)+' total incl. GST';
+  return unitMoney(unitPrice(p,null,quantity))+' per '+p.unit+(p.bulkMin>1?' · Min. '+p.bulkMin:'')+' · '+money((base+Math.round(base*0.18))/100)+' total incl. GST';
  }
  if(p.quantityOptions)return sellingPriceNote(p,quantity);
  if(p.price==null)return 'Choose your options to request a quote';
  const count=p.packSize?quantity*p.packSize:null;
  const rate=unitPrice(p,null,quantity);
- if(count)return `${count.toLocaleString('en-IN')} envelopes · ${money(rate/p.packSize)} each · ${money(rate)} per pack · GST extra`;
- return `${money(rate)} per ${esc(p.unit)} · GST extra`;
+ if(count)return `${count.toLocaleString('en-IN')} envelopes · ${unitMoney(rate/p.packSize)} each · ${money(rate)} per pack · GST extra`;
+ return `${unitMoney(rate)} per ${esc(p.unit)} · GST extra`;
 }
 function printSteps(p){
  if(p.studioSample&&p.volumeRates?.length&&p.price!=null){
-  return '<small class="tier-hint">Per '+esc(p.unit)+' before GST · '+p.volumeRates.map(r=>r.from+'+ '+money(r.paise/100)).join(' · ')+'</small>';
+  return '<small class="tier-hint">Per '+esc(p.unit)+' before GST · '+p.volumeRates.map(r=>r.from+'+ '+unitMoney(r.paise/100)).join(' · ')+'</small>';
  }
  if(p.volumeRates?.length&&!p.packSize)return '';
  if(p.price==null)return '';
@@ -962,7 +964,7 @@ function printSteps(p){
  const options=counts.map(n=>`<option value="${n/p.packSize}" ${n===p.packSize?'selected':''}>${n.toLocaleString('en-IN')} envelopes</option>`);
  const picker=`<div class="field"><label for="envelope-count">Quick quantity</label><select id="envelope-count"><option value="">Custom pack count</option>${options.join('')}</select></div>`;
  if(p.volumeRates?.length)return picker;
- return picker+'<small class="tier-hint">Save ₹0.10 per piece at each 100-piece step from 200 to 500. The 500-piece rate continues through 1,000.</small>';
+ return picker+'<small class="tier-hint">Save 10 paise per piece at each 100-piece step from 200 to 500. The 500-piece rate continues through 1,000.</small>';
 }
 // Compare line totals at real price breaks. Never change a quantity without a click.
 function orderedUnits(row){
@@ -1000,7 +1002,7 @@ function betterValue(p,q,index=-1,card=null,batches=1){
  const {n,amount}=best;
  const unit=card?'cards':p.packSize?'envelopes':p.quantityOptions?quantityUnit(p):p.category==='notepads'?'notepads':'items';
  const saving=before-amount;
- const benefit=saving>0?'save '+money(saving/100):saving===0?'same total':'lower unit price';
+ const benefit=saving>=50?'save '+money(saving/100):saving===0?'same total':'lower unit price';
  const attr=card?'data-tier':index>=0?'data-bulk-line="'+index+'" data-bulk':'data-bulk';
  return `<button type="button" class="ib-better" ${attr}="${n}">${(n*scale).toLocaleString('en-IN')} ${unit} for ${money(amount/100)} · ${benefit} ${card?'(incl. GST)':'before GST'} →</button>`;
 }
@@ -1189,17 +1191,17 @@ function cartPrices(){
 }
 function rangeLabel({low,high,unknown}){
  if(!low)return 'To be quoted';
- return `${money(low)}${unknown?' onwards':`–${new Intl.NumberFormat('en-IN').format(high)}`}`;
+ return `${money(low)}${unknown?' onwards':`–${wholeRupees.format(high)}`}`;
 }
 function summary(action=true){
  const prices=cartPrices();
- const sellingTotal=prices.subtotal?`<div class="summary-row"><span>Subtotal before GST</span><span>${money(prices.subtotal)}</span></div>`:'';
+ const sellingTotal=prices.subtotal?`<div class="summary-row"><span>Subtotal before GST</span><span>${billingMoney(prices.subtotal)}</span></div>`:'';
  const guideTotal=!prices.subtotal?'<div class="summary-row"><span>Subtotal before GST</span><span>To be quoted</span></div>':'';
  const partialNote=prices.partial?(prices.subtotal?'Some items need a separate quote.':'We’ll confirm the price after reviewing your selection.'):'';
  const note=prices.subtotal?'Customisation and delivery are extra.':'We’ll confirm the total before production.';
  return `<aside class="summary-card"><h3>Your selection</h3>${action?'':checkoutItems()}
  <div class="summary-row"><span>Products</span><span>${cart.length}</span></div>
- ${cart.some(x=>x.card)?`<div class="summary-row"><span>Visiting cards</span><span>${cart.reduce((n,x)=>n+(x.card?normaliseCard(x.card,product(x.id).cardType).quantity*x.qty:0),0)}</span></div>`:''}${sellingTotal}${guideTotal}<div class="summary-row"><span>GST (18%)</span><span>${prices.subtotal?money(prices.gst):'Calculated after quote'}</span></div>${prices.subtotal?`<div class="summary-row total"><span>${prices.partial?'Priced items estimate':'Estimated total'} including GST</span><span>${money(prices.total)}</span></div>`:''}
+ ${cart.some(x=>x.card)?`<div class="summary-row"><span>Visiting cards</span><span>${cart.reduce((n,x)=>n+(x.card?normaliseCard(x.card,product(x.id).cardType).quantity*x.qty:0),0)}</span></div>`:''}${sellingTotal}${guideTotal}<div class="summary-row"><span>GST (18%)</span><span>${prices.subtotal?billingMoney(prices.gst):'Calculated after quote'}</span></div>${prices.subtotal?`<div class="summary-row total"><span>${prices.partial?'Priced items estimate':'Estimated total'} including GST</span><span>${billingMoney(prices.total)}</span></div>`:''}
  ${!prices.partial&&prices.total?couponBox(prices.total):''}
  ${partialNote?`<p class="summary-note">${partialNote}</p>`:''}
  ${action?`<a class="btn full" href="#/checkout">Continue to checkout ${icon('arrow')}</a><button type="button" class="link share-selection" data-share-cart>Share cart</button>`:''}
@@ -1298,8 +1300,8 @@ function requestPage(){
  ${sent?'<div id="ib-receipt-slot"></div>':''}
  <details class="ib-review" ${sent?'':'open'}><summary>Items & delivery</summary>
  ${lines?'<ul>'+lines+'</ul>':''}
- ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${money(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
- ${r.discount?'<p>'+esc(r.coupon)+' · −'+money(r.discount/100)+' · After discount '+money((Math.round(r.totalIncludingGst*100)-r.discount)/100)+'</p>':''}
+ ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${billingMoney(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
+ ${r.discount?'<p>'+esc(r.coupon)+' · −'+billingMoney(r.discount/100)+' · After discount '+billingMoney((Math.round(r.totalIncludingGst*100)-r.discount)/100)+'</p>':''}
  <dl>${details}</dl>
  ${!sent&&r.items?.length&&r.cartSnapshot===selectionKey(cart)?'<a class="link" data-edit-checkout href="#/checkout">Edit address & contact details</a> <a class="link" href="#/cart">Edit cart</a>':''}</details>
  <div class="hero-actions">
@@ -1553,7 +1555,7 @@ function saveCheckoutRequest(){
  if(checkoutDraft?.bulkPricing&&draft.coupon){toast('Remove the coupon before requesting bulk pricing.');return}
  saveRequest({...draft,cartSnapshot:selectionKey(cart),contact:checkoutDraft||{}});
 }
-function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.flatRate?'Flat price: '+money(x.price):x.price!=null?`Selling price per ${x.pricingUnit}: ${unitMoney(x.price)}\nLine subtotal (${x.qty} × ${unitMoney(x.price)}): ${money(quoteSubtotal(x))}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${money(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${money(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${money(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
+function downloadRequest(){if(!request)return;const r=request;let content=`INKBYTE — ${r.type}\nReference: ${r.reference}\nCreated: ${r.createdAt}\n\nPREVIEW ONLY — NOT SENT. NO ORDER OR PAYMENT HAS BEEN PLACED.\nMarket guide amounts are not selling prices. Final specifications, quantity, availability, pricing, taxes and delivery require confirmation.\n\nCONTACT & REQUIREMENTS\n`;for(const [k,v]of Object.entries(r.contact||{}))if(v&&k!=='acknowledge')content+=`${k}: ${v}\n`;if(r.items?.length){content+='\nPRODUCT SELECTION\n';r.items.forEach((x,i)=>{content+=`\n${i+1}. ${x.productNumber||product(x.id)?.productNumber||''} · ${x.name}\nQuantity: ${x.qty} (${x.pricingUnit})\n${x.flatRate?'Flat price: '+billingMoney(x.price):x.price!=null?`Selling price per ${x.pricingUnit}: ${'₹'+rateText(x.price)}\nLine subtotal (${x.qty} × ${'₹'+rateText(x.price)}): ${billingMoney(quoteSubtotal(x))}`:`Market guide: ${x.marketGuide}`}\nBrand: ${x.brand||'Not specified'}\nPreview colour: ${x.color}\nSize: ${x.size||'Not applicable'}\nPersonalisation: ${x.personalisation}\nArtwork filename: ${x.artworkName||'Not selected'}\nNotes: ${x.notes||'None'}\n`});if(r.pricedSubtotal!=null)content+=`\nPriced items subtotal: ${billingMoney(r.pricedSubtotal)}\n`;if(r.gstAmount!=null)content+=`\nGST (${r.gstRate}%): ${billingMoney(r.gstAmount)}\n${r.partialTotal?'Priced items total':'Total'} including GST: ${billingMoney(r.totalIncludingGst)}\n`;else content+='\nGST: Calculated after quote\n';if(r.marketGuideTotal)content+=`\nCombined market guide: ${r.marketGuideTotal}\n`}content+='\nOriginal artwork is not included. Attach it separately when arranging a real order.\n';const blob=new Blob([content],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=r.reference+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Your quotation is ready to download.')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){closeSearch();closeDrawer()};if(e.key==='Tab'&&$('#drawer-backdrop').classList.contains('open')){const els=$$('#mobile-drawer a[href],#mobile-drawer button,#mobile-drawer input'),first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 function recoverImage(image){
  if(!image.matches?.('img[data-product-image]'))return;
@@ -2065,9 +2067,9 @@ function quotationText(r){
  const lines=[r.type==='Enquiry preview'?'Hello INKBYTE, I have an enquiry.':'Hello INKBYTE, I would like a quote.', 'Reference: '+r.reference];
  if(r.contact?.name)lines.push('Name: '+r.contact.name);
  if(r.contact?.company)lines.push('Company: '+r.contact.company);
- for(const x of r.items||[])lines.push((x.productNumber||'')+' '+x.name+(x.size?' ('+x.size+')':'')+' x '+x.qty+(x.card?' batches ('+x.card.quantity*x.qty+' cards)':x.pricingUnit?' ('+x.pricingUnit+')':'')+(x.price!=null?' — '+money(quoteSubtotal(x))+' before GST':' — request price')+(orderOptions(x)?' | '+orderOptions(x):'')+(x.artworkName?' | Artwork: '+x.artworkName:'')+(x.brand?' | Branding: '+x.brand:'')+(x.notes?' | '+x.notes:''));
- if(r.pricedSubtotal!=null)lines.push('Subtotal: '+money(r.pricedSubtotal),'GST (18%): '+money(r.gstAmount),'Total'+(r.partialTotal?' (priced items)':'')+': '+money(r.totalIncludingGst));
- if(r.discount)lines.push('Coupon '+r.coupon+' · −'+money(r.discount/100),'After discount '+money((Math.round(r.totalIncludingGst*100)-r.discount)/100));
+ for(const x of r.items||[])lines.push((x.productNumber||'')+' '+x.name+(x.size?' ('+x.size+')':'')+' x '+x.qty+(x.card?' batches ('+x.card.quantity*x.qty+' cards)':x.pricingUnit?' ('+x.pricingUnit+')':'')+(x.price!=null?' — '+billingMoney(quoteSubtotal(x))+' before GST':' — request price')+(orderOptions(x)?' | '+orderOptions(x):'')+(x.artworkName?' | Artwork: '+x.artworkName:'')+(x.brand?' | Branding: '+x.brand:'')+(x.notes?' | '+x.notes:''));
+ if(r.pricedSubtotal!=null)lines.push('Subtotal: '+billingMoney(r.pricedSubtotal),'GST (18%): '+billingMoney(r.gstAmount),'Total'+(r.partialTotal?' (priced items)':'')+': '+billingMoney(r.totalIncludingGst));
+ if(r.discount)lines.push('Coupon '+r.coupon+' · −'+billingMoney(r.discount/100),'After discount '+billingMoney((Math.round(r.totalIncludingGst*100)-r.discount)/100));
  for(const key of ['email','phone','address','city','state','postcode','interest','quantity','requiredDate','message','notes','bulkPricing'])if(r.contact?.[key])lines.push(key+': '+r.contact[key]);
  if(r.pricedSubtotal!=null)lines.push('Estimate only. Customisation and delivery are extra.'+(r.partialTotal?' Unpriced items are excluded.':''));
  if(r.items?.some(x=>x.artworkName))lines.push('Artwork to be attached separately.');
@@ -2145,7 +2147,7 @@ function followUp(r){
 function historyPage(){
  const rows=draftRows();
  return '<section class="wrap section draft-list"><h1>Saved requests</h1><p>Up to eight recent requests '+(customerId?'in this tab until sign-out':'on this device')+'. Deleting a local copy does not cancel a submission.</p>'+
- (rows.length?rows.map((r,i)=>'<article><div><strong>'+esc(r.reference)+'</strong><p>'+esc(String(r.createdAt||'').slice(0,10))+' · '+(r.items?.length||0)+' products · '+(r.sent?'Received':'Draft')+(r.totalIncludingGst?' · '+money(r.totalIncludingGst)+' estimated':'')+'</p></div><button class="btn light" data-open-draft="'+i+'">View details</button>'+followUp(r)+'<button class="link" data-delete-draft="'+i+'">Delete</button></article>').join(''):'<p>No saved quotations yet.</p>')+'<a class="link" href="#/cart">Your cart →</a></section>';
+ (rows.length?rows.map((r,i)=>'<article><div><strong>'+esc(r.reference)+'</strong><p>'+esc(String(r.createdAt||'').slice(0,10))+' · '+(r.items?.length||0)+' products · '+(r.sent?'Received':'Draft')+(r.totalIncludingGst?' · '+billingMoney(r.totalIncludingGst)+' estimated':'')+'</p></div><button class="btn light" data-open-draft="'+i+'">View details</button>'+followUp(r)+'<button class="link" data-delete-draft="'+i+'">Delete</button></article>').join(''):'<p>No saved quotations yet.</p>')+'<a class="link" href="#/cart">Your cart →</a></section>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-open-draft],button[data-delete-draft]');
@@ -2226,7 +2228,7 @@ function couponBox(total){
  const amount=Math.round(total*100);
  const active=offer?.amount===amount;
  return '<details class="ib-coupon" '+(active?'open':'')+'><summary>Coupon code</summary>'+
- (active?'<div><strong>'+esc(offer.coupon)+' · −'+money(offer.discount/100)+'</strong><button type="button" data-remove-offer>Remove</button></div><b>After discount '+money((amount-offer.discount)/100)+'</b>':
+ (active?'<div><strong>'+esc(offer.coupon)+' · −'+billingMoney(offer.discount/100)+'</strong><button type="button" data-remove-offer>Remove</button></div><b>After discount '+billingMoney((amount-offer.discount)/100)+'</b>':
  '<div><input aria-label="Coupon code" maxlength="24" placeholder="Enter code"><button type="button" data-apply-offer>Apply</button></div>')+
  '<small role="status"></small></details>';
 }
