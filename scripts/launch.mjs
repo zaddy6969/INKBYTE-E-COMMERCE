@@ -1,8 +1,8 @@
 // Printo India catalogue snapshot, 29 December 2026. Comparison amounts are
 // GST-inclusive INR per piece at the stated minimum, never sent to the shop.
-// Rows follow the original studio sheet order. Existing product IDs stay intact.
+// Product codes are stable and also identify the three-view studio sheets.
 export const groups = [
- ['notepads','Notepads','NP','paper',0,'notepad','categories/notepads',[
+ ['notepads','Notepads','NP','notepad','categories/notepads',[
   ['Standard office notepad',null,'A ruled memo pad with a space for your logo and a simple heading.'],
   ['A4 business notepad',212,'Use the large writing area for client meetings, briefings and sketches.'],
   ['A5 botanical notepad',176,'A compact ruled pad with a botanical header and room for your contact details.'],
@@ -14,7 +14,7 @@ export const groups = [
   ['A4 weekly desk planner',212,'Plan the week across a landscape desk pad with a separate notes area.'],
   ['A6 dot grid notepad',134,'Light dots guide diagrams, sketches and handwritten lists.']
  ]],
- ['bill-books','Bill books','BB','paper',10,'book','p/bill-books-printing-in-india',[
+ ['bill-books','Bill books','BB','book','p/bill-books-printing-in-india',[
   ['Receipt book in black and white',406,'Record the amount, payment method and signature on each numbered receipt.'],
   ['A4 ledger bill book',509,'A wide ruled invoice layout for item codes, quantities and totals.'],
   ['A4 colour tax invoice book',509,'Space for your GST details, tax columns and a full-colour header.'],
@@ -26,7 +26,7 @@ export const groups = [
   ['A4 restaurant invoice book',509,'A branded colour bill for food orders, service and delivery details.'],
   ['A5 delivery challan book',406,'Record dispatch quantities and collect a signature on delivery.']
  ]],
- ['id-cards','ID cards & holders','ID','office',0,'piece','categories/id-cards',[
+ ['id-cards','ID cards & holders','ID','piece','categories/id-cards',[
   ['Landscape PVC employee ID card',157,'A horizontal staff card with space for a photograph, name and employee number.'],
   ['Portrait PVC staff ID card',157,'A vertical photo layout for office teams and campus staff.'],
   ['Event crew ID card',185,'A high-contrast pass with a prominent role and event branding.'],
@@ -42,7 +42,7 @@ export const groups = [
   ['PVC club membership card',157,'A portrait member card with your club mark and individual numbers.'],
   ['Paper media ID pass',44,'Lightweight press credentials for photographers and journalists.',4]
  ]],
- ['calendars','Calendars','CAL','office',10,'calendar','categories/desk-calendars',[
+ ['calendars','Calendars','CAL','calendar','categories/desk-calendars',[
   ['Coastal folding desk calendar',299,'A folding desktop calendar with illustrated coastal scenes.'],
   ['A5 mountain desk calendar',325,'Wire-bound monthly pages with a landscape photo alongside the dates.'],
   ['A5 black and gold calendar',399,'Gold accents and dark monthly pages for a premium desk gift.'],
@@ -54,7 +54,7 @@ export const groups = [
   ['A5 backwaters desk calendar',325,'Panoramic travel photographs above a wire-bound monthly planner.'],
   ['A5 floral gold desk calendar',399,'Soft floral artwork paired with a gold-tone binding.']
  ]],
- ['posters','Posters','PO','graphics',0,'poster','p/posters-printing-in-bangalore',[
+ ['posters','Posters','PO','poster','p/posters-printing-in-bangalore',[
   ['Standard paper poster',52,'Print a café special, shop notice or event announcement on paper.'],
   ['Sunboard display poster',774,'A rigid mounted print for counters, exhibitions and window displays.'],
   ['Non-tear event poster',471,'A flexible tear-resistant poster for repeated event use.'],
@@ -66,7 +66,7 @@ export const groups = [
   ['Raised foil poster',225,'Highlight selected lettering or shapes with a raised foil accent.'],
   ['Rolled canvas poster',424,'An unframed canvas print supplied rolled for mounting.']
  ]],
- ['bags','Bags','B','graphics',10,'bag','categories/cotton-carry-bags',[
+ ['bags','Bags','B','bag','categories/cotton-carry-bags',[
   ['Small cotton carry bag',81,'A short-handled cotton bag for small retail items and favours.',50],
   ['Medium cotton carry bag',99,'A reusable cotton carrier with space for a central motif.',50],
   ['Large cotton carry bag',122,'A roomy shopper with a wide print area for your brand.',50],
@@ -78,7 +78,7 @@ export const groups = [
   ['Personalised monogram tote',239,'Add an initial, name or simple emblem to a natural tote.'],
   ['Bulk event tote bags',139,'Matching printed cotton totes for conferences and welcome kits.',100]
  ]],
- ['packaging-labels','Packaging labels & hang tags','PL','pack',0,'piece','p/packaging-labels-printing-in-india',[
+ ['packaging-labels','Packaging labels & hang tags','PL','piece','p/packaging-labels-printing-in-india',[
   ['Round packaging stickers',6,'Circular seals for jars, lids and gift packs.',50],
   ['Kraft paper labels',5,'Brown paper labels for handmade products and pantry jars.',50],
   ['Bottle wrap labels',5,'A wraparound layout for bottles with room for branding and product details.',50],
@@ -90,7 +90,7 @@ export const groups = [
   ['Eco kraft hang tags',8,'A natural kraft surface for a simple logo or care message.',100],
   ['Folded hang tags',9,'Use the inside panels for instructions or a short brand story.',100]
  ]],
- ['packaging-products','Packaging supplies','PK','pack',10,'piece','categories/packaging-materials',[
+ ['packaging-products','Packaging supplies','PK','piece','categories/packaging-materials',[
   ['Small printed paper pouch',19,'A small folded-top pouch for samples and retail accessories.',100],
   ['Medium printed paper pouch',21,'A mid-size pouch with a central panel for your brand.',100],
   ['Large printed paper pouch',25,'A larger paper pouch with space for front artwork and product information.',100],
@@ -102,7 +102,7 @@ export const groups = [
   ['Custom tissue wrapping paper',42,'A lightweight inner wrap with your repeating logo or pattern.',150],
   ['Printed gift paper bags',72,'A paper gift bag with handles and a personalised front panel.',10]
  ]],
- ['packaging-boxes','Packaging boxes','BX','cartons',0,'box','categories/packaging-materials',[
+ ['packaging-boxes','Packaging boxes','BX','box','categories/packaging-materials',[
   ['Flat kraft mailer box',33,'A low-profile folding mailer for lightweight online orders.',10],
   ['Sleeved mailer box',33,'A printed sliding sleeve around a presentation mailer.',10],
   ['Sticker sealed mailer box',35,'A kraft mailer with a printed logo seal on the lid.',25],
@@ -111,7 +111,7 @@ export const groups = [
   ...['4 × 4 × 4.75','10 × 6 × 6','12 × 8 × 8','14 × 10 × 10','18 × 12 × 12'].map((size,i)=>[
     'Shipping carton '+size+' in',[19,35,47,63,89][i],'A corrugated shipping box measuring '+size+' inches. Check the fit with your protective packing included.',100])
  ]],
- ['trophies-awards','Trophies & awards','AW','cartons',10,'award','categories/awards',[
+ ['trophies-awards','Trophies & awards','AW','award','categories/awards',[
   ['Redwood recognition plaque',873,'A rectangular plaque with a gold-tone panel for a name and citation.'],
   ['Wooden crest award',1122,'A shield-shaped recognition award with a laurel motif.'],
   ['Wood column award',1621,'An upright wooden award with a contrasting inscription panel.'],
@@ -121,7 +121,7 @@ export const groups = [
   ['Gold shooting star trophy',2470,'A curved column with rising stars for team or individual recognition.'],
   ['Silver shooting star trophy',2443,'A silver-tone star award with space for a name and achievement.']
  ]],
- ['photo-frames','Photo frames & gifts','PF','display',0,'frame','p/custom-photo-frames-in-bangalore-for-gifts',[
+ ['photo-frames','Photo frames & gifts','PF','frame','p/custom-photo-frames-in-bangalore-for-gifts',[
   ['4 × 6 in tabletop photo frame',408,'A small standing frame for a favourite pet or portrait.'],
   ['6 × 8 in family photo frame',604,'A warm wood-look border for a family photograph.'],
   ['A4 graduation photo frame',713,'Mark a milestone with a large portrait in a clean black frame.'],
@@ -133,7 +133,7 @@ export const groups = [
   ['Frameless clip photo display',750,'A borderless display with corner clips for a clean finish.'],
   ['Matte black photo frame',614,'A slim dark frame for artwork, landscapes and portraits.']
  ]],
- ['signage','Signage & nameplates','SG','display',10,'sign','p/same-day-delivery-signage-and-marketing',[
+ ['signage','Signage & nameplates','SG','sign','p/same-day-delivery-signage-and-marketing',[
   ['Hanging shop sign',287,'A hanging sign for shop hours, open messages and service counters.'],
   ['Directional sunboard sign',219,'A rigid directional board for reception areas and exhibitions.'],
   ['Stick-on safety sign',219,'An adhesive notice for doors and smooth indoor surfaces.'],
@@ -145,7 +145,7 @@ export const groups = [
   ['Custom shape window decal',178,'A cut-to-shape window graphic for a café or retail shop.'],
   ['Frosted vinyl glass decal',152,'A translucent design for glass partitions and doors. Glass excluded.']
  ]],
- ['button-badges','Custom button badges','BD','pins',0,'badge','categories/button-badges',
+ ['button-badges','Custom button badges','BD','badge','categories/button-badges',
   ['Smile','Green leaves','Heart','Ocean wave','Rocket','Tiger','Rainbow','Gold star','Music','Mountain','Football','Sunflower'].map((theme,i)=>{
    const size=i<6?40:60;
    return [theme+' button badge '+size+' mm',size===40?62:76,'A round '+size+' mm pin badge with a '+theme.toLowerCase()+' design. Use the sample theme or supply your own artwork.',5];
@@ -153,11 +153,8 @@ export const groups = [
 ];
 
 export function extendCatalogue(data){
- data.photoSheets['launch-passes']={src:'assets/products/launch/passes.webp',width:1254,height:1254,columns:2,rows:2};
  const counts=new Map(),ids=new Set(data.products.map(p=>p.id)),codes=new Set(data.products.map(p=>p.productNumber));
- for(const [category,title,prefix,source,start,unit,,rows] of groups){
-  const sheet='launch-'+source, pins=source==='pins';
-  data.photoSheets[sheet]={src:'assets/products/launch/'+source+'.webp',width:pins?1448:1402,height:pins?1086:1122,columns:pins?4:5,rows:pins?3:4};
+ for(const [category,title,prefix,unit,,rows] of groups){
   const previous=data.categories.find(c=>c.id===category);
   const division=previous?.division||(['trophies-awards','photo-frames'].includes(category)?'corporate':'printing');
   if(!previous)data.categories.push({id:category,name:title,division,art:'print'});
@@ -171,9 +168,14 @@ export function extendCatalogue(data){
    const paise=benchmark===null?18500:Math.round(benchmark*100*0.925/1.18);
    const gross=paise*minimum+Math.round(paise*minimum*0.18);
    if(benchmark && (gross<benchmark*minimum*90||gross>benchmark*minimum*95))throw Error('Review price '+name);
-   const pass=category==='id-cards'&&i>=10;
-   const photo={sheet:pass?'launch-passes':sheet,index:pass?i-10:start+i,label:'Sample design'};
-   const p={id,productNumber,category,name,division,unit,description,photo,gallery:[{...photo}],art:previous?.art||'print',
+   const sheet='angles-'+productNumber;
+   data.photoSheets[sheet]={src:'assets/products/angles/'+productNumber+'.webp',width:3240,height:1080,columns:3,rows:1};
+   const labels=prefix==='BD'?['Front','Side angle','Pin back']
+    :prefix==='BX'?['Overview','Side angle','From above']
+    :['NP','BB','PO','PL','ID','SG'].includes(prefix)?['Overview','Angled view','Detail view']
+    :['Overview','Right angle','Left angle'];
+   const gallery=labels.map((label,index)=>({sheet,index,label}));
+   const p={id,productNumber,category,name,division,unit,description,photo:{...gallery[0]},gallery,art:previous?.art||'print',
     price:paise/100,initialPrice:paise*minimum/100,gstExtra:true,bulkMin:minimum,
     keywords:[title,category.replaceAll('-',' ')],studioSample:true};
    if(productNumber==='NP-01')p.volumeRates=[10,20,30,40,50].map(from=>({from,paise:(185-from)*100}));

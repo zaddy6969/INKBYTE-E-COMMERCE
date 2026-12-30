@@ -9,7 +9,17 @@ export function mergeProducts(entries: Listing[], all = false) {
   const items = new Map<string, Listing>(
     catalogue.products.map((p) => [p.id, p]),
   );
-  for (const p of entries) items.set(p.id, p);
+  for (const p of entries) {
+    const base = items.get(p.id);
+    // A saved price or stock edit may contain photo keys from a previous build.
+    // Keep an uploaded cover, and always resolve studio angles from this build.
+    if (base?.studioSample && !p.archived) {
+      const photo = p.customImage ? p.photo : base.photo;
+      items.set(p.id, { ...p, photo, gallery: [photo, ...base.gallery.slice(1)] });
+    } else {
+      items.set(p.id, p);
+    }
+  }
   return Array.from(items.values()).filter((p) => all || !p.archived);
 }
 export function storeData(entries: Listing[]) {

@@ -74,10 +74,6 @@ export async function prepareImages(data) {
       if(Object.hasOwn(studioPairs,view.sheet.replace(/Studio$/,'')) && view.sheet.endsWith('Studio')){
         left+=2;top+=2;width-=4;height-=4;
       }
-      if(view.sheet==='launch-office'){
-        const edges=[0,284,579,833,1122];
-        top=edges[y];height=edges[y+1]-top;
-      }
       const focus=framing(code,i+1);
       if(focus){
         const [label,cx,cy,scale]=focus;
@@ -125,7 +121,7 @@ export async function prepareImages(data) {
   let next=0;
   await Promise.all(Array.from({length:5},async()=>{while(next<tasks.length)await tasks[next++]()}));
   for(const p of data.products){
-    if(p.gallery.length<(p.studioSample?1:2) || new Set(p.gallery.map(v=>v.sheet)).size!==p.gallery.length)throw Error('Review gallery '+p.productNumber);
+    if(p.gallery.length<3 || new Set(p.gallery.map(v=>v.sheet)).size!==p.gallery.length)throw Error('Review gallery '+p.productNumber);
   }
   data.photoSheets=Object.fromEntries(Object.entries(output).sort());
   await writeFile('generated/zoom.json',JSON.stringify(Object.fromEntries(Object.entries(zoom).sort())));

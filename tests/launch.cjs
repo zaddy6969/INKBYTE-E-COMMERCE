@@ -23,6 +23,21 @@ for(const p of data.products){
  ctx.p=p;
  assert.doesNotMatch(run('displayPrice(p)+sellingPriceNote(p)+productPage(p.id)'),/₹[\d,]+\.\d/,p.productNumber);
 }
+const galleryKeys=new Set();
+for(const p of items){
+ assert.equal(p.gallery.length,3,p.productNumber);
+ assert.equal(p.photo.sheet,p.gallery[0].sheet);
+ for(const view of p.gallery){
+  const sheet=data.photoSheets[view.sheet];
+  assert(!galleryKeys.has(view.sheet),p.productNumber);
+  galleryKeys.add(view.sheet);
+  assert.equal(sheet.width,1080);
+  assert.equal(sheet.height,1080);
+  assert(fs.existsSync('public/'+sheet.src));
+  assert(fs.existsSync('public/'+view.small));
+ }
+}
+assert.equal(galleryKeys.size,408);
 let cases=0;
 for(const p of items){
  ctx.p=p;
@@ -45,3 +60,19 @@ for(const p of items){
  }
 }
 console.log('PASS',items.length,'listings and images,',cases,'prices, minimums and checkout totals');
+
+// Listings saved with the retired single-view asset must keep admin fields
+// without replacing the current studio angles with a stale file reference.
+const listingsModule={};
+const listingSource=require('esbuild').buildSync({entryPoints:['lib/listings.ts'],bundle:true,platform:'node',format:'cjs',write:false}).outputFiles[0].text;
+new Function('module','require',listingSource)(listingsModule,require);
+const {storeData}=listingsModule.exports;
+const sample=items[0],oldPhoto={sheet:'retired',index:0,label:'Old cover'};
+const saved={...sample,price:111,photo:oldPhoto,gallery:[oldPhoto]};
+const merged=storeData([saved]).products.find(p=>p.id===sample.id);
+assert.equal(merged.price,111);
+assert.deepEqual(merged.gallery,sample.gallery);
+const custom=storeData([{...saved,customImage:'api/photo/custom.webp'}]);
+assert.deepEqual(custom.products.find(p=>p.id===sample.id).gallery,[oldPhoto,...sample.gallery.slice(1)]);
+assert.equal(custom.photoSheets[oldPhoto.sheet].src,'api/photo/custom.webp');
+console.log('PASS: 408 unique HD views, admin prices and custom covers.');
