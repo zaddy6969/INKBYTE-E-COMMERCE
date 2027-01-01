@@ -1,5 +1,7 @@
 import { type Entry, rupees, when } from './model';
-type Order=Pick<Entry,'ref'|'items'|'confirmed'|'total'|'paid'|'discount'|'coupon'>;
+type Items=Pick<Entry['items'][number],'name'|'code'|'units'>[];
+type Order=Pick<Entry,'ref'|'confirmed'|'total'|'paid'|'discount'|'coupon'>&{items:Items};
+type Quote=NonNullable<ReturnType<typeof import('./leads').receiptQuote>>;
 let library:Promise<any>|undefined;
 function load(){
  if(!library)library=new Promise((resolve,reject)=>{
@@ -11,9 +13,16 @@ function load(){
  });
  return library;
 }
-export async function invoice(r:Omit<Order,'items'>&{items:Pick<Entry['items'][number],'name'|'code'|'units'>[]}){
+export function invoice(r:Order){
+ return documentPdf(r);
+}
+export function quotationPdf(ref:string,items:Items,quote:Quote){
+ return documentPdf({ref,items,confirmed:0,total:0,paid:0},quote);
+}
+async function documentPdf(r:Order,quote?:Quote){
  const {PDFDocument}=await load();
  const pdf=await PDFDocument.create();
+ pdf.setTitle('Inkbyte '+(quote?'quotation ':'pro forma invoice ')+r.ref);
  const canvas=document.createElement('canvas');
  canvas.width=1190;canvas.height=1684;
  const ctx=canvas.getContext('2d')!;
@@ -25,16 +34,16 @@ export async function invoice(r:Omit<Order,'items'>&{items:Pick<Entry['items'][n
  }
  function start(){
   ctx.fillStyle='white';ctx.fillRect(0,0,595,842);
-  text('INKBYTE',40,56,22,true);text('PRO FORMA INVOICE',555,56,14,true,true);
+  text('INKBYTE',40,56,22,true);text(quote?'QUOTATION':'PRO FORMA INVOICE',555,56,14,true,true);
   text('Peenya, Bengaluru  •  support@inkbyte.co  •  +91 96067 96764',40,80,10);
-  text('PF-'+r.ref.replace('IB-QUOTE-',''),40,123,13,true);
-  text(when(r.confirmed)+' IST',555,123,11,false,true);
+  text(quote?r.ref:'PF-'+r.ref.replace('IB-QUOTE-',''),40,123,13,true);
+  text(when(quote?.sharedAt||r.confirmed)+' IST',555,123,11,false,true);
   ctx.fillStyle='#eaf2f9';ctx.fillRect(40,145,515,30);
   text('PRODUCT',50,165,10,true);text('PIECES',545,165,10,true,true);
   y=201;
  }
  async function flush(){
-  text('For order confirmation only. This is not a tax invoice or proof of payment.',40,804,10);
+  text(quote?'Quotation only. Confirm availability and delivery with Inkbyte before ordering.':'For order confirmation only. This is not a tax invoice or proof of payment.',40,804,10);
   text(String(page++),555,804,10,false,true);
   const img=await pdf.embedPng(canvas.toDataURL('image/png'));
   pdf.addPage([595,842]).drawImage(img,{x:0,y:0,width:595,height:842});
@@ -46,12 +55,19 @@ export async function invoice(r:Omit<Order,'items'>&{items:Pick<Entry['items'][n
   text(String(item.units),545,y,11,true,true);y+=26;
  }
  if(y>625){await flush();start()}
+ if(quote){
+  if(!r.items.length){text('Custom request · '+r.ref,50,y);y+=26}
+  ctx.fillStyle='#fff2cf';ctx.fillRect(40,y-8,515,46);
+  text('Quoted total',50,y+21,14,true);text(rupees(quote.amount),545,y+21,16,true,true);
+  if(quote.validUntil)text('Valid through '+quote.validUntil+' (India time)',50,y+68,11,true);
+ }else{
  if(r.coupon){text('Coupon applied to original estimate · '+r.coupon,50,y+6,10);y+=22}
  for(const [label,amount] of [['Agreed total',r.total],['Received',r.paid],['Balance due',r.total-r.paid]] as const){
   y+=30;text(label,50,y,13,true);text(rupees(amount),545,y,13,true,true);
  }
+ }
  await flush();
  const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'}));
- const a=document.createElement('a');a.href=url;a.download='Inkbyte-ProForma-'+r.ref+'.pdf';a.click();
+ const a=document.createElement('a');a.href=url;a.download=(quote?'Inkbyte-Quotation-':'Inkbyte-ProForma-')+r.ref+'.pdf';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),30000);
 }

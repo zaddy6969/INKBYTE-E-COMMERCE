@@ -57,3 +57,7 @@
 @media print {
   .ib-office .ib-paper.crm-quotation:before {content:'Inkbyte   /   Quotation'}
 }
+
+.crm-tools .crm-share {display:grid;gap:8px;padding:14px 16px;background:#eff6fc;justify-items:start}
+.crm-board .crm-bar .ib-btn[aria-pressed=true] {background:#143653;color:white}
+.crm-share .ib-btn:disabled {opacity:.6}

@@ -2,7 +2,7 @@
 import {useState,useEffect, type FormEvent} from 'react';
 import {AlarmClock,ArrowRight,ChevronRight,Download,Repeat2,Check,CalendarClock} from 'lucide-react';
 import {active,istDay,orderId,rupees,statusLabel,when,type Entry} from '@/lib/office/model';
-import {dueToday,offset,profit,quoteStages,quoteStatus,reminder,sales} from '@/lib/office/leads';
+import {canShareQuote,expiring,dueToday,offset,profit,quoteStages,quoteStatus,reminder,sales} from '@/lib/office/leads';
 
 type ReportProps={rows:Entry[];today:string;open:(r:Entry)=>void;csv:(name:string,rows:(string|number)[][])=>void};
 function nice(day:string){
@@ -46,11 +46,13 @@ export function Leads({rows,today,open,csv,tab,setTab}:ReportProps&{tab:string;s
     'Due now':rows.filter(r=>dueToday(r,today)),
     'Follow-ups':rows.filter(r=>reminder(r)?.kind==='Follow-up'),
     Quotes:rows.filter(r=>r.lead?.quote),
+    'Expiring soon':rows.filter(r=>expiring(r,today)),
     'Repeat orders':rows.filter(r=>reminder(r)?.kind==='Repeat order'),
     All:rows,
   };
   const list=(groups[tab]||rows).filter(r=>matches(r,q)&&(!stage||quoteStatus(r,today)===stage))
-    .sort((a,b)=>(reminder(a)?.date||'z').localeCompare(reminder(b)?.date||'z')||b.created-a.created);
+    .sort((a,b)=>tab==='Expiring soon'?a.lead!.quote!.validUntil.localeCompare(b.lead!.quote!.validUntil):
+      (reminder(a)?.date||'z').localeCompare(reminder(b)?.date||'z')||b.created-a.created);
   const pipeline=groups.Open.reduce((sum,r)=>sum+(['Sent','Accepted'].includes(quoteStatus(r,today))?r.lead!.quote!.amount:0),0);
   function download(){
     csv('Leads',[
@@ -64,6 +66,7 @@ export function Leads({rows,today,open,csv,tab,setTab}:ReportProps&{tab:string;s
       <small>Sent or accepted · awaiting order confirmation</small></div>
     <div className="crm-tabs">{Object.entries(groups).map(([key,group])=>
       <button key={key} aria-pressed={tab===key} onClick={()=>{setTab(key);setStage('')}}>{key} <b>{group.length}</b></button>)}</div>
+    {tab==='Expiring soon'&&<small>Sent quotations valid through today or the next three days, in India time.</small>}
     <div className="crm-bar">
       <input type="search" aria-label="Search leads" placeholder="Search customer, phone, product or reference" value={q} onChange={e=>search(e.target.value)}/>
       {tab==='Quotes'&&<select aria-label="Quote status filter" value={stage} onChange={e=>setStage(e.target.value)}>
@@ -79,10 +82,15 @@ export function Leads({rows,today,open,csv,tab,setTab}:ReportProps&{tab:string;s
           <span><b>{r.contact.name}</b><small>{r.contact.company||r.contact.phone} · {r.source}</small></span>
           <span><b>{subject(r)}</b><small>{r.confirmed?orderId(r):r.ref}</small></span>
           <span><b>{quote?rupees(quote.amount):r.confirmed?rupees(r.total):r.estimate?rupees(r.estimate):'Unquoted'}</b>
-            <small>{quote?quoteStatus(r,today):r.estimate&&!r.confirmed?'Estimate':statusLabel(r)}</small></span>
+            <small>{quote?quoteStatus(r,today)+(quote.sharedAt&&!r.confirmed&&r.stage==='Enquiry'?' · On receipt':''):r.estimate&&!r.confirmed?'Estimate':statusLabel(r)}</small></span>
           <span className={task&&task.date<=today?'crm-due':''}>
-            <b>{task?timing(task.date,today):statusLabel(r)}</b>
-            <small>{task?(r.lead?.nextStep||task.kind):nice(istDay(r.created))}</small>
+            {(tab==='Expiring soon'||tab==='Quotes')&&quote?.validUntil&&r.stage==='Enquiry'?<>
+              <b>Valid through {nice(quote.validUntil)}</b>
+              <small>{task?task.kind+' · '+timing(task.date,today):r.contact.phone}</small>
+            </>:<>
+              <b>{task?timing(task.date,today):statusLabel(r)}</b>
+              <small>{task?(r.lead?.nextStep||task.kind):nice(istDay(r.created))}</small>
+            </>}
           </span><ChevronRight/>
         </button>;
       })}
@@ -92,12 +100,12 @@ export function Leads({rows,today,open,csv,tab,setTab}:ReportProps&{tab:string;s
 
 export function Sales({rows,today,open,csv}:ReportProps){
   const [range,select]=useState('This month'),[from,setFrom]=useState(today.slice(0,8)+'01'),[to,setTo]=useState(today);
-  const [missing,onlyMissing]=useState(false);
+  const [filter,filterBy]=useState<'all'|'missing'|'unpaid'>('all');
   const start=range==='This month'?today.slice(0,8)+'01':range==='Last 30 days'?offset(today,-29):range==='Today'?today:range==='Custom'?from:'';
   const end=range==='Custom'?to:today;
   const invalid=!!start&&!!end&&end<start;
   const result=sales(rows,start,end),{orders,count,net,total,paid,cost,margin}=result;
-  const display=orders.filter(r=>!missing||!r.lead?.costing);
+  const display=orders.filter(r=>filter==='missing'?!r.lead?.costing:filter==='unpaid'?r.paid<r.total:true);
   function download(){
     csv('Sales',[
       ['Order','Confirmed IST','Customer','Stage','Total INR','Paid INR','Balance INR','Included tax INR','Cost INR','Gross profit INR'],
@@ -132,13 +140,15 @@ export function Sales({rows,today,open,csv}:ReportProps){
       <small>Only orders with recorded cost and tax contribute to gross profit. Sales use confirmation dates in IST and include hidden sales. Cancelled orders are excluded.</small>
     </div>
     <div className="crm-bar"><h2>Sales by order</h2>
-      <button className="ib-btn" aria-pressed={missing} onClick={()=>onlyMissing(!missing)}>{missing?'Show all orders':'Missing costs ('+result.missing+')'}</button></div>
-    <div className="crm-list">{!display.length&&<p className="ib-blank">{missing?'No missing costs in this period.':'No confirmed sales for these dates.'}</p>}
+      <button className="ib-btn" aria-pressed={filter==='unpaid'} onClick={()=>filterBy(filter==='unpaid'?'all':'unpaid')}>Balance due ({orders.filter(r=>r.paid<r.total).length})</button>
+      <button className="ib-btn" aria-pressed={filter==='missing'} onClick={()=>filterBy(filter==='missing'?'all':'missing')}>Missing costs ({result.missing})</button></div>
+    <div className="crm-list">{!display.length&&<p className="ib-blank">{filter==='unpaid'?'No outstanding balances in this period.':filter==='missing'?'No missing costs in this period.':'No confirmed sales for these dates.'}</p>}
       {display.map(r=><button className="crm-row" key={r.ref} onClick={()=>open(r)}>
         <span><b>{r.contact.name}</b><small>{orderId(r)}{r.deletedAt?' · Hidden':''}</small></span>
         <span>{nice(istDay(r.confirmed))}<small>{r.stage}</small></span>
         <span><b>{rupees(r.total)}</b><small>Sale incl. tax</small></span>
-        <span><b>{r.lead?.costing?rupees(profit(r)!):r.deletedAt?'Restore to edit':'Add cost'}</b><small>Gross profit</small></span>
+        {filter==='unpaid'?<span className="crm-due"><b>{rupees(r.total-r.paid)}</b><small>Balance due</small></span>:
+          <span><b>{r.lead?.costing?rupees(profit(r)!):r.deletedAt?'Restore to edit':'Add cost'}</b><small>Gross profit</small></span>}
         <ChevronRight/>
       </button>)}
     </div>
@@ -152,13 +162,27 @@ type EditProps={r:Entry;today:string;busy:boolean;save:(action:string,data:unkno
 export function LeadTools({r,busy,save,today}:EditProps){
   const task=reminder(r),q=r.lead?.quote,c=r.lead?.costing;
   const [date,setDate]=useState(task?.date||'');
+  const [editing,edit]=useState(false);
   const confirmed=active(r);
   if(r.deletedAt||r.stage==='Cancelled')return null;
   const update=(mode:string,fields:Record<string,unknown>={})=>void save('lead',{ref:r.ref,version:r.version,mode,...fields});
   return <section className="crm-tools">
     {!confirmed?<details open={!!q}>
       <summary>Quotation {q&&<span>{quoteStatus(r,today)} · {rupees(q.amount)}</span>}</summary>
-      <form className="ib-form" onSubmit={e=>{
+      {q&&<div className="crm-share">
+        <small role="status">{q.sharedAt?'On customer receipt · '+when(q.sharedAt):
+          !r.uid&&!r.receiptProof?'No linked receipt. Use Print quotation to save a PDF.':
+          canShareQuote(r,today)?'Private until you show it on the customer’s receipt.':
+          'Only current Sent or Accepted quotes can appear on a receipt.'}</small>
+        {(q.sharedAt||canShareQuote(r,today))&&<>
+          <button type="button" className="ib-btn" disabled={busy||(!q.sharedAt&&editing)}
+            onClick={()=>update(q.sharedAt?'withdrawQuote':'publishQuote')}>
+            {q.sharedAt?'Remove from receipt':'Show on customer receipt'}
+          </button>
+          <small>{editing?'Save your changes before sharing.':'The customer can see the quoted total and validity. No message is sent.'}</small>
+        </>}
+      </div>}
+      <form className="ib-form" onChange={()=>edit(true)} onSubmit={e=>{
         const d=formData(e);update('quote',{amount:paise(d,'amount'),stage:d.get('stage'),validUntil:d.get('validUntil')});
       }}>
         <div className="ib-pair">
@@ -166,7 +190,7 @@ export function LeadTools({r,busy,save,today}:EditProps){
           <label>Quote status<select name="stage" defaultValue={q?.stage||'Draft'}>{quoteStages.map(s=><option key={s}>{s}</option>)}</select></label>
         </div>
         <label>Valid through (optional)<input name="validUntil" type="date" defaultValue={q?.validUntil}/></label>
-        <small>Tracking only. Save the quote before printing. Confirm the order separately after agreement.</small>
+        <small>{q?.sharedAt?'Saving revisions removes the previous quote from the receipt. Share the revised quote when ready.':'Save before printing. Confirm the order separately after agreement.'}</small>
         <button className="ib-btn primary" disabled={busy}>Save quotation</button>
       </form>
     </details>:<details>

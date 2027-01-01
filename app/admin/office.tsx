@@ -910,7 +910,8 @@ export default function Office() {
       )
         go('Products');
       if(result.warning)alert(result.warning);
-      if (['revise','payment','sync'].includes(action))
+      if (['revise','payment','sync'].includes(action) ||
+          (action==='lead' && ['quote','publishQuote','withdrawQuote'].includes((payload as {mode:string}).mode)))
         view(
           result.entries.find(
             (x) => x.ref === (payload as { ref: string }).ref,

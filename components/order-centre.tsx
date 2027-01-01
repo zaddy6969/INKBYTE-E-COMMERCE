@@ -3,9 +3,9 @@ import {useState,useEffect,useRef} from 'react';
 import {createPortal} from 'react-dom';
 import type {User} from 'firebase/auth';
 import {office} from '@/lib/office/client';
-import {invoice} from '@/lib/office/invoice';
+import {invoice,quotationPdf} from '@/lib/office/invoice';
 import type {Contact} from '@/lib/office/model';
-import {when,rupees} from '@/lib/office/model';
+import {istDay,when,rupees} from '@/lib/office/model';
 type Order=ReturnType<typeof import('@/lib/office/shop').summary>&{artwork?:{name:string;item:string;line?:number;slot:number}[]};
 type Data={orders:Order[];addresses:Contact[]};
 type Draft={reference:string;sent:boolean;ticket:string;mail?:string;tracking?:boolean;contact:Contact};
@@ -30,12 +30,40 @@ async function reviewPhoto(file:FormDataEntryValue|null) {
   throw Error('Choose a smaller photo.');
  } finally { img.close(); }
 }
+function CustomerQuote({order,quote}:{order:Order;quote:NonNullable<Order['quote']>}){
+ const [today,setToday]=useState(()=>istDay(Date.now()));
+ const [error,report]=useState(false);
+ useEffect(()=>{
+  if(!quote.validUntil)return;
+  const update=()=>setToday(istDay(Date.now()));
+  const timer=setInterval(update,60000);
+  window.addEventListener('focus',update);
+  return ()=>{clearInterval(timer);window.removeEventListener('focus',update)};
+ },[quote.validUntil]);
+ const expired=!quote.accepted&&!!quote.validUntil&&quote.validUntil<today;
+ const question=expired?'Could you renew quotation ':'I have a question about quotation ';
+ const label=expired?'Quotation expired':quote.accepted?'Quotation accepted':'Quoted total';
+ return <div className="ib-customer-quote">
+  <div><b>{label}</b><strong>{rupees(quote.amount)}</strong></div>
+  {quote.validUntil&&!quote.accepted&&<small>{expired?'Expired on ':'Valid through '}
+   {new Date(quote.validUntil+'T12:00:00Z').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})} (IST)</small>}
+  {quote.accepted&&<small>Awaiting order confirmation from Inkbyte.</small>}
+  <div className="ib-purchase-links">
+   {!expired&&<button type="button" onClick={()=>{report(false);quotationPdf(order.ref,order.items,quote).catch(()=>report(true))}}>Quotation PDF ↓</button>}
+   <a target="_blank" rel="noopener noreferrer" href={'https://wa.me/919606796764?text='+encodeURIComponent('Hello Inkbyte, '+question+order.ref+(expired?'?':'.'))}>
+    {expired?'Request a new quote':'Ask about this quote'} ↗
+   </a>
+  </div>
+  {error&&<small role="alert">Could not create the PDF. Try again.</small>}
+ </div>
+}
 function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticket?:string;files?:Map<string,File>}){
  const [message,show]=useState('');
  const [busy,setBusy]=useState(false);
  const [sent,mark]=useState<Record<string,string>>({});
  const [reviewed,done]=useState<string[]>([]);
  const billed=!!o.confirmed&&o.stage!=='Cancelled';
+ const quote=!o.confirmed&&o.stage!=='Cancelled'?o.quote:undefined;
  async function send(file:File,index:number,slot:number){
   setBusy(true);show('Uploading…');
   try{
@@ -89,7 +117,8 @@ function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticke
     </form>
    </details>}
   </div>)}
-  {o.stage!=='Cancelled'&&!!(o.total||o.estimate)&&<p>{billed?'Agreed total':'Estimate'} · {rupees(o.total||o.estimate||0)}{billed?' · Balance '+rupees(o.total-o.paid):''}</p>}
+  {quote&&<CustomerQuote key={quote.sharedAt} order={o} quote={quote}/>}
+  {!quote&&o.stage!=='Cancelled'&&!!(o.total||o.estimate)&&<p>{billed?'Agreed total':'Estimate'} · {rupees(o.total||o.estimate||0)}{billed?' · Balance '+rupees(o.total-o.paid):''}</p>}
   {(o.courier||o.tracking)&&<p>{[o.courier,o.tracking].filter(Boolean).join(' · ')}</p>}
   <div className="ib-purchase-links">
    {o.trackingUrl&&<a href={o.trackingUrl} target="_blank" rel="noopener noreferrer">Track shipment ↗</a>}
@@ -118,7 +147,7 @@ export function Centre({user,dialog,updates}:{user:User|null;dialog:React.RefObj
   const load=()=>{
    if(user)office<Data>('account',user).then(v=>{if(live)set(v)}).catch(()=>{if(live)warn('Order history unavailable. Refresh to retry.')});
    const r=screen?.draft;
-   if(r?.sent&&r.ticket)office<Order>('receipt',user,{ref:r.reference,ticket:r.ticket}).then(v=>{if(live){setOrder(v);warn('')}}).catch(()=>{if(live)warn('Tracking unavailable. Keep your reference.')});
+   if(r?.sent&&r.ticket)office<Order>('receipt',user,{ref:r.reference,ticket:r.ticket}).then(v=>{if(live){setOrder(v);warn('')}}).catch(()=>{if(live){setOrder(null);warn('Tracking unavailable. Keep your reference.')}});
   };
   load();
   const open=dialog.current;
@@ -145,7 +174,7 @@ export function Centre({user,dialog,updates}:{user:User|null;dialog:React.RefObj
  return <>
  {user&&dialog.current&&createPortal(<div className="ib-account-orders">
   <h3>My orders <button type="button" onClick={()=>refresh(x=>x+1)}>Refresh</button></h3>
-  {data.orders.map(o=><details key={o.ref}><summary>{o.ref} · {o.stage}</summary><OrderView user={user} order={o}/></details>)}
+  {data.orders.map(o=><details key={o.ref}><summary>{o.ref} · {o.quote?'Quotation':o.stage}</summary><OrderView user={user} order={o}/></details>)}
   {previous.map(o=><p key={o.ref}>{o.ref} · {o.stage==='Enquiry'?'Received':o.stage}</p>)}
   {!data.orders.length&&!previous.length&&<p>No recent account orders.</p>}
   <details><summary>Saved addresses ({data.addresses.length})</summary>

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { read, write } from '../listing-store';
 import { Invalid, check, str, num, reference, type Input } from './records';
 import { statusLabel, units, type Dashboard, type Entry, type Contact } from './model';
+import { receiptQuote } from './leads';
 import states from '../india-states.json';
 
 type Coupon={code:string;percent:number;minimum:number;end:string;active:boolean};
@@ -32,7 +33,7 @@ async function modify<T>(key:string,fallback:T,change:(old:T)=>T){
  }
 }
 export function summary(r:Entry){
- return {ref:r.ref,created:r.created,stage:statusLabel(r),version:r.version,
+ return {ref:r.ref,created:r.created,quote:receiptQuote(r),stage:statusLabel(r),version:r.version,
    total:r.total,paid:r.paid,estimate:r.estimate,confirmed:r.confirmed,tracking:r.tracking,
    courier:r.courier,trackingUrl:r.trackingUrl,discount:r.discount,coupon:r.coupon,
    payment:r.payment?.status==='created'&&r.stage!=='Cancelled'&&r.paid<r.total?r.payment.url:undefined,

@@ -1,7 +1,7 @@
 import {active,istDay,type Entry,type Person} from './model';
 
 export const quoteStages=['Draft','Sent','Accepted','Declined'] as const;
-export type Quotation={stage:typeof quoteStages[number];amount:number;validUntil:string};
+export type Quotation={stage:typeof quoteStages[number];amount:number;validUntil:string;sharedAt?:number};
 export type Lead={
   quote?:Quotation;
   followUp?:string;
@@ -19,6 +19,21 @@ export function quoteStatus(r:Entry,today:string){
   if(r.stage==='Cancelled')return 'Closed';
   if(active(r))return 'Converted';
   return q.validUntil && q.validUntil<today && (q.stage==='Draft'||q.stage==='Sent')?'Expired':q.stage;
+}
+export function canShareQuote(r:Entry,today:string){
+  const q=r.lead?.quote;
+  return !!(r.uid||r.receiptProof)&&!r.deletedAt&&!r.confirmed&&r.stage==='Enquiry'&&
+    !!q&&(q.stage==='Sent'||q.stage==='Accepted')&&(!q.validUntil||q.validUntil>=today);
+}
+export function expiring(r:Entry,today:string){
+  const q=r.lead?.quote;
+  return !!q?.validUntil&&!r.deletedAt&&quoteStatus(r,today)==='Sent'&&q.validUntil<=offset(today,3);
+}
+// Keep only the saved public fields. An expired quote remains identifiable as expired.
+export function receiptQuote(r:Entry){
+  const q=r.lead?.quote;
+  if(!q?.sharedAt||r.confirmed||r.stage!=='Enquiry'||(q.stage!=='Sent'&&q.stage!=='Accepted'))return;
+  return {amount:q.amount,validUntil:q.validUntil,sharedAt:q.sharedAt,accepted:q.stage==='Accepted'};
 }
 export function reminder(r:Entry){
   if(r.deletedAt||r.stage==='Cancelled')return;

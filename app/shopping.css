@@ -238,3 +238,9 @@
 .ib-arrival-grid a:hover,.ib-arrival-grid a:focus-visible{border-color:#46728b;background:#f6fafc}
 .ib-arrival-grid a .editor-photo{position:static;width:66px;height:66px;flex-shrink:0;object-fit:contain;border-radius:7px}
 @media(max-width:620px){.ib-arrival-grid{grid-template-columns:1fr 1fr;gap:8px}.ib-arrival-grid a{gap:8px;font-size:12px;padding:6px}.ib-arrival-grid a .editor-photo{width:44px;height:44px}}
+
+.ib-customer-quote{margin-top:14px;padding:14px 16px 8px;background:#fff7df;border:1px solid #f0db9d;border-radius:12px;text-align:left}
+.ib-customer-quote>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.ib-customer-quote strong{font-size:21px;font-weight:800;line-height:1.4}
+.ib-customer-quote small{display:block;margin:4px 0;color:#4f5357}
+.ib-customer-quote .ib-purchase-links{justify-content:flex-start;gap:0 20px;margin-top:6px}

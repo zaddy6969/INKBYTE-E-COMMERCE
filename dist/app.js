@@ -1304,9 +1304,9 @@ function requestPage(){
  }).join('');
  return `<div class="wrap">${crumb([[sent?'Receipt':'Review',null]])}<section class="success-panel ib-receipt">
  <div class="reference-code">${esc(r.reference)}</div><h1>${title}</h1>
- <p role="status" data-submit-status>${sent?'We’ll confirm the total and delivery. No payment taken.':'Review your details. No payment due now.'}</p>
+ <p role="status" data-submit-status>${sent?'Keep this reference for updates.':'Review your details. No payment due now.'}</p>
  ${sent?'<div id="ib-receipt-slot"></div>':''}
- <details class="ib-review" ${sent?'':'open'}><summary>Items & delivery</summary>
+ <details class="ib-review" ${sent?'':'open'}><summary>${sent?'Original request & delivery':'Items & delivery'}</summary>
  ${lines?'<ul>'+lines+'</ul>':''}
  ${r.totalIncludingGst?`<strong>${r.partialTotal?'Priced items only':'Estimate'} incl. GST · ${billingMoney(r.totalIncludingGst)}</strong><small>Customisation and delivery are extra.</small>`:''}
  ${r.discount?'<p>'+esc(r.coupon)+' · −'+billingMoney(r.discount/100)+' · After discount '+billingMoney((Math.round(r.totalIncludingGst*100)-r.discount)/100)+'</p>':''}
@@ -1315,7 +1315,7 @@ function requestPage(){
  <div class="hero-actions">
  ${sent?'':`<button class="btn full" type="button" data-submit-request>${order?'Submit order':'Submit enquiry'} ${icon('arrow')}</button>
  `}
- <button class="btn light" data-action="download-request">Save PDF ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>
+ <button class="btn light" data-action="download-request">${sent?'Original request PDF':'Save PDF'} ${icon('download')}</button><a class="btn light" href="#${shopUrl()}">Keep exploring ${icon('arrow')}</a></div>
  <p>${r.persisted===false?'Save a PDF before leaving this page.':'<a class="link" href="#/history">Saved requests</a>'}</p>
  </section></div>`;
 }
@@ -2189,7 +2189,7 @@ async function downloadQuotationPdf(){
  if(button)button.disabled=true;
  try{
  const r=request,{PDFDocument}=await loadPdfLibrary(),pdf=await PDFDocument.create();
- pdf.setTitle('INKBYTE quotation '+r.reference);pdf.setAuthor('INKBYTE');
+ pdf.setTitle((r.sent?'INKBYTE original request ':'INKBYTE draft ')+r.reference);pdf.setAuthor('INKBYTE');
  const canvas=document.createElement('canvas');canvas.width=1190;canvas.height=1684;
  const ctx=canvas.getContext('2d');ctx.scale(2,2);
  let y=0,pageNumber=0;
@@ -2197,7 +2197,7 @@ async function downloadQuotationPdf(){
  const text=(value,x,top,size=10,bold=false,color='#142b45')=>{ctx.fillStyle=color;ctx.font=`${bold?'bold ':''}${size}px Arial, sans-serif`;ctx.fillText(String(value),x,top);};
  const wrap=(value,width=505,size=10)=>{ctx.font=`${size}px Arial, sans-serif`;const rows=[];for(const paragraph of String(value).split('\n')){let row='';for(const char of paragraph){if(ctx.measureText(row+char).width>width){rows.push(row);row='';}row+=char;}rows.push(row);}return rows;};
  const begin=()=>{pageNumber++;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,595,842);ctx.fillStyle='#142b45';ctx.fillRect(0,0,595,100);text('INKBYTE',40,46,27,true,'#ffffff');text('Personalised gifts & custom print',40,68,10,false,'#ffffff');text('+91 96067 96764  |  support@inkbyte.co',40,85,10,false,'#ffffff');ctx.fillStyle='#ffc83d';ctx.fillRect(0,100,595,5);text(r.sent?'REQUEST RECEIVED':'QUOTATION DRAFT',40,130,13,true);text(r.reference,40,148);text(new Date(r.createdAt).toLocaleDateString('en-IN'),440,148);y=173;};
- const flush=async()=>{text(r.sent?'Submitted for confirmation. No payment collected.':'Draft only — not a tax invoice or confirmed order.',40,806,9);text('Page '+pageNumber,505,806,9);const png=await pdf.embedPng(canvas.toDataURL('image/png'));pdf.addPage([595,842]).drawImage(png,{x:0,y:0,width:595,height:842});};
+ const flush=async()=>{text(r.sent?'Original request only. See your receipt for current pricing and payment status.':'Draft only — not a tax invoice or confirmed order.',40,806,9);text('Page '+pageNumber,505,806,9);const png=await pdf.embedPng(canvas.toDataURL('image/png'));pdf.addPage([595,842]).drawImage(png,{x:0,y:0,width:595,height:842});};
  const line=async(value,{bold=false,size=10,indent=0}={})=>{for(const row of wrap(value,505-indent,size)){if(y>755){await flush();begin();}text(row,40+indent,y,size,bold);y+=size+6;}};
  begin();
  for(const [key,value]of Object.entries(r.contact||{}))if(value&&key!=='acknowledge')await line(key.replace(/([A-Z])/g,' $1')+': '+value);
@@ -2220,7 +2220,7 @@ async function downloadQuotationPdf(){
  await line('Estimate only. Unpriced items are excluded. Customisation and delivery are extra. Confirm availability and specifications before ordering.',{size:9});
  await line('Send artwork from the order receipt or email support@inkbyte.co. Downloading a PDF does not submit a request.',{size:9});
  await flush();
- const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=r.reference+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Your quotation PDF has been downloaded.');
+ const url=URL.createObjectURL(new Blob([await pdf.save()],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=(r.sent?'Inkbyte-Request-':'')+r.reference+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);toast('Your quotation PDF has been downloaded.');
  }catch(error){toast('Could not create the PDF. Please try again.');console.error(error);}
  finally{if(button)button.disabled=false;}
 }

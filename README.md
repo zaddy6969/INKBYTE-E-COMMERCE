@@ -60,11 +60,13 @@ Run `npm run build`, start `INKBYTE_EMULATOR=1 npx next start -H 127.0.0.1 -p 32
 
 ### Leads, customers and sales
 
-Open **Leads** for website and manual enquiries. Save the quoted total in rupees, status and optional validity date. Reopen the enquiry to print a quotation. Acceptance does not book a sale or reserve inventory. Confirm the order separately. Revising the products clears the current quote.
+Open **Leads** for website and manual enquiries. Save the quoted total in rupees, status and optional validity date. The saved enquiry stays open for printing. Use **Show on customer receipt** to publish a saved, current Sent or Accepted quotation to the original receipt and the linked account, if present. This shares the quoted total and validity without sending a message. Manual entries have no customer receipt. Use **Remove from receipt** to withdraw a quote. Changing the quote or its products clears sharing. If customer sync fails, retry **Sync customer view** before relying on a change. Hiding a record is internal and does not withdraw a quotation or revoke downloaded PDFs.
+
+**Expiring soon** lists sent quotes valid through today or the next three days in India time. Acceptance does not book a sale or reserve inventory. Confirm the order separately. Revising the products clears the current quote.
 
 Set a follow-up on an enquiry or a repeat-order reminder on a confirmed order. **Due now** includes overdue tasks in India time. Optional browser alerts work while admin is open. No customer message is sent by scheduling a reminder. **Customers** includes guest orders matched by phone. Check the customer and products before saving a repeat enquiry.
 
-**Sales** uses the confirmation date in India and payments received to date. Hidden sales count until cancelled. Open **Missing costs** to enter direct costs and the tax included in each agreed total. Gross profit equals the confirmed amount less included tax and direct costs, for costed orders only. Overheads are excluded.
+**Sales → Balance due** filters the order list and CSV to unpaid and partly paid orders. Summary totals still cover the whole period. **Sales** uses the confirmation date in India and payments received to date. Hidden sales count until cancelled. Open **Missing costs** to enter direct costs and the tax included in each agreed total. Gross profit equals the confirmed amount less included tax and direct costs, for costed orders only. Overheads are excluded.
 
 ## Connected orders
 

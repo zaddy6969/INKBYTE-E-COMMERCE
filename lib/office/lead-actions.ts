@@ -1,5 +1,5 @@
-import { active, rupees, type Entry } from './model';
-import { quoteStages, reminder, type Lead, type Quotation } from './leads';
+import { active, istDay, rupees, type Entry } from './model';
+import { canShareQuote, quoteStages, reminder, type Lead, type Quotation } from './leads';
 import { check, Invalid, num, str, type Input } from './records';
 
 function day(value:unknown){
@@ -23,7 +23,21 @@ export function changeLead(old:Entry,d:Input,at:number):Entry {
       const prev=lead.quote;
       check(!prev||prev.amount!==amount||prev.stage!==stage||prev.validUntil!==validUntil,'No changes to save.');
       lead.quote={stage,amount,validUntil};
-      event='Quotation · '+stage+' · '+rupees(amount)+(validUntil?' · valid through '+validUntil:'');
+      event=(prev?.sharedAt?'Previous quote withdrawn · ':'')+'Quotation · '+stage+' · '+rupees(amount)+(validUntil?' · valid through '+validUntil:'');
+      break;
+    }
+    case 'publishQuote': case 'withdrawQuote':{
+      const q=lead.quote;
+      check(q&&old.stage==='Enquiry'&&!old.confirmed,'Open an enquiry with a saved quotation.');
+      if(d.mode==='publishQuote'){
+        check(!q.sharedAt&&canShareQuote(old,istDay(at)),'Choose a current sent or accepted quote with a linked receipt.');
+        lead.quote={...q,sharedAt:at};
+        event='Quotation shown on customer receipt · '+rupees(q.amount);
+      }else{
+        check(q.sharedAt,'This quotation is already private.');
+        lead.quote={...q,sharedAt:undefined};
+        event='Quotation withdrawn from customer receipt';
+      }
       break;
     }
     case 'schedule':{

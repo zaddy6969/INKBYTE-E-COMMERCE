@@ -422,7 +422,9 @@ export async function POST(req: Request) {
         patch['status/' + next.uid + '/' + ref] = statusLabel(next);
       await db('', patch);
       state.entries = [next, ...state.entries.filter((r) => r.ref !== ref)];
-      if(action!=='lead'&&action!=='delete'&&action!=='restore'){
+      const receiptChanged=action==='lead' && (d.mode==='publishQuote'||d.mode==='withdrawQuote'||
+        (d.mode==='quote'&&old?.lead?.quote?.sharedAt));
+      if(receiptChanged||(action!=='lead'&&action!=='delete'&&action!=='restore')){
         try {await shop.project(next)}catch{state.warning='Order saved. Customer sync failed. Retry from order details.'}
         if(next.confirmed&&!old?.confirmed){
           try{await shop.notify(next,'confirmed')}catch{state.warning='Order saved. Confirmation email failed.'}
