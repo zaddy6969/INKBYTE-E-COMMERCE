@@ -54,10 +54,16 @@ const baseURL='http://127.0.0.1:3202';
    await other.locator('.product-card .save-btn').first().click();
    await page.waitForSelector('.product-card:first-child .save-btn[aria-pressed="false"]');
    await other.close();
+   const bags = require('../generated/catalogue.json').products.filter(p=>p.category==='bags');
+   assert(bags.length>0);
+   const checkBags=async()=>page.waitForFunction(ids=>{
+    const images=[...document.querySelectorAll('.catalogue .product-card [data-product-image]')];
+    return images.length===Math.min(32,ids.length)&&images.every(el=>ids.includes(el.dataset.productImage));
+   },bags.map(p=>p.id));
    await page.goto('/collections/all#/shop?collection=all&category=bags');
-   await page.waitForFunction(()=>document.querySelectorAll('.catalogue .product-card').length===7);
+   await checkBags();
    await page.reload();
-   await page.waitForFunction(()=>document.querySelectorAll('.catalogue .product-card').length===7);
+   await checkBags();
    assert.deepEqual(errors,[]);
    await context.close();
   }

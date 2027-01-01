@@ -23,7 +23,13 @@ const assert=require('node:assert/strict');
   const pages=[...xml.matchAll(/<loc>https:\/\/inkbyte.co(.*?)<\/loc>/g)].map(m=>m[1]);
   const info = Object.keys(require('../lib/pages.json'));
   assert(pages.includes("/review"));
-  assert.equal(new Set(pages).size,261 + info.length);
+  const catalogue = require('../generated/catalogue.json');
+  const servicePages = require('node:fs').readdirSync('.next/server/app/services').filter(f=>f.endsWith('.html'));
+  const expected = ['/', '/review', ...info.map(key=>'/'+key),
+    ...servicePages.map(f=>'/services/'+f.slice(0,-5)),
+    ...Object.keys(catalogue.collectionIntros).map(key=>'/collections/'+key),
+    ...catalogue.products.map(p=>'/products/'+p.slug)];
+  assert.deepEqual([...pages].sort(),expected.sort());
   for (const name of info) {
     await goto('/'+name);
     assert.equal(await page.locator('h1').count(),1);
