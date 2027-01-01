@@ -61,7 +61,7 @@ const { spawn } = require('node:child_process');
     console.log('PASS: all 15 visiting cards have three loaded views, stable gallery controls and working enlargement.');
     assert.ok(!/Printo|reference price/i.test(await page.locator('#main').innerText()));
     await page.evaluate(()=>location.hash='/product/a6-note-envelopes');await page.waitForSelector('#product-form');
-    assert.match(await page.locator('.detail-price-note').innerText(),/25 envelopes · ₹18[.]05 each · ₹451[.]25 per pack/);
+    assert.match(await page.locator('.detail-price-note').innerText(),/25 envelopes · ≈₹18 each · ₹451 per pack · ₹532[.]48 incl[.] GST/);
     await page.locator('#product-quantity').fill('2');await page.getByRole('button',{name:'Add to cart',exact:false}).click();
     await page.evaluate(()=>location.hash='/cart');await page.waitForSelector('.cart-layout');assert.match(await page.locator('#main').innerText(),/50 envelopes total/);
     await page.evaluate(()=>location.hash='/shop?collection=printing&category=envelopes');await page.waitForSelector('.products-grid');assert.equal(await page.locator('.products-grid>.product-card').count(),9);

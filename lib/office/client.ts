@@ -10,6 +10,7 @@ export async function office<T>(
     cache: 'no-store',
     headers: {
       'Content-Type': 'application/json',
+      ...(action === 'review' ? { 'x-inkbyte-review': '1' } : {}),
       ...(action === 'listing' ? { 'x-inkbyte-listing': '1' } : {}),
       ...(token ? { Authorization: 'Bearer ' + token } : {}),
     },

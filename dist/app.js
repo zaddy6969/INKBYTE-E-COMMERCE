@@ -234,7 +234,9 @@ function productImage(item, { eager = false, photo = item?.photo, full = false, 
   const sheet=PHOTO_SHEETS[photo.sheet], original=asset(sheet.src);
   const thumb=small ? photo.small : full ? null : photo.thumbnail;
   const src=thumb?asset(thumb):original;
-  const responsive=full&&photo.detail
+  const responsive=full&&photo.thumbnail&&photo.thumbnailWidth<sheet.width
+   ? ' srcset="'+asset(photo.thumbnail)+' '+photo.thumbnailWidth+'w, '+original+' '+sheet.width+'w'+(photo.detail&&photo.detailWidth>sheet.width?', '+asset(photo.detail)+' '+photo.detailWidth+'w':'')+'" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 50vw, 640px"'
+   : full&&photo.detail
    ? ' srcset="'+original+' '+sheet.width+'w, '+asset(photo.detail)+' '+photo.detailWidth+'w" sizes="(max-width: 640px) 92vw, (max-width: 1100px) 50vw, 640px"'
    : thumb&&!small&&sheet.width>photo.thumbnailWidth
    ? ' srcset="'+src+' '+photo.thumbnailWidth+'w, '+original+' '+sheet.width+'w" sizes="(max-width: 640px) 46vw, (max-width: 1100px) 30vw, 320px"':'';
@@ -926,9 +928,15 @@ function artworkOptions(p){
  <div class="field"><label for="product-notes">Order notes</label><textarea id="product-notes" name="notes" rows="2" maxlength="2000" placeholder="${esc(example)}"></textarea></div></div></details>`;
 }
 function orderSummary(p,quantity){
+ const note=basePriceNote(p,quantity);
+ if(p.price==null || p.studioSample)return note;
+ const base=productPaise(p,null,quantity);
+ return note.replace(' · GST extra','')+' · '+billingMoney((base+Math.round(base*18/100))/100)+' incl. GST';
+}
+function basePriceNote(p,quantity){
  if(p.studioSample&&p.price!=null){
   const base=productPaise(p,null,quantity);
-  return unitMoney(unitPrice(p,null,quantity))+' per '+p.unit+(p.bulkMin>1?' · Min. '+p.bulkMin:'')+' · '+money((base+Math.round(base*0.18))/100)+' total incl. GST';
+  return unitMoney(unitPrice(p,null,quantity))+' per '+p.unit+(p.bulkMin>1?' · Min. '+p.bulkMin:'')+' · '+billingMoney((base+Math.round(base*18/100))/100)+' total incl. GST';
  }
  if(p.quantityOptions)return sellingPriceNote(p,quantity);
  if(p.price==null)return 'Choose your options to request a quote';
@@ -1918,7 +1926,12 @@ document.addEventListener('submit',e=>{
 });
 function trackShop(name,fields={}){
  // Only catalogue codes, counts and fixed labels. Never send a query, contact, file or note.
- if(typeof window.va==='function')window.va('event',{name,data:fields});
+ try{
+  if(typeof window.va==='function')window.va('event',{name,data:fields});
+  if(window.INKBYTE_NEXT&&!window.INKBYTE_BUILD){
+   window.dispatchEvent(new CustomEvent('inkbyte:metric',{detail:{name,code:fields.code,source:fields.source}}));
+  }
+ }catch{ /* Analytics must never interrupt an order. */ }
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,a');
@@ -2104,6 +2117,7 @@ document.addEventListener('click',async e=>{
     resolve:result=>{clearTimeout(timeout);resolve(result)},reject:err=>{clearTimeout(timeout);reject(err)}}}));
   });
   if(response?.ref!==ref)throw Error();
+  trackShop(response.source==='Order'?'Order submitted':'Enquiry submitted',{source:response.source});
   finishBag(r);
   if(customerId!==uid)return;
   r.receivedAs=response.source;
@@ -2315,7 +2329,7 @@ function applyAvailability(){
  reviews?.remove();
  reviews=document.createElement('details');reviews.className='ib-ratings';reviews.dataset.signature=signature;
  const avg=rows.reduce((n,r)=>n+r.stars,0)/rows.length;
- reviews.innerHTML='<summary>★ '+avg.toFixed(1)+' · '+rows.length+' verified '+(rows.length===1?'review':'reviews')+'</summary>'+rows.map(x=>'<p><b>'+x.stars+'/5</b> '+esc(x.text)+'</p>').join('');
+ reviews.innerHTML='<summary>★ '+avg.toFixed(1)+' · '+rows.length+' verified '+(rows.length===1?'review':'reviews')+'</summary>'+rows.map(x=>'<figure><figcaption><b>'+x.stars+'/5</b> '+esc(x.text)+'</figcaption>'+(x.photo?'<a href="/api/review-photo/'+encodeURIComponent(x.photo)+'" target="_blank" rel="noopener"><img alt="Customer photo" loading="lazy" src="/api/review-photo/'+encodeURIComponent(x.photo)+'"></a>':'')+'</figure>').join('');
  info.append(reviews);
 }
 function watchAvailability(){
@@ -2325,7 +2339,13 @@ function watchAvailability(){
   busy=true;
   try{
    const response=await fetch('/api/availability');
-   if(response.ok){availability=await response.json();applyAvailability()}
+   if(response.ok){
+    availability=await response.json();applyAvailability();
+    if(window.INKBYTE_NEXT && window.inkbyteAnalyticsId!==availability.measurementId){
+     window.inkbyteAnalyticsId=availability.measurementId;
+     window.dispatchEvent(new Event('inkbyte:analytics'));
+    }
+   }
   }catch{}finally{busy=false}
  }
  refresh();

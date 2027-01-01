@@ -10,6 +10,26 @@ type Order=ReturnType<typeof import('@/lib/office/shop').summary>&{artwork?:{nam
 type Data={orders:Order[];addresses:Contact[]};
 type Draft={reference:string;sent:boolean;ticket:string;mail?:string;tracking?:boolean;contact:Contact};
 type Screen={node:HTMLElement;kind:string;draft?:Draft;files?:Map<string,File>};
+async function reviewPhoto(file:FormDataEntryValue|null) {
+ if(!(file instanceof File) || !file.size)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8*1024*1024)
+  throw Error('Choose a JPG, PNG or WebP up to 8 MB.');
+ const img=await createImageBitmap(file);
+ try{
+  const canvas=document.createElement('canvas');
+  const scale=Math.min(1,1200/Math.max(img.width,img.height));
+  canvas.width=Math.max(1,Math.round(img.width*scale));
+  canvas.height=Math.max(1,Math.round(img.height*scale));
+  const ctx=canvas.getContext('2d');
+  if(!ctx)throw Error('Could not read this photo.');
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  for(const quality of [.84,.68,.50]){
+   const data=canvas.toDataURL('image/jpeg',quality);
+   if(data.length<820000)return data;
+  }
+  throw Error('Choose a smaller photo.');
+ } finally { img.close(); }
+}
 function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticket?:string;files?:Map<string,File>}){
  const [message,show]=useState('');
  const [busy,setBusy]=useState(false);
@@ -52,12 +72,19 @@ function OrderView({order:o,user,ticket,files}:{order:Order;user:User|null;ticke
     <form onSubmit={async e=>{
       e.preventDefault();const d=new FormData(e.currentTarget);
       setBusy(true);
-      try{await office('review',user,{ticket,ref:o.ref,product:x.id,text:d.get('text'),stars:Number(d.get('stars'))});done(a=>[...a,x.id]);show('Submitted for review.')}
+      try{
+       const photo=await reviewPhoto(d.get('photo'));
+       const photoConsent=d.get('photoConsent')==='on';
+       if(photo&&!photoConsent)throw Error('Please allow us to share the photo or remove the attachment.');
+       await office('review',user,{ticket,ref:o.ref,product:x.id,text:d.get('text'),stars:Number(d.get('stars')),photo,photoConsent});done(a=>[...a,x.id]);show('Submitted for review.')}
       catch(error){show(error instanceof Error?error.message:'Please retry.')}
       finally{setBusy(false)}
     }}>
      <label>Rating<select required name="stars" defaultValue=""><option value="" disabled>Choose rating</option>{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} / 5</option>)}</select></label>
      <label>Public review<textarea name="text" required minLength={3} maxLength={500} placeholder="Leave out personal details."/></label>
+     <label>Product photo (optional)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp"/></label>
+     <small>Up to 8 MB. Keep addresses, faces and personal details out of the photo.</small>
+     <label><input type="checkbox" name="photoConsent"/> I own this photo and allow Inkbyte to display it publicly with my review.</label>
      <button disabled={busy}>Submit review</button>
     </form>
    </details>}

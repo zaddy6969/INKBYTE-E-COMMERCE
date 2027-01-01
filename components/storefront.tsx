@@ -7,6 +7,7 @@ import { catalogue, money, shop, productUrl, type Product } from '@/lib/catalogu
 import business from '@/lib/business.json';
 import { runtime } from '@/generated/runtime.json';
 import Account from './account';
+import GoogleAnalytics from './google-analytics';
 import {storeData,type Listing} from '@/lib/listings';
 
 declare global { interface Window { INKBYTE: typeof catalogue; INKBYTE_NEXT?: boolean; INKBYTE_ROUTE?: string; } }
@@ -138,7 +139,7 @@ function Hero(){
         </div>
       </div>
       <a className="campaign-art" href={slide.link} aria-label={slide.cta}>
-        <img src={'/assets/campaigns/'+slide.name+'.webp'} alt={slide.alt} width={1536} height={1024} fetchPriority="high"/>
+        <img src={'/assets/campaigns/'+slide.name+'.webp'} srcSet={`/assets/campaigns/${slide.name}-mobile.webp 768w, /assets/campaigns/${slide.name}.webp 1536w`} sizes="(max-width:640px) 94vw, 64vw" alt={slide.alt} width={1536} height={1024} fetchPriority="high"/>
       </a>
       <div className="campaign-controls">
         <button aria-label="Previous banner" onClick={()=>change(-1)}><ChevronLeft size={18}/></button>
@@ -238,11 +239,11 @@ function Home({items}:{items:Product[]}) {
     </section>
     <section className="wrap shop-stories" aria-label="More collections">
       <a href={shop("", "printing")} className="printing">
-        <img loading="lazy" src="/assets/campaigns/printing.webp" alt="" width="1536" height="1024"/>
+        <img loading="lazy" src="/assets/campaigns/printing.webp" srcSet="/assets/campaigns/printing-mobile.webp 768w, /assets/campaigns/printing.webp 1536w" sizes="(max-width:640px) 94vw, 46vw" alt="" width="1536" height="1024"/>
         <div><small>PRINT STUDIO</small><h2>Custom printing</h2><span>Explore stationery <ArrowRight size={16}/></span></div>
       </a>
       <a href="#/hamper" className="drinkware">
-        <img loading="lazy" src="/assets/campaigns/drinkware.webp" alt="" width="1536" height="1024"/>
+        <img loading="lazy" src="/assets/campaigns/drinkware.webp" srcSet="/assets/campaigns/drinkware-mobile.webp 768w, /assets/campaigns/drinkware.webp 1536w" sizes="(max-width:640px) 94vw, 46vw" alt="" width="1536" height="1024"/>
         <div><small>TEAM GIFTING</small><h2>Build a hamper</h2><span>Choose your gifts <ArrowRight size={16}/></span></div>
       </a>
     </section>
@@ -252,15 +253,22 @@ function Home({items}:{items:Product[]}) {
 
 const footerGroups = [
   { title: 'Shop categories', links: [['Mugs & drinkware', shop('', 'drinkware')], ['Bottles', shop('bottles')], ['Tumblers', shop('tumblers')], ['Notebooks', shop('notebooks')], ['Pens & keychains', shop('', 'accessories')], ['BAGS', shop('bags')], ['Visiting cards', shop('visiting-cards')], ['Flyers', shop('flyers')], ['Envelopes', shop('envelopes')], ['Explore all products', shop()]] },
-  { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', shop('corporate-hampers')], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '/quote']] },
+  { title: 'Corporate gifts', links: [['Build a gift hamper', '#/hamper'], ['Bulk orders', '/quote'], ['Custom branding', '#/help?topic=artwork'], ['Employee welcome kits', '/services/employee-welcome-kits'], ['Event & conference gifts', shop('', 'corporate')], ['Gift hampers', shop('', 'hampers')], ['Get a personalised quote', '/quote']] },
   { title: 'Here to help', links: [['Contact us', '/contact'], ['FAQs', '/help'], ['Leave a review', '/review'], ['Artwork & personalisation', '#/help?topic=artwork'], ['Pricing & delivery', '#/help?topic=delivery'], ['Saved products', '#/saved'], ['Saved requests', '#/history'], ['About INKBYTE', '/about'], ['Shipping & changes', '#/guidance'], ['Privacy & terms', '#/privacy']] },
 ];
 
 function Footer() {
-  return <footer className="premium-footer" id="footer"><div className="wrap"><div className="footer-gold-line" /><div className="premium-footer-grid"><div className="premium-footer-brand"><Logo /><p>Custom printing and corporate gifts from Peenya, Bengaluru.</p><div className="footer-project"><strong>Let’s make something yours.</strong><p>A product question or a big gifting idea?<br />We’re here to help.</p><a className="footer-mail-button" href="mailto:support@inkbyte.co"><Mail size={18} /><span>Email our team</span><ArrowRight size={18} /></a></div></div>{footerGroups.map(group => <div className="premium-footer-column" key={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}<div className="premium-footer-column footer-contact"><h2>Contact</h2><a className="footer-contact-item" href={business.maps} target="_blank" rel="noopener noreferrer"><span><MapPin size={20} /></span><div><strong>Peenya, Bengaluru</strong><small>View on Google Maps <ArrowUpRight size={12} /></small></div></a><a className="footer-contact-item" href="tel:+919606796764"><span><Phone size={20} /></span><div><strong>+91 96067 96764</strong><small>Call our team</small></div></a><a className="footer-contact-item" href="mailto:support@inkbyte.co"><span><Mail size={20} /></span><div><strong>support@inkbyte.co</strong><small>Product & order enquiries</small></div></a><a className="footer-contact-item" href="https://wa.me/919606796764" target="_blank" rel="noopener noreferrer"><span><MessageCircle size={20} /></span><div><strong>Chat on WhatsApp</strong><small>Let’s talk about your idea <ArrowUpRight size={12} /></small></div></a></div></div><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>Bengaluru, India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
+  return <footer className="premium-footer" id="footer"><div className="wrap"><div className="footer-gold-line" /><div className="premium-footer-grid"><div className="premium-footer-brand"><Logo /><p>Custom printing and corporate gifts from Peenya, Bengaluru.</p><div className="footer-project"><strong>Let’s make something yours.</strong><p>A product question or a big gifting idea?<br />We’re here to help.</p><a className="footer-mail-button" href="mailto:support@inkbyte.co"><Mail size={18} /><span>Email our team</span><ArrowRight size={18} /></a></div></div>{footerGroups.map(group => <div className="premium-footer-column" key={group.title}><h2>{group.title}</h2><ul>{group.links.map(([label, href]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>)}<div className="premium-footer-column footer-contact"><h2>Contact</h2><a className="footer-contact-item" href={business.maps} target="_blank" rel="noopener noreferrer"><span><MapPin size={20} /></span><div><strong>Peenya, Bengaluru</strong><small>View on Google Maps <ArrowUpRight size={12} /></small></div></a><a className="footer-contact-item" href="tel:+919606796764"><span><Phone size={20} /></span><div><strong>+91 96067 96764</strong><small>Call our team</small></div></a><a className="footer-contact-item" href="mailto:support@inkbyte.co"><span><Mail size={20} /></span><div><strong>support@inkbyte.co</strong><small>Product & order enquiries</small></div></a><a className="footer-contact-item" href="https://wa.me/919606796764" target="_blank" rel="noopener noreferrer"><span><MessageCircle size={20} /></span><div><strong>Chat on WhatsApp</strong><small>Let’s talk about your idea <ArrowUpRight size={12} /></small></div></a></div></div><nav className="ib-service-links" aria-label="Printing and gifting services">
+  <a href="/services/printing-in-peenya">Printing in Peenya</a>
+  <a href="/services/corporate-gifts-bangalore">Corporate gifts in Bangalore</a>
+  <a href="/services/customised-gifts-online">Customised gifts online</a>
+  <a href="/collections/t-shirts">Bulk T-shirt printing</a>
+  <a href="/services/employee-welcome-kits">Employee welcome kits</a>
+  <GoogleAnalytics />
+</nav><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>Bengaluru, India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
 }
 
-export function Storefront({ entries=[], initialPath = '/', initialGrid, children }: { entries?: Listing[]; initialPath?: string; initialGrid?: string; children?:ReactNode }) {
+export function Storefront({ entries=[], initialPath = '/', initialGrid, children, landing }: { entries?: Listing[]; initialPath?: string; initialGrid?: string; children?:ReactNode; landing?:ReactNode }) {
   // The runtime takes over this node once, then owns filters and scrolling.
   const [grid] = useState(() => initialGrid ? { __html: initialGrid } : undefined);
   const [path, setPath] = useState(initialPath);
@@ -277,7 +285,7 @@ export function Storefront({ entries=[], initialPath = '/', initialGrid, childre
   }, []);
   useEffect(() => { if (ready) window.dispatchEvent(new Event('inkbyte:sync')); }, [path, ready]);
   return <MotionConfig reducedMotion="user"><LazyMotion features={domAnimation}><a href="#content" className="skip-link" onClick={e => { e.preventDefault(); document.getElementById('content')?.focus(); }}>Skip to content</a><Header path={path} /><main id="content" tabIndex={-1} className="store-content">
-    {path === '/' && <Home items={storeData(entries).products}/>}
+    {path === '/' && (landing ?? <Home items={storeData(entries).products}/>)}
     {failed && <div className="wrap shop-retry" role="alert">
       <span>Shopping tools couldn’t load. <a href="mailto:support@inkbyte.co">Email us for help</a></span>
       <button className="btn" onClick={() => window.location.reload()}>Try again</button>

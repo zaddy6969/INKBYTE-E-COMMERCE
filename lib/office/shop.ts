@@ -6,7 +6,7 @@ import { statusLabel, units, type Dashboard, type Entry, type Contact } from './
 import states from '../india-states.json';
 
 type Coupon={code:string;percent:number;minimum:number;end:string;active:boolean};
-type Review={id:string;product:string;stars:number;text:string;state:'Pending'|'Published'|'Hidden'};
+type Review={id:string;photo?:string;product:string;stars:number;text:string;state:'Pending'|'Published'|'Hidden'};
 type StockMap=Record<string,number>;
 type Receipt=ReturnType<typeof summary>;
 type StoreRecord={uid:string;proof:string;order:Receipt};
@@ -104,15 +104,32 @@ export async function review(d:Input,uid:string){
  check(order.stage==='Delivered'&&order.items.some(l=>l.id===product),'Only delivered items can be reviewed.');
  check(stars>=1&&text.length>=3,'Enter a rating and a review.');
  const id=digest(order.ref+'|'+product);
+ let photo:string|undefined;
+ if(d.photo){
+  check(!(await get<Review[]>('reviews',[])).data.some(x=>x.id===id),'This item has already been reviewed.');
+  check(d.photoConsent===true,'Confirm that the photo can be shared publicly.');
+  const image=str(d.photo,820000);
+  check(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(image),'Invalid photo.');
+  const raw=Buffer.from(image.slice(image.indexOf(',')+1),'base64');
+  const sharp=(await import('sharp')).default;
+  const input=sharp(raw,{limitInputPixels:16000000}).rotate();
+  const meta=await input.metadata().catch(()=>null);
+  check(meta && ['jpeg','png','webp'].includes(meta.format) && !((meta.pages||1)>1),'Upload one JPG, PNG or WebP photo.');
+  const bytes=await input.resize(1200,1200,{fit:'inside',withoutEnlargement:true}).webp({quality:84}).toBuffer();
+  photo=crypto.randomUUID();
+  await write('review-'+photo+'.webp',bytes);
+ }
  await modify<Review[]>('reviews',[],rows=>{
   check(!rows.some(x=>x.id===id),'This item has already been reviewed.');
-  return [{id,stars,text,product,state:'Pending'},...rows];
+  return [{id,stars,text,photo,product,state:'Pending'},...rows];
  });
 }
 export async function moderate(d:Input){
  const state=d.state;
  check(state==='Published'||state==='Hidden');
  await modify<Review[]>('reviews',[],rows=>rows.map(x=>x.id===d.id?{...x,state}:x));
+ revalidateTag('published-reviews',{expire:0});
+ revalidatePath('/products/[slug]','page');
 }
 export function stockOf(state:Dashboard){
  const result:StockMap={};
@@ -145,11 +162,26 @@ export function enforceStock(r:Entry,counts:StockMap){
  }
 }
 export async function feedback(){
- return (await get<Review[]>('reviews',[])).data.filter(x=>x.state==='Published').map(({product,stars,text})=>({product,stars,text}));
+ return (await get<Review[]>('reviews',[])).data.filter(x=>x.state==='Published').map(({product,stars,text,photo})=>({product,stars,text,photo}));
+}
+export async function reviewImage(key:string,admin=false){
+ if(!/^[a-f0-9-]{36}$/.test(key))return null;
+ const {data}=await get<Review[]>('reviews',[]);
+ if(!data.some(x=>x.photo===key&&(admin||x.state==='Published')))return null;
+ return (await read('review-'+key+'.webp'))?.body;
+}
+export async function measurement(){
+ const id=(await get<string>('ga4',process.env.GA_MEASUREMENT_ID||'')).data;
+ return /^G-[A-Z0-9]{6,18}$/.test(id)?id:'';
+}
+export async function setMeasurement(d:Input){
+ const id=str(d.id,24).toUpperCase();
+ check(!id||/^G-[A-Z0-9]{6,18}$/.test(id),'Enter a Google measurement ID beginning with G-.');
+ await modify<string>('ga4','',()=>id);
 }
 export async function controls(){
  const [coupons,reviews]=await Promise.all([get<Coupon[]>('coupons',[]),get<Review[]>('reviews',[])]);
- return {coupons:coupons.data,reviews:reviews.data,mail:mailReady(),payments:paymentsReady()};
+ return {measurementId:await measurement(),coupons:coupons.data,reviews:reviews.data,mail:mailReady(),payments:paymentsReady()};
 }
 export type Controls=Awaited<ReturnType<typeof controls>>;
 

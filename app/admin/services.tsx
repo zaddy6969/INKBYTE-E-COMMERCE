@@ -6,7 +6,19 @@ import {invoice} from '@/lib/office/invoice';
 import {type Dashboard,type Entry,rupees} from '@/lib/office/model';
 import type {Listing} from '@/lib/listings';
 type Props={busy:boolean;save:(action:string,data:unknown)=>Promise<void>;controls:NonNullable<Dashboard['controls']>};
-export function Services({controls,busy,save,items}:Props&{items:Listing[]}){
+function ReviewPhoto({photo,user}:{photo:string;user:User}){
+ const [src,setSrc]=useState('');
+ const [error,setError]=useState(false);
+ if(src)return <a href={src} download="review.webp"><img src={src} alt="Customer submission" width="180"/></a>;
+ return <button className="ib-btn" onClick={async()=>{
+   try{
+     const res=await office<{photo:string}>('reviewPhoto',user,{key:photo});
+     if(!res.photo)throw Error();
+     setSrc(res.photo);
+   }catch{setError(true)}
+ }}>{error?'Retry photo':'Preview customer photo'}</button>
+}
+export function Services({controls,busy,save,items,user}:Props&{items:Listing[];user:User}){
  const [notifications,setNotifications]=useState(false);
  const [message,show]=useState('');
  useEffect(()=>setNotifications(localStorage.getItem('ib-alerts')==='on'&&'Notification' in window&&Notification.permission==='granted'),[]);
@@ -25,6 +37,21 @@ export function Services({controls,busy,save,items}:Props&{items:Listing[]}){
    </div>
    <div><b>Order emails</b><p>{controls.mail?'Sender configured':'Connect Resend and a verified sender'}</p></div>
    <div><b>Razorpay</b><p>{controls.payments?'Payment links enabled':'Connect Razorpay to collect payments'}</p></div>
+  </div>
+  <h2>Google tools</h2>
+  <form key={'ga-'+controls.measurementId} className="ib-form ib-offers" onSubmit={e=>{
+   e.preventDefault();void save('analytics',{id:new FormData(e.currentTarget).get('id')});
+  }}>
+   <label>Google Analytics 4 measurement ID<input name="id" maxLength={20} defaultValue={controls.measurementId} placeholder="G-XXXXXXXXXX"/></label>
+   <button type="submit" className="ib-btn" disabled={busy}>Save analytics</button>
+  </form>
+  <p>Leave blank to turn off Google Analytics. Tracking starts after visitor consent.</p>
+  <div className="ib-actions">
+   <a className="ib-btn" href="https://search.google.com/search-console?resource_id=sc-domain%3Ainkbyte.co" target="_blank" rel="noopener">Search Console</a>
+   <a className="ib-btn" href="/sitemap.xml" target="_blank" rel="noopener">Sitemap</a>
+   <a className="ib-btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Analytics</a>
+   <a className="ib-btn" href="https://merchants.google.com/" target="_blank" rel="noopener">Merchant Center</a>
+   <a className="ib-btn" href="/google-shopping.xml" target="_blank" rel="noopener">Shopping feed</a>
   </div>
   <h2>Coupons</h2>
   <form key={edit?.code||'add'} className="ib-form ib-offers" onSubmit={async e=>{
@@ -48,7 +75,7 @@ export function Services({controls,busy,save,items}:Props&{items:Listing[]}){
   <h2>Product reviews</h2>
   {!controls.reviews.length&&<p>No reviews yet.</p>}
   {controls.reviews.map(r=><article className="ib-service-row" key={r.id}>
-   <b>{items.find(p=>p.id===r.product)?.name} · {r.stars}/5 · {r.state}</b><p>{r.text}</p>
+   <b>{items.find(p=>p.id===r.product)?.name} · {r.stars}/5 · {r.state}</b><p>{r.text}</p>{r.photo&&<ReviewPhoto user={user} photo={r.photo}/>}
    <div className="ib-actions">{(['Published','Hidden'] as const).map(state=>state!==r.state&&
     <button className="ib-btn" key={state} disabled={busy} onClick={()=>save('moderate',{id:r.id,state})}>{state==='Published'?'Publish':'Hide'}</button>)}</div>
   </article>)}

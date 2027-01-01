@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import {extendCatalogue} from './launch.mjs';
 import {buildPricing} from './pricing.mjs';
 import { prepareImages } from './product-images.mjs';
@@ -36,6 +37,17 @@ for (const dir of ['public/assets', 'public/runtime']) await rm(dir, { recursive
 await mkdir('public/runtime', { recursive: true });
 data.categories = data.categories.filter(c => data.products.some(p => p.category === c.id));
 await prepareImages(data);
+// Preserve the originals and their zoom keys. Tag generated studio examples
+// in the Shopping export so the product photo's provenance travels with it.
+const xmp = '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta>';
+const merchantImages = {};
+for (const p of data.products.filter(item => item.studioSample)) {
+  const file = data.photoSheets[p.photo.sheet].src;
+  const target = file.replace(/\.webp$/, '-shopping.webp');
+  await sharp('public/'+file).withXmp(xmp).webp({quality:95,effort:1}).toFile('public/'+target);
+  merchantImages[p.id] = '/'+target;
+}
+await writeFile('generated/merchant-images.json', JSON.stringify(merchantImages));
 // Ship only live gallery sheets, thumbnails, brand and checkout assets.
 const assets = new Set([
   'assets/campaigns', 'assets/inkbyte-logo.png', 'assets/vendor'
@@ -43,6 +55,12 @@ const assets = new Set([
 for (const file of assets) {
   if (!file?.startsWith('assets/') || file.includes('..')) throw Error('Invalid catalogue path');
   await cp('dist/'+file, 'public/'+file, { recursive: true });
+}
+// Keep the desktop campaign masters. Phones can request the smaller WebP directly.
+for (const campaign of ['printing', 'gifting', 'drinkware']) {
+  const base = 'public/assets/campaigns/' + campaign;
+  await sharp(base + '.webp').resize({width:768, withoutEnlargement:true})
+    .webp({quality:85, effort:3}).toFile(base + '-mobile.webp');
 }
 for (const name of ['favicon.svg', 'favicon.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'robots.txt', 'site.webmanifest']) {
   await cp(`dist/${name}`, `public/${name}`).catch(error => { if (error.code !== 'ENOENT') throw error; });

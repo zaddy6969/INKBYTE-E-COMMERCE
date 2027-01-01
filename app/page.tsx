@@ -20,7 +20,8 @@ export default async function Page() {
       sameAs: [business.maps], hasMap: business.maps,
       contactPoint: { '@type': 'ContactPoint', contactType: 'customer service',
         url: absolute('/contact'), telephone: business.phone, email: business.email },
-      areaServed: 'India'
+      areaServed: ['Peenya', 'Bengaluru', 'India'],
+      knowsAbout: ['Visiting card printing', 'Flyer printing', 'Custom T-shirts', 'Corporate gifts', 'Employee welcome kits']
     }} />
     <JsonLd data={{
       '@type': 'WebSite', '@id': siteId, name: 'Inkbyte', url: absolute('/'),

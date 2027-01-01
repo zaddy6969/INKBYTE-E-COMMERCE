@@ -172,3 +172,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .zoom-toggle {font-size:14px;font-weight:700;border:1px solid #d6dfe6;padding:8px 17px;border-radius:22px;color:#15334c}
 .zoom-toggle:hover {background:#edf4fa}
 .image-viewer .detail-art:has(.magnified) {touch-action:pan-x pan-y pinch-zoom}
+
+.ib-service-links {display:flex;flex-wrap:wrap;gap:12px 26px;padding:18px 0;font-size:13px}
+.ib-service-links a:hover {text-decoration:underline}
+.ib-ratings figure {margin:14px 0}
+.ib-ratings figure img,.ib-review-photo {width:140px;height:auto;max-height:185px;object-fit:contain;border-radius:9px;margin-top:9px}
+.ib-cookie {position:fixed;z-index:101;max-width:410px;bottom:90px;left:16px;right:16px;padding:18px;border-radius:14px;background:#fff;color:#15334c;box-shadow:0 3px 26px #0f263234;font-size:14px}
+.ib-cookie button {display:inline-block;padding:9px 14px;margin:12px 8px 0 0;border-radius:9px;border:1px solid currentColor;font-weight:700}
+.ib-cookie button:last-child {background:#ffca3c;border-color:#ffca3c}

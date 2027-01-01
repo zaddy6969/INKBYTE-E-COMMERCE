@@ -1259,7 +1259,7 @@ export default function Office() {
               New request received · Refresh dashboard <RefreshCw />
             </button>
           )}
-          {section==='Settings'&&data.controls?<Services controls={data.controls} save={save} busy={busy} items={items}/>:section === 'Overview' ? (
+          {section==='Settings'&&data.controls&&user?<Services user={user} controls={data.controls} save={save} busy={busy} items={items}/>:section === 'Overview' ? (
             <>
               <div className="ib-stats">
                 {stats.map(([label, value, Icon, target]) => (

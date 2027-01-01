@@ -196,12 +196,13 @@ export async function POST(req: Request) {
     )
       throw new Invalid('Invalid request.', 403);
     limit(req);
+    const photoReview = req.headers.get('x-inkbyte-review') === '1';
     const large = req.headers.get('x-inkbyte-listing') === '1';
     if (large) await connection(req).db('/access');
-    if (Number(req.headers.get('content-length')) > (large ? 3200000 : 100000))
+    if (Number(req.headers.get('content-length')) > (large ? 3200000 : photoReview ? 900000 : 100000))
       throw new Invalid('Request is too large.', 413);
     const text = await req.text();
-    check(text.length < (large ? 3100000 : 95000));
+    check(text.length < (large ? 3100000 : photoReview ? 890000 : 95000));
     let payload;
     try {
       payload = JSON.parse(text);
@@ -216,6 +217,7 @@ export async function POST(req: Request) {
     );
     const action = payload.action,
       d: Input = payload.data;
+    if(photoReview)check(action==='review');
     const { uid, email, time, db } = connection(req);
     const now = Date.now();
     if(action==='coupon')return response(await shop.coupon(d));
@@ -304,12 +306,18 @@ export async function POST(req: Request) {
       });
     }
     // Authorize through Firebase rules before any private listing read or write.
+    if(action==='reviewPhoto'){
+      await db('/access');
+      const body=await shop.reviewImage(str(d.key,36),true);
+      return response({photo:body?'data:image/webp;base64,'+Buffer.from(body).toString('base64'):null});
+    }
     if(action==='artwork'){
       await db('/access');
       const result=await shop.artwork(d);
       return result instanceof Response?result:response(result);
     }
     const raw = (await db('')) || {};
+    if(action==='analytics')await shop.setMeasurement(d);
     if(action==='offer')await shop.manageCoupon(d);
     if(action==='moderate')await shop.moderate(d);
     const current = await snapshot();
@@ -319,7 +327,7 @@ export async function POST(req: Request) {
       products.find((p) => p.id === id && !p.archived)!;
     const state = dashboard(raw, current.entries, lookup);
     state.controls=await shop.controls();
-    if(action==='dashboard'||action==='offer'||action==='moderate'){
+    if(action==='dashboard'||action==='offer'||action==='moderate'||action==='analytics'){
       if(action==='dashboard'&&state.inventory.length)await shop.syncStock(state,now);
       return response(state);
     }

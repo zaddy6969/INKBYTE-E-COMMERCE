@@ -8,6 +8,7 @@ import './shopping.css';
 import './account.css';
 
 export const metadata: Metadata = {
+  verification: {google:process.env.GOOGLE_SITE_VERIFICATION},
   metadataBase: new URL(origin),
   title: 'Inkbyte | Custom Printing & Corporate Gifts in Bengaluru',
   robots: { index: true, follow: true, 'max-image-preview': 'large' },

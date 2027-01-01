@@ -42,9 +42,10 @@ export function productSummary(p: Product) {
   const offer = p.initialPrice ? money(p.initialPrice) + ' ' + unit + (p.cardType ? '' : ' plus GST') : 'Request a custom quote';
   const name = p.name + (p.capacity && !p.name.includes(p.capacity) ? ' (' + p.capacity + ')' : '');
   const prefix = name + '. ' + offer + '.';
+  const category = catalogue.categories.find(c=>c.id===p.category)?.name;
   const detail = p.description.split(/(?<=[.!?]) /)[0];
   const description = prefix.length + detail.length <= 164 && !detail.toLowerCase().startsWith(p.name.toLowerCase())
     ? prefix + ' ' + detail
-    : prefix + ' View photos and customisation options at Inkbyte.';
+    : prefix + ' Compare '+(category || 'options').toLowerCase()+' and customise online with Inkbyte, Bengaluru.';
   return { name, offer, description, quantity, path: productUrl(p) };
 }

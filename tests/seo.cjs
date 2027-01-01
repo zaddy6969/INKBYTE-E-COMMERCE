@@ -65,7 +65,8 @@ for (const path of paths) {
       for (const field of ['review','aggregateRating','gtin','mpn']) assert(!(field in product), path);
       for (const field of ['shippingDetails','hasMerchantReturnPolicy']) assert(!(field in product.offers), path);
     }
-    assert.equal(product.offers?.price ?? null, p.initialPrice ?? null);
+    const base = Math.round((p.initialPrice || 0)*100);
+    assert.equal(product.offers?.price ?? null, base ? (base+(p.cardType?0:Math.round(base*18/100)))/100 : null);
     assert(images.has(new URL(product.image[0]).pathname));
   }
   if (path.startsWith('/collections/')) assert(html.includes('class="collection-guide"'), path);
