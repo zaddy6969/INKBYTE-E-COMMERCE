@@ -10,6 +10,7 @@ import {
 } from 'react';
 import type { User } from 'firebase/auth';
 import {
+  ContactRound, ChartColumn,
   Trash2,
   RotateCcw,
   LayoutDashboard,
@@ -39,6 +40,8 @@ import {
 import deliveryStates from '@/lib/india-states.json';
 import { catalogue, productUrl } from '@/lib/catalogue';
 import { mergeProducts, type Listing } from '@/lib/listings';
+import { Leads, LeadTools, Purchases, ReminderAlert, Sales } from './leads';
+import { customerDirectory, dueToday, quoteStatus } from '@/lib/office/leads';
 import { Services, OrderTools } from './services';
 import { ListingForm, Inventory, EditLines } from './catalogue-tools';
 import {
@@ -59,13 +62,15 @@ import { office } from '@/lib/office/client';
 
 const sections = [
   'Overview',
+  'Leads',
   'Enquiries',
   'Orders',
   'Customers',
+  'Sales',
   'Products',
   'Settings',
 ] as const;
-const icons = [LayoutDashboard, Inbox, ShoppingBag, Users, Boxes, PackageOpen];
+const icons = [LayoutDashboard, ContactRound, Inbox, ShoppingBag, Users, ChartColumn, Boxes, PackageOpen];
 const logo = (
   <img className="ib-logo" src="/assets/inkbyte-logo.png" alt="Inkbyte" />
 );
@@ -284,7 +289,7 @@ function Trend({ rows }: { rows: Entry[] }) {
   );
 }
 type Save = (action: string, data: unknown) => Promise<void>;
-function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy: boolean; user:User; controls:Dashboard['controls'] }) {
+function Detail({ r, save, busy, user, controls, today, repeat }: { today:string;repeat:()=>void; r: Entry; save: Save; busy: boolean; user:User; controls:Dashboard['controls'] }) {
   const items = useContext(Items);
   const [stage, setStage] = useState(r.stage);
   const [confirming, confirmDelete] = useState(false);
@@ -292,6 +297,7 @@ function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy:
   const identity = { ref: r.ref, version: r.version };
   const index = stages.indexOf(r.stage),
     c = r.contact;
+  const quotation = r.stage==='Enquiry' && !r.confirmed ? r.lead?.quote : undefined;
   const agreed = r.confirmed || stage === 'Confirmed';
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -308,10 +314,10 @@ function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy:
   }
   return (
     <>
-      <div className="ib-paper">
+      <div className={quotation?"ib-paper crm-quotation":"ib-paper"}>
         <div className="ib-row">
-          <StageBadge r={r} />
-          <time>{when(r.created)}</time>
+          {quotation?<strong>{r.ref}</strong>:<StageBadge r={r} />}
+          <time>{quotation?"Enquiry received ":""}{when(r.created)}</time>
         </div>
         <h3>{c.name}</h3>
         <a href={'tel:' + c.phone}>{c.phone}</a>{' '}
@@ -340,7 +346,12 @@ function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy:
             .filter(Boolean)
             .join('\n')}
         </p>
-        {!!r.estimate && (
+        {quotation&&<div className="ib-destination">
+          <b>Quotation · {quoteStatus(r,today)} · {rupees(quotation.amount)}</b>
+          {quotation.validUntil&&<p>Valid through {quotation.validUntil}</p>}
+          <small>Inkbyte · support@inkbyte.co</small>
+        </div>}
+        {!!r.estimate && !r.lead?.quote && (
           <p>
             Customer estimate incl. GST · {rupees(r.estimate)}
             <br />
@@ -405,9 +416,11 @@ function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy:
           WhatsApp <ArrowUpRight />
         </a>
         <button className="ib-btn" onClick={() => window.print()}>
-          <Printer /> Print / PDF
+          <Printer /> {quotation?'Print quotation':'Print / PDF'}
         </button>
+        {active(r)&&!r.deletedAt&&<button type="button" className="ib-btn" onClick={repeat}>New repeat enquiry</button>}
       </div>
+      <LeadTools r={r} today={today} save={save} busy={busy}/>
       {controls&&<OrderTools r={r} user={user} controls={controls} busy={busy} save={save}/>}
       {!r.deletedAt && r.stage === 'Enquiry' && !r.confirmed && (
         <EditLines items={items} save={save} busy={busy} order={r} />
@@ -458,7 +471,7 @@ function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy:
                   step=".01"
                   required
                   readOnly={!!r.confirmed}
-                  defaultValue={r.total ? r.total / 100 : ''}
+                  defaultValue={r.total ? r.total / 100 : r.lead?.quote?.stage==='Accepted'?r.lead.quote.amount/100:''}
                 />
               </label>
               <label>
@@ -579,9 +592,10 @@ function Detail({ r, save, busy, user, controls }: { r: Entry; save: Save; busy:
     </>
   );
 }
-function Manual({ save, busy }: { save: Save; busy: boolean }) {
+function Manual({ save, busy, previous }: { save: Save; busy: boolean; previous?:Entry }) {
   const available = useContext(Items).filter((x) => !x.archived);
-  const [lines, setLines] = useState([0]);
+  const copied=previous?.items.filter(line=>available.some(p=>p.id===line.id))||[];
+  const [lines, setLines] = useState(()=>copied.length?copied.map((_,i)=>i):[0]);
   const [ref] = useState(
     () =>
       'IB-QUOTE-' +
@@ -595,6 +609,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
         'name',
         'phone',
         'email',
+        'company',
         'message',
         'address',
         'locality',
@@ -612,7 +627,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
         batch: 1,
       }))
       .filter((x) => x.id);
-    void save('manual', { ref, contact, items });
+    void save('manual', { ref, contact, items, followUp:d.get('followUp'), nextStep:d.get('nextStep') });
   }
   return (
     <form className="ib-form" onSubmit={submit}>
@@ -620,37 +635,44 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
         Record a phone, WhatsApp or walk-in enquiry. Confirm it after checking
         the final price.
       </p>
+      {previous&&<p>Repeat of {orderId(previous)}. Check products and quantities before saving. {previous.items.length!==copied.length?'Unavailable products were skipped.':''}</p>}
       <label>
         Name
-        <input name="name" maxLength={100} required />
+        <input name="name" maxLength={100} required defaultValue={previous?.contact.name}/>
       </label>
       <label>
         Phone
-        <input name="phone" type="tel" required maxLength={20} />
+        <input name="phone" defaultValue={previous?.contact.phone} type="tel" required maxLength={20} />
       </label>
       <label>
         Email
-        <input name="email" type="email" maxLength={150} />
+        <input name="email" defaultValue={previous?.contact.email} type="email" maxLength={150} />
       </label>
       <label>
+        Company
+        <input name="company" maxLength={150} defaultValue={previous?.contact.company}/>
+      </label>
+      <label>First follow-up (IST)<input type="date" name="followUp"/></label>
+      <label>Next step<input name="nextStep" maxLength={300} placeholder="Optional reminder note"/></label>
+      <label>
         House number or building
-        <input name="address" maxLength={300} />
+        <input name="address" defaultValue={previous?.contact.address} maxLength={300} />
       </label>
       <label>
         Street or locality
-        <input name="locality" maxLength={180} />
+        <input name="locality" defaultValue={previous?.contact.locality} maxLength={180} />
       </label>
       <label>
         Landmark
-        <input name="landmark" maxLength={180} />
+        <input name="landmark" defaultValue={previous?.contact.landmark} maxLength={180} />
       </label>
       <label>
         City or town
-        <input name="city" maxLength={100} />
+        <input name="city" defaultValue={previous?.contact.city} maxLength={100} />
       </label>
       <label>
         State or union territory
-        <select name="state">
+        <select name="state" defaultValue={previous?.contact.state}>
           <option value="">Select state or UT</option>
           {deliveryStates.map((s) => (
             <option key={s}>{s}</option>
@@ -660,7 +682,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
       <label>
         PIN code
         <input
-          name="postcode"
+          name="postcode" defaultValue={previous?.contact.postcode}
           inputMode="numeric"
           pattern="[1-9][0-9]{5}"
           maxLength={6}
@@ -680,7 +702,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
               </button>
             )}
           </div>
-          <select name={'id' + i} aria-label="Product">
+          <select name={'id' + i} defaultValue={copied[i]?.id} aria-label="Product">
             <option value="">Custom request</option>
             {available.map((p) => (
               <option key={p.id} value={p.id}>
@@ -693,7 +715,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
             <input
               type="number"
               name={'qty' + i}
-              defaultValue={1}
+              defaultValue={copied[i]?(available.find(p=>p.id===copied[i].id)?.cardType?copied[i].units:copied[i].qty):1}
               required
               min={1}
               max={100000}
@@ -701,7 +723,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
           </label>
           <label>
             Specifications
-            <input name={'details' + i} maxLength={1000} />
+            <input name={'details' + i} defaultValue={copied[i]?.details} maxLength={4000} />
           </label>
         </fieldset>
       ))}
@@ -714,7 +736,7 @@ function Manual({ save, busy }: { save: Save; busy: boolean }) {
       </button>
       <label>
         Project description
-        <textarea rows={3} name="message" maxLength={4000} />
+        <textarea rows={3} name="message" maxLength={4000} defaultValue={previous?'Repeat request for '+orderId(previous):''} />
       </label>
       <button className="ib-btn primary" disabled={busy}>
         Save enquiry
@@ -785,6 +807,17 @@ export default function Office() {
     [person, inspect] = useState<Person | null>(null);
   const [product, stock] = useState(''),
     [manual, create] = useState(false);
+  const [previous,copyOrder]=useState<Entry>();
+  const [leadTab,showTab]=useState('Open');
+  const [today,setToday]=useState(()=>istDay(Date.now()));
+  useEffect(()=>{
+    if(!user)return;
+    const tick=()=>setToday(istDay(Date.now()));
+    tick();
+    const timer=setInterval(tick,60000);
+    window.addEventListener('focus',tick);
+    return ()=>{clearInterval(timer);window.removeEventListener('focus',tick)};
+  },[user]);
   const [categoryFilter, setCategoryFilter] = useState('');
   const [updated, refresh] = useState(0);
   const [incoming, notify] = useState(false);
@@ -822,11 +855,13 @@ export default function Office() {
     inspect(null);
     stock('');
     create(false);
+    copyOrder(undefined);
     alert('');
   }
   function go(s: typeof section) {
     close();
     setSection(s);
+    showTab('Open');
     setCategoryFilter('');
     setMenu(false);
     query('');
@@ -865,7 +900,10 @@ export default function Office() {
       notify(false);
       refresh(Date.now());
       close();
-      if (action === 'manual') go('Enquiries');
+      if (action === 'manual') {
+        go('Leads');
+        view(result.entries.find(x=>x.ref===(payload as {ref:string}).ref)||null);
+      }
       if (
         action === 'listing' &&
         (payload as { mode: string }).mode !== 'archive'
@@ -1034,7 +1072,7 @@ export default function Office() {
   const incomingRows = rows.filter((x) => x.stage === 'Enquiry');
   const pending = incomingRows.filter((r) => !inOrders(r));
   const awaiting = incomingRows.filter(inOrders);
-  const today = istDay(updated);
+  const dueCount=rows.filter(r=>dueToday(r,today)).length;
   const people = [...data.people].sort((a, b) => b.logins[0] - a.logins[0]);
   const items = mergeProducts(data.listings, true);
   const productRows = items
@@ -1073,21 +1111,12 @@ export default function Office() {
         ...r.items.map((i) => i.name + ' ' + i.code),
       ),
   );
-  const customers = people
-    .map((p) => {
-      const history = allRows.filter((r) => r.uid === p.uid);
-      return {
-        p,
-        history,
-        buyer: history[0]?.contact,
-        bought: history.filter(active),
-      };
-    })
-    .filter(
-      (x) =>
-        matches(q, x.p.email, x.buyer?.name, x.buyer?.phone) &&
-        (!filter || istDay(x.p.logins[0]) === today),
-    );
+  const directory=customerDirectory(allRows,people);
+  const selectedCustomer=person?directory.find(x=>x.p.uid===person.uid):undefined;
+  const customers=directory.filter(({p,history,bought})=>
+    (matches(q,p.email)||history.some(r=>matches(q,r.contact.name,r.contact.company,r.contact.phone,r.contact.email,r.ref,orderId(r))))&&
+    (!filter||(filter==='Signed in today'?!!p.logins[0]&&istDay(p.logins[0])===today:
+       filter==='Repeat buyers'?bought.length>=2:filter==='Guests & manual'?!p.logins.length:bought.length>0)));
   const products = productRows.filter(
     (x) =>
       (!categoryFilter || x.p.category === categoryFilter) &&
@@ -1100,7 +1129,7 @@ export default function Office() {
     ['New enquiries', pending.length, Inbox, 'Enquiries'],
     ['Confirmed orders', orders.length, ShoppingBag, 'Orders'],
     ['Payments received', rupees(sum(orders, 'paid')), IndianRupee, 'Orders'],
-    ['Customers', people.length, Users, 'Customers'],
+    ['Customers', directory.length, Users, 'Customers'],
   ] as const;
   function download() {
     if (section === 'Products')
@@ -1129,8 +1158,8 @@ export default function Office() {
           p.email,
           buyer?.name || '',
           buyer?.phone || '',
-          when(p.registered),
-          when(p.logins[0]),
+          p.registered?when(p.registered):'',
+          p.logins[0]?when(p.logins[0]):'',
           bought.length,
           sum(bought, 'paid') / 100,
         ]),
@@ -1195,6 +1224,7 @@ export default function Office() {
               >
                 <Icon />
                 {s}
+                {s==='Leads' && dueCount>0 && <b>{dueCount}</b>}
                 {s === 'Orders' && awaiting.length > 0 && (
                   <b>{awaiting.length}</b>
                 )}
@@ -1235,7 +1265,7 @@ export default function Office() {
             <a className="ib-store" href="/" target="_blank" rel="noopener">
               View store <ArrowUpRight size={16} />
             </a>
-            {section === 'Settings'?null:section === 'Products' ? (
+            {section==='Settings'||section==='Sales'?null:section === 'Products' ? (
               <button
                 className="ib-btn primary"
                 onClick={() => stock('new-listing')}
@@ -1259,7 +1289,10 @@ export default function Office() {
               New request received · Refresh dashboard <RefreshCw />
             </button>
           )}
-          {section==='Settings'&&data.controls&&user?<Services user={user} controls={data.controls} save={save} busy={busy} items={items}/>:section === 'Overview' ? (
+          <ReminderAlert rows={rows} today={today} show={section==='Leads'?undefined:()=>{go('Leads');showTab('Due now')}}/>
+          {section==='Leads'?<Leads rows={rows} today={today} open={view} csv={exportRows} tab={leadTab} setTab={showTab}/>:
+           section==='Sales'?<Sales rows={allRows} today={today} open={view} csv={exportRows}/>:
+           section==='Settings'&&data.controls&&user?<Services user={user} controls={data.controls} save={save} busy={busy} items={items}/>:section === 'Overview' ? (
             <>
               <div className="ib-stats">
                 {stats.map(([label, value, Icon, target]) => (
@@ -1404,7 +1437,7 @@ export default function Office() {
                   >
                     <option value="">All {section.toLowerCase()}</option>
                     {(section === 'Customers'
-                      ? ['Signed in today']
+                      ? ['Signed in today','With purchases','Repeat buyers','Guests & manual']
                       : section === 'Products'
                         ? ['Low stock', 'Removed']
                         : section === 'Orders'
@@ -1430,8 +1463,7 @@ export default function Office() {
               {section === 'Customers' && (
                 <>
                   <p>
-                    Verified store sign-ins since tracking began. Guests appear
-                    under their enquiries.
+                    Includes guest and manual requests grouped by phone number.
                   </p>
                   {!customers.length && (
                     <div className="ib-blank">No matching customers</div>
@@ -1443,12 +1475,12 @@ export default function Office() {
                       onClick={() => inspect(p)}
                     >
                       <span>
-                        {buyer?.name || p.email}
-                        {buyer && <small>{p.email}</small>}
-                        <small>Last sign-in · {when(p.logins[0])}</small>
+                        {buyer?.name || p.email || 'Customer'}
+                        {buyer && <small>{buyer.company || p.email} {buyer.phone}</small>}
+                        <small>{p.logins.length?'Last sign-in · '+when(p.logins[0]):'Guest or manual entry'}</small>
                       </span>
                       <b>
-                        {bought.length} orders
+                        {bought.length} {bought.length===1?'order':'orders'}
                         <small>{rupees(sum(bought, 'paid'))} received</small>
                       </b>
                       <ChevronRight />
@@ -1518,7 +1550,7 @@ export default function Office() {
           >
             {warning}
             {adding && <ListingForm save={save} items={items} busy={busy} />}
-            {manual && <Manual save={save} busy={busy} />}
+            {manual && <Manual save={save} busy={busy} previous={previous} />}
             {detail && (
               <>
                 <small>
@@ -1532,7 +1564,8 @@ export default function Office() {
                 </small>
                 <Detail
                   key={detail.ref + detail.version}
-                  user={user} controls={data.controls} r={detail}
+                  user={user} controls={data.controls} r={detail} today={today}
+                  repeat={()=>{close();copyOrder(detail);create(true)}}
                   save={save}
                   busy={busy}
                 />
@@ -1540,17 +1573,19 @@ export default function Office() {
             )}
             {person && (
               <>
-                <h3>{person.email}</h3>
-                <p>Registered {when(person.registered)}</p>
-                <h3>Requests & orders</h3>
+                <h3>{selectedCustomer?.buyer?.name||person.email}</h3>
+                <p>{selectedCustomer?.buyer?.phone} {person.email}</p>
+                {!!person.registered&&<p>Registered {when(person.registered)}</p>}
+                <Purchases rows={selectedCustomer?.bought||[]} open={r=>{inspect(null);view(r)}}/>
+                <h3>Other requests</h3>
                 <RecordList
-                  rows={rows.filter((r) => r.uid === person.uid)}
+                  rows={selectedCustomer?.history.filter(r=>!r.deletedAt&&!active(r))||[]}
                   open={(r) => {
                     inspect(null);
                     view(r);
                   }}
                 />
-                <h3>Recent sign-ins · IST</h3>
+                {!!person.logins.length&&<h3>Recent sign-ins · IST</h3>}
                 {person.logins.map((t) => (
                   <div key={t} className="ib-actions">
                     <Clock3 />

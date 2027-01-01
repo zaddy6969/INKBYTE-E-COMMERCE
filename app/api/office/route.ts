@@ -1,3 +1,4 @@
+import {changeLead} from '@/lib/office/lead-actions';
 import {recalculate} from '@/lib/office/estimate';
 import * as shop from '@/lib/office/shop';
 import { snapshot, saveListing } from '@/lib/listing-store';
@@ -356,6 +357,14 @@ export async function POST(req: Request) {
       if (action === 'manual') {
         check(!old);
         next = createEntry(d, '', now, true, listed);
+        check(!d.nextStep||d.followUp,'Choose a date for the reminder.');
+        if(d.followUp){
+          const scheduled=changeLead(next,{version:1,mode:'schedule',date:d.followUp,nextStep:d.nextStep},now);
+          next={...scheduled,version:1};
+        }
+      } else if(action==='lead'){
+        check(old);
+        next=changeLead(old,d,now);
       } else if(action==='payment'){
         check(old);
         next=await shop.payment(old,d);
@@ -382,11 +391,12 @@ export async function POST(req: Request) {
         next = {
           ...old,
           items: updated.items,
+          lead:old.lead?{...old.lead,quote:undefined}:undefined,
           estimate: undefined, coupon:undefined, discount:undefined,
           version: old.version + 1,
           history: [
             ...old.history,
-            { at: now, event: 'Items edited · ' + before + ' → ' + after },
+            { at: now, event: (old.lead?.quote?'Quotation cleared · ':'')+'Items edited · ' + before + ' → ' + after },
           ],
         };
       } else {
@@ -397,6 +407,9 @@ export async function POST(req: Request) {
               action === 'restore'),
         );
         next = changeEntry(old, d, now, action);
+      }
+      if(action==='update' && next.lead && ((!old?.confirmed&&next.confirmed)||next.stage==='Cancelled')){
+        next.lead={...next.lead,followUp:undefined,repeat:undefined,nextStep:undefined};
       }
       if(next.confirmed&&!old?.confirmed)shop.enforceStock(next,shop.stockOf(state));
       const patch: Input = {
@@ -409,7 +422,7 @@ export async function POST(req: Request) {
         patch['status/' + next.uid + '/' + ref] = statusLabel(next);
       await db('', patch);
       state.entries = [next, ...state.entries.filter((r) => r.ref !== ref)];
-      if(action!=='delete'&&action!=='restore'){
+      if(action!=='lead'&&action!=='delete'&&action!=='restore'){
         try {await shop.project(next)}catch{state.warning='Order saved. Customer sync failed. Retry from order details.'}
         if(next.confirmed&&!old?.confirmed){
           try{await shop.notify(next,'confirmed')}catch{state.warning='Order saved. Confirmation email failed.'}

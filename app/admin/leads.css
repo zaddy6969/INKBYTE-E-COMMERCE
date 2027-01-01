@@ -1,0 +1,59 @@
+.crm-board,.crm-tools,.crm-history {display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.crm-history {gap:6px;margin:16px 0}
+.crm-history .ib-jump {width:100%;text-align:left;overflow-wrap:anywhere}
+.crm-history .ib-jump b {margin-left:auto;flex-shrink:0}
+.crm-board small,.crm-tools small,.crm-history small {display:block;font-size:12px;color:#50677b;line-height:1.55;font-weight:500}
+.crm-board h2 {margin-right:auto}
+.crm-board .crm-title,.crm-numbers>div,.crm-summary,.crm-tools details,.crm-list {border:1px solid var(--border);border-radius:15px;background:white;overflow:hidden}
+.crm-board .crm-title {display:flex;align-items:center;gap:24px;background:#122f4d;color:white;padding:20px 24px}
+.crm-title strong,.crm-numbers strong {display:block;font-size:clamp(20px,2vw,30px);letter-spacing:-.035em;line-height:1.4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.crm-title small {color:#dae9f6;max-width:230px}
+.crm-bar,.crm-tabs,.crm-chips,.crm-tools summary,.ib-office .crm-notice {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.crm-bar input[type=search] {flex:1 1 240px;max-width:100%}
+.crm-bar select,.crm-bar input {max-width:100%}
+.crm-bar span b {display:block;font-size:18px;letter-spacing:-.025em}
+.crm-summary,.crm-numbers>div {padding:20px}
+.crm-summary .crm-bar {gap:14px 40px;margin:16px 0}
+.crm-numbers {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.crm-numbers>div:last-child {border-top:3px solid #efba2d}
+.crm-numbers strong {margin:5px 0}
+.crm-tabs button,.crm-chips button {display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 12px}
+.crm-tabs button[aria-pressed=true],.crm-bar .ib-btn[aria-pressed=true] {background:var(--navy);color:#fff}
+.crm-tabs b {opacity:.8;font-size:12px}
+.crm-board .crm-row {display:grid;grid-template-columns:1.1fr 1.15fr .85fr 1fr 18px;align-items:center;gap:16px;text-align:left;padding:18px 20px;width:100%;font-size:14px;line-height:1.5}
+.crm-row+.crm-row,.crm-tools details[open] summary {border-bottom:1px solid var(--border)}
+.crm-row:first-child:not(:only-child){border-bottom:1px solid var(--border)}
+.crm-row:last-child {border-bottom:none}
+.crm-row span {min-width:0}
+.crm-row b,.crm-row small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crm-row small {margin-top:4px}
+.crm-row:hover,.crm-chips button:hover,.crm-tools summary:hover {background:#f2f7fc}
+.crm-due {color:#a3420d}
+.ib-office .crm-notice {width:100%;background:#fff4d6;color:#754806;text-align:left;border:1px solid #f5db92;padding:13px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.crm-notice strong {margin-left:auto}
+.crm-tools {margin:16px 0;gap:10px}
+.crm-tools summary {font-size:14px;font-weight:800;cursor:pointer;padding:15px;list-style:none}
+.crm-tools summary::after {content:'+';margin-left:auto;font-size:18px}
+.crm-tools details[open] summary::after {content:'−'}
+.crm-tools summary span {font-size:12px}
+.crm-tools .ib-form {margin:0;padding:16px;gap:14px;border:0}
+.crm-tools .ib-form input,.crm-tools .ib-form select {width:100%;min-width:0}
+@media(max-width:1050px){.crm-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){
+ .crm-board .crm-row{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px;gap:12px}
+ .crm-row>svg {display:none}
+ .crm-board .crm-title {gap:10px;align-items:flex-start;flex-direction:column;padding:16px}
+ .crm-title small{max-width:none}
+ .crm-tabs,.crm-chips{gap:6px}
+ .crm-tabs button,.crm-chips button{font-size:12px;padding:9px}
+ .crm-numbers>div,.crm-summary{padding:14px}
+ .crm-numbers{gap:8px}
+ .crm-tools .ib-pair{grid-template-columns:1fr}
+ .ib-office .crm-notice {font-size:12px;gap:6px;padding:12px}
+ .crm-notice>svg:last-child{display:none}
+}
+@media print {.crm-tools,.crm-history{display:none!important}}
+
+@media print {
+  .ib-office .ib-paper.crm-quotation:before {content:'Inkbyte   /   Quotation'}
+}

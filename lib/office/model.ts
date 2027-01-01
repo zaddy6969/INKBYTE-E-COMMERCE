@@ -24,6 +24,7 @@ export type Person = {
 };
 export type Contact = Record<string, string> & { name: string; phone: string };
 export type Entry = {
+  lead?: import('./leads').Lead;
   receiptProof?: string;
   ref: string;
   created: number;

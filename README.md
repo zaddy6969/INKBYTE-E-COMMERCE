@@ -58,6 +58,14 @@ The office reads its full dataset per refresh. Monitor usage and archive old rec
 
 Run `npm run build`, start `INKBYTE_EMULATOR=1 npx next start -H 127.0.0.1 -p 3202`, and use `firebase emulators:exec --project demo-inkbyte --only auth,database "INKBYTE_EMULATOR=1 node tests/office.cjs"`. The test resets demo users and office records only on loopback. Never enable emulator mode for deployed builds.
 
+### Leads, customers and sales
+
+Open **Leads** for website and manual enquiries. Save the quoted total in rupees, status and optional validity date. Reopen the enquiry to print a quotation. Acceptance does not book a sale or reserve inventory. Confirm the order separately. Revising the products clears the current quote.
+
+Set a follow-up on an enquiry or a repeat-order reminder on a confirmed order. **Due now** includes overdue tasks in India time. Optional browser alerts work while admin is open. No customer message is sent by scheduling a reminder. **Customers** includes guest orders matched by phone. Check the customer and products before saving a repeat enquiry.
+
+**Sales** uses the confirmation date in India and payments received to date. Hidden sales count until cancelled. Open **Missing costs** to enter direct costs and the tax included in each agreed total. Gross profit equals the confirmed amount less included tax and direct costs, for costed orders only. Overheads are excluded.
+
 ## Connected orders
 
 New requests use the private Blob store for receipt summaries, account history, addresses, artwork and promotions. The public availability endpoint exposes sold-out IDs and published reviews. Keep receipt keys private. If the dashboard reports a failed sync, retry from order details. The account shows the latest 100 synced orders. Earlier Firebase status records remain visible.

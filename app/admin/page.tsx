@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Office from './office';
 import './office.css';
+import './leads.css';
 
 export const metadata: Metadata = {
   title: 'Owner dashboard | Inkbyte',
