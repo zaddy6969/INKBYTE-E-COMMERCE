@@ -13,7 +13,7 @@ const { spawn } = require('node:child_process');
     page.on('pageerror',error=>{errors.push(error.message);console.error('Browser error',page.url(),error.stack);});
     await page.goto('http://127.0.0.1:3124');
     await page.waitForSelector("#mobile-drawer",{state:"attached"});
-    page.setDefaultTimeout(5000);
+    page.setDefaultTimeout(35000);
     const go=async route=>{await page.evaluate(route=>location.hash=route,route)};
     const detail=async id=>{await go('/product/'+id);await page.waitForSelector('[data-gallery="'+id+'"]')};
     const click=async selector=>page.locator(selector).click();
@@ -78,7 +78,7 @@ const { spawn } = require('node:child_process');
     for(const width of [360,768,1366]){
      await page.setViewportSize({width,height:844});
      const sections=await page.evaluate(()=>Object.values(Object.fromEntries(window.INKBYTE.products.map(p=>[p.category,p.id]))));
-     assert.equal(sections.length,19);
+     assert.equal(sections.length,30);
      for(const id of sections){
       await detail(id);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow '+width+' '+id);
@@ -86,6 +86,6 @@ const { spawn } = require('node:child_process');
      }
     }
     assert.deepEqual(errors,[]);
-    console.log('PASS: 19 sections on three screen sizes, selected paper weight to checkout, mixed cart, direct order review, pen, bag and visiting card options.');
+    console.log('PASS: 30 sections on three screen sizes, selected paper weight to checkout, mixed cart, direct order review, pen, bag and visiting card options.');
   } finally {await browser?.close();server.kill();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

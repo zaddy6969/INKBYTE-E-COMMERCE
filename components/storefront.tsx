@@ -263,7 +263,6 @@ function Footer() {
   <a href="/services/corporate-gifts-bangalore">Corporate gifts in Bangalore</a>
   <a href="/services/customised-gifts-online">Customised gifts online</a>
   <a href="/collections/t-shirts">Bulk T-shirt printing</a>
-  <a href="/services/employee-welcome-kits">Employee welcome kits</a>
   <GoogleAnalytics />
 </nav><div className="premium-footer-bottom"><p>© {new Date().getFullYear()} INKBYTE. All rights reserved.</p><span>Made for your people. Made personal.</span><span>Bengaluru, India <span className="footer-dot">·</span> INR ₹</span></div></div><div className="footer-benefits"><div className="wrap grid grid-cols-2 gap-6 lg:grid-cols-4"><span><Palette /> Custom personalisation</span><span><PackageCheck /> Artwork & order guidance</span><span><MessageCircle /> Dedicated support</span><span><Gift /> Corporate & bulk gifting</span></div></div></footer>;
 }
