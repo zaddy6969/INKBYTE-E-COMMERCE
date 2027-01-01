@@ -60,6 +60,10 @@ for (const path of paths) {
       assert.equal(product.offers.priceCurrency, 'INR');
       assert.equal(product.offers.availability, 'https://schema.org/InStock', path);
       assert.equal(product.offers.url, canonical, path);
+      if (!Number.isInteger(product.offers.price)) {
+        const amount=product.offers.price.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+        assert(html.replaceAll('<!-- -->','').includes('Order total ₹'+amount+' including GST'),path);
+      }
       assert(html.includes('Inkbyte · Available to order'), path);
       // No published customer feedback, barcodes, shipping prices or return terms yet.
       for (const field of ['review','aggregateRating','gtin','mpn']) assert(!(field in product), path);

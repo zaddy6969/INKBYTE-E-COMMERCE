@@ -65,7 +65,7 @@ export default async function ProductPage(props: Props) {
           <p>{p.productNumber} {p.capacity}</p><h1>{p.name}</h1><p>{p.description}</p>
           {(p.productBrand || p.availability) && <p>{[p.productBrand, p.availability?.label].filter(Boolean).join(' · ')}</p>}
           <b>{offer}</b>
-          {price && !p.cardType ? <p>₹{price.toLocaleString('en-IN',{maximumFractionDigits:2})} including GST</p> : null}
+          {price && (!p.cardType || !Number.isInteger(price)) ? <p>Order total ₹{price.toLocaleString('en-IN',{minimumFractionDigits:Number.isInteger(price)?0:2,maximumFractionDigits:2})} including GST</p> : null}
           {rating && <details><summary>★ {rating.ratingValue} · {rating.reviewCount} verified reviews</summary>
             {reviews.map((r,i)=><div key={i}><p>{r.stars}/5 {r.text}</p>
               {r.photo&&<img alt={'Customer photo of '+p.name} src={'/api/review-photo/'+r.photo} loading="lazy" width={160}/>}</div>)}

@@ -103,7 +103,7 @@ function updateCardPrice(){
  const c=cardDraft.config,v=cardPrice(c,batches,product($('#card-order-form').dataset.product));
  const pieces=c.quantity*batches;
  const total=v?v.grossPaise*batches/100:null;
- $('#card-price').innerHTML=v?`<div class="card-price-main">${pricePair(total)} <span class="batch-label">for ${pieces.toLocaleString('en-IN')} cards</span></div><p>Including 18% GST · ${unitMoney(total/pieces)} per card</p>`:`<div class="card-price-main">Request price</div><p>We’ll confirm the price for ${pieces.toLocaleString('en-IN')} cards before ordering.</p>`;
+ $('#card-price').innerHTML=v?`<div class="card-price-main">${pricePair(total)} <span class="batch-label">for ${pieces.toLocaleString('en-IN')} cards</span></div><p>${Number.isInteger(total)?'Including 18% GST':'Order total '+billingMoney(total)+' including 18% GST'} · ${unitMoney(total/pieces)} per card</p>`:`<div class="card-price-main">Request price</div><p>We’ll confirm the price for ${pieces.toLocaleString('en-IN')} cards before ordering.</p>`;
  const p=product($('#card-order-form').dataset.product);
  $('#card-price').insertAdjacentHTML('beforeend',betterValue(p,c.quantity,cart.indexOf(previous),c,batches));
  $('#card-add-button').textContent=previous?'Save changes':v?'Add to cart · '+money(total):'Add to quote';
