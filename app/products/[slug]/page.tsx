@@ -5,7 +5,7 @@ import { catalogue, collections, shop } from '@/lib/catalogue';
 import { absolute, Breadcrumbs, companyId, imageFor, JsonLd, pageMetadata, productSummary } from '@/lib/seo';
 import { unstable_cache } from 'next/cache';
 import { feedback } from '@/lib/office/shop';
-import { offerPrice } from '@/lib/merchant';
+import { offerPrice, shoppingImages } from '@/lib/merchant';
 import { notFound } from 'next/navigation';
 
 const published = unstable_cache(feedback,['published-reviews-v1'],{tags:['published-reviews'],revalidate:300});
@@ -21,7 +21,7 @@ async function lookup({params}: Props) {
 export async function generateMetadata(props: Props) {
   const p = await lookup(props);
   const { name, description, path } = productSummary(p);
-  return pageMetadata(name + ' | Inkbyte', description, path, imageFor(p), p.name);
+  return pageMetadata(name + ' | Inkbyte', description, path, shoppingImages(p)[0], p.name);
 }
 
 export default async function ProductPage(props: Props) {
@@ -36,7 +36,7 @@ export default async function ProductPage(props: Props) {
   const category = catalogue.categories.find(c => c.id === p.category)!;
   const division = collections.find(c => c.slug === p.division)!;
   const url = absolute(path);
-  const image = p.gallery.map(photo => absolute('/' + (photo.sheet===p.photo.sheet && p.customImage || catalogue.photoSheets[photo.sheet].src)));
+  const image = shoppingImages(p);
   // A quotation without an approved price or reviews is not a Google product offer.
   const structured = !p.initialPrice ? {
     '@type': 'ItemPage', name: p.name, description: p.description,
@@ -48,7 +48,7 @@ export default async function ProductPage(props: Props) {
     ...(p.productBrand ? { brand: { '@type': 'Brand', name: p.productBrand } } : {}),
     ...(p.capacity ? { additionalProperty: { '@type': 'PropertyValue', name: 'Capacity', value: p.capacity } } : {}),
     offers: {
-      '@type': 'Offer', priceCurrency: 'INR', price, url, seller: { '@id': companyId, '@type': 'Organization', name: 'Inkbyte' },
+      '@type': 'Offer', itemCondition:'https://schema.org/NewCondition', priceCurrency: 'INR', price, url, seller: { '@id': companyId, '@type': 'Organization', name: 'Inkbyte' },
       ...(p.availability ? { availability: 'https://schema.org/' + p.availability.status } : {}),
       eligibleQuantity: { '@type': 'QuantitativeValue', minValue: quantity, unitText: 'pieces' }
     }

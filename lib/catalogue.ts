@@ -1,6 +1,6 @@
 import raw from '@/generated/catalogue.json';
 
-export type Photo = { sheet: string; index: number; label?: string; small?: string; thumbnail?: string; thumbnailWidth?: number; thumbnailHeight?: number };
+export type Photo = { sheet: string; detail?: string; detailWidth?: number; index: number; label?: string; small?: string; thumbnail?: string; thumbnailWidth?: number; thumbnailHeight?: number };
 export type Product = {
   volumeRates?: {from:number;paise:number;variant?:string}[];
   bulkMin?: number;

@@ -30,9 +30,16 @@ const origin='http://127.0.0.1:3137';
    const base=Math.round(p.initialPrice*100);
    assert(row.includes('/products/'+p.slug+'<'));
    assert(row.includes('<g:price>'+((base+(p.cardType?0:Math.round(base*0.18)))/100).toFixed(2)+' INR</g:price>'));
-   const url=new URL(row.match(/<g:image_link>([^<]+)/)[1]);
-   const photo=await sharp('public'+url.pathname).metadata();
-   if(p.studioSample)assert(photo.xmp?.toString().includes('trainedAlgorithmicMedia'));
+   const urls=Array.from(row.matchAll(/<g:(image_link|additional_image_link)>([^<]+)<\/g:\1>/g),m=>m[2]);
+   assert.equal(urls.length,Math.min(p.gallery.length,11),p.productNumber);
+   assert.equal(new Set(urls).size,urls.length,p.productNumber);
+   for (const link of urls){
+    const url=new URL(link);
+    assert.equal(url.origin,'https://inkbyte.co');
+    const photo=await sharp('public'+url.pathname).metadata();
+    assert(Math.min(photo.width,photo.height)>=500,link);
+    if(p.studioSample)assert(photo.xmp?.toString().includes('trainedAlgorithmicMedia'));
+   }
   }
   console.log('PASS',items.size,'feed offers, GST, images, studio labelling and quote exclusions');
   const ref='IB-QUOTE-TEST12345',ticket='a'.repeat(48),product=data.products[0].id;

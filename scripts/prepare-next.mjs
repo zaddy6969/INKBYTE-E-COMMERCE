@@ -42,10 +42,12 @@ await prepareImages(data);
 const xmp = '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:Iptc4xmpExt="http://iptc.org/std/Iptc4xmpExt/2008-02-29/" Iptc4xmpExt:DigitalSourceType="http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"/></rdf:RDF></x:xmpmeta>';
 const merchantImages = {};
 for (const p of data.products.filter(item => item.studioSample)) {
-  const file = data.photoSheets[p.photo.sheet].src;
-  const target = file.replace(/\.webp$/, '-shopping.webp');
-  await sharp('public/'+file).withXmp(xmp).webp({quality:95,effort:1}).toFile('public/'+target);
-  merchantImages[p.id] = '/'+target;
+  for (const view of p.gallery) {
+    const file = data.photoSheets[view.sheet].src;
+    const target = file.replace(/\.webp$/, '-shopping.webp');
+    await sharp('public/'+file).withXmp(xmp).webp({quality:95,effort:1}).toFile('public/'+target);
+    merchantImages[view.sheet] = '/'+target;
+  }
 }
 await writeFile('generated/merchant-images.json', JSON.stringify(merchantImages));
 // Ship only live gallery sheets, thumbnails, brand and checkout assets.
